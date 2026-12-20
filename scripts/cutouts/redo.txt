@@ -1,7 +1,1 @@
 # Event ids to remake on the next run, one per line.
-qin
-red-cliffs
-tang
-qingming
-kangxi
-last-emperor
