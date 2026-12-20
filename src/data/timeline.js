@@ -1,20 +1,23 @@
 import { CHRISTIANITY } from './christianity.js';
 import { ENGLAND, ENGLAND_NAMES } from './england.js';
+import { ROME, ROME_NAMES } from './rome.js';
 
-export { ENGLAND_NAMES };
+export { ENGLAND_NAMES, ROME_NAMES };
 
 export const LANES = [
   { id: 'christianity', name: 'Christianity', color: '#e8b04a', glow: '#ffd37a' },
+  { id: 'rome', name: 'Rome', color: '#8a4fd0', glow: '#c39bff' },
   { id: 'england', name: 'England', color: '#d6434f', glow: '#ff7a7a' },
 ];
 
 // Chapters shown on the bottom scrubber.
 export const CHAPTERS = [
+  { prelude: true, name: 'Before history' },
   { year: -6500, name: 'An island' },
-  { year: -4004, name: 'Creation' },
   { year: -2000, name: 'Patriarchs' },
   { year: -1446, name: 'Exodus' },
   { year: -1020, name: 'Kings' },
+  { year: -753, name: 'Rome' },
   { year: -587, name: 'Exile' },
   { year: -5, name: 'Jesus' },
   { year: 43, name: 'Britannia' },
@@ -23,7 +26,7 @@ export const CHAPTERS = [
   { year: 1517, name: 'Reformation' },
 ];
 
-export const EVENTS = [...CHRISTIANITY, ...ENGLAND].sort((a, b) => a.year - b.year);
+export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND].sort((a, b) => a.year - b.year);
 
 // Time is not linear on the board: busy centuries get more room.
 // [year, distance along the board]
@@ -58,7 +61,22 @@ const KNOTS = [
 ];
 export const SCALE = 1.45;
 
+// "Before history": the undated stories of Genesis 1–11 sit in their own zone
+// at the start of the board, in story order, before the dated axis begins.
+export const PRELUDE = 120; // world units
+const PRELUDE_STEP = 20;
+const PRIMEVAL = EVENTS.filter((e) => e.dating === 'primeval').map((e) => e.id);
+
+export function eventDist(ev) {
+  const i = PRIMEVAL.indexOf(ev.id);
+  return i >= 0 ? 18 + i * PRELUDE_STEP : yearToDist(ev.year);
+}
+
 export function yearToDist(y) {
+  return PRELUDE + axisDist(y);
+}
+
+function axisDist(y) {
   if (y <= KNOTS[0][0]) return KNOTS[0][1] * SCALE;
   for (let i = 1; i < KNOTS.length; i++) {
     const [y1, d1] = KNOTS[i];
@@ -70,8 +88,10 @@ export function yearToDist(y) {
   return KNOTS[KNOTS.length - 1][1] * SCALE;
 }
 
+/** null while in the "Before history" zone */
 export function distToYear(d) {
-  const u = d / SCALE;
+  if (d < PRELUDE - 4) return null;
+  const u = Math.max(0, d - PRELUDE) / SCALE;
   if (u <= KNOTS[0][1]) return KNOTS[0][0];
   for (let i = 1; i < KNOTS.length; i++) {
     const [y1, d1] = KNOTS[i];
@@ -83,7 +103,7 @@ export function distToYear(d) {
   return KNOTS[KNOTS.length - 1][0];
 }
 
-export const MAX_DIST = KNOTS[KNOTS.length - 1][1] * SCALE;
+export const MAX_DIST = PRELUDE + KNOTS[KNOTS.length - 1][1] * SCALE;
 
 export function formatYear(y) {
   y = Math.round(y);
@@ -104,7 +124,6 @@ export function gridYears() {
 
 // Chapters of the Christianity lane, drawn as bands like England's names.
 export const CHRISTIAN_ERAS = [
-  { from: -4004, to: -2000, name: 'Primeval history', note: 'Genesis 1\u201311 \u00b7 undated' },
   { from: -2000, to: -1500, name: 'The Patriarchs', note: 'Abraham, Isaac, Jacob, Joseph' },
   { from: -1500, to: -1050, name: 'Exodus & Conquest', note: 'Moses and Joshua' },
   { from: -1050, to: -587, name: 'The Kingdoms', note: 'Saul, David, Solomon, the prophets' },

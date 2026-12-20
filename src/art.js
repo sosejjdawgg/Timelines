@@ -58,15 +58,15 @@ function caption(ctx, ev, lane, cx, top, maxW) {
   ctx.shadowColor = 'rgba(0,0,0,0.85)';
   ctx.shadowBlur = 14;
   ctx.textBaseline = 'top';
-  ctx.font = `600 46px ${SERIF}`;
+  ctx.font = `700 54px ${SERIF}`;
   ctx.fillStyle = '#fff6e4';
   const lines = wrap(ctx, ev.title, maxW).slice(0, 2);
-  lines.forEach((l, i) => drawSpaced(ctx, l, cx, top + i * 46, 0.5));
-  ctx.font = `600 19px ${SANS}`;
+  lines.forEach((l, i) => drawSpaced(ctx, l, cx, top + i * 54, 0.5));
+  ctx.font = `600 22px ${SANS}`;
   ctx.fillStyle = lane.glow;
-  drawSpaced(ctx, ev.date.toUpperCase(), cx, top + lines.length * 46 + 8, 3);
+  drawSpaced(ctx, ev.date.toUpperCase(), cx, top + lines.length * 54 + 8, 3);
   ctx.restore();
-  return lines.length * 46 + 36;
+  return lines.length * 54 + 40;
 }
 
 /**
@@ -80,9 +80,9 @@ export function buildEventTexture(img, ev, lane) {
   const k = Math.min(MAX / img.naturalWidth, MAX / img.naturalHeight);
   const fw = Math.round(img.naturalWidth * k);
   const fh = Math.round(img.naturalHeight * k);
-  const pad = 70;
+  const pad = 90;
   const reflH = Math.round(fh * 0.32);
-  const capH = 150;
+  const capH = 170;
   const W = Math.max(fw + pad * 2, 600);
   const H = pad + fh + Math.max(reflH, capH);
   const c = make(W, H);
@@ -91,15 +91,16 @@ export function buildEventTexture(img, ev, lane) {
   const fy = pad;
 
   // floor shadow
-  const sh = ctx.createRadialGradient(W / 2, fy + fh, 0, W / 2, fy + fh, fw * 0.55);
-  sh.addColorStop(0, 'rgba(0,0,0,0.55)');
-  sh.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.save();
-  ctx.translate(0, fy + fh);
-  ctx.scale(1, 0.18);
-  ctx.translate(0, -(fy + fh));
+  ctx.translate(W / 2, fy + fh);
+  ctx.scale(1, 0.16);
+  const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, fw * 0.55);
+  sh.addColorStop(0, 'rgba(0,0,0,0.6)');
+  sh.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = sh;
-  ctx.fillRect(0, fy + fh - fw, W, fw * 2);
+  ctx.beginPath();
+  ctx.arc(0, 0, fw * 0.55, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 
   // reflection
@@ -124,17 +125,26 @@ export function buildEventTexture(img, ev, lane) {
   // aura
   const aura = silhouette(img, fw, fh, lane.glow);
   ctx.save();
+  // backlight behind the figure
+  const blR = Math.min(W / 2, (fy + fh) * 0.55) * 0.98;
+  const bl = ctx.createRadialGradient(W / 2, fy + fh * 0.5, 0, W / 2, fy + fh * 0.5, blR);
+  bl.addColorStop(0, lane.glow + '50');
+  bl.addColorStop(1, lane.glow + '00');
+  ctx.fillStyle = bl;
+  ctx.beginPath();
+  ctx.arc(W / 2, fy + fh * 0.5, blR, 0, Math.PI * 2);
+  ctx.fill();
   ctx.shadowColor = lane.glow;
-  ctx.shadowBlur = 46;
-  ctx.globalAlpha = 0.85;
+  ctx.shadowBlur = 64;
+  ctx.globalAlpha = 1;
   ctx.drawImage(aura, fx, fy);
-  ctx.shadowBlur = 16;
+  ctx.shadowBlur = 22;
   ctx.drawImage(aura, fx, fy);
   ctx.restore();
 
   // gilded edge
-  const gold = silhouette(img, fw, fh, '#ffe9b8');
-  const r = 3;
+  const gold = silhouette(img, fw, fh, '#ffe2a0');
+  const r = 5;
   for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
     ctx.drawImage(gold, fx + Math.cos(a) * r, fy + Math.sin(a) * r);
   }
@@ -142,7 +152,7 @@ export function buildEventTexture(img, ev, lane) {
   // the painting itself, warmly graded
   const fig = make(fw, fh);
   const gx = fig.getContext('2d');
-  gx.filter = 'saturate(1.18) contrast(1.08) brightness(1.04)';
+  gx.filter = 'saturate(1.3) contrast(1.16) brightness(1.06)';
   gx.drawImage(img, 0, 0, fw, fh);
   gx.filter = 'none';
   gx.globalCompositeOperation = 'source-atop';
