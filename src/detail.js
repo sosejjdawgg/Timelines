@@ -46,10 +46,15 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     const credit = $('dCredit');
     credit.textContent = '';
     const p = ev.painting;
+    // when the pipeline had to search for an image, credit what it actually found
+    const found = m && m.match === 'search';
+    const title = found ? m.file.replace(/^File:/, '').replace(/\.[a-z]+$/i, '') : p.title;
+    const artist = found ? m.artist : (m && m.artist) || p.artist;
+    const year = found ? m.date : p.year;
     const line = document.createElement('div');
     const name = document.createElement('strong');
-    name.textContent = p.title;
-    line.append(name, document.createTextNode(` · ${(m && m.artist) || p.artist}${p.year ? `, ${p.year}` : ''}`));
+    name.textContent = title;
+    line.append(name, document.createTextNode([artist, year].filter(Boolean).map((x) => ` · ${x}`).join('')));
     credit.append(line);
     if (m) {
       const src = document.createElement('div');

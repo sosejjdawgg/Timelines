@@ -21,7 +21,7 @@ export const ENGLAND = [
     dateNote: 'Rising seas after the Ice Age, and probably the Storegga tsunami (c. 6200 BC), drowned Doggerland.',
     refs: '',
     summary: 'Hunters once walked from Europe to Britain across Doggerland. As the ice melts the North Sea rises over it, and Britain is cut off by the white cliffs and the Channel.',
-    painting: { file: 'File:Joseph Mallord William Turner - Dover Castle.jpg', search: 'white cliffs of Dover painting 19th century', artist: 'J. M. W. Turner', title: 'Dover Castle', year: '1822' },
+    painting: { file: 'File:Joseph Mallord William Turner - Dover Castle.jpg', search: ['Seven Sisters cliffs Sussex', 'White cliffs of Dover'], artist: 'J. M. W. Turner', title: 'Dover Castle', year: '1822' , mode: 'soft'},
   },
   {
     id: 'stonehenge', year: -2500, lane: 'england',
@@ -39,7 +39,7 @@ export const ENGLAND = [
     dateNote: 'Pytheas\u2019 own book is lost; his voyage is known through later writers such as Strabo and Pliny.',
     refs: '',
     summary: 'The Greek explorer Pytheas of Massalia sails around the islands he calls the Prettanikai, the first written name for Britain. Later writers also call it Albion.',
-    painting: { file: 'File:Iron Age roundhouse reconstruction.jpg', search: 'Celtic Britons painting iron age', artist: '', title: 'Ancient Britons', year: '' },
+    painting: { file: 'File:Iron Age roundhouse reconstruction.jpg', search: ['Pytheas statue Marseille', 'Pytheas'], artist: '', title: 'Ancient Britons', year: '' },
   },
   {
     id: 'caesar', year: -55, lane: 'england',
@@ -48,7 +48,7 @@ export const ENGLAND = [
     dateNote: 'Caesar describes both expeditions in his Gallic War, Book IV and V.',
     refs: '',
     summary: 'Julius Caesar crosses the Channel twice. The standard-bearer of the Tenth Legion leaps into the surf first to shame his comrades ashore. Caesar leaves, but Rome has seen Britain.',
-    painting: { file: 'File:Edward Armitage - Caesar\'s first invasion of Britain.jpg', search: 'Caesar invasion of Britain painting landing Romans', artist: 'Edward Armitage', title: 'Caesar\u2019s First Invasion of Britain', year: '1843' },
+    painting: { file: 'File:Caesar\'s first invasion of Britain; Caesar\'s boat is pulled Wellcome V0048276.jpg', search: 'Caesar invasion of Britain painting landing Romans', artist: 'Unknown engraver', title: 'Caesar\u2019s First Invasion of Britain', year: '19th century' },
   },
   {
     id: 'britannia', year: 43, lane: 'england',
@@ -57,7 +57,7 @@ export const ENGLAND = [
     dateNote: 'Recorded by Cassius Dio; Claudius\u2019 triumphal arch in Rome records his victory.',
     refs: '',
     summary: 'Emperor Claudius sends four legions. Britain becomes the province of Britannia, with Londinium growing on the Thames.',
-    painting: { file: 'File:Caractacus before Claudius.jpg', search: 'Caractacus before Claudius painting', artist: '', title: 'Caratacus before Claudius', year: '' },
+    painting: { file: 'File:Caractacus before Claudius.jpg', search: ['Caractacus before Claudius', 'Claudius bust'], artist: '', title: 'Caratacus before Claudius', year: '' },
   },
   {
     id: 'boudica', year: 60, lane: 'england',
@@ -66,7 +66,7 @@ export const ENGLAND = [
     dateNote: 'Described by Tacitus and Cassius Dio.',
     refs: '',
     summary: 'Queen of the Iceni, Boudica leads a rising that burns Camulodunum, Londinium and Verulamium before her army is crushed by the governor Suetonius Paulinus.',
-    painting: { file: 'File:Boadicea Haranguing the Britons.jpg', search: 'Boadicea haranguing the Britons John Opie', artist: 'John Opie', title: 'Boadicea Haranguing the Britons', year: 'c. 1793' },
+    painting: { file: 'File:Boadicea Haranguing the Britons (called Boudicca, or Boadicea) by John Opie.jpg', search: 'Boadicea haranguing the Britons John Opie', artist: 'John Opie', title: 'Boadicea Haranguing the Britons', year: 'c. 1793' },
   },
   {
     id: 'hadrian', year: 122, lane: 'england',
@@ -75,7 +75,7 @@ export const ENGLAND = [
     dateNote: 'Begun after Hadrian\u2019s visit in 122; it runs 73 miles from the Tyne to the Solway.',
     refs: '',
     summary: 'Hadrian orders a wall of stone across the north of Britannia to mark the edge of the empire.',
-    painting: { file: 'File:William Bell Scott - Building of the Roman Wall.jpg', search: 'William Bell Scott Building of the Roman Wall', artist: 'William Bell Scott', title: 'The Building of the Roman Wall', year: '1857' },
+    painting: { file: 'File:William Bell Scott - Building of the Roman Wall.jpg', search: ['William Bell Scott Roman wall', 'Hadrian bust British Museum'], artist: 'William Bell Scott', title: 'The Building of the Roman Wall', year: '1857' },
   },
   {
     id: 'saxons', year: 449, lane: 'england',
@@ -84,7 +84,7 @@ export const ENGLAND = [
     dateNote: '449 is Bede\u2019s date for Hengist and Horsa; archaeology shows settlement through the 5th century. Rome had left c. 410.',
     refs: '',
     summary: 'With Rome gone, Angles, Saxons and Jutes cross the North Sea and settle. Their kingdoms and their language become English.',
-    painting: { file: 'File:Landing of Hengist and Horsa.jpg', search: 'Hengist and Horsa landing painting', artist: '', title: 'The Landing of Hengist and Horsa', year: '' },
+    painting: { file: 'File:Landing of Hengist and Horsa.jpg', search: ['Hengist Horsa', 'Sutton Hoo helmet'], artist: '', title: 'The Landing of Hengist and Horsa', year: '' },
   },
   {
     id: 'augustine', year: 597, lane: 'england',
@@ -93,7 +93,7 @@ export const ENGLAND = [
     dateNote: 'Recorded by Bede. Augustine becomes the first Archbishop of Canterbury.',
     refs: '',
     summary: 'Sent by Pope Gregory the Great, the monk Augustine lands in Kent and preaches before King \u00c6thelberht, who is baptised. England\u2019s story and Christianity\u2019s meet.',
-    painting: { file: 'File:Augustine preaching before Ethelbert.jpg', search: 'Augustine preaching to Ethelbert Kent painting', artist: '', title: 'Augustine Preaching before \u00c6thelberht', year: '' },
+    painting: { file: 'File:Augustine preaching before Ethelbert.jpg', search: ['Augustine of Canterbury Ethelbert', 'Augustine of Canterbury'], artist: '', title: 'Augustine Preaching before \u00c6thelberht', year: '' },
   },
   {
     id: 'lindisfarne', year: 793, lane: 'england',
@@ -102,7 +102,7 @@ export const ENGLAND = [
     dateNote: 'Recorded in the Anglo-Saxon Chronicle and in Alcuin\u2019s letters.',
     refs: '',
     summary: 'Norse raiders fall on the monastery of Lindisfarne off Northumbria. The Viking Age in England begins.',
-    painting: { file: 'File:Vikings invading england.jpg', search: 'Viking ships invasion England painting 19th century', artist: '', title: 'Vikings Landing in England', year: '' },
+    painting: { file: 'File:Vikings invading england.jpg', search: ['Lindisfarne viking', 'Oseberg ship'], artist: '', title: 'Vikings Landing in England', year: '' },
   },
   {
     id: 'alfred', year: 878, lane: 'england',
@@ -111,7 +111,7 @@ export const ENGLAND = [
     dateNote: 'Alfred\u2019s victory at Edington is recorded in the Anglo-Saxon Chronicle and Asser\u2019s Life of Alfred.',
     refs: '',
     summary: 'Driven into the Somerset marshes, King Alfred of Wessex rallies his army and defeats the Danes at Edington. Legend says he once burned a peasant woman\u2019s cakes while in hiding.',
-    painting: { file: 'File:King Alfred in the Neatherd\'s Cottage.jpg', search: 'King Alfred burning the cakes painting', artist: '', title: 'King Alfred and the Cakes', year: '' },
+    painting: { file: 'File:King Alfred in the Neatherd\'s Cottage.jpg', search: ['Alfred the Great statue Winchester', 'Alfred the Great'], artist: '', title: 'King Alfred and the Cakes', year: '' },
   },
   {
     id: 'athelstan', year: 927, lane: 'england',
@@ -120,7 +120,7 @@ export const ENGLAND = [
     dateNote: 'He took York in 927; his coins name him Rex Totius Britanniae.',
     refs: '',
     summary: 'Alfred\u2019s grandson \u00c6thelstan takes York from the Vikings and rules all the English. The Kingdom of England is born.',
-    painting: { file: 'File:Athelstan.jpg', search: 'Athelstan presenting book to Saint Cuthbert', artist: 'Unknown illuminator', title: '\u00c6thelstan Presenting a Book to St Cuthbert', year: 'c. 930' },
+    painting: { file: 'File:Athelstan.jpg', search: 'Athelstan presenting book to Saint Cuthbert', artist: 'Unknown illuminator', title: '\u00c6thelstan Presenting a Book to St Cuthbert', year: 'c. 930' , crop: [0.22, 0.25, 0.58, 0.62]},
   },
   {
     id: 'hastings', year: 1066, lane: 'england',
@@ -129,7 +129,7 @@ export const ENGLAND = [
     dateNote: 'Battle of Hastings; William is crowned in Westminster Abbey on Christmas Day 1066.',
     refs: '',
     summary: 'William, Duke of Normandy, defeats King Harold at Hastings. Castles, French words and a new aristocracy follow; the Domesday Book records it all in 1086.',
-    painting: { file: 'File:Bayeux Tapestry scene57 Harold death.jpg', search: 'Bayeux Tapestry Harold death scene', artist: 'Unknown embroiderers', title: 'The Bayeux Tapestry', year: '1070s' },
+    painting: { file: 'File:Bayeux Tapestry scene57 Harold death.jpg', search: 'Bayeux Tapestry Harold death scene', artist: 'Unknown embroiderers', title: 'The Bayeux Tapestry', year: '1070s' , crop: [0.0, 0.18, 1.0, 0.64]},
   },
   {
     id: 'magna-carta', year: 1215, lane: 'england',
@@ -165,7 +165,7 @@ export const ENGLAND = [
     dateNote: 'Philip II\u2019s fleet is scattered by English fireships and storms.',
     refs: '',
     summary: 'Elizabeth I\u2019s navy drives the Spanish Armada up the Channel. Storms wreck it around Scotland and Ireland.',
-    painting: { file: 'File:Loutherbourg-Spanish Armada.jpg', search: 'Loutherbourg Defeat of the Spanish Armada', artist: 'Philip James de Loutherbourg', title: 'Defeat of the Spanish Armada', year: '1796' },
+    painting: { file: 'File:Loutherbourg-Spanish Armada.jpg', search: 'Loutherbourg Defeat of the Spanish Armada', artist: 'Philip James de Loutherbourg', title: 'Defeat of the Spanish Armada', year: '1796' , crop: [0.25, 0.1, 0.75, 0.62]},
   },
   {
     id: 'civil-war', year: 1649, lane: 'england',
@@ -183,7 +183,7 @@ export const ENGLAND = [
     dateNote: 'Described by Samuel Pepys and John Evelyn in their diaries.',
     refs: '',
     summary: 'A fire in a bakery on Pudding Lane burns for four days and consumes the medieval City, including Old St Paul\u2019s. Wren\u2019s new St Paul\u2019s rises from the ashes.',
-    painting: { file: 'File:Great Fire London.jpg', search: 'Great Fire of London 1666 painting Museum of London', artist: 'Unknown artist', title: 'The Great Fire of London', year: 'c. 1675' },
+    painting: { file: 'File:Great Fire London.jpg', search: 'Great Fire of London 1666 painting Museum of London', artist: 'Unknown artist', title: 'The Great Fire of London', year: 'c. 1675' , mode: 'soft'},
   },
   {
     id: 'union', year: 1707, lane: 'england',
@@ -219,6 +219,6 @@ export const ENGLAND = [
     dateNote: 'The RAF defeats the Luftwaffe\u2019s attempt to win control of the skies.',
     refs: '',
     summary: '\u201cNever in the field of human conflict was so much owed by so many to so few.\u201d Spitfires and Hurricanes hold the skies over southern England.',
-    painting: { file: 'File:Spitfire - Duxford.jpg', search: 'Supermarine Spitfire 1940 photograph', artist: 'Photograph', title: 'Supermarine Spitfire', year: '1940' },
+    painting: { file: 'File:Spitfire - Duxford.jpg', search: ['Supermarine Spitfire Mk I', 'Supermarine Spitfire'], artist: 'Photograph', title: 'Supermarine Spitfire', year: '1940' },
   },
 ];

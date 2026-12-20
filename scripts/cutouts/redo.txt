@@ -1,0 +1,15 @@
+# Event ids to remake on the next run, one per line.
+cain-abel
+crusade
+luther
+red-sea
+last-supper
+nicaea
+jacob
+return
+ad70
+pentecost
+armada
+great-fire
+athelstan
+hastings
