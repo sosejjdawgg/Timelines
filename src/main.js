@@ -47,7 +47,7 @@ function resize() {
   Object.assign(rig, portrait
     ? { camY: 24, back: 27, ahead: 30, lookY: 0, portrait: true }
     : { camY: 8, back: 17, ahead: 28, lookY: 0, portrait: false });
-  for (const l of rimLabels) l.s.visible = !portrait || l.major;
+  for (const l of rimLabels) l.s.visible = !portrait && l.major;
   scene.fog.near = portrait ? 110 : 80;
   scene.fog.far = portrait ? 320 : 280;
   camera.updateProjectionMatrix();
@@ -111,6 +111,57 @@ const boardUniforms = {
   scene.add(board);
 }
 
+// Dates projected onto the frets: big condensed type lying on the floor,
+// lit up as it nears the now line.
+const fretYears = [];
+const fretLabels = [];
+async function buildFretLabels() {
+  try { await document.fonts.load('800 120px "Barlow Condensed"'); } catch { /* fallback font */ }
+  for (const { y, z, isMajor } of fretYears) {
+    const text = formatYear(y).toUpperCase();
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    const size = 150;
+    ctx.font = `800 ${size}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+    const w = Math.ceil(ctx.measureText(text).width) + 60;
+    c.width = w;
+    c.height = size + 40;
+    ctx.font = `800 ${size}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+    ctx.textBaseline = 'top';
+    ctx.shadowColor = 'rgba(255,236,200,0.9)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = '#fff4dc';
+    ctx.fillText(text, 30, 14);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const h = isMajor ? 7 : 4;
+    const mw = (h * c.width) / c.height;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(mw, h), mat);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(-HALF + 0.6 + mw / 2, 0.04, z + h / 2 + 0.25); // sits just in front of its fret
+    scene.add(m);
+    // majors are projected on both edges of the board, like a ruler
+    let m2 = null;
+    if (isMajor) {
+      m2 = new THREE.Mesh(m.geometry, mat.clone());
+      m2.rotation.x = -Math.PI / 2;
+      m2.position.set(HALF - 0.6 - mw / 2, 0.04, z + h / 2 + 0.25);
+      scene.add(m2);
+    }
+    // a glowing bar for the fret itself
+    const bar = new THREE.Mesh(
+      new THREE.PlaneGeometry(2 * HALF, isMajor ? 0.16 : 0.07),
+      new THREE.MeshBasicMaterial({ color: '#ffe9c4', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }),
+    );
+    bar.rotation.x = -Math.PI / 2;
+    bar.position.set(0, 0.03, z);
+    scene.add(bar);
+    fretLabels.push({ m, m2, bar, z, mw, base: isMajor ? 0.5 : 0.28 });
+  }
+}
+
 // Grid lines, rim rulers and year labels
 {
   const minor = [];
@@ -128,6 +179,7 @@ const boardUniforms = {
       const x1 = s * (HALF + RIM * (isMajor ? 1.0 : 0.86));
       rim.push(x0, rimY(x0) + 0.02, z, x1, rimY(x1) + 0.02, z);
     }
+    fretYears.push({ y, z, isMajor });
     const label = textSprite(formatYear(y), isMajor ? 2.1 : 1.4, isMajor ? 0.9 : 0.55);
     label.position.set(-(HALF + RIM + 3.2), RISE + 0.6, z);
     scene.add(label);
@@ -223,6 +275,7 @@ addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', 
   g.setAttribute('position', new THREE.Float32BufferAttribute([-HALF, 0.02, -(PRELUDE - 2), HALF, 0.02, -(PRELUDE - 2)], 3));
   scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
 }
+buildFretLabels();
 addBands(ENGLAND_NAMES, 'england');
 addBands(ROME_NAMES, 'rome');
 resize(); // now that rim labels exist
@@ -276,9 +329,9 @@ const glowTex = (() => {
   return new THREE.CanvasTexture(c);
 })();
 
-const FIG_H = 11; // world height of a cut-out figure
-const FIG_MAX_W = 14;
-const MIN_GAP = 9;
+const FIG_H = 14; // world height of a cut-out figure
+const FIG_MAX_W = 17;
+const MIN_GAP = 10;
 const items = [];
 {
   const last = {};
@@ -582,10 +635,25 @@ function frame() {
     it.sprite.position.x = it.glow.position.x = zx;
     it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 + it.hover * 0.35 - drop;
     if (it.baseScale) {
-      const cap = rig.portrait ? Math.min(1.25, 13 / it.baseScale.x) : 1;
+      const cap = rig.portrait ? Math.min(1.25, 16 / it.baseScale.x) : 1;
       const s = (1 + it.hover * 0.07) * swell * shrink * cap;
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
+  }
+
+  // fret dates glow brighter near the now line
+  for (const f of fretLabels) {
+    const d = -p - f.z;
+    const lit = Math.exp(-(d * d) / 900);
+    f.m.material.opacity = f.base + 0.5 * lit;
+    if (f.m2) f.m2.material.opacity = f.m.material.opacity;
+    // on a phone the board's rims are off screen, so pull the dates inward
+    const edge = rig.portrait ? 11.2 : HALF - 0.6;
+    const k = rig.portrait ? 0.8 : 1;
+    f.m.scale.setScalar(k);
+    f.m.position.x = -edge + (f.mw * k) / 2;
+    if (f.m2) { f.m2.scale.setScalar(k); f.m2.position.x = edge - (f.mw * k) / 2; }
+    f.bar.material.opacity = 0.05 + 0.4 * lit;
   }
 
   // HUD
