@@ -997,8 +997,8 @@ function frame() {
       const viewH = 2 * Math.max(1, depthAt(zx, it.figH * 0.5, it.z)) * tanV;
       const L = THREE.MathUtils.lerp;
       const fit = Math.min(1 + it.spot * 0.6,
-        (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.5 : 0.62, it.spot)) / it.figH,
-        (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.84 : 0.5, it.spot)) / it.figW);
+        (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.42 : 0.5, it.spot)) / it.figH,
+        (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.8 : 0.42, it.spot)) / it.figW);
       const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
