@@ -167,7 +167,7 @@ def main():
             bbox = cut.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
             if bbox:
                 cut = cut.crop(bbox)
-            cut.thumbnail((1024, 1024))
+            cut.thumbnail((760, 760))
             cut.save(out)
 
             manifest[eid] = {
