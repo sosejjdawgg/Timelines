@@ -8,6 +8,21 @@ import { createDetail } from './detail.js';
 
 const BASE = import.meta.env.BASE_URL;
 
+// ── The horizon ───────────────────────────────────────────────────
+// Past a set distance from the camera the whole world bends downward, so the far
+// board drops away and distant scenes climb up over the horizon as you travel.
+const CURVE_START = 34; // view depth where the bend begins
+const CURVE_K = 0.0032; // how sharply it falls
+const curveDrop = (depth) => {
+  const d = Math.max(0, depth - CURVE_START);
+  return CURVE_K * d * d;
+};
+const CURVE_GLSL = `mvPosition.y -= ${CURVE_K.toFixed(5)} * pow(max(0.0, -mvPosition.z - ${CURVE_START.toFixed(1)}), 2.0);`;
+THREE.ShaderChunk.project_vertex = THREE.ShaderChunk.project_vertex.replace(
+  'gl_Position = projectionMatrix * mvPosition;',
+  `${CURVE_GLSL}\ngl_Position = projectionMatrix * mvPosition;`,
+);
+
 // ── Board dimensions ──────────────────────────────────────────────
 const HALF = 16; // half-width of the flat floor
 const RIM = 10; // width of the curved rim on each side
@@ -74,11 +89,11 @@ function resize() {
   const portrait = w / h < 0.85;
   camera.fov = portrait ? 62 : 46;
   Object.assign(rig, portrait
-    ? { camY: 24, back: 27, ahead: 30, lookY: 0, portrait: true }
-    : { camY: 8, back: 17, ahead: 28, lookY: 0, portrait: false });
+    ? { camY: 15, back: 21, ahead: 24, lookY: -2, portrait: true }
+    : { camY: 5.5, back: 14, ahead: 30, lookY: 1.5, portrait: false });
   for (const l of rimLabels) l.s.visible = !portrait && l.major;
-  scene.fog.near = portrait ? 60 : 80;
-  scene.fog.far = portrait ? 200 : 280;
+  scene.fog.near = portrait ? 70 : 80;
+  scene.fog.far = portrait ? 240 : 260;
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -109,9 +124,10 @@ const boardUniforms = {
       varying vec3 vPos; varying float vDepth;
       void main() {
         vPos = position;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vDepth = -mv.z;
-        gl_Position = projectionMatrix * mv;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        vDepth = -mvPosition.z;
+        ${CURVE_GLSL}
+        gl_Position = projectionMatrix * mvPosition;
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uCols[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uHalf, uN, uK, fogNear, fogFar;
@@ -401,6 +417,13 @@ const items = [];
     const z = -d;
 
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
+    // scenes beyond the horizon are cut off by it, so they rise into view as you approach
+    const clip = { value: -1 };
+    sprite.material.onBeforeCompile = (sh) => {
+      sh.uniforms.uClipY = clip;
+      sh.fragmentShader = `uniform float uClipY;\n${sh.fragmentShader.replace('void main() {', 'void main() {\n  if (gl_FragCoord.y < uClipY) discard;')}`;
+    };
+    sprite.material.customProgramCacheKey = () => 'horizon-clip';
     sprite.position.set(x, 0, z);
     sprite.userData.ev = ev;
     sprite.visible = false;
@@ -424,7 +447,7 @@ const items = [];
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, glow, thread, side: side[ev.lane], x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, clip, glow, thread, side: side[ev.lane], x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
@@ -491,6 +514,42 @@ window.addEventListener('wheel', (e) => {
   dismissHint();
 }, { passive: false });
 
+// ── Wallpaper mode ────────────────────────────────────────────────
+// Left alone for 10 seconds, the interface fades away and the timeline crawls on by itself.
+const IDLE_MS = 10000;
+const CRAWL = 1.8; // world units a second
+let lastInput = performance.now();
+let idle = false;
+let wokeByTap = false;
+let looping = 0; // seconds into the fade back to the start
+function wake(e) {
+  lastInput = performance.now();
+  if (!idle) return;
+  idle = false;
+  document.body.classList.remove('idle');
+  if (e.type === 'pointerdown') wokeByTap = true; // the first tap only brings the interface back
+}
+for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) {
+  window.addEventListener(type, wake, { capture: true, passive: true });
+}
+function crawl(dt) {
+  const busy = detail.isOpen() || !document.getElementById('settings').hidden || drag || scrubbing;
+  if (!idle && !busy && performance.now() - lastInput > IDLE_MS) {
+    idle = true;
+    document.body.classList.add('idle');
+  }
+  if (!idle) { looping = 0; canvas.style.opacity = ''; return; }
+  if (looping > 0 || target >= MAX_P - 0.5) {
+    // fade out at the end of time, start again from the beginning
+    looping += dt;
+    canvas.style.opacity = String(Math.abs(1 - looping));
+    if (looping >= 1 && target > MIN_P) { p = target = MIN_P; vel = 0; }
+    if (looping >= 2) { looping = 0; canvas.style.opacity = ''; }
+    return;
+  }
+  target = clampP(target + CRAWL * dt);
+}
+
 let drag = null;
 canvas.addEventListener('pointerdown', (e) => {
   drag = { x: e.clientX, y: e.clientY, lastY: e.clientY, t: performance.now(), moved: 0 };
@@ -512,6 +571,7 @@ canvas.addEventListener('pointermove', (e) => {
 });
 canvas.addEventListener('pointerup', (e) => {
   canvas.classList.remove('dragging');
+  if (wokeByTap) { wokeByTap = false; drag = null; return; }
   if (drag && drag.moved < 8) {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     const hit = pick();
@@ -751,6 +811,7 @@ function frame() {
   const dt = Math.min(0.05, clock.getDelta());
   const t = clock.elapsedTime;
 
+  crawl(dt);
   target = clampP(target + vel * dt * 6);
   vel *= Math.pow(0.04, dt);
   p += (target - p) * (1 - Math.pow(0.0008, dt));
@@ -774,8 +835,21 @@ function frame() {
   const k = squeeze();
   boardUniforms.uK.value = k;
   // with many lanes on, every scene gives up a little size so they don't pile up
-  const crowd = Math.min(1, Math.sqrt(3 / Math.max(1, boardUniforms.uN.value)));
+  const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.3);
   placeFloorBits();
+
+  // where the bent floor meets the sky, in screen pixels from the bottom, and how far away that is
+  const vm = camera.matrixWorldInverse;
+  let horizonNdc = -2;
+  let horizonDepth = Infinity;
+  for (let dd = 8; dd < 400; dd += 4) {
+    v3.set(0, 0, camera.position.z - dd).applyMatrix4(vm);
+    v3.y -= curveDrop(-v3.z);
+    v3.applyMatrix4(camera.projectionMatrix);
+    if (v3.y > horizonNdc) { horizonNdc = v3.y; horizonDepth = dd; }
+  }
+  const bufH = renderer.domElement.height;
+  const horizonPx = ((horizonNdc + 1) / 2) * bufH;
   nowLine.position.set(0, 0.035, -p);
   boardUniforms.uFocus.value = p;
   boardUniforms.fogNear.value = scene.fog.near;
@@ -811,7 +885,7 @@ function frame() {
     const drop = passed * passed * 0.1;
     const lv = laneVis[it.ev.lane];
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5))
-      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 40 : 60, rig.portrait ? 70 : 100)) * lv;
+      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv;
     it.sprite.visible = !!it.baseScale && lv > 0.01;
     it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
@@ -827,13 +901,15 @@ function frame() {
       it.thread.material.opacity = 0.35 * lv;
       it.thread.visible = lv > 0.01;
     }
-    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 * still + it.hover * 0.35 - drop;
+    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 * still + it.hover * 0.35 - drop
+      - curveDrop(depthAt(zx, 0, it.z)); // follow the floor over the horizon
+    it.clip.value = camera.position.z - it.z > horizonDepth ? horizonPx : -1;
     if (it.baseScale) {
       // fit to the screen: before the swell a figure takes at most ~26% of the height (and 36% of the width) on a phone
       const viewH = 2 * Math.max(1, depthAt(zx, it.figH * 0.5, it.z)) * tanV;
       const fit = Math.min(1,
-        (viewH * (rig.portrait ? 0.26 : 0.38)) / it.figH,
-        (viewH * camera.aspect * (rig.portrait ? 0.36 : 0.26)) / it.figW);
+        (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
+        (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
       const s = (1 + it.hover * 0.07) * swell * shrink * fit * crowd;
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
@@ -847,7 +923,7 @@ function frame() {
     const lit = Math.exp(-(d * d) / 400);
     // fade out just before the now line, so a date never sprawls across the bottom of the screen
     const gone = THREE.MathUtils.smoothstep(d, rig.portrait ? 1 : 4, rig.portrait ? 6 : 12);
-    const far = 1 - THREE.MathUtils.smoothstep(d, rig.portrait ? 60 : 90, rig.portrait ? 90 : 130);
+    const far = 1 - THREE.MathUtils.smoothstep(d, rig.portrait ? 70 : 90, rig.portrait ? 110 : 140);
     const o = (f.base + 0.45 * lit) * gone * far;
     const nearZ = f.z + f.h * kd + 0.25; // the label's edge nearest the camera is the narrowest part of the view
     const edge = Math.min(HALF - 0.6, Math.max(0, depthAt(0, 0, nearZ)) * tanH * gutter);

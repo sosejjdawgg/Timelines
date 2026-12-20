@@ -324,3 +324,12 @@ html, body {
   .detail-nav.prev { right: 74px; }
   .detail-body { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* Wallpaper mode: after a while with no input the interface steps aside */
+.brand, .now, .stepper, .lanes, .scrubber, .focus, .settings-btn { transition: opacity 0.5s ease; }
+body.idle :is(.brand, .now, .stepper, .lanes, .scrubber, .hint, .focus, .settings-btn) {
+  opacity: 0; pointer-events: none; transition: opacity 1.8s ease;
+}
+body.idle .lanes .lane-pill { pointer-events: none; }
+body.idle #scene { cursor: none; }
+#scene { transition: opacity 0.2s linear; }
