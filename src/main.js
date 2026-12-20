@@ -33,6 +33,30 @@ const END = MAX_DIST + 40;
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 
 // ── Lanes: which are on, where they sit (animated when toggled) ───
+// A reader can recolour and rename lanes in the Lanes menu; the glow is a lighter tint of the colour.
+const STYLE_KEY = 'timelines.laneStyle';
+const GLOW_KEY = 'timelines.glow';
+const DEFAULT_STYLE = Object.fromEntries(LANES.map((l) => [l.id, { color: l.color, glow: l.glow, name: l.name, short: l.short, abbr: l.abbr }]));
+const lighten = (hex, t) => {
+  const c = new THREE.Color(hex);
+  return `#${c.lerp(new THREE.Color('#fff4e0'), t).getHexString()}`;
+};
+let laneStyle = {};
+try { laneStyle = JSON.parse(localStorage.getItem(STYLE_KEY) || '{}') || {}; } catch { /* private mode */ }
+function styleLane(l) {
+  const d = DEFAULT_STYLE[l.id];
+  const st = laneStyle[l.id] || {};
+  l.color = st.color || d.color;
+  l.glow = st.color ? lighten(st.color, 0.32) : d.glow;
+  l.name = st.name || d.name;
+  l.short = st.name ? undefined : d.short;
+  l.abbr = st.abbr || d.abbr;
+}
+for (const l of LANES) styleLane(l);
+let glowOn = false;
+try { glowOn = localStorage.getItem(GLOW_KEY) === '1'; } catch { /* private mode */ }
+let glowAmt = glowOn ? 1 : 0;
+
 const LANE_KEY = 'timelines.lanes.v2';
 const DEFAULT_LANES = ['england', 'christianity', 'rome']; // the rest are switched on from the Lanes menu
 const laneOn = Object.fromEntries(LANES.map((l) => [l.id, DEFAULT_LANES.includes(l.id)]));
@@ -309,7 +333,10 @@ function addFloorText(title, sub, laneId, d, color, maxW = (2 * HALF) / 3 - 1) {
   m.rotation.x = -Math.PI / 2;
   m.position.set(0, 0.03, -d - h / 2);
   scene.add(m);
-  floorBits.push({ o: m, lane: laneId, w, base: 0.6 });
+  floorBits.push({ o: m, lane: laneId, w, base: 0.6, paint: laneId && (() => textCanvas(title, {
+    font: '600 92px "Cormorant Garamond", Georgia, serif', color: laneById[laneId].glow, letterSpacing: 18,
+    sub, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
+  })) });
 }
 
 // Era / name bands painted on the floor
@@ -333,7 +360,10 @@ function addBands(bands, laneId) {
     m.rotation.x = -Math.PI / 2;
     m.position.set(0, 0.03, z - h / 2 - 0.8);
     scene.add(m);
-    floorBits.push({ o: m, lane: laneId, w, base: 0.5 });
+    floorBits.push({ o: m, lane: laneId, w, base: 0.5, paint: () => textCanvas(b.name.toUpperCase(), {
+      font: '600 92px "Cormorant Garamond", Georgia, serif', color: laneById[laneId].glow, letterSpacing: 18,
+      sub: b.note, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
+    }) });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0.02, z, 0.5, 0.02, z], 3));
     const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.color, transparent: true, opacity: 0.6 }));
@@ -411,6 +441,15 @@ const items = [];
       sh.fragmentShader = `uniform float uClipY;\n${sh.fragmentShader.replace('void main() {', 'void main() {\n  if (gl_FragCoord.y < uClipY) discard;')}`;
     };
     sprite.material.customProgramCacheKey = () => 'horizon-clip';
+    // an optional glow in the lane's colour, laid behind the scene
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+      transparent: true, depthWrite: false, depthTest: false, fog: true, blending: THREE.AdditiveBlending, color: lane.glow, opacity: 0,
+    }));
+    halo.material.onBeforeCompile = sprite.material.onBeforeCompile;
+    halo.material.customProgramCacheKey = () => 'horizon-clip';
+    halo.visible = false;
+    halo.renderOrder = -1;
+    scene.add(halo);
     sprite.position.set(x, 0, z);
     sprite.userData.ev = ev;
     sprite.visible = false;
@@ -443,12 +482,20 @@ const items = [];
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, clip, cap, glow, thread, trueZ, side: side[ev.lane], x, z, z0: z, zT: z, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, halo, clip, cap, glow, thread, trueZ, side: side[ev.lane], x, z, z0: z, zT: z, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
 let manifest = {};
-function applyArt(it, { canvas, footY, figFrac, figAspect }) {
+function applyArt(it, { canvas, halo, footY, figFrac, figAspect }) {
+  const oldHalo = it.halo.material.map;
+  if (halo) {
+    const ht = new THREE.CanvasTexture(halo);
+    it.halo.material.map = ht;
+    it.halo.material.needsUpdate = true;
+  } else it.halo.material.map = null;
+  oldHalo?.dispose();
+  it.hasHalo = !!halo;
   const old = it.sprite.material.map;
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -467,17 +514,41 @@ function applyArt(it, { canvas, footY, figFrac, figAspect }) {
   it.sprite.visible = true;
 }
 
+function paintCaption(it) {
+  const c = buildCaptionTexture(it.ev, laneById[it.ev.lane]);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const old = it.cap.material.map;
+  it.cap.material.map = tex;
+  it.cap.material.needsUpdate = true;
+  old?.dispose();
+  it.capAspect = c.width / c.height;
+  it.capH = c.height;
+}
+// redraw everything a lane's colour is painted into
+function repaintLane(id) {
+  const lane = laneById[id];
+  for (const it of items) {
+    if (it.ev.lane !== id) continue;
+    paintCaption(it);
+    applyArt(it, it.art ? buildEventTexture(it.art.img, it.ev, lane, it.art.opts) : buildPlaceholderTexture(it.ev, lane));
+  }
+  for (const b of floorBits) {
+    if (b.lane !== id) continue;
+    if (b.line) { b.o.material.color.set(lane.color); continue; }
+    if (!b.paint) continue;
+    const tex = new THREE.CanvasTexture(b.paint());
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    b.o.material.map?.dispose();
+    b.o.material.map = tex;
+    b.o.material.needsUpdate = true;
+  }
+}
+
 async function loadArt() {
   await document.fonts.ready;
-  for (const it of items) {
-    const c = buildCaptionTexture(it.ev, laneById[it.ev.lane]);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    it.cap.material.map = tex;
-    it.cap.material.needsUpdate = true;
-    it.capAspect = c.width / c.height;
-    it.capH = c.height;
-  }
+  for (const it of items) paintCaption(it);
   for (const it of items) applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
   try {
     const r = await fetch(`${BASE}cutouts/manifest.json`, { cache: 'no-cache' });
@@ -499,7 +570,8 @@ async function loadArt() {
       img.src = `${BASE}${framed ? m.painting : m.cutout}`;
       try {
         await img.decode();
-        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], { framed, crop: framed ? it.ev.painting?.crop : null }));
+        it.art = { img, opts: { framed, crop: framed ? it.ev.painting?.crop : null } };
+        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], it.art.opts));
       } catch { /* keep the placeholder */ }
     }
   };
@@ -702,6 +774,32 @@ document.fonts.ready.then(() => { if (pillW) pillW.stale = true; });
 window.addEventListener('resize', () => { if (pillW) pillW.stale = true; });
 
 // Show, hide and stack everything that depends on which lanes are on.
+// Put a lane's colour and names everywhere they show. Text and the board update at once;
+// the painted textures are redrawn when an edit is finished.
+function restyleLane(id, repaint) {
+  const l = laneById[id];
+  applyLanes();
+  const pl = pills.find((x) => x.lane.id === id);
+  pl.el.innerHTML = `<span class="full">${l.short || l.name}</span><span class="abbr">${l.abbr}</span>`;
+  pl.el.setAttribute('aria-label', `Next ${l.name} scene`);
+  pl.el.style.setProperty('--c', l.glow);
+  if (pillW) pillW.stale = true;
+  eraRows[id].style.setProperty('--lc', l.glow);
+  const row = document.querySelector(`.lane-row[data-lane="${id}"]`);
+  if (row) {
+    row.style.setProperty('--c', l.color);
+    row.querySelector('.tname').textContent = l.name;
+  }
+  for (const it of items) {
+    if (it.ev.lane !== id) continue;
+    it.dot.style.background = l.glow;
+    it.glow.material.color.set(l.glow);
+    it.halo.material.color.set(l.glow);
+    it.thread?.material.color.set(l.glow);
+  }
+  if (repaint) repaintLane(id);
+}
+
 // Scenes from lanes that sit close on screen and arrive at nearly the same moment would cover
 // each other, so they queue: each waits just long enough behind the one before it to have the
 // stage to itself. This re-runs whenever the lanes or the screen shape change.
@@ -793,7 +891,45 @@ applyLanes();
     grip.className = 'grip';
     grip.type = 'button';
     grip.innerHTML = '<span></span>';
-    row.append(lab, grip);
+    // colour, name and short name, edited in place
+    const swatch = document.createElement('button');
+    swatch.className = 'swatch';
+    swatch.type = 'button';
+    swatch.setAttribute('aria-expanded', 'false');
+    swatch.innerHTML = '<span></span>';
+    const ed = document.createElement('div');
+    ed.className = 'lane-edit';
+    ed.hidden = true;
+    ed.innerHTML = `<label class="ecol">Colour <input type="color"></label>
+      <label class="ename">Name <input type="text" maxlength="24" autocomplete="off"></label>
+      <label class="eabbr">Short <input type="text" maxlength="3" autocomplete="off"></label>
+      <button type="button" class="ereset">Reset</button>`;
+    const [colIn, nameIn, abbrIn] = ed.querySelectorAll('input');
+    const fill = () => { colIn.value = l.color; nameIn.value = l.name; abbrIn.value = l.abbr; };
+    swatch.onclick = () => {
+      ed.hidden = !ed.hidden;
+      swatch.setAttribute('aria-expanded', String(!ed.hidden));
+      if (!ed.hidden) { fill(); nameIn.focus(); }
+    };
+    const save = (patch, repaint) => {
+      const st = { ...(laneStyle[l.id] || {}), ...patch };
+      for (const k in st) if (!st[k] || st[k] === DEFAULT_STYLE[l.id][k]) delete st[k];
+      if (Object.keys(st).length) laneStyle[l.id] = st; else delete laneStyle[l.id];
+      try { localStorage.setItem(STYLE_KEY, JSON.stringify(laneStyle)); } catch { /* private mode */ }
+      styleLane(l);
+      restyleLane(l.id, repaint);
+    };
+    colIn.oninput = () => save({ color: colIn.value }, false);
+    colIn.onchange = () => save({ color: colIn.value }, true);
+    nameIn.oninput = () => save({ name: nameIn.value.trim() }, false);
+    nameIn.onchange = () => save({ name: nameIn.value.trim() }, true);
+    abbrIn.oninput = () => { abbrIn.value = abbrIn.value.toUpperCase(); save({ abbr: abbrIn.value.trim() }, false); };
+    ed.querySelector('.ereset').onclick = () => {
+      delete laneStyle[l.id];
+      save({}, true);
+      fill();
+    };
+    row.append(lab, swatch, grip, ed);
     const input = lab.querySelector('input');
     input.checked = laneOn[l.id];
     input.onchange = () => {
@@ -847,6 +983,13 @@ applyLanes();
     list.appendChild(row);
   }
   sortRows();
+  // glow behind every scene, in its lane's colour
+  const glowIn = document.getElementById('glowToggle');
+  glowIn.checked = glowOn;
+  glowIn.onchange = () => {
+    glowOn = glowIn.checked;
+    try { localStorage.setItem(GLOW_KEY, glowOn ? '1' : '0'); } catch { /* private mode */ }
+  };
   resetBtn.onclick = () => {
     customOrder = null;
     try { localStorage.removeItem(ORDER_KEY); } catch { /* private mode */ }
@@ -1017,6 +1160,7 @@ function frame() {
   const starSpot = star ? star.spot || 0 : 0;
 
   spaceScenes();
+  glowAmt += ((glowOn ? 1 : 0) - glowAmt) * (1 - Math.pow(0.01, dt));
   const zEase = 1 - Math.pow(0.02, dt);
   for (const it of items) {
     if (Math.abs(it.zT - it.z) > 0.001) {
@@ -1083,6 +1227,14 @@ function frame() {
       const by = ((1 - v3.y) / 2) * innerHeight + h0 * it.sprite.center.y;
       it.nbox = [cx - w0 / 2, by - h0, cx + w0 / 2, by];
       it.nvis = v3.z < 1 ? vis / Math.max(0.8, 1 - 0.2 * prox) : 0;
+    }
+    const ho = it.hasHalo ? glowAmt * vis * 0.75 : 0;
+    it.halo.visible = ho > 0.01 && it.sprite.visible;
+    if (it.halo.visible) {
+      it.halo.material.opacity = ho;
+      it.halo.position.copy(it.sprite.position);
+      it.halo.scale.copy(it.sprite.scale);
+      it.halo.center.copy(it.sprite.center);
     }
     if (it.capAspect) {
       it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(passed, 0.5, 3));
