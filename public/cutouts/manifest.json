@@ -1,4 +1,19 @@
 {
+ "abraham": {
+  "artist": "James Tissot",
+  "credit": "http://thejewishmuseum.org/collection/26684-the-caravan-of-abram",
+  "cutout": "cutouts/abraham.png",
+  "date": "before 1903date QS:P571,+1903-00-00T00:00:00Z/7,P1326,+1903-00-00T00:00:00Z/9",
+  "file": "File:Tissot The Caravan of Abraham.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Tissot_The_Caravan_of_Abraham.jpg",
+  "painting": "paintings/abraham.jpg",
+  "size": [
+   570,
+   628
+  ]
+ },
  "ad70": {
   "artist": "David Roberts",
   "credit": "http://jerusalem.nottingham.ac.uk/items/show/62",
@@ -10,8 +25,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_The_Siege_and_Destruction_of_Jerusalem_by_the_Romans_Under_the_Command_of_Titus,_A.D._70.jpg",
   "painting": "paintings/ad70.jpg",
   "size": [
-   85,
-   71
+   925,
+   552
   ]
  },
  "agincourt": {
@@ -29,6 +44,21 @@
    682
   ]
  },
+ "alfred": {
+  "artist": "NickDenbow",
+  "credit": "Own work",
+  "cutout": "cutouts/alfred.png",
+  "date": "circa 2017date QS:P,+2017-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Statue Of Alfred The Great in Winchester.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_Of_Alfred_The_Great_in_Winchester.jpg",
+  "painting": "paintings/alfred.jpg",
+  "size": [
+   364,
+   978
+  ]
+ },
  "armada": {
   "artist": "Philip James de Loutherbourg",
   "credit": "https://www.rmg.co.uk/collections/objects/rmgc-object-11756",
@@ -40,8 +70,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Loutherbourg-Spanish_Armada.jpg",
   "painting": "paintings/armada.jpg",
   "size": [
-   1024,
-   788
+   901,
+   611
   ]
  },
  "athelstan": {
@@ -55,8 +85,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Athelstan.jpg",
   "painting": "paintings/athelstan.jpg",
   "size": [
-   752,
-   1024
+   617,
+   799
   ]
  },
  "athens": {
@@ -72,6 +102,21 @@
   "size": [
    320,
    598
+  ]
+ },
+ "augustine": {
+  "artist": "AnonymousUnknown author",
+  "credit": "bl.uk",
+  "cutout": "cutouts/augustine.png",
+  "date": "circa 1325-1350",
+  "file": "File:Roman de Brut (c.1325-1350) - BL Egerton3028 f55r (Ethelbert baptized by St. Augustine).jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Roman_de_Brut_(c.1325-1350)_-_BL_Egerton3028_f55r_(Ethelbert_baptized_by_St._Augustine).jpg",
+  "painting": "paintings/augustine.jpg",
+  "size": [
+   618,
+   1024
   ]
  },
  "babel": {
@@ -104,6 +149,21 @@
    862
   ]
  },
+ "battle-britain": {
+  "artist": "ChowellsNoise reduction and shadows lifted by Diliff.",
+  "credit": "File:Supermarine Spitfire Mk XVI.jpg",
+  "cutout": "cutouts/battle-britain.png",
+  "date": "September 2006 (3 September 2006, according to Exif data)",
+  "file": "File:Supermarine Spitfire Mk XVI NR.jpg",
+  "license": "CC BY-SA 2.5",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Supermarine_Spitfire_Mk_XVI_NR.jpg",
+  "painting": "paintings/battle-britain.jpg",
+  "size": [
+   1024,
+   466
+  ]
+ },
  "belshazzar": {
   "artist": "Rembrandt",
   "credit": "www.nationalgallery.org.uk : Home : Info",
@@ -117,6 +177,36 @@
   "size": [
    981,
    928
+  ]
+ },
+ "boudica": {
+  "artist": "John Opie / William Sharp",
+  "credit": "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof. This may be due to recognition of the \"sweat of the brow\" doctrine, allowing works to be eligible for protection through skil",
+  "cutout": "cutouts/boudica.png",
+  "date": "1793",
+  "file": "File:Boadicea Haranguing the Britons (called Boudicca, or Boadicea) by John Opie.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Boadicea_Haranguing_the_Britons_(called_Boudicca,_or_Boadicea)_by_John_Opie.jpg",
+  "painting": "paintings/boudica.jpg",
+  "size": [
+   710,
+   1024
+  ]
+ },
+ "britannia": {
+  "artist": "anonymous",
+  "credit": "Yale Center for British Art",
+  "cutout": "cutouts/britannia.png",
+  "date": "1816",
+  "file": "File:Anonymous - Caractacus before Claudius - B2014.26.27 - Yale Center for British Art.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Caractacus_before_Claudius_-_B2014.26.27_-_Yale_Center_for_British_Art.jpg",
+  "painting": "paintings/britannia.jpg",
+  "size": [
+   612,
+   1024
   ]
  },
  "bush": {
@@ -134,19 +224,34 @@
    1024
   ]
  },
+ "caesar": {
+  "artist": "",
+  "credit": "https://wellcomeimages.org/indexplus/obf_images/d7/c1/3aad11854b8665275206e12806e6.jpg Gallery: https://wellcomeimages.org/indexplus/image/V0048276.html Wellcome Collection gallery (2018-03-27): https://wellcomecollection.org/works/apk8xraj CC-BY-4.0",
+  "cutout": "cutouts/caesar.png",
+  "date": "",
+  "file": "File:Caesar's first invasion of Britain; Caesar's boat is pulled Wellcome V0048276.jpg",
+  "license": "CC BY 4.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Caesar%27s_first_invasion_of_Britain;_Caesar%27s_boat_is_pulled_Wellcome_V0048276.jpg",
+  "painting": "paintings/caesar.jpg",
+  "size": [
+   1024,
+   695
+  ]
+ },
  "cain-abel": {
   "artist": "Titian",
-  "credit": "Museo Nacional del Prado online",
+  "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"t/tiziano/01b/4cain\"",
   "cutout": "cutouts/cain-abel.png",
-  "date": "circa 1562date QS:P571,+1562-00-00T00:00:00Z/9,P1480,Q5727902",
-  "file": "File:Titian - Self-portrait (Museo del Prado).jpg",
+  "date": "between 1542 and 1544date QS:P,+1542-00-00T00:00:00Z/8,P1319,+1542-00-00T00:00:00Z/9,P1326,+1544-00-00T00:00:00Z/9",
+  "file": "File:Titian - Cain and Abel - WGA22778.jpg",
   "license": "Public domain",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Titian_-_Self-portrait_(Museo_del_Prado).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Titian_-_Cain_and_Abel_-_WGA22778.jpg",
   "painting": "paintings/cain-abel.jpg",
   "size": [
-   780,
-   1024
+   841,
+   816
   ]
  },
  "civil-war": {
@@ -162,6 +267,21 @@
   "size": [
    900,
    714
+  ]
+ },
+ "constantine": {
+  "artist": "Giulio Romano",
+  "credit": "See below.",
+  "cutout": "cutouts/constantine.png",
+  "date": "1520-24.",
+  "file": "File:Giulio Romano - The Battle of the Milvian Bridge.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg",
+  "painting": "paintings/constantine.jpg",
+  "size": [
+   532,
+   646
   ]
  },
  "creation": {
@@ -196,17 +316,17 @@
  },
  "crusade": {
   "artist": "Francesco Hayez",
-  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "credit": "Artgate Fondazione Cariplo",
   "cutout": "cutouts/crusade.png",
-  "date": "from 1866 until 1867date QS:P,+1866-00-00T00:00:00Z/8,P580,+1866-00-00T00:00:00Z/9,P582,+1867-00-00T00:00:00Z/9",
-  "file": "File:Francesco Hayez - Odalisca che legge, 1867.jpg",
-  "license": "Public domain",
+  "date": "1835date QS:P571,+1835-00-00T00:00:00Z/9",
+  "file": "File:Artgate Fondazione Cariplo - Hayez Francesco, Papa Urbano II sulla piazza di Clermont predica la prima crociata.jpg",
+  "license": "CC BY-SA 3.0",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Francesco_Hayez_-_Odalisca_che_legge,_1867.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Artgate_Fondazione_Cariplo_-_Hayez_Francesco,_Papa_Urbano_II_sulla_piazza_di_Clermont_predica_la_prima_crociata.jpg",
   "painting": "paintings/crusade.jpg",
   "size": [
-   959,
-   1024
+   762,
+   531
   ]
  },
  "daniel": {
@@ -299,6 +419,21 @@
    527
   ]
  },
+ "flood": {
+  "artist": "Michelangelo",
+  "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"m/michelan/3sistina/1genesis/2flood/02_3ce2\"",
+  "cutout": "cutouts/flood.png",
+  "date": "between 1508 and 1509date QS:P571,+1508-00-00T00:00:00Z/8,P1319,+1508-00-00T00:00:00Z/9,P1326,+1509-00-00T00:00:00Z/9",
+  "file": "File:The Deluge after restoration.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Deluge_after_restoration.jpg",
+  "painting": "paintings/flood.jpg",
+  "size": [
+   354,
+   395
+  ]
+ },
  "great-fire": {
   "artist": "Unknown artistUnknown artist",
   "credit": "museumoflondonprints.com",
@@ -310,8 +445,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Great_Fire_London.jpg",
   "painting": "paintings/great-fire.jpg",
   "size": [
-   988,
-   71
+   1024,
+   624
   ]
  },
  "gutenberg": {
@@ -329,6 +464,21 @@
    702
   ]
  },
+ "hadrian": {
+  "artist": "William Bell Scott",
+  "credit": "Art UK",
+  "cutout": "cutouts/hadrian.png",
+  "date": "1857",
+  "file": "File:William Bell Scott (1811-1890) - The Romans Cause a Wall to Be Built for the Protection of the South - 584365 - National Trust.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:William_Bell_Scott_(1811-1890)_-_The_Romans_Cause_a_Wall_to_Be_Built_for_the_Protection_of_the_South_-_584365_-_National_Trust.jpg",
+  "painting": "paintings/hadrian.jpg",
+  "size": [
+   736,
+   1024
+  ]
+ },
  "hastings": {
   "artist": "Myrabella",
   "credit": "Own work",
@@ -341,7 +491,7 @@
   "painting": "paintings/hastings.jpg",
   "size": [
    1024,
-   892
+   571
   ]
  },
  "isaac": {
@@ -370,7 +520,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Blake_jacobsladder.jpg",
   "painting": "paintings/jacob.jpg",
   "size": [
-   804,
+   814,
    1024
   ]
  },
@@ -387,6 +537,21 @@
   "size": [
    366,
    185
+  ]
+ },
+ "jerusalem-falls": {
+  "artist": "Internet Archive Book Images",
+  "credit": "https://www.flickr.com/photos/internetarchivebookimages/14763293632/ Source book page: https://archive.org/stream/artartistsofourt04cook/artartistsofourt04cook#page/n39/mode/1up",
+  "cutout": "cutouts/jerusalem-falls.png",
+  "date": "1888",
+  "file": "File:Art and artists of our time (1888) (14763293632).jpg",
+  "license": "No restrictions",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Art_and_artists_of_our_time_(1888)_(14763293632).jpg",
+  "painting": "paintings/jerusalem-falls.jpg",
+  "size": [
+   1024,
+   859
   ]
  },
  "joseph": {
@@ -430,23 +595,38 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
   "painting": "paintings/last-supper.jpg",
   "size": [
+   512,
+   179
+  ]
+ },
+ "lindisfarne": {
+  "artist": "User:Schillerwein",
+  "credit": "Own work",
+  "cutout": "cutouts/lindisfarne.png",
+  "date": "Work: between 800 and 825 Photo: 2022",
+  "file": "File:Viking Raider Doomsday Stone back.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Viking_Raider_Doomsday_Stone_back.jpg",
+  "painting": "paintings/lindisfarne.jpg",
+  "size": [
    1024,
-   195
+   927
   ]
  },
  "luther": {
   "artist": "Ferdinand Pauwels",
-  "credit": "https://www.meisterdrucke.de/kunstdrucke/Ferdinand-Wilhelm-Pauwels/97515/Luther-vor-Kardinal-Cajetan-während-der-Kontroverse-seiner-95-Thesen,-1870.html",
+  "credit": "https://www.amazon.co.uk/Kunst-f%C3%BCr-Alle-Print-Poster/dp/B017H3UNJ0",
   "cutout": "cutouts/luther.png",
-  "date": "1870",
-  "file": "File:Luther und Cayetan Gemälde von Powels.jpg",
-  "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Luther_und_Cayetan_Gem%C3%A4lde_von_Powels.jpg",
+  "date": "1872date QS:P571,+1872-00-00T00:00:00Z/9",
+  "file": "File:Ferdinand Pauwels - Luther hammers his 95 theses to the door.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferdinand_Pauwels_-_Luther_hammers_his_95_theses_to_the_door.jpg",
   "painting": "paintings/luther.jpg",
   "size": [
-   980,
-   711
+   826,
+   849
   ]
  },
  "nativity": {
@@ -475,8 +655,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Nicaea_icon.jpg",
   "painting": "paintings/nicaea.jpg",
   "size": [
-   768,
-   1024
+   1024,
+   668
   ]
  },
  "paul": {
@@ -505,8 +685,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
   "painting": "paintings/pentecost.jpg",
   "size": [
-   472,
+   555,
    1024
+  ]
+ },
+ "pytheas": {
+  "artist": "NASA",
+  "credit": "AS15-92-12576",
+  "cutout": "cutouts/pytheas.png",
+  "date": "1971",
+  "file": "File:Pytheas crater AS15-92-12576.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Pytheas_crater_AS15-92-12576.jpg",
+  "painting": "paintings/pytheas.jpg",
+  "size": [
+   830,
+   332
   ]
  },
  "red-sea": {
@@ -520,8 +715,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Le_Passage_de_la_mer_Rouge.jpg",
   "painting": "paintings/red-sea.jpg",
   "size": [
-   445,
-   291
+   704,
+   667
   ]
  },
  "resurrection": {
@@ -552,6 +747,21 @@
   "size": [
    1024,
    803
+  ]
+ },
+ "saxons": {
+  "artist": "user:Geni",
+  "credit": "Self-photographed, user:geni",
+  "cutout": "cutouts/saxons.png",
+  "date": "2016-12-28",
+  "file": "File:Sutton Hoo helmet 2016.png",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_helmet_2016.png",
+  "painting": "paintings/saxons.jpg",
+  "size": [
+   708,
+   1024
   ]
  },
  "sermon": {
@@ -612,6 +822,21 @@
   "size": [
    776,
    364
+  ]
+ },
+ "temple": {
+  "artist": "James Tissot",
+  "credit": "http://www.thejewishmuseum.org/onlinecollection/object_collection.php?objectid=26550&amp;artistlist=1&amp;an=James Jacques Joseph Tissot",
+  "cutout": "cutouts/temple.png",
+  "date": "between circa 1896 and circa 1902date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1896-00-00T00:00:00Z/9,P1326,+1902-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Tissot Solomon Dedicates the Temple at Jerusalem.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Tissot_Solomon_Dedicates_the_Temple_at_Jerusalem.jpg",
+  "painting": "paintings/temple.jpg",
+  "size": [
+   111,
+   432
   ]
  },
  "trafalgar": {
