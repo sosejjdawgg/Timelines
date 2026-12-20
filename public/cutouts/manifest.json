@@ -41,7 +41,7 @@
   "painting": "paintings/agincourt.jpg",
   "size": [
    760,
-   506
+   447
   ]
  },
  "alfred": {
@@ -70,8 +70,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Loutherbourg-Spanish_Armada.jpg",
   "painting": "paintings/armada.jpg",
   "size": [
-   760,
-   515
+   700,
+   483
   ]
  },
  "athelstan": {
@@ -115,7 +115,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:Roman_de_Brut_(c.1325-1350)_-_BL_Egerton3028_f55r_(Ethelbert_baptized_by_St._Augustine).jpg",
   "painting": "paintings/augustine.jpg",
   "size": [
-   459,
+   760,
+   701
+  ]
+ },
+ "augustus": {
+  "artist": "Till Niermann",
+  "credit": "Own work",
+  "cutout": "cutouts/augustus.png",
+  "date": "20 October 2007 (according to Exif data)",
+  "file": "File:Statue-Augustus.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+  "painting": "paintings/augustus.jpg",
+  "size": [
+   446,
    760
   ]
  },
@@ -130,7 +145,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
   "painting": "paintings/babel.jpg",
   "size": [
-   760,
+   718,
    635
   ]
  },
@@ -145,7 +160,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg",
   "painting": "paintings/baptism.jpg",
   "size": [
-   760,
+   423,
    685
   ]
  },
@@ -190,7 +205,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Boadicea_Haranguing_the_Britons_(called_Boudicca,_or_Boadicea)_by_John_Opie.jpg",
   "painting": "paintings/boudica.jpg",
   "size": [
-   527,
+   580,
    760
   ]
  },
@@ -205,7 +220,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Caractacus_before_Claudius_-_B2014.26.27_-_Yale_Center_for_British_Art.jpg",
   "painting": "paintings/britannia.jpg",
   "size": [
-   454,
+   576,
    760
   ]
  },
@@ -236,7 +251,7 @@
   "painting": "paintings/caesar.jpg",
   "size": [
    760,
-   516
+   545
   ]
  },
  "cain-abel": {
@@ -269,6 +284,21 @@
    603
   ]
  },
+ "colosseum": {
+  "artist": "Jean-Léon Gérôme",
+  "credit": "phxart.org : Gallery, Pic",
+  "cutout": "cutouts/colosseum.png",
+  "date": "1872",
+  "file": "File:Jean-Leon Gerome Pollice Verso.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg",
+  "painting": "paintings/colosseum.jpg",
+  "size": [
+   465,
+   472
+  ]
+ },
  "constantine": {
   "artist": "Giulio Romano",
   "credit": "See below.",
@@ -280,8 +310,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg",
   "painting": "paintings/constantine.jpg",
   "size": [
-   532,
-   646
+   489,
+   594
+  ]
+ },
+ "constantinople": {
+  "artist": "Byzantine mosaicist, ca. 1000",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "cutout": "cutouts/constantinople.png",
+  "date": "circa 1000date QS:P571,+1000-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Byzantinischer Mosaizist um 1000 002.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Byzantinischer_Mosaizist_um_1000_002.jpg",
+  "painting": "paintings/constantinople.jpg",
+  "size": [
+   617,
+   760
   ]
  },
  "creation": {
@@ -325,8 +370,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Artgate_Fondazione_Cariplo_-_Hayez_Francesco,_Papa_Urbano_II_sulla_piazza_di_Clermont_predica_la_prima_crociata.jpg",
   "painting": "paintings/crusade.jpg",
   "size": [
-   760,
-   530
+   700,
+   505
   ]
  },
  "daniel": {
@@ -419,6 +464,51 @@
    527
   ]
  },
+ "fall-constantinople": {
+  "artist": "Jean-Joseph Benjamin-Constant",
+  "credit": "Art Renewal Center Museum, image 10603.",
+  "cutout": "cutouts/fall-constantinople.png",
+  "date": "1876date QS:P571,+1876-00-00T00:00:00Z/9",
+  "file": "File:Benjamin-Constant-The Entry of Mahomet II into Constantinople-1876.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin-Constant-The_Entry_of_Mahomet_II_into_Constantinople-1876.jpg",
+  "painting": "paintings/fall-constantinople.jpg",
+  "size": [
+   590,
+   760
+  ]
+ },
+ "fall-west": {
+  "artist": "Thomas Cole",
+  "credit": "Explore Thomas Cole[dead link]",
+  "cutout": "cutouts/fall-west.png",
+  "date": "1836date QS:P571,+1836-00-00T00:00:00Z/9",
+  "file": "File:Cole Thomas The Course of Empire Destruction 1836.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg",
+  "painting": "paintings/fall-west.jpg",
+  "size": [
+   760,
+   517
+  ]
+ },
+ "fire-rome": {
+  "artist": "Hubert Robert",
+  "credit": "HAHxg_lHmo6TqQ at Google Cultural Institute, zoom level maximum",
+  "cutout": "cutouts/fire-rome.png",
+  "date": "1785date QS:P571,+1785-00-00T00:00:00Z/9",
+  "file": "File:Hubert Robert - The Fire of Rome - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Hubert_Robert_-_The_Fire_of_Rome_-_Google_Art_Project.jpg",
+  "painting": "paintings/fire-rome.jpg",
+  "size": [
+   760,
+   601
+  ]
+ },
  "flood": {
   "artist": "Michelangelo",
   "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"m/michelan/3sistina/1genesis/2flood/02_3ce2\"",
@@ -430,8 +520,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Deluge_after_restoration.jpg",
   "painting": "paintings/flood.jpg",
   "size": [
-   354,
-   395
+   760,
+   379
   ]
  },
  "great-fire": {
@@ -475,8 +565,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:William_Bell_Scott_(1811-1890)_-_The_Romans_Cause_a_Wall_to_Be_Built_for_the_Protection_of_the_South_-_584365_-_National_Trust.jpg",
   "painting": "paintings/hadrian.jpg",
   "size": [
-   546,
+   430,
    760
+  ]
+ },
+ "hannibal": {
+  "artist": "J. M. W. Turner",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "cutout": "cutouts/hannibal.png",
+  "date": "1810-1812",
+  "file": "File:Joseph Mallord William Turner 081.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_081.jpg",
+  "painting": "paintings/hannibal.jpg",
+  "size": [
+   760,
+   479
   ]
  },
  "hastings": {
@@ -492,6 +597,21 @@
   "size": [
    760,
    424
+  ]
+ },
+ "ides": {
+  "artist": "Jean-Léon Gérôme",
+  "credit": "Walters Art Museum: Home page Info about artwork",
+  "cutout": "cutouts/ides.png",
+  "date": "between 1859 and 1867date QS:P571,+1850-00-00T00:00:00Z/7,P1319,+1859-00-00T00:00:00Z/9,P1326,+1867-00-00T00:00:00Z/9",
+  "file": "File:Jean-Léon Gérôme - The Death of Caesar - Walters 37884.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg",
+  "painting": "paintings/ides.jpg",
+  "size": [
+   760,
+   459
   ]
  },
  "isaac": {
@@ -550,7 +670,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tissot_The_Seven_Trumpets_of_Jericho.jpg",
   "painting": "paintings/jericho.jpg",
   "size": [
-   366,
+   205,
    185
   ]
  },
@@ -640,7 +760,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Catholic_encyclopedia_(Volume_9);_an_international_work_of_reference_on_the_constitution,_doctrine,_discipline_and_history_of_the_Catholic_Church_(1907)_(14591427000).jpg",
   "painting": "paintings/magna-carta.jpg",
   "size": [
-   472,
+   576,
    760
   ]
  },
@@ -685,7 +805,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg",
   "painting": "paintings/paul.jpg",
   "size": [
-   575,
+   615,
    760
   ]
  },
@@ -700,8 +820,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
   "painting": "paintings/pentecost.jpg",
   "size": [
-   412,
-   760
+   367,
+   704
+  ]
+ },
+ "pompeii": {
+  "artist": "Karl Bryullov",
+  "credit": "tAFrCGFUhXM8Jg at Google Cultural Institute zoom level scaled down from second highest",
+  "cutout": "cutouts/pompeii.png",
+  "date": "(1830 - 1833)",
+  "file": "File:Karl Brullov - The Last Day of Pompeii - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_Brullov_-_The_Last_Day_of_Pompeii_-_Google_Art_Project.jpg",
+  "painting": "paintings/pompeii.jpg",
+  "size": [
+   760,
+   526
   ]
  },
  "red-sea": {
@@ -715,8 +850,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Le_Passage_de_la_mer_Rouge.jpg",
   "painting": "paintings/red-sea.jpg",
   "size": [
-   704,
-   667
+   760,
+   628
+  ]
+ },
+ "republic": {
+  "artist": "Jacques-Louis David",
+  "credit": "http://www.artchive.com/artchive/D/david/brutus.jpg.html",
+  "cutout": "cutouts/republic.png",
+  "date": "1789date QS:P571,+1789-00-00T00:00:00Z/9",
+  "file": "File:David Brutus.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Brutus.jpg",
+  "painting": "paintings/republic.jpg",
+  "size": [
+   403,
+   477
   ]
  },
  "resurrection": {
@@ -745,8 +895,38 @@
   "page": "https://commons.wikimedia.org/wiki/File:104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg",
   "painting": "paintings/return.jpg",
   "size": [
+   604,
+   760
+  ]
+ },
+ "romulus": {
+  "artist": "Peter Paul Rubens",
+  "credit": "jQFP5Ycr2w9OUg at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/romulus.png",
+  "date": "(1615 - 1616)",
+  "file": "File:Peter Paul Rubens - Romulus and Remus - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Romulus_and_Remus_-_Google_Art_Project.jpg",
+  "painting": "paintings/romulus.jpg",
+  "size": [
    760,
-   596
+   484
+  ]
+ },
+ "sack-rome": {
+  "artist": "Joseph-Noël Sylvestre",
+  "credit": "Historia No121",
+  "cutout": "cutouts/sack-rome.png",
+  "date": "1890date QS:P571,+1890-00-00T00:00:00Z/9",
+  "file": "File:Sack of Rome by the Visigoths on 24 August 410 by JN Sylvestre 1890.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Sack_of_Rome_by_the_Visigoths_on_24_August_410_by_JN_Sylvestre_1890.jpg",
+  "painting": "paintings/sack-rome.jpg",
+  "size": [
+   427,
+   760
   ]
  },
  "saxons": {
@@ -821,7 +1001,7 @@
   "painting": "paintings/stonehenge.jpg",
   "size": [
    760,
-   356
+   504
   ]
  },
  "temple": {
@@ -850,8 +1030,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Turner,_The_Battle_of_Trafalgar_(1822).jpg",
   "painting": "paintings/trafalgar.jpg",
   "size": [
-   706,
-   688
+   760,
+   528
+  ]
+ },
+ "trajan": {
+  "artist": "National Museum Wales",
+  "credit": "National Museum Wales",
+  "cutout": "cutouts/trajan.png",
+  "date": "2013",
+  "file": "File:Trajan's Column, Rome.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Trajan%27s_Column,_Rome.jpg",
+  "painting": "paintings/trajan.jpg",
+  "size": [
+   435,
+   445
   ]
  },
  "tudors": {
@@ -910,7 +1105,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg",
   "painting": "paintings/vulgate.jpg",
   "size": [
-   760,
+   612,
    547
   ]
  }

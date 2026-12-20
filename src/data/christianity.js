@@ -21,7 +21,7 @@ export const CHRISTIANITY = [
     id: 'creation', year: -4004, lane: 'christianity',
     title: 'Creation',
     date: 'In the beginning', dating: 'primeval',
-    dateNote: 'Genesis 1–11 is set before datable history. It is placed here at 4004 BC, the date in Archbishop Ussher\u2019s chronology (1650), printed in many English Bibles.',
+    dateNote: 'Genesis 1\u201311 cannot be dated, so these stories sit in the \u201cBefore history\u201d zone in story order. Archbishop Ussher\u2019s chronology (1650) placed Creation in 4004 BC; geology and archaeology date the earth and the first people far earlier.',
     refs: 'Genesis 1–2',
     summary: 'God speaks light out of darkness, separates sky, sea and land, fills them with life, and forms humankind in his own image. On the seventh day he rests.',
     painting: { file: 'File:Michelangelo - Creation of Adam (cropped).jpg', search: 'Michelangelo Creation of Adam Sistine', artist: 'Michelangelo', title: 'The Creation of Adam', year: 'c. 1512' },
@@ -47,11 +47,11 @@ export const CHRISTIANITY = [
   {
     id: 'flood', year: -2348, lane: 'christianity',
     title: 'Noah & the Flood',
-    date: 'Primeval history (2348 BC in Ussher)', dating: 'primeval',
-    dateNote: 'Flood stories also appear in Mesopotamian texts such as the Epic of Gilgamesh.',
+    date: 'Primeval history', dating: 'primeval',
+    dateNote: 'Ussher\u2019s chronology dated it to 2348 BC. Flood stories also appear in Mesopotamian texts such as the Epic of Gilgamesh.',
     refs: 'Genesis 6–9',
     summary: 'God sends a flood upon a violent world, saving Noah, his family and the animals in the ark. Afterwards he sets a rainbow in the clouds as a sign of his covenant never to flood the earth again.',
-    painting: { file: 'File:The Deluge after restoration.jpg', search: 'Edward Hicks Noah\'s Ark 1846', artist: 'Michelangelo', title: 'The Deluge', year: '1508–09' },
+    painting: { file: 'File:The Deluge after restoration.jpg', search: 'Edward Hicks Noah\'s Ark 1846', artist: 'Michelangelo', title: 'The Deluge', year: '1508–09', mode: 'soft' },
   },
   {
     id: 'babel', year: -2240, lane: 'christianity',
@@ -118,7 +118,7 @@ export const CHRISTIANITY = [
     dateNote: '1 Kings 6:1 implies c. 1446 BC; many scholars favour the 13th century BC. The event is not attested outside the Bible.',
     refs: 'Exodus 14–15',
     summary: 'Pursued by Pharaoh\u2019s chariots, the Israelites pass through the sea on dry ground. The waters return over the Egyptian army, and Miriam leads the people in song.',
-    painting: { file: 'File:Nicolas Poussin - The Crossing of the Red Sea - Google Art Project.jpg', search: 'Nicolas Poussin Crossing of the Red Sea', artist: 'Nicolas Poussin', title: 'The Crossing of the Red Sea', year: '1632–34' , crop: [0.0, 0.25, 0.55, 0.75]},
+    painting: { file: 'File:Nicolas Poussin - The Crossing of the Red Sea - Google Art Project.jpg', search: 'Nicolas Poussin Crossing of the Red Sea', artist: 'Nicolas Poussin', title: 'The Crossing of the Red Sea', year: '1632–34', mode: 'soft' },
   },
   {
     id: 'sinai', year: -1440, lane: 'christianity',
@@ -212,7 +212,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Cyrus Cylinder records Cyrus\u2019 policy of returning exiled peoples and their gods.',
     refs: 'Ezra 1–6',
     summary: 'Cyrus of Persia allows the exiles to return. Under Zerubbabel they rebuild the Temple, dedicated around 516 BC.',
-    painting: { file: 'File:Cyrus restoring the vessels of the temple (Gustave Doré).jpg', search: 'Doré Cyrus restoring the vessels of the temple', artist: 'Gustave Doré', title: 'Cyrus Restoring the Vessels of the Temple', year: '1866' , crop: [0.35, 0.28, 0.4, 0.62]},
+    painting: { file: 'File:Cyrus restoring the vessels of the temple (Gustave Doré).jpg', search: 'Doré Cyrus restoring the vessels of the temple', artist: 'Gustave Doré', title: 'Cyrus Restoring the Vessels of the Temple', year: '1866', crop: [0.1, 0.1, 0.85, 0.85], mode: 'soft' },
   },
 
   // ── Jesus & the Apostles ─────────────────────────────────────────
@@ -286,7 +286,7 @@ export const CHRISTIANITY = [
     dateNote: 'Derived from Paul\u2019s own timeline in Galatians 1–2.',
     refs: 'Acts 9; Galatians 1',
     summary: 'Saul, a persecutor of the church, is struck down by a light from heaven on the road to Damascus. He becomes Paul, apostle to the nations.',
-    painting: { file: 'File:Conversion on the Way to Damascus-Caravaggio (c.1600-1).jpg', search: 'Caravaggio Conversion on the Way to Damascus', artist: 'Caravaggio', title: 'Conversion on the Way to Damascus', year: '1601' },
+    painting: { file: 'File:Conversion on the Way to Damascus-Caravaggio (c.1600-1).jpg', search: 'Caravaggio Conversion on the Way to Damascus', artist: 'Caravaggio', title: 'Conversion on the Way to Damascus', year: '1601', crop: [0.05, 0.05, 0.9, 0.9], mode: 'soft' },
   },
   {
     id: 'athens', year: 51, lane: 'christianity',

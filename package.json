@@ -4,8 +4,10 @@
   "description": "A 3D timeline you pull yourself through: Christianity and England.",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/narratives/check.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:narratives": "node scripts/narratives/check.mjs --coverage"
   },
   "repository": {
     "type": "git",

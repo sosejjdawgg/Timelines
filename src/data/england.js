@@ -30,7 +30,7 @@ export const ENGLAND = [
     dateNote: 'Radiocarbon dating: the great sarsen circle was raised c. 2500 BC.',
     refs: '',
     summary: 'On Salisbury Plain, Neolithic people raise great sarsens and bluestones hauled from the Preseli Hills of Wales, aligned to the midsummer sunrise and midwinter sunset.',
-    painting: { file: 'File:John Constable - Stonehenge - Google Art Project.jpg', search: 'John Constable Stonehenge watercolour', artist: 'John Constable', title: 'Stonehenge', year: '1835' },
+    painting: { file: 'File:John Constable - Stonehenge - Google Art Project.jpg', search: 'John Constable Stonehenge watercolour', artist: 'John Constable', title: 'Stonehenge', year: '1835', crop: [0.02, 0.02, 0.96, 0.96], mode: 'soft' },
   },
   {
     id: 'pytheas', year: -325, lane: 'england',
@@ -48,7 +48,7 @@ export const ENGLAND = [
     dateNote: 'Caesar describes both expeditions in his Gallic War, Book IV and V.',
     refs: '',
     summary: 'Julius Caesar crosses the Channel twice. The standard-bearer of the Tenth Legion leaps into the surf first to shame his comrades ashore. Caesar leaves, but Rome has seen Britain.',
-    painting: { file: 'File:Caesar\'s first invasion of Britain; Caesar\'s boat is pulled Wellcome V0048276.jpg', search: 'Caesar invasion of Britain painting landing Romans', artist: 'Unknown engraver', title: 'Caesar\u2019s First Invasion of Britain', year: '19th century' },
+    painting: { file: 'File:Caesar\'s first invasion of Britain; Caesar\'s boat is pulled Wellcome V0048276.jpg', search: 'Caesar invasion of Britain painting landing Romans', artist: 'Unknown engraver', title: 'Caesar\u2019s First Invasion of Britain', year: '19th century', mode: 'soft' },
   },
   {
     id: 'britannia', year: 43, lane: 'england',
@@ -57,7 +57,7 @@ export const ENGLAND = [
     dateNote: 'Recorded by Cassius Dio; Claudius\u2019 triumphal arch in Rome records his victory.',
     refs: '',
     summary: 'Emperor Claudius sends four legions. Britain becomes the province of Britannia, with Londinium growing on the Thames.',
-    painting: { file: 'File:Caractacus before Claudius.jpg', search: ['Caractacus before Claudius', 'Claudius bust'], artist: '', title: 'Caratacus before Claudius', year: '' },
+    painting: { file: 'File:Caractacus before Claudius.jpg', search: ['Caractacus before Claudius', 'Claudius bust'], artist: '', title: 'Caratacus before Claudius', year: '', crop: [0.2, 0.17, 0.6, 0.55], mode: 'soft' },
   },
   {
     id: 'boudica', year: 60, lane: 'england',
@@ -66,7 +66,7 @@ export const ENGLAND = [
     dateNote: 'Described by Tacitus and Cassius Dio.',
     refs: '',
     summary: 'Queen of the Iceni, Boudica leads a rising that burns Camulodunum, Londinium and Verulamium before her army is crushed by the governor Suetonius Paulinus.',
-    painting: { file: 'File:Boadicea Haranguing the Britons (called Boudicca, or Boadicea) by John Opie.jpg', search: 'Boadicea haranguing the Britons John Opie', artist: 'John Opie', title: 'Boadicea Haranguing the Britons', year: 'c. 1793' },
+    painting: { file: 'File:Boadicea Haranguing the Britons (called Boudicca, or Boadicea) by John Opie.jpg', search: 'Boadicea haranguing the Britons John Opie', artist: 'John Opie', title: 'Boadicea Haranguing the Britons', year: 'c. 1793', crop: [0.03, 0.02, 0.94, 0.88], mode: 'soft' },
   },
   {
     id: 'hadrian', year: 122, lane: 'england',
@@ -75,7 +75,7 @@ export const ENGLAND = [
     dateNote: 'Begun after Hadrian\u2019s visit in 122; it runs 73 miles from the Tyne to the Solway.',
     refs: '',
     summary: 'Hadrian orders a wall of stone across the north of Britannia to mark the edge of the empire.',
-    painting: { file: 'File:William Bell Scott - Building of the Roman Wall.jpg', search: ['William Bell Scott Roman wall', 'Hadrian bust British Museum'], artist: 'William Bell Scott', title: 'The Building of the Roman Wall', year: '1857' },
+    painting: { file: 'File:William Bell Scott - Building of the Roman Wall.jpg', search: ['William Bell Scott Roman wall', 'Hadrian bust British Museum'], artist: 'William Bell Scott', title: 'The Building of the Roman Wall', year: '1857', crop: [0.15, 0.0, 0.47, 0.78] },
   },
   {
     id: 'saxons', year: 449, lane: 'england',
@@ -93,7 +93,7 @@ export const ENGLAND = [
     dateNote: 'Recorded by Bede. Augustine becomes the first Archbishop of Canterbury.',
     refs: '',
     summary: 'Sent by Pope Gregory the Great, the monk Augustine lands in Kent and preaches before King \u00c6thelberht, who is baptised. England\u2019s story and Christianity\u2019s meet.',
-    painting: { file: 'File:Augustine preaching before Ethelbert.jpg', search: ['Augustine of Canterbury Ethelbert', 'Augustine of Canterbury'], artist: '', title: 'Augustine Preaching before \u00c6thelberht', year: '' },
+    painting: { file: 'File:Augustine preaching before Ethelbert.jpg', search: ['Augustine of Canterbury Ethelbert', 'Augustine of Canterbury'], artist: '', title: 'Augustine Preaching before \u00c6thelberht', year: '', crop: [0.08, 0.03, 0.84, 0.47], mode: 'soft' },
   },
   {
     id: 'lindisfarne', year: 793, lane: 'england',
@@ -138,7 +138,7 @@ export const ENGLAND = [
     dateNote: 'Sealed at Runnymede; four original 1215 copies survive.',
     refs: '',
     summary: 'King John\u2019s rebellious barons force him to seal a charter at Runnymede: no free man shall be imprisoned \u201cexcept by the lawful judgement of his peers or by the law of the land.\u201d',
-    painting: { file: 'File:King John signs Magna Carta.jpg', search: 'King John signs Magna Carta painting', artist: 'James William Edmund Doyle', title: 'King John Signs Magna Carta', year: '1864' },
+    painting: { file: 'File:King John signs Magna Carta.jpg', search: 'King John signs Magna Carta painting', artist: 'James William Edmund Doyle', title: 'King John Signs Magna Carta', year: '1864', crop: [0.05, 0.3, 0.9, 0.7], mode: 'soft' },
   },
   {
     id: 'agincourt', year: 1415, lane: 'england',
@@ -147,7 +147,7 @@ export const ENGLAND = [
     dateNote: 'St Crispin\u2019s Day; English longbowmen decide the battle.',
     refs: '',
     summary: 'Henry V\u2019s small, sick army defeats a far larger French force in the mud of Agincourt during the Hundred Years\u2019 War.',
-    painting: { file: 'File:Schlacht von Azincourt.jpg', search: 'Battle of Agincourt miniature Vigiles de Charles VII', artist: 'Unknown illuminator', title: 'The Battle of Agincourt', year: '15th century' },
+    painting: { file: 'File:Schlacht von Azincourt.jpg', search: 'Battle of Agincourt miniature Vigiles de Charles VII', artist: 'Unknown illuminator', title: 'The Battle of Agincourt', year: '15th century', crop: [0.0, 0.0, 1.0, 0.85], mode: 'soft' },
   },
   {
     id: 'tudors', year: 1534, lane: 'england',
@@ -201,7 +201,7 @@ export const ENGLAND = [
     dateNote: 'The United Kingdom had been formed four years earlier, on 1 January 1801.',
     refs: '',
     summary: 'Nelson\u2019s fleet destroys the French and Spanish off Cape Trafalgar. Nelson is killed in his hour of victory.',
-    painting: { file: 'File:Turner, The Battle of Trafalgar (1822).jpg', search: 'Turner Battle of Trafalgar 1822', artist: 'J. M. W. Turner', title: 'The Battle of Trafalgar', year: '1822–24' },
+    painting: { file: 'File:Turner, The Battle of Trafalgar (1822).jpg', search: 'Turner Battle of Trafalgar 1822', artist: 'J. M. W. Turner', title: 'The Battle of Trafalgar', year: '1822–24', mode: 'soft' },
   },
   {
     id: 'victoria', year: 1838, lane: 'england',

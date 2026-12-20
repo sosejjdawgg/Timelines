@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
-  EVENTS, LANES, CHAPTERS, ENGLAND_NAMES, CHRISTIAN_ERAS,
-  yearToDist, distToYear, MAX_DIST, formatYear, gridYears,
+  EVENTS, LANES, CHAPTERS, ENGLAND_NAMES, CHRISTIAN_ERAS, ROME_NAMES,
+  yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears,
 } from './data/timeline.js';
 import { buildEventTexture, buildPlaceholderTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
@@ -9,12 +9,13 @@ import { createDetail } from './detail.js';
 const BASE = import.meta.env.BASE_URL;
 
 // ── Board dimensions ──────────────────────────────────────────────
-const HALF = 12; // half-width of the flat floor
+const HALF = 16; // half-width of the flat floor
 const RIM = 10; // width of the curved rim on each side
 const RISE = 7; // how high the rim curls
 const START = -10;
 const END = MAX_DIST + 40;
-const LANE_X = { christianity: -HALF / 2, england: HALF / 2 };
+const LANE_W = (2 * HALF) / 3;
+const LANE_X = { christianity: -LANE_W, rome: 0, england: LANE_W };
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 
 const FOG = new THREE.Color('#2b231d');
@@ -34,17 +35,19 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(FOG, 60, 190);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 500);
 
-const rig = { camY: 8, back: 15, ahead: 30, lookY: 1.5 };
+const rig = { camY: 8, back: 15, ahead: 30, lookY: 1.5, portrait: false };
+const rimLabels = [];
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   const portrait = w / h < 0.85;
-  camera.fov = portrait ? 58 : 46;
+  camera.fov = portrait ? 62 : 46;
   Object.assign(rig, portrait
-    ? { camY: 22, back: 30, ahead: 58, lookY: 0 }
-    : { camY: 7, back: 14, ahead: 27, lookY: 0 });
+    ? { camY: 24, back: 27, ahead: 30, lookY: 0, portrait: true }
+    : { camY: 8, back: 17, ahead: 28, lookY: 0, portrait: false });
+  for (const l of rimLabels) l.s.visible = !portrait || l.major;
   scene.fog.near = portrait ? 110 : 80;
   scene.fog.far = portrait ? 320 : 280;
   camera.updateProjectionMatrix();
@@ -56,6 +59,7 @@ resize();
 const boardUniforms = {
   uGold: { value: new THREE.Color(laneById.christianity.color) },
   uRed: { value: new THREE.Color(laneById.england.color) },
+  uPurple: { value: new THREE.Color(laneById.rome.color) },
   uFocus: { value: 0 },
   uHalf: { value: HALF },
   fogColor: { value: FOG },
@@ -80,19 +84,22 @@ const boardUniforms = {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uGold, uRed, fogColor; uniform float uFocus, uHalf, fogNear, fogFar;
+      uniform vec3 uGold, uRed, uPurple, fogColor; uniform float uFocus, uHalf, fogNear, fogFar;
       varying vec3 vPos; varying float vDepth;
       void main() {
         float x = vPos.x;
         vec3 col = vec3(0.085, 0.072, 0.062);
         // faint lane wash
         float lane = smoothstep(uHalf + 2.0, uHalf - 6.0, abs(x));
-        col += mix(uRed, uGold, step(x, 0.0)) * 0.045 * lane;
+        float third = uHalf / 3.0;
+        vec3 tint = x < -third ? uGold : (x > third ? uRed : uPurple);
+        col += tint * 0.05 * lane;
+        // lane dividers
+        col += vec3(0.9, 0.8, 0.6) * 0.07 * smoothstep(0.12, 0.0, abs(abs(x) - third));
         // pool of light around "now"
         float d = vPos.z + uFocus;
         col += vec3(1.0, 0.85, 0.6) * 0.07 * exp(-d * d / 300.0) * lane;
         // centre divider
-        col += vec3(0.9, 0.8, 0.6) * 0.09 * smoothstep(0.12, 0.0, abs(x));
         // rim shading
         float rim = smoothstep(uHalf, uHalf + 10.0, abs(x));
         col = mix(col, vec3(0.13, 0.11, 0.095), rim * 0.6);
@@ -127,6 +134,7 @@ const boardUniforms = {
     const label2 = label.clone();
     label2.position.x *= -1;
     scene.add(label2);
+    rimLabels.push({ s: label, major: isMajor }, { s: label2, major: isMajor });
   }
   // fine ticks between grid lines (every ~1.2 units)
   for (let z = -START; z > -END; z -= 1.2) {
@@ -165,6 +173,21 @@ function textSprite(text, height, opacity = 1) {
   return s;
 }
 
+function addFloorText(title, sub, x, d, color, maxW = LANE_W - 1) {
+  const c = textCanvas(title, {
+    font: '600 92px "Cormorant Garamond", Georgia, serif', color, letterSpacing: 18,
+    sub, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const w = Math.min(maxW, (2.3 * c.width) / c.height);
+  const h = (w * c.height) / c.width;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.6, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, 0.03, -d - h / 2);
+  scene.add(m);
+}
+
 // Era / name bands painted on the floor
 function addBands(bands, laneId) {
   const lane = laneById[laneId];
@@ -178,7 +201,7 @@ function addBands(bands, laneId) {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const w = Math.min(HALF - 1.2, (2.3 * c.width) / c.height);
+    const w = Math.min(LANE_W - 1, (2.3 * c.width) / c.height);
     const h = (w * c.height) / c.width;
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
@@ -188,12 +211,21 @@ function addBands(bands, laneId) {
     m.position.set(x, 0.03, z - h / 2 - 0.8);
     scene.add(m);
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute([x - HALF / 2 + 0.3, 0.02, z, x + HALF / 2 - 0.3, 0.02, z], 3));
+    g.setAttribute('position', new THREE.Float32BufferAttribute([x - LANE_W / 2 + 0.3, 0.02, z, x + LANE_W / 2 - 0.3, 0.02, z], 3));
     scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.color, transparent: true, opacity: 0.6 })));
   }
 }
 addBands(CHRISTIAN_ERAS, 'christianity');
+addFloorText('BEFORE HISTORY', 'Genesis 1\u201311, told in story order \u00b7 not dated', LANE_X.christianity, 2.5, laneById.christianity.glow);
+addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', 0, PRELUDE - 6, '#f4ead8', HALF * 1.4);
+{
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([-HALF, 0.02, -(PRELUDE - 2), HALF, 0.02, -(PRELUDE - 2)], 3));
+  scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
+}
 addBands(ENGLAND_NAMES, 'england');
+addBands(ROME_NAMES, 'rome');
+resize(); // now that rim labels exist
 
 // "Now" line
 const nowLine = new THREE.Mesh(
@@ -244,20 +276,20 @@ const glowTex = (() => {
   return new THREE.CanvasTexture(c);
 })();
 
-const FIG_H = 8; // world height of a cut-out figure
-const FIG_MAX_W = 10.5;
-const MIN_GAP = 7;
+const FIG_H = 11; // world height of a cut-out figure
+const FIG_MAX_W = 14;
+const MIN_GAP = 9;
 const items = [];
 {
   const last = {};
   const side = {};
-  for (const ev of EVENTS) {
-    let d = yearToDist(ev.year);
+  for (const ev of [...EVENTS].sort((a, b) => eventDist(a) - eventDist(b))) {
+    let d = eventDist(ev);
     if (last[ev.lane] !== undefined) d = Math.max(d, last[ev.lane] + MIN_GAP * 0.55);
     last[ev.lane] = d;
     side[ev.lane] = -(side[ev.lane] || -1); // zig-zag so scenes don't hide each other
     const lane = laneById[ev.lane];
-    const x = LANE_X[ev.lane] + side[ev.lane] * 2.7;
+    const x = LANE_X[ev.lane] + side[ev.lane] * 2.4;
     const z = -d;
 
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
@@ -275,8 +307,8 @@ const items = [];
     scene.add(glow);
 
     // a thin thread to the true date when the scene had to be nudged
-    const trueZ = -yearToDist(ev.year);
-    if (Math.abs(trueZ - z) > 0.5) {
+    const trueZ = -eventDist(ev);
+    if (ev.dating !== 'primeval' && Math.abs(trueZ - z) > 0.5) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute([x, 0.03, z, LANE_X[ev.lane], 0.03, trueZ], 3));
       scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.glow, transparent: true, opacity: 0.35 })));
@@ -333,8 +365,7 @@ async function loadArt() {
 loadArt();
 
 // ── Navigation ────────────────────────────────────────────────────
-const firstD = yearToDist(EVENTS[0].year);
-const MIN_P = Math.max(0, firstD - 12);
+const MIN_P = 0;
 const MAX_P = MAX_DIST;
 let p = MIN_P;
 let target = MIN_P;
@@ -384,8 +415,8 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { vel += 4; }
 });
 
-function stepToEvent(dir) {
-  const ds = items.map((it) => -it.z).sort((a, b) => a - b);
+function stepToEvent(dir, lane) {
+  const ds = items.filter((it) => !lane || it.ev.lane === lane).map((it) => -it.z).sort((a, b) => a - b);
   const next = dir > 0 ? ds.find((d) => d > target + 1.5) : [...ds].reverse().find((d) => d < target - 1.5);
   if (next !== undefined) { target = clampP(next); vel = 0; }
 }
@@ -412,12 +443,15 @@ function pick() {
 
 // ── HUD ───────────────────────────────────────────────────────────
 const nowYear = document.getElementById('nowYear');
-const eraEls = { christianity: document.getElementById('eraChristianity'), england: document.getElementById('eraEngland') };
+const eraEls = { christianity: document.getElementById('eraChristianity'), rome: document.getElementById('eraRome'), england: document.getElementById('eraEngland') };
 const lanesEl = document.getElementById('lanes');
 const pills = LANES.map((l) => {
   const el = document.createElement('div');
   el.className = 'lane-pill';
   el.textContent = l.name;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', `Next ${l.name} scene`);
+  el.onclick = () => { stepToEvent(1, l.id); dismissHint(); };
   el.style.background = `linear-gradient(180deg, ${l.color}, ${shade(l.color, -0.25)})`;
   lanesEl.appendChild(el);
   return { lane: l, el };
@@ -435,7 +469,7 @@ const toFrac = (d) => (d - MIN_P) / (MAX_P - MIN_P);
 for (const ch of CHAPTERS) {
   const m = document.createElement('div');
   m.className = 'scrub-mark';
-  m.style.left = `${toFrac(yearToDist(ch.year)) * 100}%`;
+  m.style.left = `${toFrac(ch.prelude ? 0 : yearToDist(ch.year)) * 100}%`;
   m.innerHTML = `<span>${ch.name}</span>`;
   track.appendChild(m);
 }
@@ -443,10 +477,25 @@ for (const it of items) {
   const dot = document.createElement('div');
   dot.className = 'scrub-dot';
   dot.style.left = `${toFrac(-it.z) * 100}%`;
-  dot.style.top = it.ev.lane === 'christianity' ? '10px' : '19px';
+  dot.style.top = `${{ christianity: 8, rome: 14, england: 20 }[it.ev.lane]}px`;
   dot.style.background = laneById[it.ev.lane].glow;
   track.appendChild(dot);
 }
+function declutterMarks() {
+  let lastRight = -Infinity;
+  for (const sp of track.querySelectorAll('.scrub-mark span')) {
+    sp.style.visibility = '';
+    const r = sp.getBoundingClientRect();
+    if (r.left < lastRight + 8) sp.style.visibility = 'hidden';
+    else lastRight = r.right;
+  }
+}
+declutterMarks();
+window.addEventListener('resize', declutterMarks);
+const scrubNow = document.getElementById('scrubNow');
+const focusEl = document.getElementById('focus');
+let focusIt = null;
+focusEl.onclick = () => focusIt && detail.open(focusIt.ev);
 let scrubbing = false;
 function scrubTo(e) {
   const r = track.getBoundingClientRect();
@@ -519,27 +568,59 @@ function frame() {
 
   for (const it of items) {
     const rel = it.z - camZ; // negative = in front of camera
-    const near = THREE.MathUtils.smoothstep(-rel, 3, 12); // fade as it passes the camera
+    const ahead = -p - it.z; // > 0: still to come
+    const passed = Math.max(0, -ahead);
+    // swell as the scene reaches the now line, then whip down and shrink away
+    const swell = 1 + 0.3 * Math.exp(-((ahead - 3) ** 2) / 60);
+    const shrink = Math.max(0.04, 1 - passed / 12);
+    const drop = passed * passed * 0.1;
+    const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5));
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
-    it.sprite.material.opacity = near;
-    it.glow.material.opacity = 0.45 * near + it.hover * 0.5;
-    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 + it.hover * 0.35;
+    it.sprite.material.opacity = vis;
+    it.glow.material.opacity = (0.5 * vis + it.hover * 0.5) * shrink;
+    const zx = rig.portrait ? LANE_X[it.ev.lane] * 0.7 + Math.sign(it.x - LANE_X[it.ev.lane]) * 0.8 : it.x;
+    it.sprite.position.x = it.glow.position.x = zx;
+    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 + it.hover * 0.35 - drop;
     if (it.baseScale) {
-      const s = 1 + it.hover * 0.07;
+      const cap = rig.portrait ? Math.min(1.25, 13 / it.baseScale.x) : 1;
+      const s = (1 + it.hover * 0.07) * swell * shrink * cap;
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
   }
 
   // HUD
   const year = distToYear(p);
-  nowYear.textContent = formatYear(year);
-  eraEls.christianity.textContent = eraAt(CHRISTIAN_ERAS, year) || 'Before Creation (in Ussher\u2019s count)';
-  eraEls.england.textContent = eraAt(ENGLAND_NAMES, year);
+  if (year === null) {
+    nowYear.textContent = 'Before history';
+    eraEls.christianity.textContent = 'Genesis 1\u201311 \u00b7 undated';
+    eraEls.england.textContent = 'Before any record';
+    eraEls.rome.textContent = 'Not yet founded';
+  } else {
+    nowYear.textContent = formatYear(year);
+    eraEls.christianity.textContent = eraAt(CHRISTIAN_ERAS, year) || (year < -2000 ? 'Between the stories and the record' : '');
+    eraEls.england.textContent = eraAt(ENGLAND_NAMES, year);
+    eraEls.rome.textContent = eraAt(ROME_NAMES, year) || (year < -753 ? 'Not yet founded' : 'Fallen');
+  }
+  let nx = null;
+  for (const it of items) if (-it.z > p - 1 && (!nx || -it.z < -nx.z)) nx = it;
+  if (nx !== focusIt) {
+    focusIt = nx;
+    focusEl.hidden = !nx;
+    if (nx) {
+      document.getElementById('focusTitle').textContent = nx.ev.title;
+      document.getElementById('focusDate').textContent = nx.ev.date;
+      focusEl.style.setProperty('--c', laneById[nx.ev.lane].glow);
+    }
+  }
   const f = toFrac(p);
+  let chName = '';
+  for (const c of CHAPTERS) if ((c.prelude ? 0 : yearToDist(c.year)) <= p + 1) chName = c.name;
+  scrubNow.textContent = chName;
+  scrubNow.style.left = `clamp(48px, ${f * 100}%, calc(100% - 48px))`;
   fill.style.width = `${f * 100}%`;
   thumb.style.left = `${f * 100}%`;
   for (const { lane, el } of pills) {
-    v3.set(LANE_X[lane.id], 0, -p + 2).project(camera);
+    v3.set(LANE_X[lane.id] * (rig.portrait ? 0.7 : 1), 0, -p + 2).project(camera);
     const half = el.offsetWidth / 2 + 8;
     el.style.left = `${Math.min(innerWidth - half, Math.max(half, ((v3.x + 1) / 2) * innerWidth))}px`;
   }
@@ -551,6 +632,6 @@ requestAnimationFrame(frame);
 
 // for testing: window.__timeline.go(year)
 window.__timeline = {
-  go(year) { target = p = clampP(yearToDist(year) - 4); vel = 0; },
+  go(year) { target = p = clampP(year === null ? 0 : yearToDist(year) - 4); vel = 0; },
   open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
 };

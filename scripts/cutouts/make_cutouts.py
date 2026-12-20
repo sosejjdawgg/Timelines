@@ -14,6 +14,9 @@ import io, json, os, re, subprocess, sys, time
 import requests
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from touchup import touchup  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CUT_DIR = os.path.join(ROOT, 'public', 'cutouts')
 PAINT_DIR = os.path.join(ROOT, 'public', 'paintings')
@@ -164,6 +167,8 @@ def main():
                 if cov < 0.06 or cov > 0.93:
                     print(f'   subject coverage {cov:.2f}, using soft edge instead', flush=True)
                     cut = soft_cutout(src, eid)
+                else:
+                    cut = touchup(cut)
             bbox = cut.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
             if bbox:
                 cut = cut.crop(bbox)
