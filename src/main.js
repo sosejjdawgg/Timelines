@@ -3,7 +3,7 @@ import {
   EVENTS, LANES, CHAPTERS, LANE_NAMES,
   yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears,
 } from './data/timeline.js';
-import { buildEventTexture, buildPlaceholderTexture, textCanvas } from './art.js';
+import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -185,11 +185,6 @@ async function buildFretLabels() {
     ctx.shadowBlur = 8;
     ctx.fillStyle = '#fff4dc';
     ctx.fillText(text, PAD, PAD);
-    // projector scanlines
-    ctx.shadowBlur = 0;
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    for (let yy = 0; yy < c.height; yy += 6) ctx.fillRect(0, yy, c.width, 2);
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -245,21 +240,12 @@ async function buildFretLabels() {
     scene.add(label2);
     rimLabels.push({ s: label, major: isMajor }, { s: label2, major: isMajor });
   }
-  // fine ticks between grid lines (every ~1.2 units)
-  for (let z = -START; z > -END; z -= 1.2) {
-    for (const s of [-1, 1]) {
-      const x0 = s * (HALF + RIM * 0.62);
-      const x1 = s * (HALF + RIM * 0.74);
-      rim.push(x0, rimY(x0) + 0.02, z, x1, rimY(x1) + 0.02, z);
-    }
-  }
   const lines = (arr, color, opacity) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
     return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
   };
   scene.add(lines(major, '#f4ead8', 0.12));
-  scene.add(lines(rim, '#f4ead8', 0.32));
 
   // rim edge curves
   for (const s of [-1, 1]) {
@@ -268,7 +254,7 @@ async function buildFretLabels() {
       const x = s * (HALF + RIM * f);
       pts.push(x, rimY(x) + 0.02, -START, x, rimY(x) + 0.02, -END);
     }
-    scene.add(lines(pts, '#f4ead8', 0.45));
+    scene.add(lines(pts, '#f4ead8', 0.18));
   }
 }
 
@@ -359,33 +345,6 @@ const nowLine = new THREE.Mesh(
 nowLine.rotation.x = -Math.PI / 2;
 scene.add(nowLine);
 
-// ── Dust ──────────────────────────────────────────────────────────
-const dust = (() => {
-  const n = 900;
-  const arr = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) {
-    arr[i * 3] = (Math.random() - 0.5) * 80;
-    arr[i * 3 + 1] = Math.random() * 30;
-    arr[i * 3 + 2] = -Math.random() * 160;
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const x = c.getContext('2d');
-  const grd = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grd.addColorStop(0, 'rgba(255,236,200,1)');
-  grd.addColorStop(1, 'rgba(255,236,200,0)');
-  x.fillStyle = grd;
-  x.fillRect(0, 0, 64, 64);
-  const pts = new THREE.Points(g, new THREE.PointsMaterial({
-    size: 0.22, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.55,
-    depthWrite: false, blending: THREE.AdditiveBlending,
-  }));
-  scene.add(pts);
-  return pts;
-})();
-
 // ── Events ────────────────────────────────────────────────────────
 const glowTex = (() => {
   const c = document.createElement('canvas');
@@ -437,6 +396,13 @@ const items = [];
     glow.position.set(x, 0.04, z);
     scene.add(glow);
 
+    // the title, shown at a fixed screen size only as the scene arrives
+    const cap = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+    cap.center.set(0.5, 1);
+    cap.visible = false;
+    cap.renderOrder = 2;
+    scene.add(cap);
+
     // a thin thread to the true date when the scene had to be nudged
     const trueZ = -eventDist(ev);
     let thread = null;
@@ -447,7 +413,7 @@ const items = [];
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, clip, glow, thread, side: side[ev.lane], x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, clip, cap, glow, thread, side: side[ev.lane], x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
@@ -473,6 +439,15 @@ function applyArt(it, { canvas, footY, figFrac, figAspect }) {
 
 async function loadArt() {
   await document.fonts.ready;
+  for (const it of items) {
+    const c = buildCaptionTexture(it.ev, laneById[it.ev.lane]);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    it.cap.material.map = tex;
+    it.cap.material.needsUpdate = true;
+    it.capAspect = c.width / c.height;
+    it.capH = c.height;
+  }
   for (const it of items) applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
   try {
     const r = await fetch(`${BASE}cutouts/manifest.json`, { cache: 'no-cache' });
@@ -491,7 +466,7 @@ async function loadArt() {
       img.src = `${BASE}${manifest[it.ev.id].cutout}`;
       try {
         await img.decode();
-        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane]));
+        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], { soft: !!manifest[it.ev.id].soft }));
       } catch { /* keep the placeholder */ }
     }
   };
@@ -592,12 +567,13 @@ function stepToEvent(dir, lane) {
   const next = dir > 0 ? ds.find((d) => d > target + 1.5) : [...ds].reverse().find((d) => d < target - 1.5);
   if (next !== undefined) { target = clampP(next); vel = 0; }
 }
-document.getElementById('stepFwd').onclick = () => stepToEvent(1);
-document.getElementById('stepBack').onclick = () => stepToEvent(-1);
 
 const hint = document.getElementById('hint');
 let hintGone = false;
+try { hintGone = !!localStorage.getItem('timelines.seen'); } catch { /* private mode */ }
+if (hintGone) hint.classList.add('gone');
 function dismissHint() {
+  try { localStorage.setItem('timelines.seen', '1'); } catch { /* private mode */ }
   if (hintGone) return;
   hintGone = true;
   setTimeout(() => hint.classList.add('gone'), 1500);
@@ -621,7 +597,9 @@ const eraRows = {};
 for (const l of LANES) {
   const row = document.createElement('div');
   row.className = 'now-era';
-  row.innerHTML = `<i style="background:${l.color};box-shadow:0 0 10px ${l.color}"></i><span></span>`;
+  row.style.setProperty('--lc', l.glow);
+  row.innerHTML = '<span></span>';
+  row.hidden = true;
   erasEl.appendChild(row);
   eraRows[l.id] = row;
   eraEls[l.id] = row.querySelector('span');
@@ -633,15 +611,10 @@ const pills = LANES.map((l) => {
   el.innerHTML = `<span class="full">${l.short || l.name}</span><span class="abbr">${l.abbr}</span>`;
   el.setAttribute('aria-label', `Next ${l.name} scene`);
   el.onclick = () => { stepToEvent(1, l.id); dismissHint(); };
-  el.style.background = `linear-gradient(180deg, ${l.color}, ${shade(l.color, -0.25)})`;
+  el.style.setProperty('--c', l.glow);
   lanesEl.appendChild(el);
   return { lane: l, el };
 });
-function shade(hex, f) {
-  const c = new THREE.Color(hex);
-  c.multiplyScalar(1 + f);
-  return `#${c.getHexString()}`;
-}
 
 const track = document.getElementById('scrubTrack');
 const fill = document.getElementById('scrubFill');
@@ -708,9 +681,7 @@ function applyLanes() {
     it.dot.hidden = r === undefined;
     if (r !== undefined) it.dot.style.top = `${4 + r * step}px`;
   }
-  for (const l of LANES) eraRows[l.id].hidden = !laneOn[l.id];
   for (const pl of pills) pl.el.hidden = !laneOn[pl.lane.id];
-  document.querySelector('.brand-sub').textContent = on.length <= 3 ? on.map((l) => l.short || l.name).join(' \u00b7 ') : `${on.length} lanes of history`;
   try { localStorage.setItem(LANE_KEY, JSON.stringify(laneOn)); } catch { /* private mode */ }
 }
 applyLanes();
@@ -740,10 +711,6 @@ applyLanes();
   }
   const setAll = (v) => { for (const l of LANES) { laneOn[l.id] = v || l.id === LANES[0].id; inputs[l.id].checked = laneOn[l.id]; } applyLanes(); };
   document.getElementById('lanesAll').onclick = () => setAll(true);
-  document.getElementById('lanesFew').onclick = () => {
-    for (const l of LANES) { laneOn[l.id] = ['england', 'christianity', 'rome'].includes(l.id); inputs[l.id].checked = laneOn[l.id]; }
-    applyLanes();
-  };
   const open = (v) => {
     panel.hidden = !v;
     btn.setAttribute('aria-expanded', String(v));
@@ -767,9 +734,6 @@ function declutterMarks() {
 declutterMarks();
 window.addEventListener('resize', declutterMarks);
 const scrubNow = document.getElementById('scrubNow');
-const focusEl = document.getElementById('focus');
-let focusIt = null;
-focusEl.onclick = () => focusIt && detail.open(focusIt.ev);
 let scrubbing = false;
 function scrubTo(e) {
   const r = track.getBoundingClientRect();
@@ -802,8 +766,6 @@ const detail = createDetail({
 // ── Loop ──────────────────────────────────────────────────────────
 const clock = new THREE.Clock();
 const v3 = new THREE.Vector3();
-const focusTitle = document.getElementById('focusTitle');
-const focusDate = document.getElementById('focusDate');
 const fwd = new THREE.Vector3();
 let hovered = null;
 
@@ -855,19 +817,6 @@ function frame() {
   boardUniforms.fogNear.value = scene.fog.near;
   boardUniforms.fogFar.value = scene.fog.far;
 
-  // dust drifts and wraps around the camera
-  const dp = dust.geometry.attributes.position;
-  for (let i = 0; i < dp.count; i++) {
-    let z = dp.getZ(i);
-    let y = dp.getY(i) + dt * 0.12 * still;
-    if (y > 30) y = 0;
-    if (z > camZ + 5) z -= 160;
-    if (z < camZ - 155) z += 160;
-    dp.setY(i, y);
-    dp.setZ(i, z);
-  }
-  dp.needsUpdate = true;
-
   // hover
   const h = pointerActive && !drag && !detail.isOpen() ? pick() : null;
   if (h !== hovered) {
@@ -890,7 +839,7 @@ function frame() {
     it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
     it.sprite.material.opacity = vis;
-    it.glow.material.opacity = (0.5 * vis + it.hover * 0.5) * shrink;
+    it.glow.material.opacity = (0.22 * vis + it.hover * 0.4) * shrink;
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
     const zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
@@ -913,6 +862,43 @@ function frame() {
       const s = (1 + it.hover * 0.07) * swell * shrink * fit * crowd;
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
+    if (it.capAspect) {
+      it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(passed, 0.5, 3));
+      it.capAhead = ahead;
+      it.cap.visible = it.capWant > 0.02 || it.cap.material.opacity > 0.02;
+      if (it.cap.visible) {
+        const depth = Math.max(1, depthAt(zx, 0, it.z));
+        const perPx = (2 * depth * tanV) / innerHeight; // world units per CSS pixel here
+        const hPx = it.capH * ((rig.portrait ? 20 : 24) / 54); // title line in CSS px
+        const w = hPx * it.capAspect * perPx;
+        // keep the caption's box 12px inside the screen
+        const halfView = depth * tanH - 12 * perPx;
+        const cx = THREE.MathUtils.clamp(zx, -halfView + w / 2, halfView - w / 2);
+        it.cap.scale.set(w, hPx * perPx, 1);
+        it.cap.position.set(cx, it.sprite.position.y - 0.25, it.z + 0.01);
+      }
+    }
+  }
+
+  // captions never overlap: the scene nearest to arriving gets its title, others wait their turn
+  const placed = [];
+  const capList = items.filter((it) => it.cap.visible).sort((a, b) => Math.abs(a.capAhead - 5) - Math.abs(b.capAhead - 5));
+  for (const it of capList) {
+    let show = it.capWant > 0.05;
+    if (show) {
+      v3.copy(it.cap.position).project(camera);
+      const sx = ((v3.x + 1) / 2) * innerWidth;
+      const sy = ((1 - v3.y) / 2) * innerHeight;
+      const depth = Math.max(1, depthAt(it.cap.position.x, it.cap.position.y, it.cap.position.z));
+      const pxPerUnit = innerHeight / (2 * depth * tanV);
+      const w = it.cap.scale.x * pxPerUnit;
+      const h = it.cap.scale.y * pxPerUnit;
+      const box = [sx - w / 2 - 8, sy - 4, sx + w / 2 + 8, sy + h + 4];
+      show = !placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+      if (show) placed.push(box);
+    }
+    const goal = show ? it.capWant : 0;
+    it.cap.material.opacity += (goal - it.cap.material.opacity) * (1 - Math.pow(0.0005, dt));
   }
 
   // fret dates: aligned to the HUD's 16px margin, one per fret on phones, gone once passed
@@ -943,32 +929,21 @@ function frame() {
   const year = distToYear(p);
   if (year === null) {
     nowYear.textContent = 'Before history';
-    for (const l of LANES) eraEls[l.id].textContent = l.id === 'christianity' ? 'Genesis 1\u201311 \u00b7 undated' : l.before;
+    for (const l of LANES) eraEls[l.id].textContent = l.id === 'christianity' ? 'Genesis 1\u201311' : '';
   } else {
     nowYear.textContent = formatYear(year);
     for (const l of LANES) {
       const bands = LANE_NAMES[l.id];
-      const txt = eraAt(bands, year) || (year < bands[0].from ? l.before : l.after);
+      const txt = eraAt(bands, year);
       if (eraEls[l.id].textContent !== txt) eraEls[l.id].textContent = txt;
     }
   }
   let nx = null;
   for (const it of items) if (laneOn[it.ev.lane] && -it.z > p - 1 && (!nx || -it.z < -nx.z)) nx = it;
-  // the scene already carries its title, so the chip says whose it is and how far off
-  if (nx !== focusIt) {
-    focusIt = nx;
-    focusEl.hidden = !nx;
-    if (nx) {
-      const l = laneById[nx.ev.lane];
-      focusTitle.textContent = l.short || l.name;
-      focusEl.setAttribute('aria-label', `Open ${nx.ev.title}, ${nx.ev.date}`);
-      focusEl.style.setProperty('--c', l.glow);
-    }
-  }
-  if (nx) {
-    const yrs = year === null || nx.ev.dating === 'primeval' ? null : Math.round(nx.ev.year - year);
-    const txt = yrs === null ? 'Read the story' : yrs <= 1 ? 'Now' : `In ${yrs.toLocaleString()} years`;
-    if (focusDate.textContent !== txt) focusDate.textContent = txt;
+  // under the year, one line: the age the next scene belongs to, in its lane's colour
+  for (const l of LANES) {
+    const show = !!nx && nx.ev.lane === l.id && !!eraEls[l.id].textContent;
+    if (eraRows[l.id].hidden === show) eraRows[l.id].hidden = !show;
   }
   const f = toFrac(p);
   let chName = '';

@@ -8,15 +8,15 @@ import { HRE, HRE_NAMES } from './hre.js';
 
 export { ENGLAND_NAMES, ROME_NAMES };
 
-// Left to right. `before`/`after` fill the HUD when the lane has no named era yet / any more.
+// Left to right. Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, olive, iron.
 export const LANES = [
-  { id: 'england', abbr: 'EN', name: 'England', color: '#d6434f', glow: '#ff7a7a', before: 'Before any record', after: '' },
-  { id: 'christianity', abbr: 'CH', name: 'Christianity', color: '#e8b04a', glow: '#ffd37a', before: 'Between the stories and the record', after: '' },
-  { id: 'rome', abbr: 'RO', name: 'Rome', color: '#8a4fd0', glow: '#c39bff', before: 'Not yet founded', after: 'Fallen' },
-  { id: 'egypt', abbr: 'EG', name: 'Egypt', short: 'Egypt', color: '#1f9e93', glow: '#6ff0de', before: 'Before the pharaohs', after: 'Islamic Egypt' },
-  { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#3a62d6', glow: '#8fb0ff', before: 'Before the first cities', after: 'The Islamic world' },
-  { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#5f9e34', glow: '#b6f07a', before: 'Before the palaces', after: 'Byzantine Greece' },
-  { id: 'hre', abbr: 'HR', name: 'Holy Roman Empire', short: 'Holy Rome', color: '#7d8da3', glow: '#dbe6f5', before: 'Not yet crowned', after: 'Dissolved by Napoleon' },
+  { id: 'england', abbr: 'EN', name: 'England', color: '#a8372b', glow: '#d9705a' },
+  { id: 'christianity', abbr: 'CH', name: 'Christianity', color: '#b8913f', glow: '#e3c27a' },
+  { id: 'rome', abbr: 'RO', name: 'Rome', color: '#6e2d4f', glow: '#b06a8e' },
+  { id: 'egypt', abbr: 'EG', name: 'Egypt', short: 'Egypt', color: '#3d7a68', glow: '#86bba6' },
+  { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#2e3f7a', glow: '#7f8fc9' },
+  { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#6b7034', glow: '#adb26a' },
+  { id: 'hre', abbr: 'HR', name: 'Holy Roman Empire', short: 'Holy Rome', color: '#55565e', glow: '#a7a8b2' },
 ];
 
 // Chapters shown on the bottom scrubber.
