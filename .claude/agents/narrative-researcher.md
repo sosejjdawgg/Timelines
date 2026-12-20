@@ -15,6 +15,7 @@ coverage: a short, well-sourced entry beats a long, loose one.
 - `src/data/narratives.js`: narratives keyed by event id. The comment at the
   top defines the format and the `kind` values.
 - `src/data/sources.js`: the bibliography. Every citation key must exist here.
+- `src/data/scans.js`: page scans for the sources.
 - `scripts/narratives/check.mjs`: run `npm run check:narratives` after every
   change. It must pass, and it lists events still to research.
 
@@ -56,6 +57,25 @@ coverage: a short, well-sourced entry beats a long, loose one.
   of an exact location, cite the work without one.
 - Only add a `url` after fetching it and seeing that it is the work.
 - Reuse existing keys in `sources.js` where they fit before adding new ones.
+
+## Page scans
+
+Readers can open the scanned page behind a citation, so try to give every
+citation a scan.
+
+- `src/data/scans.js` maps a source key to a free scan: an Internet Archive
+  item id (`ia`), and/or `links` to museum objects, Wikisource or Gutenberg.
+  When the cited modern edition is in copyright, link an older public-domain
+  edition of the same ancient text and say which edition it is in `label`.
+- Open each item before adding it and confirm that it is freely readable, not
+  borrow-only, and that it is the right work and volume.
+- For an Internet Archive scan, add a search phrase as the citation's third
+  element (`['tacitus', '15.44', 'Pontius Pilatus']`). The link then opens the
+  scan with that passage highlighted. Use a short, distinctive phrase that
+  appears in that old translation's wording, not in the modern one. Leave it
+  out if you can't confirm the wording.
+- King James citations link to each chapter's 1611 page automatically from
+  the location ("Genesis 6:1; 7:2"), so write locations as Book chapter:verse.
 
 ## Finish
 

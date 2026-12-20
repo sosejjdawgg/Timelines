@@ -5,6 +5,7 @@ import {
 } from './data/timeline.js';
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
+import { createStory } from './story.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -773,6 +774,14 @@ const detail = createDetail({
     const it = items.find((i) => i.ev === ev);
     if (it) { target = clampP(-it.z - 4); vel = 0; }
   },
+});
+
+createStory({
+  events: items.map((i) => i.ev),
+  lanes: laneById,
+  base: BASE,
+  getManifest: () => manifest,
+  onOpen: (ev) => detail.open(ev),
 });
 
 // ── Loop ──────────────────────────────────────────────────────────

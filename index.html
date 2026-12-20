@@ -26,6 +26,17 @@
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
       <span>Lanes</span>
     </button>
+    <button class="story-btn" id="storyBtn" aria-expanded="false" aria-controls="story">Read</button>
+    <section class="story" id="story" hidden role="dialog" aria-label="The story in order">
+      <header class="story-bar">
+        <div class="story-title">The story, in order</div>
+        <button class="story-close" id="storyClose" aria-label="Close">&times;</button>
+        <div class="story-lanes" id="storyLanes" role="group" aria-label="Lanes"></div>
+      </header>
+      <div class="story-body" id="storyBody">
+        <p class="story-intro">Every event on the board, oldest first. Under each one are the other accounts of it and the sources they come from. Where a free scan of the source exists, the link opens it at the page.</p>
+      </div>
+    </section>
     <section class="settings" id="settings" hidden role="dialog" aria-label="Lanes">
       <header><button id="settingsClose" aria-label="Close">&times;</button></header>
       <div class="toggles" id="laneToggles"></div>
