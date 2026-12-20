@@ -339,6 +339,7 @@ function placeFloorBits() {
   }
 }
 addFloorText('BEFORE HISTORY', 'Genesis 1\u201311, told in story order \u00b7 not dated', 'christianity', 2.5, laneById.christianity.glow);
+addFloorText('CREATION MYTHS', 'Pangu, N\u00fcwa and Fuxi, in story order \u00b7 not dated', 'china', 2.5, laneById.china.glow);
 addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', null, PRELUDE - 6, '#f4ead8', HALF * 1.4);
 {
   const g = new THREE.BufferGeometry();
@@ -950,7 +951,8 @@ function frame() {
   const year = distToYear(p);
   if (year === null) {
     nowYear.textContent = 'Before history';
-    for (const l of LANES) eraEls[l.id].textContent = l.id === 'christianity' ? 'Genesis 1\u201311' : '';
+    const myths = { christianity: 'Genesis 1\u201311', china: 'Myths of the beginning' };
+    for (const l of LANES) eraEls[l.id].textContent = myths[l.id] || '';
   } else {
     nowYear.textContent = formatYear(year);
     for (const l of LANES) {
