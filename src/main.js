@@ -826,6 +826,14 @@ function layoutPills(k) {
     xs[i] = Math.min(xs[i], hi);
   }
   vis.forEach((x, i) => { x.el.style.left = `${xs[i]}px`; });
+  const top = lanesEl.getBoundingClientRect().top;
+  for (const x of pills) {
+    if (x.el.hidden) { delete barOf[x.lane.id]; continue; }
+    const i = vis.indexOf(x);
+    barOf[x.lane.id] = { x: xs[i], y: top + x.el.offsetTop };
+    const f = Math.min(1, absorb[x.lane.id] || 0);
+    if (Math.abs((x.flare || 0) - f) > 0.01) { x.flare = f; x.el.style.setProperty('--flare', f.toFixed(3)); }
+  }
 }
 document.fonts.ready.then(() => { if (pillW) pillW.stale = true; });
 window.addEventListener('resize', () => { if (pillW) pillW.stale = true; });
@@ -1160,6 +1168,9 @@ let hovered = null;
 // Spotlight: of the scenes arriving now, one takes the stage. It slides toward the centre
 // and grows; its neighbours step aside and dim, so even a crowded century reads clearly.
 const SPOT_AT = 4; // how far ahead of the now line the star stands
+const FALL = 3.2; // how far past the now line a scene takes to sink into its lane's line
+const absorb = {}; // how much each lane's line is swallowing a scene right now
+const barOf = {}; // each lane's coloured line on screen: { x, y } in CSS px
 // The now line sits low on the screen, just above the lane names; scenes begin their fall there.
 // It is placed by where it lands on screen, so it holds on any screen shape.
 const NOW_AT = 0.84; // fraction of the screen height, from the top
@@ -1283,19 +1294,22 @@ function frame() {
       it.sprite.position.z = it.glow.position.z = it.z;
     }
   }
+  for (const id in absorb) absorb[id] = 0;
   for (const it of items) {
     it.spot = (it.spot || 0) + ((it === star ? starNeed : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
     const ahead = -pn - it.z; // > 0: still to come
     const passed = Math.max(0, -ahead);
-    // swell as the scene reaches the now line, then whip down and shrink away
+    // swell as the scene reaches the now line; past it, the scene drops into its lane's
+    // coloured line at the foot of the screen and is swallowed by it
     const swell = 1 + 0.3 * Math.exp(-((ahead - 3) ** 2) / 60);
-    const shrink = Math.max(0.04, 1 - passed / 12);
-    const drop = passed * passed * 0.1;
+    const fall = THREE.MathUtils.smoothstep(passed, 0, FALL);
+    const shrink = 1 - 0.35 * fall;
+    const drop = 0;
     const lv = laneVis[it.ev.lane];
     // neighbours of the star step aside and dim a little
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
-    const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5))
+    const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, FALL, FALL + 0.6))
       * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
       * (1 - 0.2 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
@@ -1329,6 +1343,24 @@ function frame() {
         (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.52 : 0.33, it.spot)) / it.figW);
       const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot * 0.3);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
+      const bar = barOf[it.ev.lane];
+      if (fall > 0 && bar) {
+        // where the lane's line is, at this scene's depth; sink until the whole scene is under it
+        const pxPerUnit = innerHeight / viewH;
+        const hPx = it.sprite.scale.y * (1 - it.sprite.center.y) * pxPerUnit;
+        const sink = fall * fall * fall * (hPx + 12);
+        const ex = (bar.x / innerWidth) * 2 - 1;
+        const ey = -((bar.y + sink) / innerHeight) * 2 + 1;
+        v3.set(ex, ey, 0.5).unproject(camera).sub(camera.position);
+        const tt = (it.z - camera.position.z) / v3.z;
+        const gx = camera.position.x + v3.x * tt;
+        const gy = camera.position.y + v3.y * tt;
+        const pull = THREE.MathUtils.smoothstep(fall, 0, 0.55);
+        it.sprite.position.x = it.glow.position.x = THREE.MathUtils.lerp(it.sprite.position.x, gx, pull);
+        it.sprite.position.y = THREE.MathUtils.lerp(it.sprite.position.y, gy, pull);
+        it.clip.value = Math.max(it.clip.value, (innerHeight - bar.y) * renderer.getPixelRatio());
+        absorb[it.ev.lane] = Math.max(absorb[it.ev.lane] || 0, Math.sin(Math.PI * Math.min(1, fall * 1.1)) * lv);
+      }
       // where this scene would sit on screen without any spotlight, to judge how crowded a moment is
       const fit0 = Math.min(1, (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
         (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
@@ -1352,7 +1384,7 @@ function frame() {
       it.halo.center.copy(it.sprite.center);
     }
     if (it.capAspect) {
-      it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(passed, 0.5, 3));
+      it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(fall, 0.02, 0.3));
       it.capAhead = ahead;
       it.cap.visible = it.capWant > 0.02 || it.cap.material.opacity > 0.02;
       if (it.cap.visible) {
