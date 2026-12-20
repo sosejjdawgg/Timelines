@@ -107,7 +107,7 @@ export const ROME = [
     dateNote: 'The first fall of the city to a foreign enemy in 800 years; Augustine wrote The City of God in response.',
     refs: 'Augustine, The City of God',
     summary: 'The Visigoths under Alaric break into Rome and plunder it for three days. The same year Rome tells the Britons to look to their own defence.',
-    painting: { file: 'File:Sack of Rome by the Visigoths on 24 August 410 by JN Sylvestre 1890.jpg', search: ['Sylvestre Sack of Rome Visigoths', 'Sack of Rome 410 painting'], artist: 'Joseph-No\u00ebl Sylvestre', title: 'The Sack of Rome by the Visigoths', year: '1890' },
+    painting: { file: 'File:Sack of Rome by the Visigoths on 24 August 410 by JN Sylvestre 1890.jpg', search: ['Sylvestre Sack of Rome Visigoths', 'Sack of Rome 410 painting'], artist: 'Joseph-No\u00ebl Sylvestre', title: 'The Sack of Rome by the Visigoths', year: '1890', mode: 'soft' },
   },
   {
     id: 'fall-west', year: 476, lane: 'rome',
