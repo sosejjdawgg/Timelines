@@ -170,6 +170,69 @@ export function buildEventTexture(img, ev, lane) {
 }
 
 /** Shown until a painting's cut-out has been made: a glowing seal with the title. */
+// A whole painting in an arched, gilded frame, for scenes that don't cut out cleanly.
+export function buildPlateTexture(img, ev, lane) {
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  const aspect = Math.min(1.3, Math.max(0.78, iw / ih));
+  const pw = 620;
+  const ph = Math.round(pw / aspect);
+  const pad = 90;
+  const capH = 170;
+  const W = pw + pad * 2;
+  const H = pad + ph + capH;
+  const c = make(W, H);
+  const ctx = c.getContext('2d');
+  const x = pad;
+  const y = pad;
+  const a = pw * 0.2;
+  const arch = (i) => {
+    ctx.beginPath();
+    ctx.moveTo(x + i, y + ph - i);
+    ctx.lineTo(x + i, y + a);
+    ctx.ellipse(x + pw / 2, y + a, pw / 2 - i, a - i, 0, Math.PI, 0);
+    ctx.lineTo(x + pw - i, y + ph - i);
+    ctx.closePath();
+  };
+  // lane-coloured aura behind the frame
+  ctx.save();
+  ctx.shadowColor = lane.glow;
+  ctx.shadowBlur = 56;
+  arch(0);
+  ctx.fillStyle = '#120e0b';
+  ctx.fill();
+  ctx.restore();
+  const crop = ev.painting?.crop;
+  const [fx, fy] = ev.painting?.focus || (crop ? [crop[0] + crop[2] / 2, crop[1] + crop[3] / 2] : [0.5, 0.5]);
+  const s = Math.max(pw / iw, ph / ih) * (ev.painting?.zoom || 1);
+  const dw = iw * s;
+  const dh = ih * s;
+  const dx = Math.min(x, Math.max(x + pw - dw, x + pw / 2 - fx * dw));
+  const dy = Math.min(y, Math.max(y + ph - dh, y + ph / 2 - fy * dh));
+  ctx.save();
+  arch(0);
+  ctx.clip();
+  ctx.filter = 'saturate(1.25) contrast(1.14) brightness(1.05)';
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.filter = 'none';
+  const v = ctx.createRadialGradient(W / 2, y + ph * 0.55, ph * 0.3, W / 2, y + ph * 0.55, ph * 0.85);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(20,10,0,0.45)');
+  ctx.fillStyle = v;
+  ctx.fillRect(x, y, pw, ph);
+  ctx.restore();
+  ctx.strokeStyle = '#e9c27a';
+  ctx.lineWidth = 7;
+  arch(0);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,226,160,0.55)';
+  ctx.lineWidth = 1.5;
+  arch(14);
+  ctx.stroke();
+  caption(ctx, ev, lane, W / 2, y + ph + 22, W - 40);
+  return { canvas: c, footY: 1 - (y + ph) / H, figFrac: ph / H, figAspect: pw / ph };
+}
+
 export function buildPlaceholderTexture(ev, lane) {
   const W = 600;
   const S = 360;
