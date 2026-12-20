@@ -14,21 +14,12 @@
   <body>
     <canvas id="scene"></canvas>
 
-    <header class="brand">
-      <div class="brand-title">Timelines</div>
-      <div class="brand-sub">England · Christianity · Rome</div>
-    </header>
 
     <aside class="now" aria-live="polite">
       <div class="now-year" id="nowYear">4004 BC</div>
       <div class="now-eras" id="nowEras"></div>
     </aside>
 
-    <nav class="stepper" aria-label="Move through time">
-      <button id="stepBack" aria-label="Back in time">&#x2191;</button>
-      <span>TIME</span>
-      <button id="stepFwd" aria-label="Forward in time">&#x2193;</button>
-    </nav>
 
     <div class="lanes" id="lanes"></div>
     <button class="settings-btn" id="settingsBtn" aria-label="Lanes and settings" aria-expanded="false" aria-controls="settings">
@@ -36,9 +27,9 @@
       <span>Lanes</span>
     </button>
     <section class="settings" id="settings" hidden role="dialog" aria-label="Lanes">
-      <header><h2>Lanes</h2><button id="settingsClose" aria-label="Close">&times;</button></header>
+      <header><button id="settingsClose" aria-label="Close">&times;</button></header>
       <div class="toggles" id="laneToggles"></div>
-      <div class="presets"><button id="lanesAll">Show all</button><button id="lanesFew">England, Christianity, Rome</button></div>
+      <div class="presets"><button id="lanesAll">Show all</button></div>
     </section>
 
     <footer class="scrubber" id="scrubber">
@@ -49,8 +40,7 @@
       </div>
     </footer>
 
-    <div class="hint" id="hint"><span class="long">Scroll or drag to pull yourself through history · </span>tap a scene</div>
-    <button class="focus" id="focus" hidden><b id="focusTitle"></b><span id="focusDate"></span></button>
+    <div class="hint" id="hint"><span class="long">Scroll or drag to travel through time. </span><span class="short">Drag to travel. </span>Tap a scene to read it.</div>
 
     <div class="detail" id="detail" hidden>
       <div class="detail-backdrop" data-close></div>

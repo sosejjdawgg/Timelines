@@ -1,7 +1,6 @@
 // Canvas artwork for the board: styled cut-outs, placeholders and text.
 
 const SERIF = '"Cormorant Garamond", Georgia, serif';
-const SANS = 'Inter, system-ui, sans-serif';
 
 function make(w, h) {
   const c = document.createElement('canvas');
@@ -62,111 +61,93 @@ function caption(ctx, ev, lane, cx, top, maxW) {
   ctx.fillStyle = '#fff6e4';
   const lines = wrap(ctx, ev.title, maxW).slice(0, 2);
   lines.forEach((l, i) => drawSpaced(ctx, l, cx, top + i * 54, 0.5));
-  ctx.font = `600 22px ${SANS}`;
+  ctx.font = `italic 500 34px ${SERIF}`;
   ctx.fillStyle = lane.glow;
-  drawSpaced(ctx, ev.date.toUpperCase(), cx, top + lines.length * 54 + 8, 3);
+  drawSpaced(ctx, ev.date, cx, top + lines.length * 54 + 6, 0.5);
   ctx.restore();
   return lines.length * 54 + 40;
 }
 
 /**
- * A cut-out painting, styled: coloured aura, gilded edge, warm grade,
- * a soft reflection on the floor and a caption.
+ * A cut-out painting, styled like gilded paper: a soft cast shadow, a thin gold edge
+ * and a gentle varnish. The title is drawn separately (see buildCaptionTexture).
  * Returns the canvas and where the figure's feet sit (footY, from the bottom)
  * and how much of the canvas height the figure fills (figFrac).
  */
-export function buildEventTexture(img, ev, lane) {
-  const MAX = 620;
+export function buildEventTexture(img, ev, lane, { soft = false } = {}) {
+  const MAX = 640;
   const k = Math.min(MAX / img.naturalWidth, MAX / img.naturalHeight);
   const fw = Math.round(img.naturalWidth * k);
   const fh = Math.round(img.naturalHeight * k);
-  const pad = 90;
-  const reflH = Math.round(fh * 0.32);
-  const capH = 170;
-  const W = Math.max(fw + pad * 2, 600);
-  const H = pad + fh + Math.max(reflH, capH);
+  const pad = 40;
+  const W = fw + pad * 2;
+  const H = pad + fh + 36;
   const c = make(W, H);
   const ctx = c.getContext('2d');
-  const fx = (W - fw) / 2;
+  const fx = pad;
   const fy = pad;
 
-  // floor shadow
+  // contact shadow where it stands on the floor
   ctx.save();
   ctx.translate(W / 2, fy + fh);
-  ctx.scale(1, 0.16);
-  const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, fw * 0.55);
-  sh.addColorStop(0, 'rgba(0,0,0,0.6)');
+  ctx.scale(1, 0.12);
+  const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, fw * 0.5);
+  sh.addColorStop(0, 'rgba(0,0,0,0.55)');
   sh.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = sh;
   ctx.beginPath();
-  ctx.arc(0, 0, fw * 0.55, 0, Math.PI * 2);
+  ctx.arc(0, 0, fw * 0.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // reflection
-  const refl = make(fw, reflH);
-  const rx = refl.getContext('2d');
-  rx.save();
-  rx.translate(0, fh);
-  rx.scale(1, -1);
-  rx.drawImage(img, 0, 0, fw, fh);
-  rx.restore();
-  rx.globalCompositeOperation = 'destination-in';
-  const rg = rx.createLinearGradient(0, 0, 0, reflH);
-  rg.addColorStop(0, 'rgba(0,0,0,0.38)');
-  rg.addColorStop(1, 'rgba(0,0,0,0)');
-  rx.fillStyle = rg;
-  rx.fillRect(0, 0, fw, reflH);
+  // cut paper casts a soft dark shadow, slightly down and right
   ctx.save();
-  ctx.filter = 'blur(1.5px)';
-  ctx.drawImage(refl, fx, fy + fh + 2);
+  ctx.filter = 'blur(12px)';
+  ctx.drawImage(silhouette(img, fw, fh, 'rgba(0,0,0,0.7)'), fx + 6, fy + 10);
   ctx.restore();
 
-  // aura
-  const aura = silhouette(img, fw, fh, lane.glow);
-  ctx.save();
-  // backlight behind the figure
-  const blR = Math.min(W / 2, (fy + fh) * 0.55) * 0.98;
-  const bl = ctx.createRadialGradient(W / 2, fy + fh * 0.5, 0, W / 2, fy + fh * 0.5, blR);
-  bl.addColorStop(0, lane.glow + '50');
-  bl.addColorStop(1, lane.glow + '00');
-  ctx.fillStyle = bl;
-  ctx.beginPath();
-  ctx.arc(W / 2, fy + fh * 0.5, blR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowColor = lane.glow;
-  ctx.shadowBlur = 64;
-  ctx.globalAlpha = 1;
-  ctx.drawImage(aura, fx, fy);
-  ctx.shadowBlur = 22;
-  ctx.drawImage(aura, fx, fy);
-  ctx.restore();
+  // a faint wash of the lane's pigment hugging the edge (feathered scenes get no edge at all)
+  if (!soft) {
+    ctx.save();
+    ctx.filter = 'blur(6px)';
+    ctx.globalAlpha = 0.55;
+    ctx.drawImage(silhouette(img, fw, fh, lane.glow), fx, fy);
+    ctx.restore();
 
-  // gilded edge
-  const gold = silhouette(img, fw, fh, '#ffe2a0');
-  const r = 5;
-  for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
-    ctx.drawImage(gold, fx + Math.cos(a) * r, fy + Math.sin(a) * r);
+    // gilded edge, a hairline
+    const gold = silhouette(img, fw, fh, '#e6c27a');
+    const r = 2.5;
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
+      ctx.drawImage(gold, fx + Math.cos(a) * r, fy + Math.sin(a) * r);
+    }
   }
 
-  // the painting itself, warmly graded
+  // the painting itself, under a warm varnish
   const fig = make(fw, fh);
   const gx = fig.getContext('2d');
-  gx.filter = 'saturate(1.3) contrast(1.16) brightness(1.06)';
+  gx.filter = 'saturate(1.06) contrast(1.07)';
   gx.drawImage(img, 0, 0, fw, fh);
   gx.filter = 'none';
   gx.globalCompositeOperation = 'source-atop';
   const lg = gx.createLinearGradient(0, 0, fw, fh);
-  lg.addColorStop(0, 'rgba(255,214,150,0.16)');
+  lg.addColorStop(0, 'rgba(255,214,150,0.12)');
   lg.addColorStop(0.55, 'rgba(255,214,150,0)');
-  lg.addColorStop(1, 'rgba(40,20,60,0.18)');
+  lg.addColorStop(1, 'rgba(30,18,8,0.14)');
   gx.fillStyle = lg;
   gx.fillRect(0, 0, fw, fh);
   ctx.drawImage(fig, fx, fy);
 
-  caption(ctx, ev, lane, W / 2, fy + fh + 22, W - 40);
-
   return { canvas: c, footY: 1 - (fy + fh) / H, figFrac: fh / H, figAspect: fw / fh };
+}
+
+/** A scene's title and date, drawn once and shown near the now line at a fixed screen size. */
+export function buildCaptionTexture(ev, lane) {
+  const m = make(4, 4).getContext('2d');
+  m.font = `700 54px ${SERIF}`;
+  const n = wrap(m, ev.title, 760).slice(0, 2).length;
+  const c = make(800, n * 54 + 60);
+  caption(c.getContext('2d'), ev, lane, 400, 4, 760);
+  return c;
 }
 
 /** Shown until a painting's cut-out has been made: a glowing seal with the title. */
@@ -174,7 +155,7 @@ export function buildPlaceholderTexture(ev, lane) {
   const W = 600;
   const S = 360;
   const pad = 70;
-  const H = pad + S + 150;
+  const H = pad + S + 36;
   const c = make(W, H);
   const ctx = c.getContext('2d');
   const cx = W / 2;
@@ -184,19 +165,17 @@ export function buildPlaceholderTexture(ev, lane) {
   g.addColorStop(0.55, lane.color);
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.save();
-  ctx.shadowColor = lane.glow;
-  ctx.shadowBlur = 60;
+  ctx.globalAlpha = 0.35;
   ctx.fillStyle = g;
   ctx.beginPath();
   ctx.arc(cx, cy, S * 0.36, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
-  ctx.strokeStyle = 'rgba(255,240,210,0.7)';
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(230,194,122,0.5)';
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(cx, cy, S * 0.42, 0, Math.PI * 2);
   ctx.stroke();
-  caption(ctx, ev, lane, cx, pad + S + 22, W - 40);
   return { canvas: c, footY: 1 - (pad + S) / H, figFrac: S / H, figAspect: 1 };
 }
 
