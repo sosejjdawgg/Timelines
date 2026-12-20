@@ -1,8 +1,1 @@
 # Event ids to remake on the next run, one per line.
-hatshepsut
-babylon-gardens
-darius-family
-marathon
-westphalia
-barbarossa
-hannibal

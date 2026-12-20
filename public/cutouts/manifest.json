@@ -208,20 +208,20 @@
   "soft": false
  },
  "babylon-gardens": {
-  "artist": "Ferdinand Knab",
-  "credit": "Series \"Seven Wonders of the Ancient World\" by Ferdinand Knab",
+  "artist": "František Kupka",
+  "credit": "Babylon, on WikiArt.org.",
   "cutout": "cutouts/babylon-gardens.png",
-  "date": "1886",
-  "file": "File:Hanging Gardens of Babylon by Ferdinand Knab (1886).png",
+  "date": "1906date QS:P571,+1906-00-00T00:00:00Z/9",
+  "file": "File:František Kupka - Babylon, 1906.jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Hanging_Gardens_of_Babylon_by_Ferdinand_Knab_(1886).png",
+  "page": "https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Kupka_-_Babylon,_1906.jpg",
   "painting": "paintings/babylon-gardens.jpg",
   "size": [
-   565,
-   304
+   760,
+   499
   ],
-  "soft": false
+  "soft": true
  },
  "baptism": {
   "artist": "Piero della Francesca",
@@ -240,18 +240,18 @@
   "soft": false
  },
  "barbarossa": {
-  "artist": "",
-  "credit": "Wuselig",
+  "artist": "Hermann Wislicenus (1825-1899). Original uploader was James Steakley at de.wikipedia",
+  "credit": "Transferred from de.wikipedia to Commons. by James Steakley using CommonsHelper. Original text : Ernst Schubert, Stätten sächsischer Kaiser (Leipzig 1990) S. 223.",
   "cutout": "cutouts/barbarossa.png",
-  "date": "1. Viertel 14. Jahrhundert",
-  "file": "File:Sächsische Weltchronik- Barbaross ertrinkt im Fluss Saleph-WUS05943.jpg",
+  "date": "circa 1890date QS:P,+1890-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Barbarossas Erwachen (Wislicenus).jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:S%C3%A4chsische_Weltchronik-_Barbaross_ertrinkt_im_Fluss_Saleph-WUS05943.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Barbarossas_Erwachen_(Wislicenus).jpg",
   "painting": "paintings/barbarossa.jpg",
   "size": [
-   659,
-   760
+   469,
+   615
   ],
   "soft": false
  },
@@ -619,9 +619,9 @@
   "painting": "paintings/darius-family.jpg",
   "size": [
    760,
-   333
+   387
   ],
-  "soft": false
+  "soft": true
  },
  "david": {
   "artist": "Osmar Schindler (1869-1927)",
@@ -875,7 +875,7 @@
   "painting": "paintings/hannibal.jpg",
   "size": [
    760,
-   479
+   411
   ],
   "soft": true
  },
@@ -907,9 +907,9 @@
   "painting": "paintings/hatshepsut.jpg",
   "size": [
    760,
-   286
+   492
   ],
-  "soft": false
+  "soft": true
  },
  "homer": {
   "artist": "William-Adolphe Bouguereau",
@@ -1791,6 +1791,22 @@
   ],
   "soft": false
  },
+ "valerian": {
+  "artist": "Hans Holbein the Younger / Hans Holbein the Younger",
+  "credit": "Christian Müller; Stephan Kemperdick; Maryan Ainsworth; et al, Hans Holbein the Younger: The Basel Years, 1515–1532, Munich: Prestel, 2006, ISBN 9783791335803.",
+  "cutout": "cutouts/valerian.png",
+  "date": "1521",
+  "file": "File:The Humiliation of Emperor Valerian by Shapur, King of Persia, by Hans Holbein the Younger.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Humiliation_of_Emperor_Valerian_by_Shapur,_King_of_Persia,_by_Hans_Holbein_the_Younger.jpg",
+  "painting": "paintings/valerian.jpg",
+  "size": [
+   700,
+   760
+  ],
+  "soft": true
+ },
  "victoria": {
   "artist": "George Hayter",
   "credit": "Royal Collection RCIN 401213",
@@ -1840,18 +1856,34 @@
   "soft": false
  },
  "westphalia": {
-  "artist": "Wuselig",
-  "credit": "Own work",
+  "artist": "Gerard ter Borch",
+  "credit": "Geheugen van Nederland : Home : Info : Pic",
   "cutout": "cutouts/westphalia.png",
-  "date": "2021-04-05 17:17:56",
-  "file": "File:Stadtmuseum Münster-ter Borch-Einzug des Gesandten Adriaen Pauw in Münster DSC9850.jpg",
-  "license": "CC0",
+  "date": "1648",
+  "file": "File:Westfaelischer Friede in Muenster (Gerard Terborch 1648).jpg",
+  "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Stadtmuseum_M%C3%BCnster-ter_Borch-Einzug_des_Gesandten_Adriaen_Pauw_in_M%C3%BCnster_DSC9850.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Westfaelischer_Friede_in_Muenster_(Gerard_Terborch_1648).jpg",
   "painting": "paintings/westphalia.jpg",
   "size": [
    760,
-   452
+   614
+  ],
+  "soft": true
+ },
+ "worms": {
+  "artist": "Anton von Werner",
+  "credit": "https://www.staatsgalerie.de/en/g/collection/digital-collection/einzelansicht/sgs/werk/einzelansicht/0B0D3C944C3810077954978B36F59919.html",
+  "cutout": "cutouts/worms.png",
+  "date": "1877date QS:P571,+1877-00-00T00:00:00Z/9",
+  "file": "File:Luther at the Diet of Worms.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Luther_at_the_Diet_of_Worms.jpg",
+  "painting": "paintings/worms.jpg",
+  "size": [
+   524,
+   332
   ],
   "soft": false
  }
