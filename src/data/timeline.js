@@ -1,19 +1,29 @@
 import { CHRISTIANITY } from './christianity.js';
 import { ENGLAND, ENGLAND_NAMES } from './england.js';
 import { ROME, ROME_NAMES } from './rome.js';
+import { EGYPT, EGYPT_NAMES } from './egypt.js';
+import { MESOPOTAMIA, MESOPOTAMIA_NAMES } from './mesopotamia.js';
+import { GREECE, GREECE_NAMES } from './greece.js';
+import { HRE, HRE_NAMES } from './hre.js';
 
 export { ENGLAND_NAMES, ROME_NAMES };
 
+// Left to right. `before`/`after` fill the HUD when the lane has no named era yet / any more.
 export const LANES = [
-  { id: 'england', name: 'England', color: '#d6434f', glow: '#ff7a7a' },
-  { id: 'christianity', name: 'Christianity', color: '#e8b04a', glow: '#ffd37a' },
-  { id: 'rome', name: 'Rome', color: '#8a4fd0', glow: '#c39bff' },
+  { id: 'england', abbr: 'EN', name: 'England', color: '#d6434f', glow: '#ff7a7a', before: 'Before any record', after: '' },
+  { id: 'christianity', abbr: 'CH', name: 'Christianity', color: '#e8b04a', glow: '#ffd37a', before: 'Between the stories and the record', after: '' },
+  { id: 'rome', abbr: 'RO', name: 'Rome', color: '#8a4fd0', glow: '#c39bff', before: 'Not yet founded', after: 'Fallen' },
+  { id: 'egypt', abbr: 'EG', name: 'Egypt', short: 'Egypt', color: '#1f9e93', glow: '#6ff0de', before: 'Before the pharaohs', after: 'Islamic Egypt' },
+  { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#3a62d6', glow: '#8fb0ff', before: 'Before the first cities', after: 'The Islamic world' },
+  { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#5f9e34', glow: '#b6f07a', before: 'Before the palaces', after: 'Byzantine Greece' },
+  { id: 'hre', abbr: 'HR', name: 'Holy Roman Empire', short: 'Holy Rome', color: '#7d8da3', glow: '#dbe6f5', before: 'Not yet crowned', after: 'Dissolved by Napoleon' },
 ];
 
 // Chapters shown on the bottom scrubber.
 export const CHAPTERS = [
   { prelude: true, name: 'Before history' },
   { year: -6500, name: 'An island' },
+  { year: -3200, name: 'First cities' },
   { year: -2000, name: 'Patriarchs' },
   { year: -1446, name: 'Exodus' },
   { year: -1020, name: 'Kings' },
@@ -22,11 +32,12 @@ export const CHAPTERS = [
   { year: -5, name: 'Jesus' },
   { year: 43, name: 'Britannia' },
   { year: 597, name: 'Saxon England' },
+  { year: 800, name: 'Charlemagne' },
   { year: 1066, name: 'Normans' },
   { year: 1517, name: 'Reformation' },
 ];
 
-export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND].sort((a, b) => a.year - b.year);
+export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE].sort((a, b) => a.year - b.year);
 
 // Time is not linear on the board: busy centuries get more room.
 // [year, distance along the board]
@@ -38,26 +49,26 @@ const KNOTS = [
   [-2000, 130],
   [-1400, 175],
   [-1000, 205],
-  [-500, 250],
-  [-60, 280],
-  [-5, 296],
-  [26, 312],
-  [28, 322],
-  [29, 332],
-  [30, 342],
-  [30.4, 350],
-  [30.8, 358],
-  [31.5, 366],
-  [36, 380],
-  [75, 400],
-  [130, 414],
-  [450, 454],
-  [1000, 504],
-  [1250, 539],
-  [1500, 574],
-  [1700, 614],
-  [1850, 644],
-  [2030, 679],
+  [-500, 265],
+  [-60, 325],
+  [-5, 341],
+  [26, 357],
+  [28, 367],
+  [29, 377],
+  [30, 387],
+  [30.4, 395],
+  [30.8, 403],
+  [31.5, 411],
+  [36, 425],
+  [75, 445],
+  [130, 459],
+  [450, 499],
+  [1000, 549],
+  [1250, 584],
+  [1500, 619],
+  [1700, 659],
+  [1850, 689],
+  [2030, 724],
 ];
 export const SCALE = 1.45;
 
@@ -131,3 +142,14 @@ export const CHRISTIAN_ERAS = [
   { from: -5, to: 100, name: 'Jesus & the Apostles', note: 'The New Testament' },
   { from: 100, to: 2030, name: 'The Church & the Book', note: 'Councils, scribes and printers' },
 ];
+
+// The named eras of every lane, for floor bands and the HUD.
+export const LANE_NAMES = {
+  england: ENGLAND_NAMES,
+  christianity: CHRISTIAN_ERAS,
+  rome: ROME_NAMES,
+  egypt: EGYPT_NAMES,
+  mesopotamia: MESOPOTAMIA_NAMES,
+  greece: GREECE_NAMES,
+  hre: HRE_NAMES,
+};

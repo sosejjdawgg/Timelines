@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  EVENTS, LANES, CHAPTERS, ENGLAND_NAMES, CHRISTIAN_ERAS, ROME_NAMES,
+  EVENTS, LANES, CHAPTERS, LANE_NAMES,
   yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears,
 } from './data/timeline.js';
 import { buildEventTexture, buildPlaceholderTexture, textCanvas } from './art.js';
@@ -14,9 +14,38 @@ const RIM = 10; // width of the curved rim on each side
 const RISE = 7; // how high the rim curls
 const START = -10;
 const END = MAX_DIST + 40;
-const LANE_W = (2 * HALF) / 3;
-const LANE_X = { england: -LANE_W, christianity: 0, rome: LANE_W };
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
+
+// ── Lanes: which are on, where they sit (animated when toggled) ───
+const LANE_KEY = 'timelines.lanes.v1';
+const laneOn = Object.fromEntries(LANES.map((l) => [l.id, true]));
+try {
+  const saved = JSON.parse(localStorage.getItem(LANE_KEY) || 'null');
+  if (saved) for (const id in saved) if (id in laneOn) laneOn[id] = !!saved[id];
+  if (!LANES.some((l) => laneOn[l.id])) for (const id in laneOn) laneOn[id] = true;
+} catch { /* private mode */ }
+const laneX = {}; // current x of each lane centre (before the phone squeeze)
+const laneXT = {}; // where it is heading
+const laneVis = {}; // 0..1 fade
+let laneW = (2 * HALF) / LANES.length; // current
+let laneWT = laneW;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
+function layoutTargets() {
+  const on = LANES.filter((l) => laneOn[l.id]);
+  laneWT = (2 * HALF) / on.length;
+  on.forEach((l, i) => { laneXT[l.id] = -HALF + laneWT * (i + 0.5); });
+  // a hidden lane slides to where its neighbours close up
+  LANES.forEach((l, i) => {
+    if (laneOn[l.id]) return;
+    const after = LANES.slice(i + 1).find((m) => laneOn[m.id]);
+    laneXT[l.id] = after ? laneXT[after.id] - laneWT / 2 : HALF;
+  });
+}
+layoutTargets();
+for (const l of LANES) { laneX[l.id] = laneXT[l.id]; laneVis[l.id] = laneOn[l.id] ? 1 : 0; }
+laneW = laneWT;
+// phones can't see the board's full width at the now line, so everything on it is squeezed in
+const squeeze = () => (rig.portrait ? 0.62 : 1);
 
 const FOG = new THREE.Color('#2b231d');
 
@@ -47,19 +76,20 @@ function resize() {
   Object.assign(rig, portrait
     ? { camY: 24, back: 27, ahead: 30, lookY: 0, portrait: true }
     : { camY: 8, back: 17, ahead: 28, lookY: 0, portrait: false });
-  for (const l of rimLabels) l.s.visible = !portrait || l.major;
-  scene.fog.near = portrait ? 110 : 80;
-  scene.fog.far = portrait ? 320 : 280;
+  for (const l of rimLabels) l.s.visible = !portrait && l.major;
+  scene.fog.near = portrait ? 60 : 80;
+  scene.fog.far = portrait ? 200 : 280;
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
 resize();
 
 // ── Board ─────────────────────────────────────────────────────────
+const MAX_LANES = 8;
 const boardUniforms = {
-  uGold: { value: new THREE.Color(laneById.christianity.color) },
-  uRed: { value: new THREE.Color(laneById.england.color) },
-  uPurple: { value: new THREE.Color(laneById.rome.color) },
+  uCols: { value: Array.from({ length: MAX_LANES }, () => new THREE.Color()) },
+  uN: { value: 3 },
+  uK: { value: 1 },
   uFocus: { value: 0 },
   uHalf: { value: HALF },
   fogColor: { value: FOG },
@@ -84,18 +114,24 @@ const boardUniforms = {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uGold, uRed, uPurple, fogColor; uniform float uFocus, uHalf, fogNear, fogFar;
+      uniform vec3 uCols[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uHalf, uN, uK, fogNear, fogFar;
       varying vec3 vPos; varying float vDepth;
       void main() {
         float x = vPos.x;
         vec3 col = vec3(0.085, 0.072, 0.062);
         // faint lane wash
         float lane = smoothstep(uHalf + 2.0, uHalf - 6.0, abs(x));
-        float third = uHalf / 3.0;
-        vec3 tint = x < -third ? uRed : (x > third ? uPurple : uGold);
-        col += tint * 0.05 * lane;
+        float xs = x / uK; // lane space (phones squeeze the lanes inward)
+        float lw = 2.0 * uHalf / uN;
+        float fi = clamp(floor((xs + uHalf) / lw), 0.0, uN - 1.0);
+        vec3 tint = uCols[0];
+        for (int i = 0; i < ${MAX_LANES}; i++) if (float(i) == fi) tint = uCols[i];
+        float inLanes = step(abs(xs), uHalf);
+        col += tint * 0.06 * lane * inLanes;
         // lane dividers
-        col += vec3(0.9, 0.8, 0.6) * 0.07 * smoothstep(0.12, 0.0, abs(abs(x) - third));
+        float fr = fract((xs + uHalf) / lw);
+        float dv = min(fr, 1.0 - fr) * lw * uK;
+        col += vec3(0.9, 0.8, 0.6) * 0.07 * smoothstep(0.12, 0.0, dv) * step(abs(xs), uHalf - 0.3);
         // pool of light around "now"
         float d = vPos.z + uFocus;
         col += vec3(1.0, 0.85, 0.6) * 0.07 * exp(-d * d / 300.0) * lane;
@@ -109,6 +145,62 @@ const boardUniforms = {
   });
   const board = new THREE.Mesh(geo, mat);
   scene.add(board);
+}
+
+// Dates projected onto the frets: big condensed type lying on the floor,
+// lit up as it nears the now line.
+const fretYears = [];
+const fretLabels = [];
+async function buildFretLabels() {
+  try { await document.fonts.load('800 120px "Barlow Condensed"'); } catch { /* fallback font */ }
+  const SIZE = 150;
+  const PAD = 24;
+  const FONT = `800 ${SIZE}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+  for (const { y, z, isMajor } of fretYears) {
+    const text = formatYear(y).toUpperCase();
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    ctx.font = FONT;
+    c.width = Math.ceil(ctx.measureText(text).width) + PAD * 2;
+    c.height = SIZE + PAD * 2;
+    ctx.font = FONT;
+    ctx.textBaseline = 'top';
+    ctx.shadowColor = 'rgba(255,226,170,0.55)'; // a tight halo, not a bloom
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = '#fff4dc';
+    ctx.fillText(text, PAD, PAD);
+    // projector scanlines
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    for (let yy = 0; yy < c.height; yy += 6) ctx.fillRect(0, yy, c.width, 2);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const h = isMajor ? 7 : 4;
+    const mw = (h * c.width) / c.height;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(mw, h), mat);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(0, 0.04, z + h / 2 + 0.25);
+    scene.add(m);
+    // majors are projected on both edges of the board on wide screens, like a ruler
+    let m2 = null;
+    if (isMajor) {
+      m2 = new THREE.Mesh(m.geometry, mat.clone());
+      m2.rotation.x = -Math.PI / 2;
+      m2.position.set(0, 0.04, z + h / 2 + 0.25);
+      scene.add(m2);
+    }
+    const bar = new THREE.Mesh(
+      new THREE.PlaneGeometry(2 * HALF, isMajor ? 0.16 : 0.07),
+      new THREE.MeshBasicMaterial({ color: '#f2cf8a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }),
+    );
+    bar.rotation.x = -Math.PI / 2;
+    bar.position.set(0, 0.03, z);
+    scene.add(bar);
+    fretLabels.push({ m, m2, bar, z, mw, h, padW: (PAD * h) / c.height, base: isMajor ? 0.42 : 0.24 });
+  }
 }
 
 // Grid lines, rim rulers and year labels
@@ -128,6 +220,7 @@ const boardUniforms = {
       const x1 = s * (HALF + RIM * (isMajor ? 1.0 : 0.86));
       rim.push(x0, rimY(x0) + 0.02, z, x1, rimY(x1) + 0.02, z);
     }
+    fretYears.push({ y, z, isMajor });
     const label = textSprite(formatYear(y), isMajor ? 2.1 : 1.4, isMajor ? 0.9 : 0.55);
     label.position.set(-(HALF + RIM + 3.2), RISE + 0.6, z);
     scene.add(label);
@@ -149,8 +242,7 @@ const boardUniforms = {
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
     return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
   };
-  scene.add(lines(minor, '#f4ead8', 0.07));
-  scene.add(lines(major, '#f4ead8', 0.22));
+  scene.add(lines(major, '#f4ead8', 0.12));
   scene.add(lines(rim, '#f4ead8', 0.32));
 
   // rim edge curves
@@ -173,7 +265,9 @@ function textSprite(text, height, opacity = 1) {
   return s;
 }
 
-function addFloorText(title, sub, x, d, color, maxW = LANE_W - 1) {
+// Floor text and bands follow their lane when lanes are toggled or squeezed.
+const floorBits = []; // { o, lane, w, line, base }
+function addFloorText(title, sub, laneId, d, color, maxW = (2 * HALF) / 3 - 1) {
   const c = textCanvas(title, {
     font: '600 92px "Cormorant Garamond", Georgia, serif', color, letterSpacing: 18,
     sub, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
@@ -184,14 +278,14 @@ function addFloorText(title, sub, x, d, color, maxW = LANE_W - 1) {
   const h = (w * c.height) / c.width;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.6, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
-  m.position.set(x, 0.03, -d - h / 2);
+  m.position.set(0, 0.03, -d - h / 2);
   scene.add(m);
+  floorBits.push({ o: m, lane: laneId, w, base: 0.6 });
 }
 
 // Era / name bands painted on the floor
 function addBands(bands, laneId) {
   const lane = laneById[laneId];
-  const x = LANE_X[laneId];
   for (const b of bands) {
     const z = -yearToDist(b.from);
     const c = textCanvas(b.name.toUpperCase(), {
@@ -201,30 +295,44 @@ function addBands(bands, laneId) {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const w = Math.min(LANE_W - 1, (2.3 * c.width) / c.height);
+    const w = Math.min((2 * HALF) / 3 - 1, (2.3 * c.width) / c.height);
     const h = (w * c.height) / c.width;
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
       new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.5, depthWrite: false, fog: true }),
     );
     m.rotation.x = -Math.PI / 2;
-    m.position.set(x, 0.03, z - h / 2 - 0.8);
+    m.position.set(0, 0.03, z - h / 2 - 0.8);
     scene.add(m);
+    floorBits.push({ o: m, lane: laneId, w, base: 0.5 });
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute([x - LANE_W / 2 + 0.3, 0.02, z, x + LANE_W / 2 - 0.3, 0.02, z], 3));
-    scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.color, transparent: true, opacity: 0.6 })));
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0.02, z, 0.5, 0.02, z], 3));
+    const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.color, transparent: true, opacity: 0.6 }));
+    scene.add(ln);
+    floorBits.push({ o: ln, lane: laneId, line: true, base: 0.6 });
   }
 }
-addBands(CHRISTIAN_ERAS, 'christianity');
-addFloorText('BEFORE HISTORY', 'Genesis 1\u201311, told in story order \u00b7 not dated', LANE_X.christianity, 2.5, laneById.christianity.glow);
-addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', 0, PRELUDE - 6, '#f4ead8', HALF * 1.4);
+function placeFloorBits() {
+  const k = squeeze();
+  for (const b of floorBits) {
+    if (!b.lane) { b.o.scale.setScalar(k); continue; }
+    const lw = laneW * k;
+    b.o.position.x = laneX[b.lane] * k;
+    if (b.line) b.o.scale.x = Math.max(0.01, lw - 0.6);
+    else b.o.scale.setScalar(Math.min(1, (lw - 0.5) / b.w));
+    b.o.material.opacity = b.base * laneVis[b.lane];
+    b.o.visible = laneVis[b.lane] > 0.01;
+  }
+}
+addFloorText('BEFORE HISTORY', 'Genesis 1\u201311, told in story order \u00b7 not dated', 'christianity', 2.5, laneById.christianity.glow);
+addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', null, PRELUDE - 6, '#f4ead8', HALF * 1.4);
 {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute([-HALF, 0.02, -(PRELUDE - 2), HALF, 0.02, -(PRELUDE - 2)], 3));
   scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
 }
-addBands(ENGLAND_NAMES, 'england');
-addBands(ROME_NAMES, 'rome');
+buildFretLabels();
+for (const l of LANES) addBands(LANE_NAMES[l.id], l.id);
 resize(); // now that rim labels exist
 
 // "Now" line
@@ -276,9 +384,9 @@ const glowTex = (() => {
   return new THREE.CanvasTexture(c);
 })();
 
-const FIG_H = 11; // world height of a cut-out figure
-const FIG_MAX_W = 14;
-const MIN_GAP = 9;
+const FIG_H = 14; // world height of a cut-out figure
+const FIG_MAX_W = 17;
+const MIN_GAP = 10;
 const items = [];
 {
   const last = {};
@@ -289,7 +397,7 @@ const items = [];
     last[ev.lane] = d;
     side[ev.lane] = -(side[ev.lane] || -1); // zig-zag so scenes don't hide each other
     const lane = laneById[ev.lane];
-    const x = LANE_X[ev.lane] + side[ev.lane] * 2.4;
+    const x = laneX[ev.lane];
     const z = -d;
 
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
@@ -308,13 +416,15 @@ const items = [];
 
     // a thin thread to the true date when the scene had to be nudged
     const trueZ = -eventDist(ev);
+    let thread = null;
     if (ev.dating !== 'primeval' && Math.abs(trueZ - z) > 0.5) {
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute([x, 0.03, z, LANE_X[ev.lane], 0.03, trueZ], 3));
-      scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.glow, transparent: true, opacity: 0.35 })));
+      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.03, z, 0, 0.03, trueZ], 3));
+      thread = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.glow, transparent: true, opacity: 0.35 }));
+      scene.add(thread);
     }
 
-    items.push({ ev, sprite, glow, x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, glow, thread, side: side[ev.lane], x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
@@ -330,6 +440,8 @@ function applyArt(it, { canvas, footY, figFrac, figAspect }) {
   // wide scenes are capped by width so they don't swamp the lane
   const figH = Math.min(FIG_H, FIG_MAX_W / figAspect);
   const worldH = figH / figFrac;
+  it.figH = figH;
+  it.figW = figH * figAspect;
   it.baseScale = new THREE.Vector3((worldH * canvas.width) / canvas.height, worldH, 1);
   it.sprite.scale.copy(it.baseScale);
   it.sprite.center.set(0.5, footY);
@@ -416,7 +528,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 function stepToEvent(dir, lane) {
-  const ds = items.filter((it) => !lane || it.ev.lane === lane).map((it) => -it.z).sort((a, b) => a - b);
+  const ds = items.filter((it) => (lane ? it.ev.lane === lane : laneOn[it.ev.lane])).map((it) => -it.z).sort((a, b) => a - b);
   const next = dir > 0 ? ds.find((d) => d > target + 1.5) : [...ds].reverse().find((d) => d < target - 1.5);
   if (next !== undefined) { target = clampP(next); vel = 0; }
 }
@@ -443,13 +555,22 @@ function pick() {
 
 // ── HUD ───────────────────────────────────────────────────────────
 const nowYear = document.getElementById('nowYear');
-const eraEls = { christianity: document.getElementById('eraChristianity'), rome: document.getElementById('eraRome'), england: document.getElementById('eraEngland') };
+const erasEl = document.getElementById('nowEras');
+const eraEls = {};
+const eraRows = {};
+for (const l of LANES) {
+  const row = document.createElement('div');
+  row.className = 'now-era';
+  row.innerHTML = `<i style="background:${l.color};box-shadow:0 0 10px ${l.color}"></i><span></span>`;
+  erasEl.appendChild(row);
+  eraRows[l.id] = row;
+  eraEls[l.id] = row.querySelector('span');
+}
 const lanesEl = document.getElementById('lanes');
 const pills = LANES.map((l) => {
-  const el = document.createElement('div');
+  const el = document.createElement('button');
   el.className = 'lane-pill';
-  el.textContent = l.name;
-  el.setAttribute('role', 'button');
+  el.innerHTML = `<span class="full">${l.short || l.name}</span><span class="abbr">${l.abbr}</span>`;
   el.setAttribute('aria-label', `Next ${l.name} scene`);
   el.onclick = () => { stepToEvent(1, l.id); dismissHint(); };
   el.style.background = `linear-gradient(180deg, ${l.color}, ${shade(l.color, -0.25)})`;
@@ -477,9 +598,102 @@ for (const it of items) {
   const dot = document.createElement('div');
   dot.className = 'scrub-dot';
   dot.style.left = `${toFrac(-it.z) * 100}%`;
-  dot.style.top = `${{ england: 8, christianity: 14, rome: 20 }[it.ev.lane]}px`;
   dot.style.background = laneById[it.ev.lane].glow;
   track.appendChild(dot);
+  it.dot = dot;
+}
+
+// Lane pills sit under their lanes, never overlap, and shrink to two letters when there isn't room.
+let pillW = null; // full-label widths, measured once fonts are in
+function layoutPills(k) {
+  const vis = pills.filter((x) => !x.el.hidden);
+  if (!vis.length) return;
+  const GAP = 6;
+  const M = 12;
+  if (!pillW || pillW.stale) {
+    lanesEl.classList.remove('compact');
+    pillW = Object.fromEntries(pills.map((x) => [x.lane.id, x.el.offsetWidth]));
+  }
+  const full = vis.reduce((a, x) => a + pillW[x.lane.id] + GAP, -GAP);
+  const compact = full > innerWidth - 2 * M;
+  lanesEl.classList.toggle('compact', compact);
+  const w = vis.map((x) => (compact ? 44 : pillW[x.lane.id]));
+  const xs = vis.map((x) => {
+    v3.set(laneX[x.lane.id] * k, 0, -p + 2).project(camera);
+    return ((v3.x + 1) / 2) * innerWidth;
+  });
+  for (let i = 0; i < xs.length; i++) {
+    const lo = i ? xs[i - 1] + (w[i - 1] + w[i]) / 2 + GAP : M + w[i] / 2;
+    xs[i] = Math.max(xs[i], lo);
+  }
+  for (let i = xs.length - 1; i >= 0; i--) {
+    const hi = i < xs.length - 1 ? xs[i + 1] - (w[i + 1] + w[i]) / 2 - GAP : innerWidth - M - w[i] / 2;
+    xs[i] = Math.min(xs[i], hi);
+  }
+  vis.forEach((x, i) => { x.el.style.left = `${xs[i]}px`; });
+}
+document.fonts.ready.then(() => { if (pillW) pillW.stale = true; });
+window.addEventListener('resize', () => { if (pillW) pillW.stale = true; });
+
+// Show, hide and stack everything that depends on which lanes are on.
+function applyLanes() {
+  layoutTargets();
+  const on = LANES.filter((l) => laneOn[l.id]);
+  boardUniforms.uN.value = on.length;
+  on.forEach((l, i) => boardUniforms.uCols.value[i].set(l.color));
+  const row = Object.fromEntries(on.map((l, i) => [l.id, i]));
+  const step = Math.min(6, 18 / Math.max(1, on.length - 1));
+  for (const it of items) {
+    const r = row[it.ev.lane];
+    it.dot.hidden = r === undefined;
+    if (r !== undefined) it.dot.style.top = `${4 + r * step}px`;
+  }
+  for (const l of LANES) eraRows[l.id].hidden = !laneOn[l.id];
+  for (const pl of pills) pl.el.hidden = !laneOn[pl.lane.id];
+  document.querySelector('.brand-sub').textContent = on.length <= 3 ? on.map((l) => l.short || l.name).join(' \u00b7 ') : `${on.length} lanes of history`;
+  try { localStorage.setItem(LANE_KEY, JSON.stringify(laneOn)); } catch { /* private mode */ }
+}
+applyLanes();
+
+// Settings: switch lanes on and off
+{
+  const btn = document.getElementById('settingsBtn');
+  const panel = document.getElementById('settings');
+  const list = document.getElementById('laneToggles');
+  const counts = {};
+  for (const ev of EVENTS) counts[ev.lane] = (counts[ev.lane] || 0) + 1;
+  const inputs = {};
+  for (const l of LANES) {
+    const lab = document.createElement('label');
+    lab.className = 'toggle';
+    lab.style.setProperty('--c', l.color);
+    lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${l.name}</span><span class="tcount">${counts[l.id] || 0}</span>`;
+    const input = lab.querySelector('input');
+    input.checked = laneOn[l.id];
+    input.onchange = () => {
+      laneOn[l.id] = input.checked;
+      if (!LANES.some((m) => laneOn[m.id])) { laneOn[l.id] = true; input.checked = true; }
+      applyLanes();
+    };
+    inputs[l.id] = input;
+    list.appendChild(lab);
+  }
+  const setAll = (v) => { for (const l of LANES) { laneOn[l.id] = v || l.id === LANES[0].id; inputs[l.id].checked = laneOn[l.id]; } applyLanes(); };
+  document.getElementById('lanesAll').onclick = () => setAll(true);
+  document.getElementById('lanesFew').onclick = () => {
+    for (const l of LANES) { laneOn[l.id] = ['england', 'christianity', 'rome'].includes(l.id); inputs[l.id].checked = laneOn[l.id]; }
+    applyLanes();
+  };
+  const open = (v) => {
+    panel.hidden = !v;
+    btn.setAttribute('aria-expanded', String(v));
+    if (v) list.querySelector('input')?.focus();
+  };
+  btn.onclick = (e) => { e.stopPropagation(); open(panel.hidden); };
+  document.getElementById('settingsClose').onclick = () => { open(false); btn.focus(); };
+  panel.addEventListener('pointerdown', (e) => e.stopPropagation());
+  window.addEventListener('pointerdown', () => { if (!panel.hidden) open(false); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
 }
 function declutterMarks() {
   let lastRight = -Infinity;
@@ -528,6 +742,9 @@ const detail = createDetail({
 // ── Loop ──────────────────────────────────────────────────────────
 const clock = new THREE.Clock();
 const v3 = new THREE.Vector3();
+const focusTitle = document.getElementById('focusTitle');
+const focusDate = document.getElementById('focusDate');
+const fwd = new THREE.Vector3();
 let hovered = null;
 
 function frame() {
@@ -539,8 +756,26 @@ function frame() {
   p += (target - p) * (1 - Math.pow(0.0008, dt));
 
   const camZ = -p + rig.back;
-  camera.position.set(Math.sin(t * 0.15) * 0.25, rig.camY + Math.sin(t * 0.21) * 0.08, camZ);
+  camera.position.set(Math.sin(t * 0.15) * 0.25 * still, rig.camY + Math.sin(t * 0.21) * 0.08 * still, camZ);
   camera.lookAt(0, rig.lookY, -p - rig.ahead);
+  camera.updateMatrixWorld();
+  camera.getWorldDirection(fwd);
+  const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const tanH = tanV * camera.aspect;
+  const depthAt = (x, y, z) => (x - camera.position.x) * fwd.x + (y - camera.position.y) * fwd.y + (z - camera.position.z) * fwd.z;
+
+  // lanes glide to their new places when one is switched on or off
+  const ease = 1 - Math.pow(0.002, dt);
+  laneW += (laneWT - laneW) * ease;
+  for (const l of LANES) {
+    laneX[l.id] += (laneXT[l.id] - laneX[l.id]) * ease;
+    laneVis[l.id] += ((laneOn[l.id] ? 1 : 0) - laneVis[l.id]) * ease;
+  }
+  const k = squeeze();
+  boardUniforms.uK.value = k;
+  // with many lanes on, every scene gives up a little size so they don't pile up
+  const crowd = Math.min(1, Math.sqrt(3 / Math.max(1, boardUniforms.uN.value)));
+  placeFloorBits();
   nowLine.position.set(0, 0.035, -p);
   boardUniforms.uFocus.value = p;
   boardUniforms.fogNear.value = scene.fog.near;
@@ -550,7 +785,7 @@ function frame() {
   const dp = dust.geometry.attributes.position;
   for (let i = 0; i < dp.count; i++) {
     let z = dp.getZ(i);
-    let y = dp.getY(i) + dt * 0.12;
+    let y = dp.getY(i) + dt * 0.12 * still;
     if (y > 30) y = 0;
     if (z > camZ + 5) z -= 160;
     if (z < camZ - 155) z += 160;
@@ -574,56 +809,100 @@ function frame() {
     const swell = 1 + 0.3 * Math.exp(-((ahead - 3) ** 2) / 60);
     const shrink = Math.max(0.04, 1 - passed / 12);
     const drop = passed * passed * 0.1;
-    const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5));
+    const lv = laneVis[it.ev.lane];
+    const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5))
+      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 40 : 60, rig.portrait ? 70 : 100)) * lv;
+    it.sprite.visible = !!it.baseScale && lv > 0.01;
+    it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
     it.sprite.material.opacity = vis;
     it.glow.material.opacity = (0.5 * vis + it.hover * 0.5) * shrink;
-    const zx = rig.portrait ? LANE_X[it.ev.lane] * 0.7 + Math.sign(it.x - LANE_X[it.ev.lane]) * 0.8 : it.x;
+    // zig-zag either side of the lane centre so neighbours don't hide each other
+    const lx = laneX[it.ev.lane] * k;
+    const zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
     it.sprite.position.x = it.glow.position.x = zx;
-    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 + it.hover * 0.35 - drop;
+    if (it.thread) {
+      const tp = it.thread.geometry.attributes.position;
+      tp.setX(0, zx); tp.setX(1, lx); tp.needsUpdate = true;
+      it.thread.material.opacity = 0.35 * lv;
+      it.thread.visible = lv > 0.01;
+    }
+    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 * still + it.hover * 0.35 - drop;
     if (it.baseScale) {
-      const cap = rig.portrait ? Math.min(1.25, 13 / it.baseScale.x) : 1;
-      const s = (1 + it.hover * 0.07) * swell * shrink * cap;
+      // fit to the screen: before the swell a figure takes at most ~26% of the height (and 36% of the width) on a phone
+      const viewH = 2 * Math.max(1, depthAt(zx, it.figH * 0.5, it.z)) * tanV;
+      const fit = Math.min(1,
+        (viewH * (rig.portrait ? 0.26 : 0.38)) / it.figH,
+        (viewH * camera.aspect * (rig.portrait ? 0.36 : 0.26)) / it.figW);
+      const s = (1 + it.hover * 0.07) * swell * shrink * fit * crowd;
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
+  }
+
+  // fret dates: aligned to the HUD's 16px margin, one per fret on phones, gone once passed
+  const gutter = 1 - 32 / innerWidth;
+  const kd = rig.portrait ? 0.55 : 1;
+  for (const f of fretLabels) {
+    const d = -p - f.z; // > 0: still ahead
+    const lit = Math.exp(-(d * d) / 400);
+    // fade out just before the now line, so a date never sprawls across the bottom of the screen
+    const gone = THREE.MathUtils.smoothstep(d, rig.portrait ? 1 : 4, rig.portrait ? 6 : 12);
+    const far = 1 - THREE.MathUtils.smoothstep(d, rig.portrait ? 60 : 90, rig.portrait ? 90 : 130);
+    const o = (f.base + 0.45 * lit) * gone * far;
+    const nearZ = f.z + f.h * kd + 0.25; // the label's edge nearest the camera is the narrowest part of the view
+    const edge = Math.min(HALF - 0.6, Math.max(0, depthAt(0, 0, nearZ)) * tanH * gutter);
+    f.m.scale.setScalar(kd);
+    f.m.position.x = -edge - f.padW * kd + (f.mw * kd) / 2;
+    f.m.position.z = f.z + (f.h * kd) / 2 + 0.25;
+    f.m.material.opacity = o;
+    if (f.m2) {
+      f.m2.visible = !rig.portrait;
+      f.m2.material.opacity = o;
+      f.m2.position.x = HALF - 0.6 + f.padW - f.mw / 2;
+    }
+    f.bar.material.opacity = (0.05 + 0.4 * lit) * gone;
   }
 
   // HUD
   const year = distToYear(p);
   if (year === null) {
     nowYear.textContent = 'Before history';
-    eraEls.christianity.textContent = 'Genesis 1\u201311 \u00b7 undated';
-    eraEls.england.textContent = 'Before any record';
-    eraEls.rome.textContent = 'Not yet founded';
+    for (const l of LANES) eraEls[l.id].textContent = l.id === 'christianity' ? 'Genesis 1\u201311 \u00b7 undated' : l.before;
   } else {
     nowYear.textContent = formatYear(year);
-    eraEls.christianity.textContent = eraAt(CHRISTIAN_ERAS, year) || (year < -2000 ? 'Between the stories and the record' : '');
-    eraEls.england.textContent = eraAt(ENGLAND_NAMES, year);
-    eraEls.rome.textContent = eraAt(ROME_NAMES, year) || (year < -753 ? 'Not yet founded' : 'Fallen');
+    for (const l of LANES) {
+      const bands = LANE_NAMES[l.id];
+      const txt = eraAt(bands, year) || (year < bands[0].from ? l.before : l.after);
+      if (eraEls[l.id].textContent !== txt) eraEls[l.id].textContent = txt;
+    }
   }
   let nx = null;
-  for (const it of items) if (-it.z > p - 1 && (!nx || -it.z < -nx.z)) nx = it;
+  for (const it of items) if (laneOn[it.ev.lane] && -it.z > p - 1 && (!nx || -it.z < -nx.z)) nx = it;
+  // the scene already carries its title, so the chip says whose it is and how far off
   if (nx !== focusIt) {
     focusIt = nx;
     focusEl.hidden = !nx;
     if (nx) {
-      document.getElementById('focusTitle').textContent = nx.ev.title;
-      document.getElementById('focusDate').textContent = nx.ev.date;
-      focusEl.style.setProperty('--c', laneById[nx.ev.lane].glow);
+      const l = laneById[nx.ev.lane];
+      focusTitle.textContent = l.short || l.name;
+      focusEl.setAttribute('aria-label', `Open ${nx.ev.title}, ${nx.ev.date}`);
+      focusEl.style.setProperty('--c', l.glow);
     }
+  }
+  if (nx) {
+    const yrs = year === null || nx.ev.dating === 'primeval' ? null : Math.round(nx.ev.year - year);
+    const txt = yrs === null ? 'Read the story' : yrs <= 1 ? 'Now' : `In ${yrs.toLocaleString()} years`;
+    if (focusDate.textContent !== txt) focusDate.textContent = txt;
   }
   const f = toFrac(p);
   let chName = '';
   for (const c of CHAPTERS) if ((c.prelude ? 0 : yearToDist(c.year)) <= p + 1) chName = c.name;
   scrubNow.textContent = chName;
-  scrubNow.style.left = `clamp(48px, ${f * 100}%, calc(100% - 48px))`;
+  scrubNow.style.left = `${f * 100}%`;
+  scrubNow.style.transform = f > 0.5 ? 'translateX(calc(-100% - 8px))' : 'translateX(8px)';
   fill.style.width = `${f * 100}%`;
   thumb.style.left = `${f * 100}%`;
-  for (const { lane, el } of pills) {
-    v3.set(LANE_X[lane.id] * (rig.portrait ? 0.7 : 1), 0, -p + 2).project(camera);
-    const half = el.offsetWidth / 2 + 8;
-    el.style.left = `${Math.min(innerWidth - half, Math.max(half, ((v3.x + 1) / 2) * innerWidth))}px`;
-  }
+  layoutPills(k);
 
   renderer.render(scene, camera);
   requestAnimationFrame(frame);

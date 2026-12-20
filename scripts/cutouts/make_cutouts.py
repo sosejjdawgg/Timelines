@@ -159,7 +159,8 @@ def main():
                 W, H = img.size
                 src = img.crop((int(crop[0] * W), int(crop[1] * H), int((crop[0] + crop[2]) * W), int((crop[1] + crop[3]) * H)))
 
-            if ev['painting'].get('mode') == 'soft':
+            soft = ev['painting'].get('mode') == 'soft'
+            if soft:
                 cut = soft_cutout(src, eid)
             else:
                 cut = remove(src, session=session, post_process_mask=True)
@@ -167,6 +168,7 @@ def main():
                 if cov < 0.06 or cov > 0.93:
                     print(f'   subject coverage {cov:.2f}, using soft edge instead', flush=True)
                     cut = soft_cutout(src, eid)
+                    soft = True
                 else:
                     cut = touchup(cut)
             bbox = cut.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
@@ -185,6 +187,7 @@ def main():
                 'painting': f'paintings/{eid}.jpg',
                 'cutout': f'cutouts/{eid}.png',
                 'size': list(cut.size),
+                'soft': soft,  # no clean subject: the site shows the whole painting in a frame
             }
             print(f'   {how}: {title}', flush=True)
         except Exception as e:  # keep going; one bad painting shouldn't stop the run

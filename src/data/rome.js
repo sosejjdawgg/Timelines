@@ -35,7 +35,7 @@ export const ROME = [
     dateNote: 'Described by Polybius and Livy; the exact pass is still debated.',
     refs: 'Polybius, Histories III',
     summary: 'Carthage\u2019s general marches an army with war elephants over the Alps into Italy and defeats Rome again and again. Rome wins the war in the end, at Zama in 202 BC.',
-    painting: { file: 'File:Joseph Mallord William Turner - Snow Storm - Hannibal and his Army Crossing the Alps - Google Art Project.jpg', search: ['Turner Snow Storm Hannibal Crossing the Alps', 'Hannibal crossing the Alps painting'], artist: 'J. M. W. Turner', title: 'Snow Storm: Hannibal and his Army Crossing the Alps', year: '1812', mode: 'soft' },
+    painting: { file: 'File:Joseph Mallord William Turner - Snow Storm - Hannibal and his Army Crossing the Alps - Google Art Project.jpg', search: ['Turner Snow Storm Hannibal Crossing the Alps', 'Hannibal crossing the Alps painting'], artist: 'J. M. W. Turner', title: 'Snow Storm: Hannibal and his Army Crossing the Alps', year: '1812', mode: 'soft', crop: [0.15, 0.4, 0.7, 0.6] },
   },
   {
     id: 'ides', year: -44, lane: 'rome',

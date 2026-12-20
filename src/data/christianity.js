@@ -174,7 +174,7 @@ export const CHRISTIANITY = [
     dateNote: 'Recorded in the Babylonian Chronicles; Nebuchadnezzar\u2019s earlier capture of the city is dated precisely to 16 March 597 BC.',
     refs: '2 Kings 25; Jeremiah 39',
     summary: 'Nebuchadnezzar\u2019s army breaks through the walls of Jerusalem, burns Solomon\u2019s Temple and carries the people into exile in Babylon.',
-    painting: { file: 'File:Eduard Bendemann - Jeremiah at the Fall of Jerusalem.jpg', search: [], artist: 'Eduard Bendemann', title: 'Jeremiah at the Fall of Jerusalem', year: '1872' },
+    painting: { file: 'File:Tissot The Flight of the Prisoners.jpg', search: ['Tissot Flight of the Prisoners'], artist: 'James Tissot', title: 'The Flight of the Prisoners', year: 'c. 1896\u20131902' },
   },
 
   // ── Exile & Return ────────────────────────────────────────────────
