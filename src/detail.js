@@ -49,8 +49,11 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     const cutout = $('dCutout');
     if (m) {
       painting.src = `${base}${m.painting}`;
-      cutout.src = `${base}${m.cutout}`;
-      cutout.hidden = false;
+      // a painting that couldn't be cut out cleanly is shown whole and sharp, not as a blurred vignette
+      const whole = !!m.soft;
+      cutout.hidden = whole;
+      if (!whole) cutout.src = `${base}${m.cutout}`;
+      hero.classList.toggle('whole', whole);
       hero.classList.remove('no-cutout');
       hero.hidden = false;
     } else {

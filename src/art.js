@@ -19,6 +19,18 @@ function silhouette(img, w, h, color) {
   return c;
 }
 
+/** A soft white glow the shape of the scene, drawn on a canvas the size of the scene's own,
+ * so the site can tint it with the lane's colour and lay it behind. */
+function haloFrom(W, H, draw) {
+  const c = make(W, H);
+  const x = c.getContext('2d');
+  x.filter = 'blur(18px)';
+  draw(x);
+  x.filter = 'blur(6px)';
+  draw(x);
+  return c;
+}
+
 function drawSpaced(ctx, text, cx, y, spacing) {
   const chars = [...text];
   const widths = chars.map((ch) => ctx.measureText(ch).width);
@@ -138,7 +150,9 @@ export function buildEventTexture(img, ev, lane, { soft = false, framed = false,
   gx.fillRect(0, 0, fw, fh);
   ctx.drawImage(fig, fx, fy);
 
-  return { canvas: c, footY: 1 - (fy + fh) / H, figFrac: fh / H, figAspect: fw / fh };
+  const white = silhouette(img, fw, fh, '#fff');
+  const halo = haloFrom(W, H, (x) => x.drawImage(white, fx, fy));
+  return { canvas: c, halo, footY: 1 - (fy + fh) / H, figFrac: fh / H, figAspect: fw / fh };
 }
 
 /**
@@ -216,7 +230,8 @@ function buildFramedTexture(img, lane, crop) {
   ctx.strokeRect(ox + 0.75, oy + 0.75, ow - 1.5, oh - 1.5);
   ctx.globalAlpha = 1;
 
-  return { canvas: c, footY: 1 - (oy + oh) / H, figFrac: oh / H, figAspect: ow / oh };
+  const halo = haloFrom(W, H, (x) => { x.fillStyle = '#fff'; x.fillRect(ox, oy, ow, oh); });
+  return { canvas: c, halo, footY: 1 - (oy + oh) / H, figFrac: oh / H, figAspect: ow / oh };
 }
 
 /** A scene's title and date, drawn once and shown near the now line at a fixed screen size. */
