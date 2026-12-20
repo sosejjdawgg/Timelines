@@ -51,7 +51,22 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
 // busiest first, so the lanes with the fewest scenes end up at the sides.
 const sceneCount = {};
 for (const ev of EVENTS) sceneCount[ev.lane] = (sceneCount[ev.lane] || 0) + 1;
+// A reader can also drag the lanes into their own order in the Lanes menu.
+const ORDER_KEY = 'timelines.laneOrder';
+let customOrder = null;
+try {
+  const saved = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null');
+  if (Array.isArray(saved)) {
+    const ids = saved.filter((id) => LANES.some((l) => l.id === id));
+    for (const l of LANES) if (!ids.includes(l.id)) ids.push(l.id);
+    customOrder = ids;
+  }
+} catch { /* private mode */ }
 function laneOrder() {
+  if (customOrder) return customOrder.map((id) => LANES.find((l) => l.id === id)).filter((l) => laneOn[l.id]);
+  return autoOrder();
+}
+function autoOrder() {
   const on = LANES.filter((l) => laneOn[l.id]);
   const centre = on.find((l) => l.id === 'christianity');
   const rest = on.filter((l) => l !== centre)
@@ -708,11 +723,38 @@ applyLanes();
   const counts = {};
   for (const ev of EVENTS) counts[ev.lane] = (counts[ev.lane] || 0) + 1;
   const inputs = {};
+  const rows = {};
+  const resetBtn = document.getElementById('lanesReset');
+  // the list reads top to bottom as the lanes run left to right: lanes on, then lanes off
+  const fullOrder = () => {
+    if (customOrder) return customOrder.map((id) => LANES.find((l) => l.id === id));
+    const on = laneOrder();
+    return [...on, ...LANES.filter((l) => !on.includes(l))];
+  };
+  const label = (l, i) => `Move ${l.name}, position ${i + 1} of ${LANES.length}`;
+  const sortRows = () => {
+    fullOrder().forEach((l, i) => { list.appendChild(rows[l.id]); rows[l.id].querySelector('.grip').setAttribute('aria-label', label(l, i)); });
+    resetBtn.hidden = !customOrder;
+  };
+  const commitOrder = () => {
+    customOrder = [...list.children].map((r) => r.dataset.lane);
+    try { localStorage.setItem(ORDER_KEY, JSON.stringify(customOrder)); } catch { /* private mode */ }
+    applyLanes();
+    sortRows();
+  };
   for (const l of LANES) {
+    const row = document.createElement('div');
+    row.className = 'lane-row';
+    row.dataset.lane = l.id;
+    row.style.setProperty('--c', l.color);
     const lab = document.createElement('label');
     lab.className = 'toggle';
-    lab.style.setProperty('--c', l.color);
     lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${l.name}</span><span class="tcount">${counts[l.id] || 0}</span>`;
+    const grip = document.createElement('button');
+    grip.className = 'grip';
+    grip.type = 'button';
+    grip.innerHTML = '<span></span>';
+    row.append(lab, grip);
     const input = lab.querySelector('input');
     input.checked = laneOn[l.id];
     input.onchange = () => {
@@ -720,13 +762,63 @@ applyLanes();
       if (!LANES.some((m) => laneOn[m.id])) { laneOn[l.id] = true; input.checked = true; }
       applyLanes();
     };
+    // keyboard: arrow keys move the lane up or down the list
+    grip.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      const sib = dir < 0 ? row.previousElementSibling : row.nextElementSibling;
+      if (!sib) return;
+      list.insertBefore(row, dir < 0 ? sib : sib.nextElementSibling);
+      commitOrder();
+      grip.focus();
+    });
+    // pointer: drag the grip; the board slides as the row passes its neighbours
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      grip.setPointerCapture(e.pointerId);
+      row.classList.add('dragging');
+      let lastY = e.clientY;
+      let shift = 0;
+      const move = (ev) => {
+        shift += ev.clientY - lastY;
+        lastY = ev.clientY;
+        const sib = shift < 0 ? row.previousElementSibling : row.nextElementSibling;
+        if (sib && Math.abs(shift) > sib.offsetHeight / 2) {
+          const before = row.offsetTop;
+          list.insertBefore(row, shift < 0 ? sib : sib.nextElementSibling);
+          shift -= row.offsetTop - before;
+          commitOrder();
+        }
+        row.style.transform = `translateY(${shift}px)`;
+      };
+      const up = () => {
+        row.classList.remove('dragging');
+        row.style.transform = '';
+        grip.removeEventListener('pointermove', move);
+        grip.removeEventListener('pointerup', up);
+        grip.removeEventListener('pointercancel', up);
+      };
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', up);
+      grip.addEventListener('pointercancel', up);
+    });
     inputs[l.id] = input;
-    list.appendChild(lab);
+    rows[l.id] = row;
+    list.appendChild(row);
   }
-  const setAll = (v) => { for (const l of LANES) { laneOn[l.id] = v || l.id === LANES[0].id; inputs[l.id].checked = laneOn[l.id]; } applyLanes(); };
+  sortRows();
+  resetBtn.onclick = () => {
+    customOrder = null;
+    try { localStorage.removeItem(ORDER_KEY); } catch { /* private mode */ }
+    applyLanes();
+    sortRows();
+  };
+  const setAll = (v) => { for (const l of LANES) { laneOn[l.id] = v || l.id === LANES[0].id; inputs[l.id].checked = laneOn[l.id]; } applyLanes(); sortRows(); };
   document.getElementById('lanesAll').onclick = () => setAll(true);
   const open = (v) => {
     panel.hidden = !v;
+    if (v) sortRows();
     btn.setAttribute('aria-expanded', String(v));
     if (v) list.querySelector('input')?.focus();
   };
