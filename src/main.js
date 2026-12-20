@@ -490,11 +490,14 @@ async function loadArt() {
   };
   const worker = async () => {
     for (let it = next(); it; it = next()) {
+      const m = manifest[it.ev.id];
+      // a painting that couldn't be cut out cleanly is shown whole, in a frame
+      const framed = !!(m.soft && m.painting);
       const img = new Image();
-      img.src = `${BASE}${manifest[it.ev.id].cutout}`;
+      img.src = `${BASE}${framed ? m.painting : m.cutout}`;
       try {
         await img.decode();
-        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], { soft: !!manifest[it.ev.id].soft }));
+        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], { framed, crop: framed ? it.ev.painting?.crop : null }));
       } catch { /* keep the placeholder */ }
     }
   };
