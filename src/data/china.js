@@ -143,7 +143,7 @@ export const CHINA = [
     dateNote: 'Recorded in the Records of the Three Kingdoms; the novel version is much later.',
     refs: 'Chen Shou, Sanguozhi; Romance of the Three Kingdoms',
     summary: 'Cao Cao\u2019s great fleet is burned on the Yangtze by the allies Sun Quan and Liu Bei. China splits into the Three Kingdoms, a story retold for centuries.',
-    painting: { file: 'File:Chibi.jpg', search: ['Battle of Red Cliffs painting'], artist: '', title: 'The Battle of Red Cliffs', year: '', mode: 'soft' },
+    painting: { file: 'File:Chibi.jpg', search: ['Battle of Red Cliffs painting'], artist: 'Photograph', title: 'The “Red Cliff” (Chibi) characters carved at the traditional battle site', year: '', mode: 'soft' },
   },
   {
     id: 'tang', year: 641, lane: 'china',
