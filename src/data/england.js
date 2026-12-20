@@ -39,7 +39,7 @@ export const ENGLAND = [
     dateNote: 'Pytheas\u2019 own book is lost; his voyage is known through later writers such as Strabo and Pliny.',
     refs: '',
     summary: 'The Greek explorer Pytheas of Massalia sails around the islands he calls the Prettanikai, the first written name for Britain. Later writers also call it Albion.',
-    painting: { file: 'File:Iron Age roundhouse reconstruction.jpg', search: [], artist: '', title: 'Ancient Britons', year: '' },
+    painting: { file: 'File:Battersea Shield.jpg', search: ['Battersea Shield British Museum', 'Battersea shield'], artist: 'Iron Age British metalworkers', title: 'The Battersea Shield', year: 'c. 350\u201350 BC' },
   },
   {
     id: 'caesar', year: -55, lane: 'england',
