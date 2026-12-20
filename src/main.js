@@ -947,17 +947,38 @@ function frame() {
   for (const it of items) {
     if (!it.baseScale || laneVis[it.ev.lane] < 0.5) continue;
     const a = -p - it.z;
-    const score = Math.exp(-((a - SPOT_AT) ** 2) / 40) * (it === star ? 1.25 : 1); // a little loyalty, no flicker
+    const score = Math.exp(-((a - SPOT_AT) ** 2) / 24) * (it === star ? 1.08 : 1); // a touch of loyalty, no flicker
     if (score > bestScore) { bestScore = score; best = it; }
   }
   star = best;
+  // Only a crowded moment needs a spotlight. A scene with room to breathe stays where it is,
+  // its normal size; one jostled by neighbours near in time and place is brought forward.
+  let starNeed = 0;
+  if (star && star.nbox) {
+    const A = star.nbox;
+    const area = Math.max(1, (A[2] - A[0]) * (A[3] - A[1]));
+    let press = 0;
+    for (const it of items) {
+      if (it === star || !it.nbox || !it.nvis) continue;
+      const B = it.nbox;
+      const ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]);
+      const oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
+      if (ox <= 0 || oy <= 0) continue;
+      // a scene in front covers the star; one far behind is merely waiting its turn
+      const dz = star.z - it.z;
+      const w = dz < 0 ? 1 : Math.exp(-(dz * dz) / 40);
+      press += (ox * oy / area) * it.nvis * w;
+    }
+    starNeed = THREE.MathUtils.smoothstep(press, 0.12, 0.45);
+  }
+
   const spotEase = 1 - Math.pow(0.015, dt);
   const starX = star ? star.sprite.position.x : 0;
   const starAhead = star ? -p - star.z : 0;
   const starSpot = star ? star.spot || 0 : 0;
 
   for (const it of items) {
-    it.spot = (it.spot || 0) + ((it === star ? 1 : 0) - (it.spot || 0)) * spotEase;
+    it.spot = (it.spot || 0) + ((it === star ? starNeed : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
     const ahead = -p - it.z; // > 0: still to come
     const passed = Math.max(0, -ahead);
@@ -1001,6 +1022,19 @@ function frame() {
         (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.8 : 0.42, it.spot)) / it.figW);
       const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
+      // where this scene would sit on screen without any spotlight, to judge how crowded a moment is
+      const fit0 = Math.min(1, (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
+        (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
+      const s0 = swell * shrink * fit0 * crowd;
+      const hx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+      v3.set(hx, it.sprite.position.y, it.z).project(camera);
+      const px = innerHeight / viewH;
+      const w0 = it.baseScale.x * s0 * px;
+      const h0 = it.baseScale.y * s0 * px;
+      const cx = ((v3.x + 1) / 2) * innerWidth;
+      const by = ((1 - v3.y) / 2) * innerHeight + h0 * it.sprite.center.y;
+      it.nbox = [cx - w0 / 2, by - h0, cx + w0 / 2, by];
+      it.nvis = v3.z < 1 ? vis / Math.max(0.6, 1 - 0.4 * prox) : 0;
     }
     if (it.capAspect) {
       it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(passed, 0.5, 3));
