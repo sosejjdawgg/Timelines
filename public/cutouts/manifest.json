@@ -14,6 +14,21 @@
    628
   ]
  },
+ "academy": {
+  "artist": "Raphael",
+  "credit": "Stitched together from vatican.va",
+  "cutout": "cutouts/academy.png",
+  "date": "1511date QS:P571,+1511-00-00T00:00:00Z/9",
+  "file": "File:\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+  "painting": "paintings/academy.jpg",
+  "size": [
+   760,
+   590
+  ]
+ },
  "ad70": {
   "artist": "David Roberts",
   "credit": "http://jerusalem.nottingham.ac.uk/items/show/62",
@@ -42,6 +57,36 @@
   "size": [
    760,
    447
+  ]
+ },
+ "akhenaten": {
+  "artist": "Neoclassicism Enthusiast",
+  "credit": "Own work",
+  "cutout": "cutouts/akhenaten.png",
+  "date": "2023-07-05 16:32:56",
+  "file": "File:Relief of the royal family, Akhenaten, Nefertiti and the three daughters, 1352–1336 BC, painted limestone, 25 × 20 cm, Egyptian Museum of Berlin.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Relief_of_the_royal_family,_Akhenaten,_Nefertiti_and_the_three_daughters,_1352%E2%80%931336_BC,_painted_limestone,_25_%C3%97_20_cm,_Egyptian_Museum_of_Berlin.jpg",
+  "painting": "paintings/akhenaten.jpg",
+  "size": [
+   760,
+   634
+  ]
+ },
+ "alexandria": {
+  "artist": "Placido Costanzi",
+  "credit": "Walters Art Museum: Home page Info about artwork",
+  "cutout": "cutouts/alexandria.png",
+  "date": "between 1736 and 1737date QS:P,+1736-00-00T00:00:00Z/8,P1319,+1736-00-00T00:00:00Z/9,P1326,+1737-00-00T00:00:00Z/9 Baroque (late 16th centurydate QS:P,+1550-00-00T00:00:00Z/7,P4241,Q40719766–1750sdate QS:P,+1750-00-00T00:00:00Z/8)",
+  "file": "File:Placido Costanzi - Alexander the Great Founding Alexandria - Walters 37790.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Placido_Costanzi_-_Alexander_the_Great_Founding_Alexandria_-_Walters_37790.jpg",
+  "painting": "paintings/alexandria.jpg",
+  "size": [
+   760,
+   376
   ]
  },
  "alfred": {
@@ -149,6 +194,21 @@
    635
   ]
  },
+ "babylon-gardens": {
+  "artist": "Ferdinand Knab",
+  "credit": "Series \"Seven Wonders of the Ancient World\" by Ferdinand Knab",
+  "cutout": "cutouts/babylon-gardens.png",
+  "date": "1886",
+  "file": "File:Hanging Gardens of Babylon by Ferdinand Knab (1886).png",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Hanging_Gardens_of_Babylon_by_Ferdinand_Knab_(1886).png",
+  "painting": "paintings/babylon-gardens.jpg",
+  "size": [
+   565,
+   304
+  ]
+ },
  "baptism": {
   "artist": "Piero della Francesca",
   "credit": "National Gallery, London, online collection",
@@ -162,6 +222,21 @@
   "size": [
    423,
    685
+  ]
+ },
+ "barbarossa": {
+  "artist": "",
+  "credit": "Wuselig",
+  "cutout": "cutouts/barbarossa.png",
+  "date": "1. Viertel 14. Jahrhundert",
+  "file": "File:Sächsische Weltchronik- Barbaross ertrinkt im Fluss Saleph-WUS05943.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:S%C3%A4chsische_Weltchronik-_Barbaross_ertrinkt_im_Fluss_Saleph-WUS05943.jpg",
+  "painting": "paintings/barbarossa.jpg",
+  "size": [
+   659,
+   760
   ]
  },
  "battle-britain": {
@@ -269,6 +344,51 @@
    737
   ]
  },
+ "canossa": {
+  "artist": "Eduard Schwoiser (1826 — 1902)",
+  "credit": "http://www.heiligenlexikon.de/Glossar/Investiturstreit.htm",
+  "cutout": "cutouts/canossa.png",
+  "date": "after 1852 (1862)",
+  "file": "File:Schwoiser Heinrich vor Canossa.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Schwoiser_Heinrich_vor_Canossa.jpg",
+  "painting": "paintings/canossa.jpg",
+  "size": [
+   242,
+   760
+  ]
+ },
+ "charlemagne": {
+  "artist": "Friedrich Kaulbach",
+  "credit": "http://maximilianeum.mhn.de/stiftung/seiten/historische_galerie/karl.htm",
+  "cutout": "cutouts/charlemagne.png",
+  "date": "by 1903date QS:P,+1903-00-00T00:00:00Z/7,P1326,+1903-00-00T00:00:00Z/9",
+  "file": "File:Friedrich Kaulbach - Krönung Karls des Großen.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Friedrich_Kaulbach_-_Kr%C3%B6nung_Karls_des_Gro%C3%9Fen.jpg",
+  "painting": "paintings/charlemagne.jpg",
+  "size": [
+   505,
+   501
+  ]
+ },
+ "charles-v": {
+  "artist": "Titian",
+  "credit": "The Prado in Google Earth: Home page 7th level of zoom, JPEG compression quality: Photoshop 10.",
+  "cutout": "cutouts/charles-v.png",
+  "date": "1548date QS:P571,+1548-00-00T00:00:00Z/9",
+  "file": "File:Carlos V en Mühlberg, by Titian, from Prado in Google Earth.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Carlos_V_en_M%C3%BChlberg,_by_Titian,_from_Prado_in_Google_Earth.jpg",
+  "painting": "paintings/charles-v.jpg",
+  "size": [
+   731,
+   760
+  ]
+ },
  "civil-war": {
   "artist": "Anthony van Dyck",
   "credit": "http://www.allartpainting.com/charles-i-in-three-positions-p-3861.html",
@@ -282,6 +402,36 @@
   "size": [
    760,
    603
+  ]
+ },
+ "cleopatra": {
+  "artist": "Jean-Léon Gérôme",
+  "credit": "http://www.mezzo-mondo.com/arts/mm/orientalist/european/gerome/index_b.html Archived 2017-06-19 at the Wayback Machine",
+  "cutout": "cutouts/cleopatra.png",
+  "date": "1866",
+  "file": "File:Cleopatra and Caesar by Jean-Leon-Gerome.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Cleopatra_and_Caesar_by_Jean-Leon-Gerome.jpg",
+  "painting": "paintings/cleopatra.jpg",
+  "size": [
+   651,
+   733
+  ]
+ },
+ "cleopatra-death": {
+  "artist": "Reginald Arthur",
+  "credit": "http://www.artnet.com/artists/reginald-arthur/the-death-of-cleopatra-the-stroke-of-death-etc-WRyM4_p6uUfAvYLNAshD7w2",
+  "cutout": "cutouts/cleopatra-death.png",
+  "date": "1892date QS:P571,+1892-00-00T00:00:00Z/9",
+  "file": "File:The Death of Cleopatra arthur.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Death_of_Cleopatra_arthur.jpg",
+  "painting": "paintings/cleopatra-death.jpg",
+  "size": [
+   760,
+   453
   ]
  },
  "colosseum": {
@@ -329,6 +479,21 @@
    760
   ]
  },
+ "corinth": {
+  "artist": "Tony Robert-Fleury",
+  "credit": "http://www.politique-actu.com/philosophe/comment-enseigner-souverainete-citoyen-discours-interdit-manuel-dieguez-plus-grands-philosophes-contemporains/330197/",
+  "cutout": "cutouts/corinth.png",
+  "date": "1870date QS:P571,+1870-00-00T00:00:00Z/9",
+  "file": "File:Robert-fleury-Le Dernier Jour de Corinthe.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Robert-fleury-Le_Dernier_Jour_de_Corinthe.jpg",
+  "painting": "paintings/corinth.jpg",
+  "size": [
+   225,
+   208
+  ]
+ },
  "creation": {
   "artist": "Michelangelo",
   "credit": "See below.",
@@ -374,6 +539,21 @@
    505
   ]
  },
+ "cyrus": {
+  "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+  "credit": "Own work",
+  "cutout": "cutouts/cyrus.png",
+  "date": "2010-06-27",
+  "file": "File:Cyrus Cylinder 2.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Cyrus_Cylinder_2.jpg",
+  "painting": "paintings/cyrus.jpg",
+  "size": [
+   760,
+   307
+  ]
+ },
  "daniel": {
   "artist": "Peter Paul Rubens",
   "credit": "qgE_ZHxscNNGbA at Google Cultural Institute maximum zoom level",
@@ -387,6 +567,21 @@
   "size": [
    327,
    515
+  ]
+ },
+ "darius-family": {
+  "artist": "Paolo Veronese",
+  "credit": "National Gallery, London",
+  "cutout": "cutouts/darius-family.png",
+  "date": "from 1565 until 1567date QS:P571,+1565-00-00T00:00:00Z/8,P580,+1565-00-00T00:00:00Z/9,P582,+1567-00-00T00:00:00Z/9",
+  "file": "File:The Family of Darius before Alexander by Paolo Veronese 1570.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Family_of_Darius_before_Alexander_by_Paolo_Veronese_1570.jpg",
+  "painting": "paintings/darius-family.jpg",
+  "size": [
+   760,
+   333
   ]
  },
  "david": {
@@ -417,6 +612,21 @@
   "size": [
    760,
    237
+  ]
+ },
+ "defenestration": {
+  "artist": "Václav Brožík",
+  "credit": "National Gallery of Victoria",
+  "cutout": "cutouts/defenestration.png",
+  "date": "1890date QS:P571,+1890-00-00T00:00:00Z/9",
+  "file": "File:VáclavBROŽÍK-Defenestrace.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:V%C3%A1clavBRO%C5%BD%C3%8DK-Defenestrace.jpg",
+  "painting": "paintings/defenestration.jpg",
+  "size": [
+   760,
+   474
   ]
  },
  "elijah": {
@@ -524,6 +734,21 @@
    379
   ]
  },
+ "gilgamesh": {
+  "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+  "credit": "Own work",
+  "cutout": "cutouts/gilgamesh.png",
+  "date": "2010-06-27",
+  "file": "File:British Museum Flood Tablet 1.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet_1.jpg",
+  "painting": "paintings/gilgamesh.jpg",
+  "size": [
+   713,
+   760
+  ]
+ },
  "great-fire": {
   "artist": "Unknown artistUnknown artist",
   "credit": "museumoflondonprints.com",
@@ -569,6 +794,21 @@
    760
   ]
  },
+ "hammurabi": {
+  "artist": "Mbzt",
+  "credit": "Own work",
+  "cutout": "cutouts/hammurabi.png",
+  "date": "2011",
+  "file": "File:P1050763 Louvre code Hammurabi face rwk.JPG",
+  "license": "CC BY 3.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk.JPG",
+  "painting": "paintings/hammurabi.jpg",
+  "size": [
+   203,
+   760
+  ]
+ },
  "hannibal": {
   "artist": "J. M. W. Turner",
   "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
@@ -597,6 +837,51 @@
   "size": [
    760,
    424
+  ]
+ },
+ "hatshepsut": {
+  "artist": "Diego Delso",
+  "credit": "Own work",
+  "cutout": "cutouts/hatshepsut.png",
+  "date": "2022-04-03 11:26:27",
+  "file": "File:Templo funerario de Hatshepsut, Valle de las Reyes, Luxor, Egipto, 2022-04-03, DD 118.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut,_Valle_de_las_Reyes,_Luxor,_Egipto,_2022-04-03,_DD_118.jpg",
+  "painting": "paintings/hatshepsut.jpg",
+  "size": [
+   760,
+   286
+  ]
+ },
+ "homer": {
+  "artist": "William-Adolphe Bouguereau",
+  "credit": "www.visipix.com 1 July 1998, 10:23:53",
+  "cutout": "cutouts/homer.png",
+  "date": "1874date QS:P571,+1874-00-00T00:00:00Z/9",
+  "file": "File:William-Adolphe Bouguereau (1825-1905) - Homer and his Guide (1874).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_(1825-1905)_-_Homer_and_his_Guide_(1874).jpg",
+  "painting": "paintings/homer.jpg",
+  "size": [
+   500,
+   760
+  ]
+ },
+ "hre-end": {
+  "artist": "François Gérard",
+  "credit": "L’Histoire par l’image [1], digital version produced by Agence photographique de la Réunion des musées nationaux [2]",
+  "cutout": "cutouts/hre-end.png",
+  "date": "1810date QS:P571,+1810-00-00T00:00:00Z/9",
+  "file": "File:La bataille d'Austerlitz. 2 decembre 1805 (François Gérard).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:La_bataille_d%27Austerlitz._2_decembre_1805_(Fran%C3%A7ois_G%C3%A9rard).jpg",
+  "painting": "paintings/hre-end.jpg",
+  "size": [
+   760,
+   393
   ]
  },
  "ides": {
@@ -642,6 +927,21 @@
   "size": [
    760,
    523
+  ]
+ },
+ "issus": {
+  "artist": "Albrecht Altdorfer",
+  "credit": "1. Bridgeman Art Library: Object 8796922. Google Arts &amp; Culture",
+  "cutout": "cutouts/issus.png",
+  "date": "1529",
+  "file": "File:Albrecht Altdorfer - Schlacht bei Issus (Alte Pinakothek, München) - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Albrecht_Altdorfer_-_Schlacht_bei_Issus_(Alte_Pinakothek,_M%C3%BCnchen)_-_Google_Art_Project.jpg",
+  "painting": "paintings/issus.jpg",
+  "size": [
+   589,
+   760
   ]
  },
  "jacob": {
@@ -719,6 +1019,21 @@
    701
   ]
  },
+ "knossos": {
+  "artist": "Jebulon",
+  "credit": "Own work",
+  "cutout": "cutouts/knossos.png",
+  "date": "2015-02-23 11:43:24",
+  "file": "File:Bull leaping minoan fresco archmus Heraklion.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Bull_leaping_minoan_fresco_archmus_Heraklion.jpg",
+  "painting": "paintings/knossos.jpg",
+  "size": [
+   760,
+   426
+  ]
+ },
  "last-supper": {
   "artist": "Leonardo da Vinci",
   "credit": "Online Taken on 23 July 2013",
@@ -732,6 +1047,21 @@
   "size": [
    512,
    179
+  ]
+ },
+ "library": {
+  "artist": "O. Von Corven, Colorized by K. Vail Abdelhamid",
+  "credit": "File:Ancientlibraryalex.jpg",
+  "cutout": "cutouts/library.png",
+  "date": "19th century ADdate QS:P,+1850-00-00T00:00:00Z/7",
+  "file": "File:The Great Library of Alexandria - Colorized.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Great_Library_of_Alexandria_-_Colorized.jpg",
+  "painting": "paintings/library.jpg",
+  "size": [
+   754,
+   760
   ]
  },
  "lindisfarne": {
@@ -779,6 +1109,36 @@
    760
   ]
  },
+ "marathon": {
+  "artist": "Luc-Olivier Merson",
+  "credit": "[1]",
+  "cutout": "cutouts/marathon.png",
+  "date": "1869date QS:P571,+1869-00-00T00:00:00Z/9",
+  "file": "File:Phidippides.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Phidippides.jpg",
+  "painting": "paintings/marathon.jpg",
+  "size": [
+   760,
+   302
+  ]
+ },
+ "narmer": {
+  "artist": "anonymous",
+  "credit": "http://www.studyblue.com/notes/note/n/art-midterm/deck/1189362",
+  "cutout": "cutouts/narmer.png",
+  "date": "between circa 31st century and circa 30th century BC Early Dynastic Period of Egypt (3100 BCdate QS:P,-3100-00-00T00:00:00Z/9–2686 BCdate QS:P,-2686-00-00T00:00:00Z/9) / First Dynasty of Egypt (3150 BCdate QS:P,-3150-00-00T00:00:00Z/9–circa 2890 BCdate QS:P,-2890-00-00T00:00:00Z/9,P1480,Q5727902) / Predynastic Period of Egypt (65th century BCdate QS:P,-6450-00-00T00:00:00Z/7–circa 3100 BCdate QS:P,-3100-00-00T00:00:00Z/9,P1480,Q5727902)",
+  "file": "File:Narmer Palette.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Narmer_Palette.jpg",
+  "painting": "paintings/narmer.jpg",
+  "size": [
+   760,
+   542
+  ]
+ },
  "nativity": {
   "artist": "Gerard van Honthorst",
   "credit": "Google Art Project",
@@ -807,6 +1167,36 @@
   "size": [
    760,
    496
+  ]
+ },
+ "nineveh": {
+  "artist": "(Mu-tamajo) むーたんじょ",
+  "credit": "Own work",
+  "cutout": "cutouts/nineveh.png",
+  "date": "2016-04-28",
+  "file": "File:Fall of nineveh.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Fall_of_nineveh.jpg",
+  "painting": "paintings/nineveh.jpg",
+  "size": [
+   760,
+   507
+  ]
+ },
+ "otto": {
+  "artist": "Michael Echter",
+  "credit": "German Wikipedia",
+  "cutout": "cutouts/otto.png",
+  "date": "19th centurydate QS:P571,+1850-00-00T00:00:00Z/7",
+  "file": "File:Michael Echter Ungarnschlacht.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Michael_Echter_Ungarnschlacht.jpg",
+  "painting": "paintings/otto.jpg",
+  "size": [
+   760,
+   432
   ]
  },
  "paul": {
@@ -839,6 +1229,36 @@
    704
   ]
  },
+ "pericles": {
+  "artist": "Philipp Foltz",
+  "credit": "Private Collection https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-864-5",
+  "cutout": "cutouts/pericles.png",
+  "date": "by 1877date QS:P,+1877-00-00T00:00:00Z/7,P1326,+1877-00-00T00:00:00Z/9",
+  "file": "File:Discurso funebre pericles.PNG",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Discurso_funebre_pericles.PNG",
+  "painting": "paintings/pericles.jpg",
+  "size": [
+   684,
+   438
+  ]
+ },
+ "persepolis": {
+  "artist": "Phillip Maiwald (Nikopol)",
+  "credit": "Own work",
+  "cutout": "cutouts/persepolis.png",
+  "date": "2008-09-03",
+  "file": "File:Persepolis stairs of the Apadana relief.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Persepolis_stairs_of_the_Apadana_relief.jpg",
+  "painting": "paintings/persepolis.jpg",
+  "size": [
+   760,
+   455
+  ]
+ },
  "pompeii": {
   "artist": "Karl Bryullov",
   "credit": "tAFrCGFUhXM8Jg at Google Cultural Institute zoom level scaled down from second highest",
@@ -854,6 +1274,21 @@
    526
   ]
  },
+ "pyramids": {
+  "artist": "David Roberts",
+  "credit": "Berger Collection: id #154 (Denver, Colorado)",
+  "cutout": "cutouts/pyramids.png",
+  "date": "1838date QS:P571,+1838-00-00T00:00:00Z/9",
+  "file": "File:The Great Sphinx, Pyramids of Gizeh-1839) by David Roberts, RA.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Pyramids_of_Gizeh-1839)_by_David_Roberts,_RA.jpg",
+  "painting": "paintings/pyramids.jpg",
+  "size": [
+   760,
+   490
+  ]
+ },
  "pytheas": {
   "artist": "",
   "credit": "BabelStone, 21 August 2010",
@@ -867,6 +1302,36 @@
   "size": [
    314,
    760
+  ]
+ },
+ "qadisiyyah": {
+  "artist": "Aga Khan Museum",
+  "credit": "https://agakhanmuseum.org/collection/artifact/saad-ibn-waqqas-kills-rustam-son-of-hormuzd-akm55",
+  "cutout": "cutouts/qadisiyyah.png",
+  "date": "1494",
+  "file": "File:Saad ibn Waqqas Kills Rustam (Son of Hormuzd), folio detached from a manuscript of the Shahnameh (Book of Kings), Iran, 1494.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Saad_ibn_Waqqas_Kills_Rustam_(Son_of_Hormuzd),_folio_detached_from_a_manuscript_of_the_Shahnameh_(Book_of_Kings),_Iran,_1494.jpg",
+  "painting": "paintings/qadisiyyah.jpg",
+  "size": [
+   518,
+   760
+  ]
+ },
+ "ramesses": {
+  "artist": "David Roberts",
+  "credit": "PgF40DXVttQ4Tw at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/ramesses.png",
+  "date": "1849date QS:P571,+1849-00-00T00:00:00Z/9",
+  "file": "File:David Roberts - The Hypostyle Hall of the Great Temple at Abu Simbel, Egypt - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_The_Hypostyle_Hall_of_the_Great_Temple_at_Abu_Simbel,_Egypt_-_Google_Art_Project.jpg",
+  "painting": "paintings/ramesses.jpg",
+  "size": [
+   760,
+   554
   ]
  },
  "red-sea": {
@@ -944,6 +1409,21 @@
    484
   ]
  },
+ "rosetta": {
+  "artist": "Hans Hillewaert",
+  "credit": "Own work",
+  "cutout": "cutouts/rosetta.png",
+  "date": "21 November 2007",
+  "file": "File:Rosetta Stone.JPG",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG",
+  "painting": "paintings/rosetta.jpg",
+  "size": [
+   592,
+   760
+  ]
+ },
  "sack-rome": {
   "artist": "Joseph-Noël Sylvestre",
   "credit": "Historia No121",
@@ -957,6 +1437,21 @@
   "size": [
    427,
    760
+  ]
+ },
+ "sargon": {
+  "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+  "credit": "Rijksmuseum van Oudheden",
+  "cutout": "cutouts/sargon.png",
+  "date": "2020-04-17",
+  "file": "File:Bronze head of an Akkadian ruler (2).png",
+  "license": "CC BY-SA 2.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Bronze_head_of_an_Akkadian_ruler_(2).png",
+  "painting": "paintings/sargon.jpg",
+  "size": [
+   760,
+   679
   ]
  },
  "saxons": {
@@ -1019,6 +1514,21 @@
    746
   ]
  },
+ "socrates": {
+  "artist": "Jacques-Louis David",
+  "credit": "https://www.metmuseum.org/collection/the-collection-online/search/436105",
+  "cutout": "cutouts/socrates.png",
+  "date": "1787date QS:P571,+1787-00-00T00:00:00Z/9",
+  "file": "File:David - The Death of Socrates.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg",
+  "painting": "paintings/socrates.jpg",
+  "size": [
+   760,
+   350
+  ]
+ },
  "stonehenge": {
   "artist": "John Constable",
   "credit": "QwG39cxEne2qGQ at Google Cultural Institute maximum zoom level",
@@ -1047,6 +1557,21 @@
   "size": [
    111,
    432
+  ]
+ },
+ "thermopylae": {
+  "artist": "Jacques-Louis David",
+  "credit": "photo Shonagon 2025-03-15",
+  "cutout": "cutouts/thermopylae.png",
+  "date": "1814",
+  "file": "File:Léonidas aux Thermopyles - Jacques-Louis David - Musée du Louvre Peintures INV 3690 ; L 3711.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:L%C3%A9onidas_aux_Thermopyles_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3690_;_L_3711.jpg",
+  "painting": "paintings/thermopylae.jpg",
+  "size": [
+   760,
+   442
   ]
  },
  "trafalgar": {
@@ -1079,6 +1604,21 @@
    445
   ]
  },
+ "troy": {
+  "artist": "Giovanni Domenico Tiepolo",
+  "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"t/tiepolo/giandome/1/trojan_ho\"",
+  "cutout": "cutouts/troy.png",
+  "date": "circa 1760date QS:P571,+1760-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Giovanni Domenico Tiepolo - The Procession of the Trojan Horse in Troy - WGA22382.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Tiepolo_-_The_Procession_of_the_Trojan_Horse_in_Troy_-_WGA22382.jpg",
+  "painting": "paintings/troy.jpg",
+  "size": [
+   534,
+   497
+  ]
+ },
  "tudors": {
   "artist": "Hans Holbein the Younger",
   "credit": "Google Arts &amp; Culture — bwFsEOEPkei3Lw",
@@ -1091,6 +1631,21 @@
   "painting": "paintings/tudors.jpg",
   "size": [
    553,
+   760
+  ]
+ },
+ "tutankhamun": {
+  "artist": "Dawid Wdowczyk",
+  "credit": "Own work",
+  "cutout": "cutouts/tutankhamun.png",
+  "date": "2025-12-12 06:42:58",
+  "file": "File:Mask of Tutankhamun in 2025.jpg",
+  "license": "CC BY 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Mask_of_Tutankhamun_in_2025.jpg",
+  "painting": "paintings/tutankhamun.jpg",
+  "size": [
+   547,
    760
   ]
  },
@@ -1109,6 +1664,21 @@
    760
   ]
  },
+ "uruk": {
+  "artist": "Original: Daderot Derivative work : Zunkir",
+  "credit": "File:Clay accounting ball with calculi, counters, and evolution of cuneiform - Oriental Institute Museum, University of Chicago - DSC07070.JPG",
+  "cutout": "cutouts/uruk.png",
+  "date": "2014-08-22 14:31:51",
+  "file": "File:Proto cuneiform tablet OIM A02516.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Proto_cuneiform_tablet_OIM_A02516.jpg",
+  "painting": "paintings/uruk.jpg",
+  "size": [
+   760,
+   724
+  ]
+ },
  "victoria": {
   "artist": "George Hayter",
   "credit": "Royal Collection RCIN 401213",
@@ -1124,6 +1694,21 @@
    715
   ]
  },
+ "vienna": {
+  "artist": "Andrew Nash from Vienna, Austria",
+  "credit": "Relief of Vienna 1683 - Wien Museum - 2",
+  "cutout": "cutouts/vienna.png",
+  "date": "2014-01-23 11:40",
+  "file": "File:Relief of Vienna 1683 - Wien Museum - 2 (photo by Andrew Nash).jpg",
+  "license": "CC BY-SA 2.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Relief_of_Vienna_1683_-_Wien_Museum_-_2_(photo_by_Andrew_Nash).jpg",
+  "painting": "paintings/vienna.jpg",
+  "size": [
+   760,
+   586
+  ]
+ },
  "vulgate": {
   "artist": "Caravaggio",
   "credit": "Self-scanned",
@@ -1137,6 +1722,21 @@
   "size": [
    612,
    547
+  ]
+ },
+ "westphalia": {
+  "artist": "Wuselig",
+  "credit": "Own work",
+  "cutout": "cutouts/westphalia.png",
+  "date": "2021-04-05 17:17:56",
+  "file": "File:Stadtmuseum Münster-ter Borch-Einzug des Gesandten Adriaen Pauw in Münster DSC9850.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Stadtmuseum_M%C3%BCnster-ter_Borch-Einzug_des_Gesandten_Adriaen_Pauw_in_M%C3%BCnster_DSC9850.jpg",
+  "painting": "paintings/westphalia.jpg",
+  "size": [
+   760,
+   452
   ]
  }
 }
