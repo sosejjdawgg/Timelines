@@ -5,16 +5,18 @@ import { EGYPT, EGYPT_NAMES } from './egypt.js';
 import { MESOPOTAMIA, MESOPOTAMIA_NAMES } from './mesopotamia.js';
 import { GREECE, GREECE_NAMES } from './greece.js';
 import { HRE } from './hre.js';
+import { CHINA, CHINA_NAMES } from './china.js';
 
 export { ENGLAND_NAMES, ROME_NAMES };
 
-// Christianity sits in the centre; the rest are placed by how many scenes they have (see main.js). Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, olive.
+// Christianity sits in the centre; the rest are placed by how many scenes they have (see main.js). Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, celadon, olive.
 export const LANES = [
   { id: 'england', abbr: 'EN', name: 'England', color: '#a8372b', glow: '#d9705a' },
   { id: 'christianity', abbr: 'CH', name: 'Christianity', color: '#b8913f', glow: '#e3c27a' },
   { id: 'rome', abbr: 'RO', name: 'Rome', color: '#6e2d4f', glow: '#b06a8e' },
   { id: 'egypt', abbr: 'EG', name: 'Egypt', short: 'Egypt', color: '#3d7a68', glow: '#86bba6' },
   { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#2e3f7a', glow: '#7f8fc9' },
+  { id: 'china', abbr: 'ZH', name: 'China', color: '#5e8a73', glow: '#a9cdb6' },
   { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#6b7034', glow: '#adb26a' },
 ];
 
@@ -36,7 +38,7 @@ export const CHAPTERS = [
   { year: 1517, name: 'Reformation' },
 ];
 
-export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE].sort((a, b) => a.year - b.year);
+export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE, ...CHINA].sort((a, b) => a.year - b.year);
 
 // Time is not linear on the board: busy centuries get more room.
 // [year, distance along the board]
@@ -75,10 +77,12 @@ export const SCALE = 1.45;
 // at the start of the board, in story order, before the dated axis begins.
 export const PRELUDE = 120; // world units
 const PRELUDE_STEP = 20;
-const PRIMEVAL = EVENTS.filter((e) => e.dating === 'primeval').map((e) => e.id);
+// Each lane's undated stories keep their own story order.
+const PRIMEVAL = {};
+for (const e of EVENTS) if (e.dating === 'primeval') (PRIMEVAL[e.lane] ||= []).push(e.id);
 
 export function eventDist(ev) {
-  const i = PRIMEVAL.indexOf(ev.id);
+  const i = ev.dating === 'primeval' ? PRIMEVAL[ev.lane].indexOf(ev.id) : -1;
   return i >= 0 ? 18 + i * PRELUDE_STEP : yearToDist(ev.year);
 }
 
@@ -150,4 +154,5 @@ export const LANE_NAMES = {
   egypt: EGYPT_NAMES,
   mesopotamia: MESOPOTAMIA_NAMES,
   greece: GREECE_NAMES,
+  china: CHINA_NAMES,
 };

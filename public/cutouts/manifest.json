@@ -479,6 +479,22 @@
   ],
   "soft": false
  },
+ "confucius": {
+  "artist": "Wu Daozi, 685-758, Tang Dynasty.",
+  "credit": "http://sinocul.com/uploads/image/20170523/先师孔子行教像.jpg Alt: http://www.alamy.com/stock-photo-a-portrait-of-confucius-by-the-tang-dynasty-artist-wu-daozi-680740-104486869.html Alt2 in color: https://i.pinimg.com/originals/77/95/19/7795198cc338e4642d2ce7ac965458b2.jpg",
+  "cutout": "cutouts/confucius.png",
+  "date": "8th centurydate QS:P,+750-00-00T00:00:00Z/7",
+  "file": "File:Confucius Tang Dynasty, black print.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Confucius_Tang_Dynasty,_black_print.jpg",
+  "painting": "paintings/confucius.jpg",
+  "size": [
+   385,
+   760
+  ],
+  "soft": true
+ },
  "constantine": {
   "artist": "Giulio Romano",
   "credit": "See below.",
@@ -671,6 +687,22 @@
   ],
   "soft": true
  },
+ "diamond-sutra": {
+  "artist": "",
+  "credit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see: https:/",
+  "cutout": "cutouts/diamond-sutra.png",
+  "date": "11 May 868",
+  "file": "File:Diamond Sutra of 868 AD - The Diamond Sutra (868), frontispiece and text - BL Or. 8210-P.2.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Diamond_Sutra_of_868_AD_-_The_Diamond_Sutra_(868),_frontispiece_and_text_-_BL_Or._8210-P.2.jpg",
+  "painting": "paintings/diamond-sutra.jpg",
+  "size": [
+   760,
+   480
+  ],
+  "soft": true
+ },
  "elijah": {
   "artist": "Giuseppe Angeli",
   "credit": "http://www.nga.gov/content/ngaweb/Collection/art-object-page.41685.html",
@@ -780,6 +812,22 @@
   "size": [
    760,
    379
+  ],
+  "soft": true
+ },
+ "forbidden-city": {
+  "artist": "Kikolipu",
+  "credit": "Own work",
+  "cutout": "cutouts/forbidden-city.png",
+  "date": "2024-04-29",
+  "file": "File:The Palace Museum.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Palace_Museum.jpg",
+  "painting": "paintings/forbidden-city.jpg",
+  "size": [
+   760,
+   527
   ],
   "soft": true
  },
@@ -1071,6 +1119,22 @@
   ],
   "soft": false
  },
+ "kangxi": {
+  "artist": "Court painters of the Qing dynasty",
+  "credit": "Palace Museum, Beijing, China. Scanned from Qingshi tudian 清史图典 [\"Illustrated compendium of Qing history\"], vol. 4, Kangxi chao xia 康熙朝下 [\"The Kangxi reign, part 2\"] (Beijing: Zijincheng chubanshe, 2002, p. 393.",
+  "cutout": "cutouts/kangxi.png",
+  "date": "Late 1600's",
+  "file": "File:Kangxi Emperor's Southern Tour (detail).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Kangxi_Emperor%27s_Southern_Tour_(detail).jpg",
+  "painting": "paintings/kangxi.jpg",
+  "size": [
+   760,
+   490
+  ],
+  "soft": true
+ },
  "kjv": {
   "artist": "Church of England",
   "credit": "http://dewey.library.upenn.edu/sceti/printedbooksNew/index.cfm?TextID=kjbible&amp;PagePosition=1",
@@ -1103,6 +1167,54 @@
   ],
   "soft": false
  },
+ "kublai": {
+  "artist": "Liu Guandao",
+  "credit": "Cambridge Illustrated History of China (1999), by Patricia B. Ebrey",
+  "cutout": "cutouts/kublai.png",
+  "date": "circa 1280date QS:P571,+1280-00-00T00:00:00Z/9,P1480,Q5727902 (至元17年)",
+  "file": "File:Liu-Kuan-Tao-Jagd.JPG",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Liu-Kuan-Tao-Jagd.JPG",
+  "painting": "paintings/kublai.jpg",
+  "size": [
+   641,
+   760
+  ],
+  "soft": false
+ },
+ "laozi": {
+  "artist": "Zhang Lu",
+  "credit": "http://tech2.npm.gov.tw/cheschool/zh-tw/index.aspx?content=e_1_58",
+  "cutout": "cutouts/laozi.png",
+  "date": "Ming dynasty (1368–1644)",
+  "file": "File:Zhang Lu-Laozi Riding an Ox.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Zhang_Lu-Laozi_Riding_an_Ox.jpg",
+  "painting": "paintings/laozi.jpg",
+  "size": [
+   480,
+   760
+  ],
+  "soft": true
+ },
+ "last-emperor": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "Illustrated London News, New York Tribune",
+  "cutout": "cutouts/last-emperor.png",
+  "date": "1909-02-28",
+  "file": "File:PuYi 1909.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:PuYi_1909.jpg",
+  "painting": "paintings/last-emperor.jpg",
+  "size": [
+   574,
+   760
+  ],
+  "soft": false
+ },
  "last-supper": {
   "artist": "Leonardo da Vinci",
   "credit": "Online Taken on 23 July 2013",
@@ -1116,6 +1228,22 @@
   "size": [
    512,
    179
+  ],
+  "soft": false
+ },
+ "liangzhu": {
+  "artist": "Gary Lee Todd, Ph.D.",
+  "credit": "https://www.flickr.com/photos/101561334@N08/10153085685/",
+  "cutout": "cutouts/liangzhu.png",
+  "date": "2009-06-15 13:14:25",
+  "file": "File:Liangzhu Culture Jade 07.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Liangzhu_Culture_Jade_07.jpg",
+  "painting": "paintings/liangzhu.jpg",
+  "size": [
+   760,
+   532
   ],
   "soft": false
  },
@@ -1263,6 +1391,54 @@
   ],
   "soft": true
  },
+ "nuwa-fuxi": {
+  "artist": "anonymous",
+  "credit": "Zhongguo gu dai shu hua jian ding zu (中国古代书画鑑定组). 1997. Zhongguo hui hua quan ji (中国绘画全集). Zhongguo mei shu fen lei quan ji. Beijing: Wen wu chu ban she. Volume 1.",
+  "cutout": "cutouts/nuwa-fuxi.png",
+  "date": "mid 8th century (Tang Dynasty)",
+  "file": "File:Anonymous-Fuxi and Nüwa.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Anonymous-Fuxi_and_N%C3%BCwa.jpg",
+  "painting": "paintings/nuwa-fuxi.jpg",
+  "size": [
+   364,
+   760
+  ],
+  "soft": false
+ },
+ "nuwa-sky": {
+  "artist": "anonymous",
+  "credit": "Screenshot stitched from the Flash website: 马王堆汉墓陈列全景数字展厅. Changsha: Hunan Provincial Museum.",
+  "cutout": "cutouts/nuwa-sky.png",
+  "date": "circa 168 BCdate QS:P,-0168-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Mawangdui silk banner from tomb no1.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Mawangdui_silk_banner_from_tomb_no1.jpg",
+  "painting": "paintings/nuwa-sky.jpg",
+  "size": [
+   290,
+   760
+  ],
+  "soft": false
+ },
+ "opium-war": {
+  "artist": "Edward Duncan",
+  "credit": "http://ocw.mit.edu/ans7870/21f/21f.027/opium_wars_01/ow1_gallery/pages/1841_0792_nemesis_jm_nmm.htm",
+  "cutout": "cutouts/opium-war.png",
+  "date": "30 May 1843date QS:P571,+1843-05-30T00:00:00Z/11",
+  "file": "File:Destroying Chinese war junks, by E. Duncan (1843).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks,_by_E._Duncan_(1843).jpg",
+  "painting": "paintings/opium-war.jpg",
+  "size": [
+   760,
+   503
+  ],
+  "soft": true
+ },
  "otto": {
   "artist": "Michael Echter",
   "credit": "German Wikipedia",
@@ -1278,6 +1454,22 @@
    432
   ],
   "soft": true
+ },
+ "pangu": {
+  "artist": "Wang Qi",
+  "credit": "A copy of Sancai Tuhui from the Asian Library in the University of British Columbia",
+  "cutout": "cutouts/pangu.png",
+  "date": "circa 1607date QS:P,+1607-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Pangu.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Pangu.jpg",
+  "painting": "paintings/pangu.jpg",
+  "size": [
+   730,
+   760
+  ],
+  "soft": false
  },
  "paul": {
   "artist": "Caravaggio",
@@ -1407,6 +1599,38 @@
   ],
   "soft": false
  },
+ "qin": {
+  "artist": "",
+  "credit": "",
+  "cutout": "cutouts/qin.png",
+  "date": "",
+  "file": "File:Terracotta army xian.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Terracotta_army_xian.jpg",
+  "painting": "paintings/qin.jpg",
+  "size": [
+   760,
+   582
+  ],
+  "soft": true
+ },
+ "qingming": {
+  "artist": "Zhang Zeduan",
+  "credit": "File:Alongtheriver QingMing.jpg",
+  "cutout": "cutouts/qingming.png",
+  "date": "1085",
+  "file": "File:Along the River During the Qingming Festival (detail of original).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg",
+  "painting": "paintings/qingming.jpg",
+  "size": [
+   760,
+   399
+  ],
+  "soft": true
+ },
  "ramesses": {
   "artist": "David Roberts",
   "credit": "PgF40DXVttQ4Tw at Google Cultural Institute maximum zoom level",
@@ -1420,6 +1644,22 @@
   "size": [
    760,
    554
+  ],
+  "soft": true
+ },
+ "red-cliffs": {
+  "artist": "User Jie on en.wikipedia",
+  "credit": "Originally from en.wikipedia; description page is (was) here 08:26, 29 August 2004 Jie 416x350 (24,260 bytes) (Photo of the traditional site of Chibi, north of Wulin, taken in 2003.)",
+  "cutout": "cutouts/red-cliffs.png",
+  "date": "Commons upload by Shizhao 08:14, 17 May 2006 (UTC)",
+  "file": "File:Chibi.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Chibi.jpg",
+  "painting": "paintings/red-cliffs.jpg",
+  "size": [
+   416,
+   332
   ],
   "soft": true
  },
@@ -1583,6 +1823,38 @@
   ],
   "soft": false
  },
+ "shang": {
+  "artist": "Gary Todd",
+  "credit": "https://www.flickr.com/photos/101561334@N08/10185431445/",
+  "cutout": "cutouts/shang.png",
+  "date": "2011-12-13 10:39:20",
+  "file": "File:Ancient Chinese Writing on Ox Scapula, Shang Dynasty Oracle Bone, Yinxu.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancient_Chinese_Writing_on_Ox_Scapula,_Shang_Dynasty_Oracle_Bone,_Yinxu.jpg",
+  "painting": "paintings/shang.jpg",
+  "size": [
+   484,
+   760
+  ],
+  "soft": false
+ },
+ "silk-road": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "Reproduction in Roderick Whitfield, Susan Whitfield, Neville Agnew, and Lois Conner, Cave Temples of Mogao: Art and History on the Silk Road. Getty Conservation Institute and the J. Paul Getty Museum, 2000. ISBN 978-0-89236-585-2",
+  "cutout": "cutouts/silk-road.png",
+  "date": "8th centurydate QS:P,+750-00-00T00:00:00Z/7",
+  "file": "File:Zhang Qian.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Zhang_Qian.jpg",
+  "painting": "paintings/silk-road.jpg",
+  "size": [
+   760,
+   511
+  ],
+  "soft": true
+ },
  "sinai": {
   "artist": "Rembrandt",
   "credit": "Google Arts &amp; Culture — kQHX7sr3-DlCHA",
@@ -1644,6 +1916,22 @@
   "size": [
    760,
    504
+  ],
+  "soft": true
+ },
+ "tang": {
+  "artist": "Yan Liben",
+  "credit": "http://tech2.npm.gov.tw/english/dm/painting/b_01.htm",
+  "cutout": "cutouts/tang.png",
+  "date": "Song Dynasty (960–1279) copy of original by Yan Liben from 631",
+  "file": "File:Tribute Bearers by Yan Liben and Yan Lide. Palace Museum, Beijing.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Tribute_Bearers_by_Yan_Liben_and_Yan_Lide._Palace_Museum,_Beijing.jpg",
+  "painting": "paintings/tang.jpg",
+  "size": [
+   760,
+   232
   ],
   "soft": true
  },
@@ -1884,6 +2172,86 @@
   "size": [
    524,
    332
+  ],
+  "soft": false
+ },
+ "yangshao": {
+  "artist": "Prof. Gary Lee Todd",
+  "credit": "[1]",
+  "cutout": "cutouts/yangshao.png",
+  "date": "2011-09-02",
+  "file": "File:Banpo basin with human face and fish designs.JPG",
+  "license": "CC BY-SA 4.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Banpo_basin_with_human_face_and_fish_designs.JPG",
+  "painting": "paintings/yangshao.jpg",
+  "size": [
+   760,
+   682
+  ],
+  "soft": false
+ },
+ "yellow-emperor": {
+  "artist": "Unknown Chinese artist",
+  "credit": "https://www.philamuseum.org/collection/object/42756",
+  "cutout": "cutouts/yellow-emperor.png",
+  "date": "19th - early 20th century",
+  "file": "File:Portraits of Famous Men - Yellow Emperor (Huangdi).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Portraits_of_Famous_Men_-_Yellow_Emperor_(Huangdi).jpg",
+  "painting": "paintings/yellow-emperor.jpg",
+  "size": [
+   755,
+   760
+  ],
+  "soft": false
+ },
+ "yu": {
+  "artist": "Ma Lin",
+  "credit": "Digitized by NPM; image is directly from Shuge",
+  "cutout": "cutouts/yu.png",
+  "date": "Active 1225 - 1264",
+  "file": "File:King Yu of Xia.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Yu_of_Xia.jpg",
+  "painting": "paintings/yu.jpg",
+  "size": [
+   316,
+   760
+  ],
+  "soft": false
+ },
+ "zheng-he": {
+  "artist": "Shen Du (沈度, 1357–1434)Note: In contrast to the other references, the Philadelphia Museum of Art considers this to be rather a later work by an unknown painter from the 16th century.",
+  "credit": "File:Tribute_Giraffe_with_Attendant.jpg Which is in turn from http://www.philamuseum.org/collections/permanent/181783.html (\"Tribute Giraffe with Attendant\"), Philadelphia Museum of Art.",
+  "cutout": "cutouts/zheng-he.png",
+  "date": "1414",
+  "file": "File:Tribute Giraffe with Attendant cropped.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant_cropped.jpg",
+  "painting": "paintings/zheng-he.jpg",
+  "size": [
+   560,
+   760
+  ],
+  "soft": false
+ },
+ "zhou": {
+  "artist": "Unknown Chinese artist",
+  "credit": "https://www.philamuseum.org/collection/object/42783",
+  "cutout": "cutouts/zhou.png",
+  "date": "19th - early 20th century",
+  "file": "File:Portraits of Famous Men - King Wu of Zhou (cropped).jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Portraits_of_Famous_Men_-_King_Wu_of_Zhou_(cropped).jpg",
+  "painting": "paintings/zhou.jpg",
+  "size": [
+   715,
+   760
   ],
   "soft": false
  }

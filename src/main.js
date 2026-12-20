@@ -51,7 +51,22 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
 // busiest first, so the lanes with the fewest scenes end up at the sides.
 const sceneCount = {};
 for (const ev of EVENTS) sceneCount[ev.lane] = (sceneCount[ev.lane] || 0) + 1;
+// A reader can also drag the lanes into their own order in the Lanes menu.
+const ORDER_KEY = 'timelines.laneOrder';
+let customOrder = null;
+try {
+  const saved = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null');
+  if (Array.isArray(saved)) {
+    const ids = saved.filter((id) => LANES.some((l) => l.id === id));
+    for (const l of LANES) if (!ids.includes(l.id)) ids.push(l.id);
+    customOrder = ids;
+  }
+} catch { /* private mode */ }
 function laneOrder() {
+  if (customOrder) return customOrder.map((id) => LANES.find((l) => l.id === id)).filter((l) => laneOn[l.id]);
+  return autoOrder();
+}
+function autoOrder() {
   const on = LANES.filter((l) => laneOn[l.id]);
   const centre = on.find((l) => l.id === 'christianity');
   const rest = on.filter((l) => l !== centre)
@@ -339,6 +354,7 @@ function placeFloorBits() {
   }
 }
 addFloorText('BEFORE HISTORY', 'Genesis 1\u201311, told in story order \u00b7 not dated', 'christianity', 2.5, laneById.christianity.glow);
+addFloorText('CREATION MYTHS', 'Pangu, N\u00fcwa and Fuxi, in story order \u00b7 not dated', 'china', 2.5, laneById.china.glow);
 addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', null, PRELUDE - 6, '#f4ead8', HALF * 1.4);
 {
   const g = new THREE.BufferGeometry();
@@ -412,7 +428,7 @@ const items = [];
     const cap = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
     cap.center.set(0.5, 1);
     cap.visible = false;
-    cap.renderOrder = 2;
+    cap.renderOrder = 6;
     scene.add(cap);
 
     // a thin thread to the true date when the scene had to be nudged
@@ -707,11 +723,38 @@ applyLanes();
   const counts = {};
   for (const ev of EVENTS) counts[ev.lane] = (counts[ev.lane] || 0) + 1;
   const inputs = {};
+  const rows = {};
+  const resetBtn = document.getElementById('lanesReset');
+  // the list reads top to bottom as the lanes run left to right: lanes on, then lanes off
+  const fullOrder = () => {
+    if (customOrder) return customOrder.map((id) => LANES.find((l) => l.id === id));
+    const on = laneOrder();
+    return [...on, ...LANES.filter((l) => !on.includes(l))];
+  };
+  const label = (l, i) => `Move ${l.name}, position ${i + 1} of ${LANES.length}`;
+  const sortRows = () => {
+    fullOrder().forEach((l, i) => { list.appendChild(rows[l.id]); rows[l.id].querySelector('.grip').setAttribute('aria-label', label(l, i)); });
+    resetBtn.hidden = !customOrder;
+  };
+  const commitOrder = () => {
+    customOrder = [...list.children].map((r) => r.dataset.lane);
+    try { localStorage.setItem(ORDER_KEY, JSON.stringify(customOrder)); } catch { /* private mode */ }
+    applyLanes();
+    sortRows();
+  };
   for (const l of LANES) {
+    const row = document.createElement('div');
+    row.className = 'lane-row';
+    row.dataset.lane = l.id;
+    row.style.setProperty('--c', l.color);
     const lab = document.createElement('label');
     lab.className = 'toggle';
-    lab.style.setProperty('--c', l.color);
     lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${l.name}</span><span class="tcount">${counts[l.id] || 0}</span>`;
+    const grip = document.createElement('button');
+    grip.className = 'grip';
+    grip.type = 'button';
+    grip.innerHTML = '<span></span>';
+    row.append(lab, grip);
     const input = lab.querySelector('input');
     input.checked = laneOn[l.id];
     input.onchange = () => {
@@ -719,13 +762,63 @@ applyLanes();
       if (!LANES.some((m) => laneOn[m.id])) { laneOn[l.id] = true; input.checked = true; }
       applyLanes();
     };
+    // keyboard: arrow keys move the lane up or down the list
+    grip.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      const sib = dir < 0 ? row.previousElementSibling : row.nextElementSibling;
+      if (!sib) return;
+      list.insertBefore(row, dir < 0 ? sib : sib.nextElementSibling);
+      commitOrder();
+      grip.focus();
+    });
+    // pointer: drag the grip; the board slides as the row passes its neighbours
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      grip.setPointerCapture(e.pointerId);
+      row.classList.add('dragging');
+      let lastY = e.clientY;
+      let shift = 0;
+      const move = (ev) => {
+        shift += ev.clientY - lastY;
+        lastY = ev.clientY;
+        const sib = shift < 0 ? row.previousElementSibling : row.nextElementSibling;
+        if (sib && Math.abs(shift) > sib.offsetHeight / 2) {
+          const before = row.offsetTop;
+          list.insertBefore(row, shift < 0 ? sib : sib.nextElementSibling);
+          shift -= row.offsetTop - before;
+          commitOrder();
+        }
+        row.style.transform = `translateY(${shift}px)`;
+      };
+      const up = () => {
+        row.classList.remove('dragging');
+        row.style.transform = '';
+        grip.removeEventListener('pointermove', move);
+        grip.removeEventListener('pointerup', up);
+        grip.removeEventListener('pointercancel', up);
+      };
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', up);
+      grip.addEventListener('pointercancel', up);
+    });
     inputs[l.id] = input;
-    list.appendChild(lab);
+    rows[l.id] = row;
+    list.appendChild(row);
   }
-  const setAll = (v) => { for (const l of LANES) { laneOn[l.id] = v || l.id === LANES[0].id; inputs[l.id].checked = laneOn[l.id]; } applyLanes(); };
+  sortRows();
+  resetBtn.onclick = () => {
+    customOrder = null;
+    try { localStorage.removeItem(ORDER_KEY); } catch { /* private mode */ }
+    applyLanes();
+    sortRows();
+  };
+  const setAll = (v) => { for (const l of LANES) { laneOn[l.id] = v || l.id === LANES[0].id; inputs[l.id].checked = laneOn[l.id]; } applyLanes(); sortRows(); };
   document.getElementById('lanesAll').onclick = () => setAll(true);
   const open = (v) => {
     panel.hidden = !v;
+    if (v) sortRows();
     btn.setAttribute('aria-expanded', String(v));
     if (v) list.querySelector('input')?.focus();
   };
@@ -789,6 +882,10 @@ const clock = new THREE.Clock();
 const v3 = new THREE.Vector3();
 const fwd = new THREE.Vector3();
 let hovered = null;
+// Spotlight: of the scenes arriving now, one takes the stage. It slides toward the centre
+// and grows; its neighbours step aside and dim, so even a crowded century reads clearly.
+const SPOT_AT = 4; // how far ahead of the now line the star stands
+let star = null;
 
 function frame() {
   const dt = Math.min(0.05, clock.getDelta());
@@ -845,7 +942,22 @@ function frame() {
     canvas.classList.toggle('hovering', !!h);
   }
 
+  let best = null;
+  let bestScore = 0.15;
   for (const it of items) {
+    if (!it.baseScale || laneVis[it.ev.lane] < 0.5) continue;
+    const a = -p - it.z;
+    const score = Math.exp(-((a - SPOT_AT) ** 2) / 40) * (it === star ? 1.25 : 1); // a little loyalty, no flicker
+    if (score > bestScore) { bestScore = score; best = it; }
+  }
+  star = best;
+  const spotEase = 1 - Math.pow(0.015, dt);
+  const starX = star ? star.sprite.position.x : 0;
+  const starAhead = star ? -p - star.z : 0;
+  const starSpot = star ? star.spot || 0 : 0;
+
+  for (const it of items) {
+    it.spot = (it.spot || 0) + ((it === star ? 1 : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
     const ahead = -p - it.z; // > 0: still to come
     const passed = Math.max(0, -ahead);
@@ -854,8 +966,11 @@ function frame() {
     const shrink = Math.max(0.04, 1 - passed / 12);
     const drop = passed * passed * 0.1;
     const lv = laneVis[it.ev.lane];
+    // neighbours of the star step aside and dim a little
+    const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5))
-      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv;
+      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
+      * (1 - 0.4 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
     it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
@@ -863,8 +978,11 @@ function frame() {
     it.glow.material.opacity = (0.22 * vis + it.hover * 0.4) * shrink;
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
-    const zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+    let zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+    zx += (camera.position.x - zx) * 0.85 * it.spot; // the star walks to centre stage
+    if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 3 : 5);
     it.sprite.position.x = it.glow.position.x = zx;
+    it.sprite.renderOrder = it.glow.renderOrder = it.spot > 0.3 ? 5 : 0;
     if (it.thread) {
       const tp = it.thread.geometry.attributes.position;
       tp.setX(0, zx); tp.setX(1, lx); tp.needsUpdate = true;
@@ -877,10 +995,11 @@ function frame() {
     if (it.baseScale) {
       // fit to the screen: before the swell a figure takes at most ~26% of the height (and 36% of the width) on a phone
       const viewH = 2 * Math.max(1, depthAt(zx, it.figH * 0.5, it.z)) * tanV;
-      const fit = Math.min(1,
-        (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
-        (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
-      const s = (1 + it.hover * 0.07) * swell * shrink * fit * crowd;
+      const L = THREE.MathUtils.lerp;
+      const fit = Math.min(1 + it.spot * 0.6,
+        (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.42 : 0.5, it.spot)) / it.figH,
+        (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.8 : 0.42, it.spot)) / it.figW);
+      const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
     if (it.capAspect) {
@@ -903,7 +1022,8 @@ function frame() {
 
   // captions never overlap: the scene nearest to arriving gets its title, others wait their turn
   const placed = [];
-  const capList = items.filter((it) => it.cap.visible).sort((a, b) => Math.abs(a.capAhead - 5) - Math.abs(b.capAhead - 5));
+  const capList = items.filter((it) => it.cap.visible)
+    .sort((a, b) => (b.spot - a.spot) || Math.abs(a.capAhead - 5) - Math.abs(b.capAhead - 5));
   for (const it of capList) {
     let show = it.capWant > 0.05;
     if (show) {
@@ -950,7 +1070,8 @@ function frame() {
   const year = distToYear(p);
   if (year === null) {
     nowYear.textContent = 'Before history';
-    for (const l of LANES) eraEls[l.id].textContent = l.id === 'christianity' ? 'Genesis 1\u201311' : '';
+    const myths = { christianity: 'Genesis 1\u201311', china: 'Myths of the beginning' };
+    for (const l of LANES) eraEls[l.id].textContent = myths[l.id] || '';
   } else {
     nowYear.textContent = formatYear(year);
     for (const l of LANES) {
