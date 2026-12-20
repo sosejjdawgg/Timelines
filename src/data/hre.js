@@ -1,5 +1,5 @@
-// The Holy Roman Empire, from Charlemagne to Napoleon.
-// Same fields as christianity.js.
+// The Holy Roman Empire, from Charlemagne to Napoleon. Shown in the Rome lane,
+// where the idea of Rome carries on in the west. Same fields as christianity.js.
 
 export const HRE_NAMES = [
   { from: 800, to: 888, name: 'Carolingian Empire', note: 'Charlemagne and his heirs' },
@@ -9,7 +9,7 @@ export const HRE_NAMES = [
 
 export const HRE = [
   {
-    id: 'charlemagne', year: 800, lane: 'hre',
+    id: 'charlemagne', year: 800, lane: 'rome',
     title: 'Charlemagne Crowned Emperor',
     date: '25 December 800', dating: 'historical',
     dateNote: 'Recorded in the Royal Frankish Annals and Einhard\u2019s Life of Charlemagne.',
@@ -18,7 +18,7 @@ export const HRE = [
     painting: { search: ['Friedrich Kaulbach Coronation of Charlemagne', 'Coronation of Charlemagne Raphael'], artist: '', title: 'The Coronation of Charlemagne', year: '' },
   },
   {
-    id: 'otto', year: 962, lane: 'hre',
+    id: 'otto', year: 962, lane: 'rome',
     title: 'Otto the Great',
     date: '2 February 962', dating: 'historical',
     dateNote: 'Otto had beaten the Magyars at the Lechfeld in 955.',
@@ -27,7 +27,7 @@ export const HRE = [
     painting: { search: ['Battle of Lechfeld painting Michael Echter', 'Otto I Lechfeld 955 painting'], artist: '', title: 'The Battle of the Lechfeld', year: '' },
   },
   {
-    id: 'canossa', year: 1077, lane: 'hre',
+    id: 'canossa', year: 1077, lane: 'rome',
     title: 'The Road to Canossa',
     date: 'January 1077', dating: 'historical',
     dateNote: 'Described by Lampert of Hersfeld and in Gregory VII\u2019s own letters.',
@@ -36,7 +36,7 @@ export const HRE = [
     painting: { search: ['Eduard Schwoiser Heinrich vor Canossa', 'Henry IV at Canossa painting'], artist: 'Eduard Schwoiser', title: 'Henry IV at Canossa', year: '1862' },
   },
   {
-    id: 'barbarossa', year: 1190, lane: 'hre',
+    id: 'barbarossa', year: 1190, lane: 'rome',
     title: 'Barbarossa Drowns',
     date: '10 June 1190', dating: 'historical',
     dateNote: 'He drowned in the Saleph river in Anatolia on the Third Crusade.',
@@ -45,7 +45,7 @@ export const HRE = [
     painting: { search: ['Wislicenus Barbarossa Kaiserpfalz Goslar', 'Frederick Barbarossa painting crusade'], artist: '', title: 'Frederick Barbarossa', year: '' },
   },
   {
-    id: 'worms', year: 1521, lane: 'hre',
+    id: 'worms', year: 1521, lane: 'rome',
     title: 'Luther at the Diet of Worms',
     date: 'April 1521', dating: 'historical',
     dateNote: 'The words "Here I stand" may have been added in early printed accounts.',
@@ -54,7 +54,7 @@ export const HRE = [
     painting: { file: 'File:Luther at the Diet of Worms.jpg', search: ['Anton von Werner Luther at the Diet of Worms', 'Luther vor dem Reichstag zu Worms'], artist: 'Anton von Werner', title: 'Luther at the Diet of Worms', year: '1877' },
   },
   {
-    id: 'charles-v', year: 1547, lane: 'hre',
+    id: 'charles-v', year: 1547, lane: 'rome',
     title: 'Charles V at M\u00fchlberg',
     date: '24 April 1547', dating: 'historical',
     dateNote: 'Titian painted the emperor the next year in Augsburg.',
@@ -63,7 +63,7 @@ export const HRE = [
     painting: { file: 'File:Emperor Charles V at Mühlberg, by Titian, from Prado in Google Earth.jpg', search: ['Titian Equestrian Portrait of Charles V', 'Charles V at Mühlberg Titian'], artist: 'Titian', title: 'Emperor Charles V at M\u00fchlberg', year: '1548' },
   },
   {
-    id: 'defenestration', year: 1618, lane: 'hre',
+    id: 'defenestration', year: 1618, lane: 'rome',
     title: 'The Defenestration of Prague',
     date: '23 May 1618', dating: 'historical',
     dateNote: 'All three men survived the fall; Catholics said angels caught them, Protestants a dung heap.',
@@ -72,7 +72,7 @@ export const HRE = [
     painting: { search: ['Václav Brožík Defenestration of Prague', 'Defenestration of Prague 1618 painting'], artist: 'V\u00e1clav Bro\u017e\u00edk', title: 'The Defenestration of Prague', year: '1889' },
   },
   {
-    id: 'westphalia', year: 1648, lane: 'hre',
+    id: 'westphalia', year: 1648, lane: 'rome',
     title: 'The Peace of Westphalia',
     date: '15 May\u201324 October 1648', dating: 'historical',
     dateNote: 'Signed at M\u00fcnster and Osnabr\u00fcck.',
@@ -81,7 +81,7 @@ export const HRE = [
     painting: { file: 'File:Gerard ter Borch - The Ratification of the Treaty of Münster.jpg', search: ['Gerard ter Borch Ratification of the Treaty of Münster', 'Peace of Münster ter Borch'], artist: 'Gerard ter Borch', title: 'The Ratification of the Treaty of M\u00fcnster', year: '1648', mode: 'soft' },
   },
   {
-    id: 'vienna', year: 1683, lane: 'hre',
+    id: 'vienna', year: 1683, lane: 'rome',
     title: 'The Siege of Vienna',
     date: '12 September 1683', dating: 'historical',
     dateNote: 'The relief battle was fought at the Kahlenberg.',
@@ -90,7 +90,7 @@ export const HRE = [
     painting: { search: ['Frans Geffels Relief of Vienna 1683', 'Battle of Vienna 1683 painting'], artist: 'Frans Geffels', title: 'The Relief of Vienna', year: 'c. 1683' },
   },
   {
-    id: 'hre-end', year: 1806, lane: 'hre',
+    id: 'hre-end', year: 1806, lane: 'rome',
     title: 'The Empire Ends',
     date: '6 August 1806', dating: 'historical',
     dateNote: 'Francis II abdicated after Napoleon\u2019s victory at Austerlitz in December 1805.',

@@ -4,11 +4,11 @@ import { ROME, ROME_NAMES } from './rome.js';
 import { EGYPT, EGYPT_NAMES } from './egypt.js';
 import { MESOPOTAMIA, MESOPOTAMIA_NAMES } from './mesopotamia.js';
 import { GREECE, GREECE_NAMES } from './greece.js';
-import { HRE, HRE_NAMES } from './hre.js';
+import { HRE } from './hre.js';
 
 export { ENGLAND_NAMES, ROME_NAMES };
 
-// Left to right. Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, olive, iron.
+// Christianity sits in the centre; the rest are placed by how many scenes they have (see main.js). Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, olive.
 export const LANES = [
   { id: 'england', abbr: 'EN', name: 'England', color: '#a8372b', glow: '#d9705a' },
   { id: 'christianity', abbr: 'CH', name: 'Christianity', color: '#b8913f', glow: '#e3c27a' },
@@ -16,7 +16,6 @@ export const LANES = [
   { id: 'egypt', abbr: 'EG', name: 'Egypt', short: 'Egypt', color: '#3d7a68', glow: '#86bba6' },
   { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#2e3f7a', glow: '#7f8fc9' },
   { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#6b7034', glow: '#adb26a' },
-  { id: 'hre', abbr: 'HR', name: 'Holy Roman Empire', short: 'Holy Rome', color: '#55565e', glow: '#a7a8b2' },
 ];
 
 // Chapters shown on the bottom scrubber.
@@ -151,5 +150,4 @@ export const LANE_NAMES = {
   egypt: EGYPT_NAMES,
   mesopotamia: MESOPOTAMIA_NAMES,
   greece: GREECE_NAMES,
-  hre: HRE_NAMES,
 };
