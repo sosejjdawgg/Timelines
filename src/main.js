@@ -773,6 +773,8 @@ function frame() {
   }
   const k = squeeze();
   boardUniforms.uK.value = k;
+  // with many lanes on, every scene gives up a little size so they don't pile up
+  const crowd = Math.min(1, Math.sqrt(3 / Math.max(1, boardUniforms.uN.value)));
   placeFloorBits();
   nowLine.position.set(0, 0.035, -p);
   boardUniforms.uFocus.value = p;
@@ -832,7 +834,7 @@ function frame() {
       const fit = Math.min(1,
         (viewH * (rig.portrait ? 0.26 : 0.38)) / it.figH,
         (viewH * camera.aspect * (rig.portrait ? 0.36 : 0.26)) / it.figW);
-      const s = (1 + it.hover * 0.07) * swell * shrink * fit;
+      const s = (1 + it.hover * 0.07) * swell * shrink * fit * crowd;
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
   }
