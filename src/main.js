@@ -195,6 +195,7 @@ const boardUniforms = {
   uN: { value: 3 },
   uK: { value: 1 },
   uFocus: { value: 0 },
+  uTime: { value: 0 },
   uHalf: { value: HALF },
   fogColor: { value: FOG },
   fogNear: { value: 60 },
@@ -219,7 +220,12 @@ const boardUniforms = {
         gl_Position = projectionMatrix * mvPosition;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uCols[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uHalf, uN, uK, fogNear, fogFar;
+      uniform vec3 uCols[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uTime, uHalf, uN, uK, fogNear, fogFar;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p) {
+        vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+      }
       varying vec3 vPos; varying float vDepth;
       void main() {
         float x = vPos.x;
@@ -241,10 +247,37 @@ const boardUniforms = {
         float d = vPos.z + uFocus;
         col += vec3(1.0, 0.85, 0.6) * 0.07 * exp(-d * d / 300.0) * lane;
         // centre divider
-        // rim shading
-        float rim = smoothstep(uHalf, uHalf + 10.0, abs(x));
-        col = mix(col, vec3(0.13, 0.11, 0.095), rim * 0.6);
-        float fog = smoothstep(fogNear, fogFar, vDepth);
+        // the rims: banks of engraved, gilded earth either side of the lanes
+        float ax = abs(x);
+        float onRim = step(uHalf, ax);
+        float rim = smoothstep(uHalf, uHalf + 10.0, ax);
+        vec3 bank = vec3(0.11, 0.092, 0.078);
+        float grain = noise(vec2(vPos.z * 0.6, ax * 1.4)) * 0.6 + noise(vec2(vPos.z * 3.1, ax * 5.0)) * 0.4;
+        bank *= 0.82 + 0.3 * grain;
+        // the outer lanes' pigment seeps into the banks beside them
+        vec3 side = x < 0.0 ? uCols[0] : uCols[int(max(0.0, uN - 1.0))];
+        bank += side * 0.08 * (1.0 - rim * 0.6);
+        // contour lines, like an engraved map of a hillside
+        float h = vPos.y * 1.6 + noise(vec2(vPos.z * 0.15, ax * 0.3)) * 0.9;
+        float fw = max(fwidth(h), 0.002);
+        float contour = smoothstep(0.5 - fw * 1.6, 0.5 - fw * 0.3, abs(fract(h) - 0.5));
+        // fine engraver's hatching across the slope
+        float hat = smoothstep(0.35, 0.0, abs(fract((vPos.z + vPos.y * 2.0) * 1.3) - 0.5) - 0.32);
+        // ribs every so often, the frets carried up the banks
+        float rz = abs(fract(vPos.z / 12.0) - 0.5) * 12.0;
+        float rib = smoothstep(0.08, 0.0, rz - 0.02) * smoothstep(uHalf + 0.5, uHalf + 3.0, ax);
+        vec3 gold = vec3(0.9, 0.74, 0.45);
+        float lit = 0.6 + 0.9 * exp(-d * d / 900.0); // the banks catch the light at the now line
+        bank += gold * (0.15 * contour + 0.035 * hat * rim + 0.12 * rib) * lit;
+        // flecks of gold leaf that glint now and then
+        vec2 cell = floor(vec2(vPos.z * 1.2, ax * 1.2));
+        float fl = hash(cell);
+        float glint = step(0.985, fl) * pow(max(0.0, sin(uTime * (0.6 + fl) + fl * 60.0)), 18.0);
+        bank += gold * glint * 0.9 * onRim;
+        // a gilded lip where the lanes meet the bank
+        bank += gold * 0.22 * smoothstep(0.1, 0.0, abs(ax - uHalf - 0.05)) * lit;
+        col = mix(col, bank, onRim * smoothstep(uHalf, uHalf + 0.6, ax) + 0.0);
+        float fog = smoothstep(fogNear, fogFar, vDepth) * (1.0 - 0.35 * onRim); // the banks stand out of the haze a little
         gl_FragColor = vec4(mix(col, fogColor, fog), 1.0);
       }`,
   });
@@ -1240,6 +1273,7 @@ function frame() {
   const horizonPx = ((horizonNdc + 1) / 2) * bufH;
   nowLine.position.set(0, 0.035, -pn);
   boardUniforms.uFocus.value = pn;
+  boardUniforms.uTime.value = t;
   boardUniforms.fogNear.value = scene.fog.near;
   boardUniforms.fogFar.value = scene.fog.far;
 
