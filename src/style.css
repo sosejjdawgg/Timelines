@@ -52,6 +52,16 @@ html, body {
   font: 600 19px/1 var(--serif); font-variant: small-caps; letter-spacing: 0.04em; text-transform: lowercase;
   color: var(--c); white-space: nowrap; transition: opacity 0.3s;
 }
+/* a scene sinking into its lane's line makes the line flare and breathe light upward */
+.lane-pill::before {
+  content: ''; position: absolute; left: -4px; right: -4px; top: -2px; height: 2px; pointer-events: none;
+  background: var(--c); opacity: var(--flare, 0); transform: scaleY(calc(1 + var(--flare, 0) * 1.5));
+  box-shadow: 0 0 calc(4px + var(--flare, 0) * 24px) calc(var(--flare, 0) * 3px) var(--c);
+}
+.lane-pill::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 46px; pointer-events: none;
+  background: linear-gradient(to top, var(--c), transparent); opacity: calc(var(--flare, 0) * 0.5);
+}
 .lane-pill[hidden] { display: none; }
 .lane-pill .abbr { display: none; }
 .lanes.compact .lane-pill { min-width: 40px; padding: 0 2px; }
