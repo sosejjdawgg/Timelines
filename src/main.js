@@ -413,7 +413,7 @@ const items = [];
     const cap = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
     cap.center.set(0.5, 1);
     cap.visible = false;
-    cap.renderOrder = 2;
+    cap.renderOrder = 6;
     scene.add(cap);
 
     // a thin thread to the true date when the scene had to be nudged
@@ -790,6 +790,10 @@ const clock = new THREE.Clock();
 const v3 = new THREE.Vector3();
 const fwd = new THREE.Vector3();
 let hovered = null;
+// Spotlight: of the scenes arriving now, one takes the stage. It slides toward the centre
+// and grows; its neighbours step aside and dim, so even a crowded century reads clearly.
+const SPOT_AT = 4; // how far ahead of the now line the star stands
+let star = null;
 
 function frame() {
   const dt = Math.min(0.05, clock.getDelta());
@@ -846,7 +850,22 @@ function frame() {
     canvas.classList.toggle('hovering', !!h);
   }
 
+  let best = null;
+  let bestScore = 0.15;
   for (const it of items) {
+    if (!it.baseScale || laneVis[it.ev.lane] < 0.5) continue;
+    const a = -p - it.z;
+    const score = Math.exp(-((a - SPOT_AT) ** 2) / 40) * (it === star ? 1.25 : 1); // a little loyalty, no flicker
+    if (score > bestScore) { bestScore = score; best = it; }
+  }
+  star = best;
+  const spotEase = 1 - Math.pow(0.015, dt);
+  const starX = star ? star.sprite.position.x : 0;
+  const starAhead = star ? -p - star.z : 0;
+  const starSpot = star ? star.spot || 0 : 0;
+
+  for (const it of items) {
+    it.spot = (it.spot || 0) + ((it === star ? 1 : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
     const ahead = -p - it.z; // > 0: still to come
     const passed = Math.max(0, -ahead);
@@ -855,8 +874,11 @@ function frame() {
     const shrink = Math.max(0.04, 1 - passed / 12);
     const drop = passed * passed * 0.1;
     const lv = laneVis[it.ev.lane];
+    // neighbours of the star step aside and dim a little
+    const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5))
-      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv;
+      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
+      * (1 - 0.4 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
     it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
@@ -864,8 +886,11 @@ function frame() {
     it.glow.material.opacity = (0.22 * vis + it.hover * 0.4) * shrink;
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
-    const zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+    let zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+    zx += (camera.position.x - zx) * 0.85 * it.spot; // the star walks to centre stage
+    if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 3 : 5);
     it.sprite.position.x = it.glow.position.x = zx;
+    it.sprite.renderOrder = it.glow.renderOrder = it.spot > 0.3 ? 5 : 0;
     if (it.thread) {
       const tp = it.thread.geometry.attributes.position;
       tp.setX(0, zx); tp.setX(1, lx); tp.needsUpdate = true;
@@ -878,10 +903,11 @@ function frame() {
     if (it.baseScale) {
       // fit to the screen: before the swell a figure takes at most ~26% of the height (and 36% of the width) on a phone
       const viewH = 2 * Math.max(1, depthAt(zx, it.figH * 0.5, it.z)) * tanV;
-      const fit = Math.min(1,
-        (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
-        (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
-      const s = (1 + it.hover * 0.07) * swell * shrink * fit * crowd;
+      const L = THREE.MathUtils.lerp;
+      const fit = Math.min(1 + it.spot * 0.6,
+        (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.5 : 0.62, it.spot)) / it.figH,
+        (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.84 : 0.5, it.spot)) / it.figW);
+      const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
     }
     if (it.capAspect) {
@@ -904,7 +930,8 @@ function frame() {
 
   // captions never overlap: the scene nearest to arriving gets its title, others wait their turn
   const placed = [];
-  const capList = items.filter((it) => it.cap.visible).sort((a, b) => Math.abs(a.capAhead - 5) - Math.abs(b.capAhead - 5));
+  const capList = items.filter((it) => it.cap.visible)
+    .sort((a, b) => (b.spot - a.spot) || Math.abs(a.capAhead - 5) - Math.abs(b.capAhead - 5));
   for (const it of capList) {
     let show = it.capWant > 0.05;
     if (show) {
