@@ -1120,18 +1120,18 @@
   "soft": false
  },
  "kangxi": {
-  "artist": "Wang Hui (Chinese artist, 1632-1717)",
-  "credit": "http://www.mcah.columbia.edu/nanxuntu/html/scroll_k7.html",
+  "artist": "Court painters of the Qing dynasty",
+  "credit": "Palace Museum, Beijing, China. Scanned from Qingshi tudian 清史图典 [\"Illustrated compendium of Qing history\"], vol. 4, Kangxi chao xia 康熙朝下 [\"The Kangxi reign, part 2\"] (Beijing: Zijincheng chubanshe, 2002, p. 393.",
   "cutout": "cutouts/kangxi.png",
-  "date": "Qing Dynasty (1644-1912)",
-  "file": "File:Kangxi Emperor's Southern Inspection Tour, Scroll 7, Wuxi to Suzhou.jpg",
+  "date": "Late 1600's",
+  "file": "File:Kangxi Emperor's Southern Tour (detail).jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Kangxi_Emperor%27s_Southern_Inspection_Tour,_Scroll_7,_Wuxi_to_Suzhou.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Kangxi_Emperor%27s_Southern_Tour_(detail).jpg",
   "painting": "paintings/kangxi.jpg",
   "size": [
-   153,
-   37
+   760,
+   490
   ],
   "soft": true
  },
@@ -1616,18 +1616,18 @@
   "soft": true
  },
  "qingming": {
-  "artist": "Five artists from the Painting Academy and active at the Qing court: Chen Mei (陳枚) Sun Hu (孫祜) Jin Kun (金昆) Dai Hong (戴洪) Cheng Zhidao (程志道)",
-  "credit": "Stitched and then resized from the original files located at: A Special Exhibition of Paintings on \"Up the River During Qingming\" in the Museum Collection (exhibit). Taipei: National Palace Museum. 古畫動漫－清院本清明上河圖 (展覽). 臺北: 國立故宮博物院. Also located at: A Special Exhibition of Paintings on \"Up the River D",
+  "artist": "Zhang Zeduan",
+  "credit": "File:Alongtheriver QingMing.jpg",
   "cutout": "cutouts/qingming.png",
-  "date": "1736date QS:P571,+1736-00-00T00:00:00Z/9",
-  "file": "File:Along the River During the Qingming Festival (Qing Court Version).jpg",
+  "date": "1085",
+  "file": "File:Along the River During the Qingming Festival (detail of original).jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(Qing_Court_Version).jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg",
   "painting": "paintings/qingming.jpg",
   "size": [
-   196,
-   38
+   760,
+   399
   ],
   "soft": true
  },
@@ -1648,18 +1648,18 @@
   "soft": true
  },
  "red-cliffs": {
-  "artist": "Huang Shen (1687–after 1770)",
-  "credit": "Night Excursion to the Red Cliff. Telling Images of China (2010 exhibit). Dublin: Chester Beatty Library.(direct link to image)(web archive link for work)(web archive link for exhibit)",
+  "artist": "User Jie on en.wikipedia",
+  "credit": "Originally from en.wikipedia; description page is (was) here 08:26, 29 August 2004 Jie 416x350 (24,260 bytes) (Photo of the traditional site of Chibi, north of Wulin, taken in 2003.)",
   "cutout": "cutouts/red-cliffs.png",
-  "date": "1759date QS:P571,+1759-00-00T00:00:00Z/9",
-  "file": "File:Night Excursion to the Red Cliff, by Huang Shen.jpg",
-  "license": "Public domain",
+  "date": "Commons upload by Shizhao 08:14, 17 May 2006 (UTC)",
+  "file": "File:Chibi.jpg",
+  "license": "CC BY-SA 3.0",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Night_Excursion_to_the_Red_Cliff,_by_Huang_Shen.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chibi.jpg",
   "painting": "paintings/red-cliffs.jpg",
   "size": [
-   241,
-   760
+   416,
+   332
   ],
   "soft": true
  },
@@ -2192,18 +2192,18 @@
   "soft": false
  },
  "yellow-emperor": {
-  "artist": "SY",
-  "credit": "Own work",
+  "artist": "Unknown Chinese artist",
+  "credit": "https://www.philamuseum.org/collection/object/42756",
   "cutout": "cutouts/yellow-emperor.png",
-  "date": "2017-07-04",
-  "file": "File:Huang Di.png",
-  "license": "CC BY-SA 4.0",
+  "date": "19th - early 20th century",
+  "file": "File:Portraits of Famous Men - Yellow Emperor (Huangdi).jpg",
+  "license": "Public domain",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Huang_Di.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Portraits_of_Famous_Men_-_Yellow_Emperor_(Huangdi).jpg",
   "painting": "paintings/yellow-emperor.jpg",
   "size": [
-   376,
-   330
+   755,
+   760
   ],
   "soft": false
  },

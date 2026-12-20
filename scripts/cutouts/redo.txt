@@ -1,4 +1,1 @@
-yellow-emperor
-red-cliffs
-qingming
-kangxi
+# Event ids to remake on the next run, one per line.
