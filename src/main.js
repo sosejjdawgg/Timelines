@@ -514,7 +514,7 @@ const items = [];
     sprite.material.customProgramCacheKey = () => 'horizon-clip';
     // an optional glow in the lane's colour, laid behind the scene
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-      transparent: true, depthWrite: false, depthTest: false, fog: true, blending: THREE.AdditiveBlending, color: lane.glow, opacity: 0,
+      transparent: true, depthWrite: false, depthTest: false, fog: true, blending: THREE.AdditiveBlending, color: new THREE.Color(lane.glow).multiplyScalar(1.7), opacity: 0,
     }));
     halo.material.onBeforeCompile = sprite.material.onBeforeCompile;
     halo.material.customProgramCacheKey = () => 'horizon-clip';
@@ -892,7 +892,7 @@ function restyleLane(id, repaint) {
     if (it.ev.lane !== id) continue;
     it.dot.style.background = l.glow;
     it.glow.material.color.set(l.glow);
-    it.halo.material.color.set(l.glow);
+    it.halo.material.color.set(l.glow).multiplyScalar(1.7);
     it.thread?.material.color.set(l.glow);
   }
   if (repaint) repaintLane(id);
@@ -1409,12 +1409,12 @@ function frame() {
       it.nbox = [cx - w0 / 2, by - h0, cx + w0 / 2, by];
       it.nvis = v3.z < 1 ? vis / Math.max(0.8, 1 - 0.2 * prox) : 0;
     }
-    const ho = it.hasHalo ? glowAmt * vis * 0.75 : 0;
+    const ho = it.hasHalo ? glowAmt * vis : 0;
     it.halo.visible = ho > 0.01 && it.sprite.visible;
     if (it.halo.visible) {
       it.halo.material.opacity = ho;
       it.halo.position.copy(it.sprite.position);
-      it.halo.scale.copy(it.sprite.scale);
+      it.halo.scale.copy(it.sprite.scale).multiplyScalar(1.05);
       it.halo.center.copy(it.sprite.center);
     }
     if (it.capAspect) {
