@@ -45,7 +45,7 @@ export const GREECE = [
     dateNote: 'Herodotus is the main source; the runner\u2019s dash to Athens is a later story.',
     refs: 'Herodotus VI.102\u2013117; Plutarch, On the Glory of Athens 3',
     summary: 'Athenian hoplites charge the Persian army on the plain of Marathon and win. Legend says a runner carried the news to Athens and died.',
-    painting: { search: ['Luc-Olivier Merson Soldier of Marathon', 'Pheidippides painting'], artist: 'Luc-Olivier Merson', title: 'The Soldier of Marathon', year: '1869' },
+    painting: { search: ['Luc-Olivier Merson Soldier of Marathon', 'Pheidippides painting'], artist: 'Luc-Olivier Merson', title: 'The Soldier of Marathon', year: '1869', mode: 'soft' },
   },
   {
     id: 'thermopylae', year: -480, lane: 'greece',

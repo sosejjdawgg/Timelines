@@ -39,7 +39,7 @@ export const EGYPT = [
     dateNote: 'New Kingdom dates are fixed to within a few years by king lists and astronomical records.',
     refs: 'Inscriptions of Deir el-Bahari',
     summary: 'A queen takes the full titles of pharaoh, sends an expedition to the land of Punt and builds her terraced temple at Deir el-Bahari. Her successor later chisels her name away.',
-    painting: { search: ['Deir el-Bahari temple Hatshepsut', 'Hatshepsut statue Metropolitan Museum'], artist: '', title: 'Hatshepsut', year: '' },
+    painting: { search: ['Deir el-Bahari temple Hatshepsut', 'Hatshepsut statue Metropolitan Museum'], artist: '', title: 'Hatshepsut', year: '', mode: 'soft' },
   },
   {
     id: 'akhenaten', year: -1350, lane: 'egypt',

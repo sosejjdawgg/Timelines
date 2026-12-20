@@ -12,7 +12,8 @@
   "size": [
    570,
    628
-  ]
+  ],
+  "soft": false
  },
  "academy": {
   "artist": "Raphael",
@@ -27,7 +28,8 @@
   "size": [
    760,
    590
-  ]
+  ],
+  "soft": false
  },
  "ad70": {
   "artist": "David Roberts",
@@ -42,7 +44,8 @@
   "size": [
    760,
    454
-  ]
+  ],
+  "soft": true
  },
  "agincourt": {
   "artist": "",
@@ -57,7 +60,8 @@
   "size": [
    760,
    447
-  ]
+  ],
+  "soft": true
  },
  "akhenaten": {
   "artist": "Neoclassicism Enthusiast",
@@ -72,7 +76,8 @@
   "size": [
    760,
    634
-  ]
+  ],
+  "soft": false
  },
  "alexandria": {
   "artist": "Placido Costanzi",
@@ -87,7 +92,8 @@
   "size": [
    760,
    376
-  ]
+  ],
+  "soft": false
  },
  "alfred": {
   "artist": "NickDenbow",
@@ -102,7 +108,8 @@
   "size": [
    283,
    760
-  ]
+  ],
+  "soft": false
  },
  "armada": {
   "artist": "Philip James de Loutherbourg",
@@ -117,7 +124,8 @@
   "size": [
    700,
    483
-  ]
+  ],
+  "soft": false
  },
  "athelstan": {
   "artist": "See description",
@@ -132,7 +140,8 @@
   "size": [
    587,
    760
-  ]
+  ],
+  "soft": false
  },
  "athens": {
   "artist": "Raphael",
@@ -147,7 +156,8 @@
   "size": [
    320,
    598
-  ]
+  ],
+  "soft": false
  },
  "augustine": {
   "artist": "AnonymousUnknown author",
@@ -162,7 +172,8 @@
   "size": [
    760,
    701
-  ]
+  ],
+  "soft": true
  },
  "augustus": {
   "artist": "Till Niermann",
@@ -177,7 +188,8 @@
   "size": [
    446,
    760
-  ]
+  ],
+  "soft": false
  },
  "babel": {
   "artist": "Pieter Bruegel the Elder",
@@ -192,7 +204,8 @@
   "size": [
    718,
    635
-  ]
+  ],
+  "soft": false
  },
  "babylon-gardens": {
   "artist": "Ferdinand Knab",
@@ -207,7 +220,8 @@
   "size": [
    565,
    304
-  ]
+  ],
+  "soft": false
  },
  "baptism": {
   "artist": "Piero della Francesca",
@@ -222,7 +236,8 @@
   "size": [
    423,
    685
-  ]
+  ],
+  "soft": false
  },
  "barbarossa": {
   "artist": "",
@@ -237,7 +252,8 @@
   "size": [
    659,
    760
-  ]
+  ],
+  "soft": false
  },
  "battle-britain": {
   "artist": "ChowellsNoise reduction and shadows lifted by Diliff.",
@@ -252,7 +268,8 @@
   "size": [
    760,
    346
-  ]
+  ],
+  "soft": false
  },
  "belshazzar": {
   "artist": "Rembrandt",
@@ -267,7 +284,8 @@
   "size": [
    760,
    719
-  ]
+  ],
+  "soft": false
  },
  "boudica": {
   "artist": "John Opie / William Sharp",
@@ -282,7 +300,8 @@
   "size": [
    580,
    760
-  ]
+  ],
+  "soft": true
  },
  "britannia": {
   "artist": "anonymous",
@@ -297,7 +316,8 @@
   "size": [
    576,
    760
-  ]
+  ],
+  "soft": true
  },
  "bush": {
   "artist": "anonymous",
@@ -312,7 +332,8 @@
   "size": [
    443,
    760
-  ]
+  ],
+  "soft": false
  },
  "caesar": {
   "artist": "",
@@ -327,7 +348,8 @@
   "size": [
    760,
    545
-  ]
+  ],
+  "soft": true
  },
  "cain-abel": {
   "artist": "Titian",
@@ -342,7 +364,8 @@
   "size": [
    760,
    737
-  ]
+  ],
+  "soft": false
  },
  "canossa": {
   "artist": "Eduard Schwoiser (1826 — 1902)",
@@ -357,7 +380,8 @@
   "size": [
    242,
    760
-  ]
+  ],
+  "soft": false
  },
  "charlemagne": {
   "artist": "Friedrich Kaulbach",
@@ -372,7 +396,8 @@
   "size": [
    505,
    501
-  ]
+  ],
+  "soft": false
  },
  "charles-v": {
   "artist": "Titian",
@@ -387,7 +412,8 @@
   "size": [
    731,
    760
-  ]
+  ],
+  "soft": false
  },
  "civil-war": {
   "artist": "Anthony van Dyck",
@@ -402,7 +428,8 @@
   "size": [
    760,
    603
-  ]
+  ],
+  "soft": false
  },
  "cleopatra": {
   "artist": "Jean-Léon Gérôme",
@@ -417,7 +444,8 @@
   "size": [
    651,
    733
-  ]
+  ],
+  "soft": false
  },
  "cleopatra-death": {
   "artist": "Reginald Arthur",
@@ -432,7 +460,8 @@
   "size": [
    760,
    453
-  ]
+  ],
+  "soft": false
  },
  "colosseum": {
   "artist": "Jean-Léon Gérôme",
@@ -447,7 +476,8 @@
   "size": [
    465,
    472
-  ]
+  ],
+  "soft": false
  },
  "constantine": {
   "artist": "Giulio Romano",
@@ -462,7 +492,8 @@
   "size": [
    489,
    594
-  ]
+  ],
+  "soft": false
  },
  "constantinople": {
   "artist": "Byzantine mosaicist, ca. 1000",
@@ -477,7 +508,8 @@
   "size": [
    617,
    760
-  ]
+  ],
+  "soft": true
  },
  "corinth": {
   "artist": "Tony Robert-Fleury",
@@ -492,7 +524,8 @@
   "size": [
    225,
    208
-  ]
+  ],
+  "soft": false
  },
  "creation": {
   "artist": "Michelangelo",
@@ -507,7 +540,8 @@
   "size": [
    760,
    342
-  ]
+  ],
+  "soft": false
  },
  "crucifixion": {
   "artist": "Diego Velázquez",
@@ -522,7 +556,8 @@
   "size": [
    629,
    760
-  ]
+  ],
+  "soft": false
  },
  "crusade": {
   "artist": "Francesco Hayez",
@@ -537,7 +572,8 @@
   "size": [
    700,
    505
-  ]
+  ],
+  "soft": false
  },
  "cyrus": {
   "artist": "Photograph by Mike Peel (www.mikepeel.net).",
@@ -552,7 +588,8 @@
   "size": [
    760,
    307
-  ]
+  ],
+  "soft": false
  },
  "daniel": {
   "artist": "Peter Paul Rubens",
@@ -567,7 +604,8 @@
   "size": [
    327,
    515
-  ]
+  ],
+  "soft": false
  },
  "darius-family": {
   "artist": "Paolo Veronese",
@@ -582,7 +620,8 @@
   "size": [
    760,
    333
-  ]
+  ],
+  "soft": false
  },
  "david": {
   "artist": "Osmar Schindler (1869-1927)",
@@ -597,7 +636,8 @@
   "size": [
    462,
    673
-  ]
+  ],
+  "soft": false
  },
  "dead-sea": {
   "artist": "Photographs by Ardon Bar Hama, author of original document is unknown.",
@@ -612,7 +652,8 @@
   "size": [
    760,
    237
-  ]
+  ],
+  "soft": false
  },
  "defenestration": {
   "artist": "Václav Brožík",
@@ -627,7 +668,8 @@
   "size": [
    760,
    474
-  ]
+  ],
+  "soft": true
  },
  "elijah": {
   "artist": "Giuseppe Angeli",
@@ -642,7 +684,8 @@
   "size": [
    487,
    691
-  ]
+  ],
+  "soft": false
  },
  "exile": {
   "artist": "Eduard Bendemann",
@@ -657,7 +700,8 @@
   "size": [
    760,
    378
-  ]
+  ],
+  "soft": false
  },
  "fall": {
   "artist": "Peter Paul Rubens / Jan Brueghel the Elder",
@@ -672,7 +716,8 @@
   "size": [
    374,
    527
-  ]
+  ],
+  "soft": false
  },
  "fall-constantinople": {
   "artist": "Jean-Joseph Benjamin-Constant",
@@ -687,7 +732,8 @@
   "size": [
    590,
    760
-  ]
+  ],
+  "soft": true
  },
  "fall-west": {
   "artist": "Thomas Cole",
@@ -702,7 +748,8 @@
   "size": [
    760,
    517
-  ]
+  ],
+  "soft": true
  },
  "fire-rome": {
   "artist": "Hubert Robert",
@@ -717,7 +764,8 @@
   "size": [
    760,
    601
-  ]
+  ],
+  "soft": true
  },
  "flood": {
   "artist": "Michelangelo",
@@ -732,7 +780,8 @@
   "size": [
    760,
    379
-  ]
+  ],
+  "soft": true
  },
  "gilgamesh": {
   "artist": "Photograph by Mike Peel (www.mikepeel.net).",
@@ -747,7 +796,8 @@
   "size": [
    713,
    760
-  ]
+  ],
+  "soft": false
  },
  "great-fire": {
   "artist": "Unknown artistUnknown artist",
@@ -762,7 +812,8 @@
   "size": [
    760,
    463
-  ]
+  ],
+  "soft": true
  },
  "gutenberg": {
   "artist": "NYC Wanderer (Kevin Eng)",
@@ -777,7 +828,8 @@
   "size": [
    760,
    521
-  ]
+  ],
+  "soft": false
  },
  "hadrian": {
   "artist": "William Bell Scott",
@@ -792,7 +844,8 @@
   "size": [
    430,
    760
-  ]
+  ],
+  "soft": false
  },
  "hammurabi": {
   "artist": "Mbzt",
@@ -807,7 +860,8 @@
   "size": [
    203,
    760
-  ]
+  ],
+  "soft": false
  },
  "hannibal": {
   "artist": "J. M. W. Turner",
@@ -822,7 +876,8 @@
   "size": [
    760,
    479
-  ]
+  ],
+  "soft": true
  },
  "hastings": {
   "artist": "Myrabella",
@@ -837,7 +892,8 @@
   "size": [
    760,
    424
-  ]
+  ],
+  "soft": false
  },
  "hatshepsut": {
   "artist": "Diego Delso",
@@ -852,7 +908,8 @@
   "size": [
    760,
    286
-  ]
+  ],
+  "soft": false
  },
  "homer": {
   "artist": "William-Adolphe Bouguereau",
@@ -867,7 +924,8 @@
   "size": [
    500,
    760
-  ]
+  ],
+  "soft": false
  },
  "hre-end": {
   "artist": "François Gérard",
@@ -882,7 +940,8 @@
   "size": [
    760,
    393
-  ]
+  ],
+  "soft": true
  },
  "ides": {
   "artist": "Jean-Léon Gérôme",
@@ -897,7 +956,8 @@
   "size": [
    760,
    459
-  ]
+  ],
+  "soft": true
  },
  "isaac": {
   "artist": "Caravaggio",
@@ -912,7 +972,8 @@
   "size": [
    760,
    635
-  ]
+  ],
+  "soft": false
  },
  "island": {
   "artist": "kallerna",
@@ -927,7 +988,8 @@
   "size": [
    760,
    523
-  ]
+  ],
+  "soft": true
  },
  "issus": {
   "artist": "Albrecht Altdorfer",
@@ -942,7 +1004,8 @@
   "size": [
    589,
    760
-  ]
+  ],
+  "soft": true
  },
  "jacob": {
   "artist": "William Blake",
@@ -957,7 +1020,8 @@
   "size": [
    604,
    760
-  ]
+  ],
+  "soft": true
  },
  "jericho": {
   "artist": "James Tissot",
@@ -972,7 +1036,8 @@
   "size": [
    205,
    185
-  ]
+  ],
+  "soft": false
  },
  "jerusalem-falls": {
   "artist": "James Tissot",
@@ -987,7 +1052,8 @@
   "size": [
    760,
    519
-  ]
+  ],
+  "soft": true
  },
  "joseph": {
   "artist": "Konstantin Flavitsky",
@@ -1002,7 +1068,8 @@
   "size": [
    760,
    419
-  ]
+  ],
+  "soft": false
  },
  "kjv": {
   "artist": "Church of England",
@@ -1017,7 +1084,8 @@
   "size": [
    423,
    701
-  ]
+  ],
+  "soft": false
  },
  "knossos": {
   "artist": "Jebulon",
@@ -1032,7 +1100,8 @@
   "size": [
    760,
    426
-  ]
+  ],
+  "soft": false
  },
  "last-supper": {
   "artist": "Leonardo da Vinci",
@@ -1047,7 +1116,8 @@
   "size": [
    512,
    179
-  ]
+  ],
+  "soft": false
  },
  "library": {
   "artist": "O. Von Corven, Colorized by K. Vail Abdelhamid",
@@ -1062,7 +1132,8 @@
   "size": [
    754,
    760
-  ]
+  ],
+  "soft": false
  },
  "lindisfarne": {
   "artist": "User:Schillerwein",
@@ -1077,7 +1148,8 @@
   "size": [
    760,
    688
-  ]
+  ],
+  "soft": false
  },
  "luther": {
   "artist": "Ferdinand Pauwels",
@@ -1092,7 +1164,8 @@
   "size": [
    739,
    760
-  ]
+  ],
+  "soft": false
  },
  "magna-carta": {
   "artist": "Internet Archive Book Images",
@@ -1107,7 +1180,8 @@
   "size": [
    576,
    760
-  ]
+  ],
+  "soft": true
  },
  "marathon": {
   "artist": "Luc-Olivier Merson",
@@ -1122,7 +1196,8 @@
   "size": [
    760,
    302
-  ]
+  ],
+  "soft": false
  },
  "narmer": {
   "artist": "anonymous",
@@ -1137,7 +1212,8 @@
   "size": [
    760,
    542
-  ]
+  ],
+  "soft": false
  },
  "nativity": {
   "artist": "Gerard van Honthorst",
@@ -1152,7 +1228,8 @@
   "size": [
    760,
    539
-  ]
+  ],
+  "soft": false
  },
  "nicaea": {
   "artist": "Unknown authorUnknown author",
@@ -1167,7 +1244,8 @@
   "size": [
    760,
    496
-  ]
+  ],
+  "soft": false
  },
  "nineveh": {
   "artist": "(Mu-tamajo) むーたんじょ",
@@ -1182,7 +1260,8 @@
   "size": [
    760,
    507
-  ]
+  ],
+  "soft": true
  },
  "otto": {
   "artist": "Michael Echter",
@@ -1197,7 +1276,8 @@
   "size": [
    760,
    432
-  ]
+  ],
+  "soft": true
  },
  "paul": {
   "artist": "Caravaggio",
@@ -1212,7 +1292,8 @@
   "size": [
    615,
    760
-  ]
+  ],
+  "soft": true
  },
  "pentecost": {
   "artist": "El Greco",
@@ -1227,7 +1308,8 @@
   "size": [
    367,
    704
-  ]
+  ],
+  "soft": false
  },
  "pericles": {
   "artist": "Philipp Foltz",
@@ -1242,7 +1324,8 @@
   "size": [
    684,
    438
-  ]
+  ],
+  "soft": false
  },
  "persepolis": {
   "artist": "Phillip Maiwald (Nikopol)",
@@ -1257,7 +1340,8 @@
   "size": [
    760,
    455
-  ]
+  ],
+  "soft": false
  },
  "pompeii": {
   "artist": "Karl Bryullov",
@@ -1272,7 +1356,8 @@
   "size": [
    760,
    526
-  ]
+  ],
+  "soft": true
  },
  "pyramids": {
   "artist": "David Roberts",
@@ -1287,7 +1372,8 @@
   "size": [
    760,
    490
-  ]
+  ],
+  "soft": true
  },
  "pytheas": {
   "artist": "",
@@ -1302,7 +1388,8 @@
   "size": [
    314,
    760
-  ]
+  ],
+  "soft": false
  },
  "qadisiyyah": {
   "artist": "Aga Khan Museum",
@@ -1317,7 +1404,8 @@
   "size": [
    518,
    760
-  ]
+  ],
+  "soft": false
  },
  "ramesses": {
   "artist": "David Roberts",
@@ -1332,7 +1420,8 @@
   "size": [
    760,
    554
-  ]
+  ],
+  "soft": true
  },
  "red-sea": {
   "artist": "Nicolas Poussin",
@@ -1347,7 +1436,8 @@
   "size": [
    760,
    628
-  ]
+  ],
+  "soft": true
  },
  "republic": {
   "artist": "Jacques-Louis David",
@@ -1362,7 +1452,8 @@
   "size": [
    403,
    477
-  ]
+  ],
+  "soft": false
  },
  "resurrection": {
   "artist": "Carl Heinrich Bloch",
@@ -1377,7 +1468,8 @@
   "size": [
    604,
    760
-  ]
+  ],
+  "soft": false
  },
  "return": {
   "artist": "Gustave Doré",
@@ -1392,7 +1484,8 @@
   "size": [
    604,
    760
-  ]
+  ],
+  "soft": true
  },
  "romulus": {
   "artist": "Peter Paul Rubens",
@@ -1407,7 +1500,8 @@
   "size": [
    760,
    484
-  ]
+  ],
+  "soft": false
  },
  "rosetta": {
   "artist": "Hans Hillewaert",
@@ -1422,7 +1516,8 @@
   "size": [
    592,
    760
-  ]
+  ],
+  "soft": false
  },
  "sack-rome": {
   "artist": "Joseph-Noël Sylvestre",
@@ -1437,7 +1532,8 @@
   "size": [
    427,
    760
-  ]
+  ],
+  "soft": true
  },
  "sargon": {
   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
@@ -1452,7 +1548,8 @@
   "size": [
    760,
    679
-  ]
+  ],
+  "soft": true
  },
  "saxons": {
   "artist": "user:Geni",
@@ -1467,7 +1564,8 @@
   "size": [
    525,
    760
-  ]
+  ],
+  "soft": false
  },
  "sermon": {
   "artist": "Carl Bloch",
@@ -1482,7 +1580,8 @@
   "size": [
    656,
    760
-  ]
+  ],
+  "soft": false
  },
  "sinai": {
   "artist": "Rembrandt",
@@ -1497,7 +1596,8 @@
   "size": [
    488,
    760
-  ]
+  ],
+  "soft": false
  },
  "sinaiticus": {
   "artist": "Unknown authorUnknown author",
@@ -1512,7 +1612,8 @@
   "size": [
    760,
    746
-  ]
+  ],
+  "soft": false
  },
  "socrates": {
   "artist": "Jacques-Louis David",
@@ -1527,7 +1628,8 @@
   "size": [
    760,
    350
-  ]
+  ],
+  "soft": false
  },
  "stonehenge": {
   "artist": "John Constable",
@@ -1542,7 +1644,8 @@
   "size": [
    760,
    504
-  ]
+  ],
+  "soft": true
  },
  "temple": {
   "artist": "James Tissot",
@@ -1557,7 +1660,8 @@
   "size": [
    111,
    432
-  ]
+  ],
+  "soft": false
  },
  "thermopylae": {
   "artist": "Jacques-Louis David",
@@ -1572,7 +1676,8 @@
   "size": [
    760,
    442
-  ]
+  ],
+  "soft": false
  },
  "trafalgar": {
   "artist": "J. M. W. Turner",
@@ -1587,7 +1692,8 @@
   "size": [
    760,
    528
-  ]
+  ],
+  "soft": true
  },
  "trajan": {
   "artist": "National Museum Wales",
@@ -1602,7 +1708,8 @@
   "size": [
    435,
    445
-  ]
+  ],
+  "soft": false
  },
  "troy": {
   "artist": "Giovanni Domenico Tiepolo",
@@ -1617,7 +1724,8 @@
   "size": [
    534,
    497
-  ]
+  ],
+  "soft": false
  },
  "tudors": {
   "artist": "Hans Holbein the Younger",
@@ -1632,7 +1740,8 @@
   "size": [
    553,
    760
-  ]
+  ],
+  "soft": false
  },
  "tutankhamun": {
   "artist": "Dawid Wdowczyk",
@@ -1647,7 +1756,8 @@
   "size": [
    547,
    760
-  ]
+  ],
+  "soft": false
  },
  "union": {
   "artist": "Michael Dahl",
@@ -1662,7 +1772,8 @@
   "size": [
    435,
    760
-  ]
+  ],
+  "soft": false
  },
  "uruk": {
   "artist": "Original: Daderot Derivative work : Zunkir",
@@ -1677,7 +1788,8 @@
   "size": [
    760,
    724
-  ]
+  ],
+  "soft": false
  },
  "victoria": {
   "artist": "George Hayter",
@@ -1692,7 +1804,8 @@
   "size": [
    760,
    715
-  ]
+  ],
+  "soft": false
  },
  "vienna": {
   "artist": "Andrew Nash from Vienna, Austria",
@@ -1707,7 +1820,8 @@
   "size": [
    760,
    586
-  ]
+  ],
+  "soft": true
  },
  "vulgate": {
   "artist": "Caravaggio",
@@ -1722,7 +1836,8 @@
   "size": [
    612,
    547
-  ]
+  ],
+  "soft": false
  },
  "westphalia": {
   "artist": "Wuselig",
@@ -1737,6 +1852,7 @@
   "size": [
    760,
    452
-  ]
+  ],
+  "soft": false
  }
 }

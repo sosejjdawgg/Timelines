@@ -3,7 +3,7 @@ import {
   EVENTS, LANES, CHAPTERS, LANE_NAMES,
   yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears,
 } from './data/timeline.js';
-import { buildEventTexture, buildPlaceholderTexture, buildPlateTexture, textCanvas } from './art.js';
+import { buildEventTexture, buildPlaceholderTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -465,14 +465,10 @@ async function loadArt() {
   const worker = async () => {
     for (let it = next(); it; it = next()) {
       const img = new Image();
-      const mf = manifest[it.ev.id];
-      // soft-edged scenes read better as the whole painting in an arched frame
-      const plate = it.ev.painting?.mode === 'soft' && mf.painting;
-      img.src = `${BASE}${plate ? mf.painting : mf.cutout}`;
+      img.src = `${BASE}${manifest[it.ev.id].cutout}`;
       try {
         await img.decode();
-        const lane = laneById[it.ev.lane];
-        applyArt(it, plate ? buildPlateTexture(img, it.ev, lane) : buildEventTexture(img, it.ev, lane));
+        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane]));
       } catch { /* keep the placeholder */ }
     }
   };

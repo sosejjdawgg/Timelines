@@ -42,7 +42,7 @@ export const HRE = [
     dateNote: 'He drowned in the Saleph river in Anatolia on the Third Crusade.',
     refs: 'Historia de expeditione Friderici imperatoris',
     summary: 'Frederick Barbarossa leads a vast army on the Third Crusade and drowns crossing a river. Legend says he sleeps under a mountain, waiting to return.',
-    painting: { search: ['Gustave Doré Death of Frederick Barbarossa', 'Barbarossa drowning Saleph'], artist: 'Gustave Dor\u00e9', title: 'The Death of Frederick Barbarossa', year: '1877' },
+    painting: { search: ['Wislicenus Barbarossa Kaiserpfalz Goslar', 'Frederick Barbarossa painting crusade'], artist: '', title: 'Frederick Barbarossa', year: '' },
   },
   {
     id: 'worms', year: 1521, lane: 'hre',
@@ -51,7 +51,7 @@ export const HRE = [
     dateNote: 'The words "Here I stand" may have been added in early printed accounts.',
     refs: 'Deutsche Reichstagsakten II; Luther\u2019s Works 32',
     summary: 'Before the young emperor Charles V, Luther refuses to recant. The Edict of Worms declares him an outlaw.',
-    painting: { search: ['Anton von Werner Luther at the Diet of Worms', 'Luther vor dem Reichstag zu Worms'], artist: 'Anton von Werner', title: 'Luther at the Diet of Worms', year: '1877' },
+    painting: { file: 'File:Luther at the Diet of Worms.jpg', search: ['Anton von Werner Luther at the Diet of Worms', 'Luther vor dem Reichstag zu Worms'], artist: 'Anton von Werner', title: 'Luther at the Diet of Worms', year: '1877' },
   },
   {
     id: 'charles-v', year: 1547, lane: 'hre',
@@ -78,7 +78,7 @@ export const HRE = [
     dateNote: 'Signed at M\u00fcnster and Osnabr\u00fcck.',
     refs: 'Instrumentum Pacis Osnabrugensis',
     summary: 'After thirty years of war that killed perhaps a third of Germany\u2019s people, the treaties leave each prince free to choose his state\u2019s religion.',
-    painting: { file: 'File:Gerard ter Borch - The Ratification of the Treaty of Münster.jpg', search: ['Gerard ter Borch Ratification of the Treaty of Münster', 'Peace of Münster ter Borch'], artist: 'Gerard ter Borch', title: 'The Ratification of the Treaty of M\u00fcnster', year: '1648' },
+    painting: { file: 'File:Gerard ter Borch - The Ratification of the Treaty of Münster.jpg', search: ['Gerard ter Borch Ratification of the Treaty of Münster', 'Peace of Münster ter Borch'], artist: 'Gerard ter Borch', title: 'The Ratification of the Treaty of M\u00fcnster', year: '1648', mode: 'soft' },
   },
   {
     id: 'vienna', year: 1683, lane: 'hre',

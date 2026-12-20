@@ -67,7 +67,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The Ishtar Gate is securely his; the Hanging Gardens are known only from later Greek writers and may never have stood in Babylon.',
     refs: 'Berossus via Josephus, Against Apion I.19; Dalley, The Mystery of the Hanging Garden of Babylon (2013)',
     summary: 'Nebuchadnezzar II rebuilds Babylon with the blue-glazed Ishtar Gate. Greek writers later tell of terraced Hanging Gardens built for his homesick queen.',
-    painting: { search: ['Ferdinand Knab Hanging Gardens of Babylon', 'Hanging Gardens of Babylon painting'], artist: 'Ferdinand Knab', title: 'The Hanging Gardens of Babylon', year: '1886' },
+    painting: { search: ['Ferdinand Knab Hanging Gardens of Babylon', 'Hanging Gardens of Babylon painting'], artist: 'Ferdinand Knab', title: 'The Hanging Gardens of Babylon', year: '1886', mode: 'soft' },
   },
   {
     id: 'cyrus', year: -539, lane: 'mesopotamia',
@@ -94,7 +94,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Issus was in 333 BC, Gaugamela in 331, and Darius III was killed in 330.',
     refs: 'Arrian, Anabasis II.12; Plutarch, Alexander 21',
     summary: 'After Issus, Darius III\u2019s mother and wife kneel before Alexander, mistaking his friend for the king. Within three years the Achaemenid empire is gone.',
-    painting: { file: 'File:Paolo Veronese - The Family of Darius before Alexander - WGA24850.jpg', search: ['Veronese Family of Darius before Alexander', 'Family of Darius before Alexander'], artist: 'Paolo Veronese', title: 'The Family of Darius before Alexander', year: '1565\u201367' },
+    painting: { file: 'File:Paolo Veronese - The Family of Darius before Alexander - WGA24850.jpg', search: ['Veronese Family of Darius before Alexander', 'Family of Darius before Alexander'], artist: 'Paolo Veronese', title: 'The Family of Darius before Alexander', year: '1565\u201367', mode: 'soft' },
   },
   {
     id: 'valerian', year: 260, lane: 'mesopotamia',
@@ -103,7 +103,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Recorded in Shapur\u2019s own inscription at Naqsh-e Rostam and by Roman writers.',
     refs: 'Shapur I, Res Gestae Divi Saporis; Lactantius, On the Deaths of the Persecutors 5',
     summary: 'The Sasanian king Shapur I defeats and captures the Roman emperor Valerian, the only emperor ever taken prisoner. Roman writers said Shapur used him as a footstool.',
-    painting: { search: ['Holbein Humiliation of Emperor Valerian by Shapur', 'Naqsh-e Rostam Shapur Valerian relief'], artist: 'Hans Holbein the Younger', title: 'The Humiliation of the Emperor Valerian by Shapur', year: '1521' },
+    painting: { file: 'File:The Humiliation of Emperor Valerian by Shapur, King of Persia, by Hans Holbein the Younger.jpg', search: ['Holbein Humiliation of Emperor Valerian by Shapur', 'Naqsh-e Rostam Shapur Valerian relief'], artist: 'Hans Holbein the Younger', title: 'The Humiliation of the Emperor Valerian by Shapur', year: '1521' },
   },
   {
     id: 'qadisiyyah', year: 636, lane: 'mesopotamia',
