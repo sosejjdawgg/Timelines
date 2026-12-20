@@ -1,11 +1,28 @@
 // The expanded view when a scene is tapped.
 
+import { NARRATIVES } from './data/narratives.js';
+import { SOURCES } from './data/sources.js';
+
 const DATING = {
   primeval: 'Undated story',
   traditional: 'Traditional date',
   approximate: 'Approximate',
   historical: 'Historically attested',
 };
+
+export const KINDS = {
+  accepted: 'Accepted',
+  scholarship: 'Scholarship',
+  tradition: 'Another tradition',
+  myth: 'Myth',
+  legend: 'Legend & apocrypha',
+  heresy: 'Heresy',
+  polemic: 'Hostile account',
+};
+
+function sourceText(s) {
+  return [s.author, s.title, s.publisher, s.year].filter(Boolean).join(', ');
+}
 
 export function createDetail({ events, lanes, base, getManifest, onShow }) {
   const root = document.getElementById('detail');
@@ -25,9 +42,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     $('dTitle').textContent = ev.title;
     $('dDate').textContent = ev.date;
     $('dDating').textContent = DATING[ev.dating] || '';
-    $('dSummary').textContent = ev.summary;
-    $('dRefs').textContent = ev.refs;
-    $('dNote').textContent = ev.dateNote;
+    renderNarratives(ev);
 
     const painting = $('dPainting');
     const cutout = $('dCutout');
@@ -70,6 +85,116 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
 
     root.hidden = false;
     onShow?.(ev);
+  }
+
+  // Citations are numbered per event, one number per source + location.
+  function renderNarratives(ev) {
+    const entry = NARRATIVES[ev.id] || {};
+    const claims = entry.claims || {};
+    const order = [];
+    const index = new Map();
+    const sourcesList = $('dSources');
+
+    function marker(cites) {
+      const sup = document.createElement('sup');
+      sup.className = 'cite';
+      (cites || []).forEach(([key, loc]) => {
+        if (!SOURCES[key]) return;
+        const id = `${key}|${loc || ''}`;
+        if (!index.has(id)) { order.push([key, loc]); index.set(id, order.length); }
+        const n = index.get(id);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = n;
+        b.title = sourceText(SOURCES[key]) + (loc ? ` \u2014 ${loc}` : '');
+        b.onclick = () => {
+          const li = sourcesList.children[n - 1];
+          li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          li.classList.remove('flash');
+          void li.offsetWidth;
+          li.classList.add('flash');
+        };
+        sup.append(b);
+      });
+      return sup.childElementCount ? sup : document.createTextNode('');
+    }
+
+    function fill(el, text, cites) {
+      el.textContent = text || '';
+      if (text && cites) el.append(marker(cites));
+    }
+    fill($('dSummary'), ev.summary, claims.summary);
+    fill($('dRefs'), ev.refs, claims.refs);
+    fill($('dNote'), ev.dateNote, claims.dateNote);
+
+    const list = $('dAccountList');
+    const filter = $('dFilter');
+    list.textContent = '';
+    filter.textContent = '';
+    const narratives = entry.narratives || [];
+    const cards = narratives.map((n) => {
+      const card = document.createElement('article');
+      card.className = `account kind-${n.kind}`;
+      card.dataset.kind = n.kind;
+      const head = document.createElement('div');
+      head.className = 'account-head';
+      const kind = document.createElement('span');
+      kind.className = 'account-kind';
+      kind.textContent = KINDS[n.kind] || n.kind;
+      const who = document.createElement('span');
+      who.className = 'account-who';
+      who.textContent = n.tradition;
+      head.append(kind, who);
+      const h = document.createElement('h3');
+      h.textContent = n.title;
+      const p = document.createElement('p');
+      fill(p, n.text, n.cites);
+      card.append(head, h, p);
+      list.append(card);
+      return card;
+    });
+
+    // Filter chips, only for kinds this event has.
+    const present = Object.keys(KINDS).filter((k) => narratives.some((n) => n.kind === k));
+    if (present.length > 2) {
+      const chips = ['all', ...present].map((k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `chip kind-${k}`;
+        b.textContent = k === 'all' ? 'All' : KINDS[k];
+        b.setAttribute('aria-pressed', String(k === 'all'));
+        b.onclick = () => {
+          chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+          cards.forEach((c) => { c.hidden = k !== 'all' && c.dataset.kind !== k; });
+        };
+        filter.append(b);
+        return b;
+      });
+    }
+    $('dAccounts').hidden = narratives.length === 0;
+
+    sourcesList.textContent = '';
+    order.forEach(([key, loc]) => {
+      const s = SOURCES[key];
+      const li = document.createElement('li');
+      if (s.author) li.append(document.createTextNode(`${s.author}, `));
+      const t = document.createElement('cite');
+      t.textContent = s.title;
+      li.append(t, document.createTextNode(`, ${[s.publisher, s.year].filter(Boolean).join(', ')}`));
+      if (loc) li.append(document.createTextNode(` \u2014 ${loc}`));
+      if (s.url) {
+        li.append(document.createTextNode(' \u00b7 '));
+        const a = document.createElement('a');
+        a.href = s.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'link';
+        li.append(a);
+      }
+      sourcesList.append(li);
+    });
+    $('dSourcesWrap').hidden = order.length === 0;
+    root.querySelector('.detail-card').scrollTop = 0;
   }
 
   function close() {
