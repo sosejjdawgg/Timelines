@@ -725,8 +725,9 @@ window.addEventListener('keydown', (e) => {
 
 function stepToEvent(dir, lane) {
   const ds = items.filter((it) => (lane ? it.ev.lane === lane : laneOn[it.ev.lane])).map((it) => -it.z).sort((a, b) => a - b);
-  const next = dir > 0 ? ds.find((d) => d > target + 1.5) : [...ds].reverse().find((d) => d < target - 1.5);
-  if (next !== undefined) { target = clampP(next); vel = 0; }
+  const at = target - nowOff + SPOT_AT; // the scene now in its moment
+  const next = dir > 0 ? ds.find((d) => d > at + 1.5) : [...ds].reverse().find((d) => d < at - 1.5);
+  if (next !== undefined) { target = clampP(next + nowOff - SPOT_AT); vel = 0; }
 }
 
 const hint = document.getElementById('hint');
@@ -1139,7 +1140,7 @@ const detail = createDetail({
   getManifest: () => manifest,
   onShow: (ev) => {
     const it = items.find((i) => i.ev === ev);
-    if (it) { target = clampP(-it.z - 4); vel = 0; }
+    if (it) { target = clampP(-it.z - SPOT_AT + nowOff); vel = 0; }
   },
 });
 
@@ -1159,6 +1160,10 @@ let hovered = null;
 // Spotlight: of the scenes arriving now, one takes the stage. It slides toward the centre
 // and grows; its neighbours step aside and dim, so even a crowded century reads clearly.
 const SPOT_AT = 4; // how far ahead of the now line the star stands
+// The now line sits low on the screen, just above the lane names; scenes begin their fall there.
+// It is placed by where it lands on screen, so it holds on any screen shape.
+const NOW_AT = 0.84; // fraction of the screen height, from the top
+let nowOff = 0; // how far nearer the camera than p the now line is
 let star = null;
 
 function frame() {
@@ -1175,6 +1180,17 @@ function frame() {
   camera.lookAt(0, rig.lookY, -p - rig.ahead);
   camera.updateMatrixWorld();
   camera.getWorldDirection(fwd);
+  {
+    let lo = 0;
+    let hi = Math.max(0, rig.back - 3);
+    for (let i = 0; i < 18; i++) {
+      const mid = (lo + hi) / 2;
+      v3.set(0, 0, -p + mid).project(camera);
+      if ((1 - v3.y) / 2 < NOW_AT) lo = mid; else hi = mid;
+    }
+    nowOff = lo;
+  }
+  const pn = p - nowOff; // the now line's place on the board
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const tanH = tanV * camera.aspect;
   const depthAt = (x, y, z) => (x - camera.position.x) * fwd.x + (y - camera.position.y) * fwd.y + (z - camera.position.z) * fwd.z;
@@ -1187,7 +1203,7 @@ function frame() {
     laneVis[l.id] += ((laneOn[l.id] ? 1 : 0) - laneVis[l.id]) * ease;
   }
   {
-    const halfView = Math.max(1, depthAt(0, 0, -p - SPOT_AT - 2)) * tanH;
+    const halfView = Math.max(1, depthAt(0, 0, -pn - SPOT_AT - 2)) * tanH;
     const outer = Math.max(1, HALF - laneW / 2); // centre of the outermost lane
     const want = Math.min(rig.portrait ? 0.62 : 1, (halfView * (rig.portrait ? 0.5 : 0.72)) / outer);
     kSq = kSqSet ? kSq + (want - kSq) * ease : want;
@@ -1211,8 +1227,8 @@ function frame() {
   }
   const bufH = renderer.domElement.height;
   const horizonPx = ((horizonNdc + 1) / 2) * bufH;
-  nowLine.position.set(0, 0.035, -p);
-  boardUniforms.uFocus.value = p;
+  nowLine.position.set(0, 0.035, -pn);
+  boardUniforms.uFocus.value = pn;
   boardUniforms.fogNear.value = scene.fog.near;
   boardUniforms.fogFar.value = scene.fog.far;
 
@@ -1227,7 +1243,7 @@ function frame() {
   let bestScore = 0.15;
   for (const it of items) {
     if (!it.baseScale || laneVis[it.ev.lane] < 0.5) continue;
-    const a = -p - it.z;
+    const a = -pn - it.z;
     const score = Math.exp(-((a - SPOT_AT) ** 2) / 24) * (it === star ? 1.08 : 1); // a touch of loyalty, no flicker
     if (score > bestScore) { bestScore = score; best = it; }
   }
@@ -1255,7 +1271,7 @@ function frame() {
 
   const spotEase = 1 - Math.pow(0.015, dt);
   const starX = star ? star.sprite.position.x : 0;
-  const starAhead = star ? -p - star.z : 0;
+  const starAhead = star ? -pn - star.z : 0;
   const starSpot = star ? star.spot || 0 : 0;
 
   spaceScenes();
@@ -1270,7 +1286,7 @@ function frame() {
   for (const it of items) {
     it.spot = (it.spot || 0) + ((it === star ? starNeed : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
-    const ahead = -p - it.z; // > 0: still to come
+    const ahead = -pn - it.z; // > 0: still to come
     const passed = Math.max(0, -ahead);
     // swell as the scene reaches the now line, then whip down and shrink away
     const swell = 1 + 0.3 * Math.exp(-((ahead - 3) ** 2) / 60);
@@ -1379,7 +1395,7 @@ function frame() {
   const gutter = 1 - 32 / innerWidth;
   const kd = rig.portrait ? 0.55 : 1;
   for (const f of fretLabels) {
-    const d = -p - f.z; // > 0: still ahead
+    const d = -pn - f.z; // > 0: still ahead
     const lit = Math.exp(-(d * d) / 400);
     // fade out just before the now line, so a date never sprawls across the bottom of the screen
     const gone = THREE.MathUtils.smoothstep(d, rig.portrait ? 1 : 4, rig.portrait ? 6 : 12);
@@ -1405,10 +1421,10 @@ function frame() {
   let nxGap = Infinity;
   for (const it of items) {
     if (!laneOn[it.ev.lane]) continue;
-    const gap = Math.abs(-p - it.z - SPOT_AT);
+    const gap = Math.abs(-pn - it.z - SPOT_AT);
     if (gap < nxGap) { nxGap = gap; nx = it; }
   }
-  let year = distToYear(p + SPOT_AT);
+  let year = distToYear(pn + SPOT_AT);
   if (nx && nx.ev.dating !== 'primeval' && year !== null) {
     const w = THREE.MathUtils.smoothstep(1 - nxGap / 5, 0, 1);
     year = Math.round(THREE.MathUtils.lerp(year, nx.ev.year, w));
@@ -1469,9 +1485,9 @@ requestAnimationFrame(frame);
 
 // for testing: window.__timeline.go(year)
 window.__timeline = {
-  go(year) { target = p = clampP(year === null ? 0 : yearToDist(year) - 4); vel = 0; },
+  go(year) { target = p = clampP(year === null ? 0 : yearToDist(year) - SPOT_AT + nowOff); vel = 0; },
   open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
   at(d) { target = p = clampP(d); vel = 0; },
-  scene(id) { const it = items.find((i) => i.ev.id === id); if (it) { target = p = clampP(-it.zT - SPOT_AT); vel = 0; } },
+  scene(id) { const it = items.find((i) => i.ev.id === id); if (it) { target = p = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; } },
   depths() { return items.filter((it) => laneOn[it.ev.lane] && -it.z < 120).map((it) => [it.ev.id, +(-it.z0).toFixed(1), +(-it.zT).toFixed(1)]); },
 };
