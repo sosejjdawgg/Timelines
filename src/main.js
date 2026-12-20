@@ -17,7 +17,7 @@ const END = MAX_DIST + 40;
 const LANE_X = { christianity: -HALF / 2, england: HALF / 2 };
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 
-const FOG = new THREE.Color('#1a1511');
+const FOG = new THREE.Color('#2b231d');
 
 function rimY(x) {
   const t = Math.max(0, Math.abs(x) - HALF) / RIM;
@@ -32,7 +32,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(FOG, 60, 190);
-const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 400);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 500);
 
 const rig = { camY: 8, back: 15, ahead: 30, lookY: 1.5 };
 function resize() {
@@ -43,10 +43,10 @@ function resize() {
   const portrait = w / h < 0.85;
   camera.fov = portrait ? 58 : 46;
   Object.assign(rig, portrait
-    ? { camY: 13, back: 30, ahead: 12, lookY: 0 }
-    : { camY: 8.5, back: 19, ahead: 16, lookY: 0 });
-  scene.fog.near = portrait ? 90 : 70;
-  scene.fog.far = portrait ? 250 : 230;
+    ? { camY: 22, back: 30, ahead: 58, lookY: 0 }
+    : { camY: 7, back: 14, ahead: 27, lookY: 0 });
+  scene.fog.near = portrait ? 110 : 80;
+  scene.fog.far = portrait ? 320 : 280;
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -71,8 +71,6 @@ const boardUniforms = {
   geo.computeVertexNormals();
   const mat = new THREE.ShaderMaterial({
     uniforms: boardUniforms,
-    transparent: true,
-    depthWrite: true,
     vertexShader: /* glsl */ `
       varying vec3 vPos; varying float vDepth;
       void main() {
@@ -99,10 +97,11 @@ const boardUniforms = {
         float rim = smoothstep(uHalf, uHalf + 10.0, abs(x));
         col = mix(col, vec3(0.13, 0.11, 0.095), rim * 0.6);
         float fog = smoothstep(fogNear, fogFar, vDepth);
-        gl_FragColor = vec4(mix(col, fogColor, fog), 1.0 - fog * 0.35);
+        gl_FragColor = vec4(mix(col, fogColor, fog), 1.0);
       }`,
   });
-  scene.add(new THREE.Mesh(geo, mat));
+  const board = new THREE.Mesh(geo, mat);
+  scene.add(board);
 }
 
 // Grid lines, rim rulers and year labels
@@ -254,18 +253,14 @@ const items = [];
   const side = {};
   for (const ev of EVENTS) {
     let d = yearToDist(ev.year);
-    if (last[ev.lane] !== undefined && d - last[ev.lane] < MIN_GAP) {
-      side[ev.lane] = -(side[ev.lane] || 1);
-      d = Math.max(d, last[ev.lane] + MIN_GAP * 0.55);
-    } else {
-      side[ev.lane] = 0;
-    }
+    if (last[ev.lane] !== undefined) d = Math.max(d, last[ev.lane] + MIN_GAP * 0.55);
     last[ev.lane] = d;
+    side[ev.lane] = -(side[ev.lane] || -1); // zig-zag so scenes don't hide each other
     const lane = laneById[ev.lane];
-    const x = LANE_X[ev.lane] + side[ev.lane] * 2.8;
+    const x = LANE_X[ev.lane] + side[ev.lane] * 2.7;
     const z = -d;
 
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: true }));
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
     sprite.position.set(x, 0, z);
     sprite.userData.ev = ev;
     sprite.visible = false;
@@ -292,41 +287,48 @@ const items = [];
 }
 
 let manifest = {};
+function applyArt(it, { canvas, footY, figFrac, figAspect }) {
+  const old = it.sprite.material.map;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  it.sprite.material.map = tex;
+  it.sprite.material.needsUpdate = true;
+  old?.dispose();
+  // wide scenes are capped by width so they don't swamp the lane
+  const figH = Math.min(FIG_H, FIG_MAX_W / figAspect);
+  const worldH = figH / figFrac;
+  it.baseScale = new THREE.Vector3((worldH * canvas.width) / canvas.height, worldH, 1);
+  it.sprite.scale.copy(it.baseScale);
+  it.sprite.center.set(0.5, footY);
+  it.sprite.visible = true;
+}
+
 async function loadArt() {
+  await document.fonts.ready;
+  for (const it of items) applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
   try {
     const r = await fetch(`${BASE}cutouts/manifest.json`, { cache: 'no-cache' });
     if (r.ok) manifest = await r.json();
   } catch { /* no cut-outs yet */ }
-  await document.fonts.ready;
-  for (const it of items) {
-    const lane = laneById[it.ev.lane];
-    const m = manifest[it.ev.id];
-    const apply = ({ canvas, footY, figFrac, figAspect }) => {
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      it.sprite.material.map = tex;
-      it.sprite.material.needsUpdate = true;
-      // wide scenes are capped by width so they don't swamp the lane
-      const figH = Math.min(FIG_H, FIG_MAX_W / figAspect);
-      const worldH = figH / figFrac;
-      it.sprite.scale.set((worldH * canvas.width) / canvas.height, worldH, 1);
-      it.baseScale = it.sprite.scale.clone();
-      it.sprite.center.set(0.5, footY);
-      it.sprite.visible = true;
-    };
-    if (m && m.cutout) {
+  // nearest scenes first, a few at a time
+  const queue = items.filter((it) => manifest[it.ev.id]?.cutout);
+  const next = () => {
+    if (!queue.length) return null;
+    queue.sort((a, b) => Math.abs(-a.z - p - 20) - Math.abs(-b.z - p - 20));
+    return queue.shift();
+  };
+  const worker = async () => {
+    for (let it = next(); it; it = next()) {
       const img = new Image();
-      img.decoding = 'async';
-      img.src = `${BASE}${m.cutout}`;
+      img.src = `${BASE}${manifest[it.ev.id].cutout}`;
       try {
         await img.decode();
-        apply(buildEventTexture(img, it.ev, lane));
-        continue;
-      } catch { /* fall through to placeholder */ }
+        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane]));
+      } catch { /* keep the placeholder */ }
     }
-    apply(buildPlaceholderTexture(it.ev, lane));
-  }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
 }
 loadArt();
 
@@ -538,7 +540,8 @@ function frame() {
   thumb.style.left = `${f * 100}%`;
   for (const { lane, el } of pills) {
     v3.set(LANE_X[lane.id], 0, -p + 2).project(camera);
-    el.style.left = `${((v3.x + 1) / 2) * innerWidth}px`;
+    const half = el.offsetWidth / 2 + 8;
+    el.style.left = `${Math.min(innerWidth - half, Math.max(half, ((v3.x + 1) / 2) * innerWidth))}px`;
   }
 
   renderer.render(scene, camera);
@@ -548,7 +551,6 @@ requestAnimationFrame(frame);
 
 // for testing: window.__timeline.go(year)
 window.__timeline = {
-  debug() { return { p, camZ: camera.position.z, items: items.slice(0, 40).map((i) => [i.ev.id, Math.round(i.z), i.sprite.visible, i.sprite.scale.y.toFixed(1), i.sprite.material.opacity.toFixed(2)]) }; },
   go(year) { target = p = clampP(yearToDist(year) - 4); vel = 0; },
   open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
 };

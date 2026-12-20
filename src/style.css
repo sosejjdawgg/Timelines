@@ -15,7 +15,7 @@ html, body {
   height: 100%;
   overflow: hidden;
   background:
-    radial-gradient(120% 70% at 50% 18%, #3a2e24 0%, #1d1713 45%, #0d0b0a 100%);
+    radial-gradient(120% 60% at 50% 22%, #3b2f25 0%, #2b231d 38%, #15110e 100%);
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -190,5 +190,5 @@ html, body {
   .detail-body { padding: 22px 22px 28px; }
   .detail-body h1 { font-size: 34px; }
   .detail-summary { font-size: 19px; }
-  .hint { font-size: 9.5px; letter-spacing: 0.1em; bottom: 100px; }
+  .hint { font-size: 9.5px; letter-spacing: 0.1em; bottom: 104px; white-space: normal; width: 86vw; text-align: center; line-height: 1.6; }
 }
