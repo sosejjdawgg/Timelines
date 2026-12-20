@@ -21,6 +21,11 @@ MANIFEST = os.path.join(CUT_DIR, 'manifest.json')
 API = 'https://commons.wikimedia.org/w/api.php'
 FORCE = os.environ.get('FORCE') == '1'
 ONLY = {s.strip() for s in os.environ.get('ONLY', '').split(',') if s.strip()}
+REDO_FILE = os.path.join(ROOT, 'scripts', 'cutouts', 'redo.txt')
+# ids listed in redo.txt are remade on the next run, then the file is emptied
+REDO = set()
+if os.path.exists(REDO_FILE):
+    REDO = {l.split('#')[0].strip() for l in open(REDO_FILE) if l.split('#')[0].strip()}
 MODEL = os.environ.get('MODEL', 'birefnet-general')
 
 http = requests.Session()
@@ -57,7 +62,7 @@ def imageinfo(title):
 def search(q):
     r = get(API, params={
         'action': 'query', 'format': 'json', 'formatversion': 2, 'list': 'search',
-        'srnamespace': 6, 'srlimit': 10, 'srsearch': f'{q} filetype:bitmap',
+        'srnamespace': 6, 'srlimit': 10, 'srsearch': q,
     }).json()
     for hit in r.get('query', {}).get('search', []):
         if re.search(r'\.(jpe?g|png|tiff?)$', hit['title'], re.I):
@@ -68,16 +73,49 @@ def resolve(painting):
     info = imageinfo(painting['file']) if painting.get('file') else None
     if info:
         return info + ('exact',)
-    for title in search(painting['search']):
-        info = imageinfo(title)
-        if info and info[1].get('width', 0) >= 600:
-            return info + ('search',)
+    queries = painting.get('search') or []
+    if isinstance(queries, str):
+        queries = [queries]
+    for q in queries:
+        for variant in (f'{q} filetype:bitmap', q):
+            for title in search(variant):
+                info = imageinfo(title)
+                if info and info[1].get('width', 0) >= 600 and is_free(info[1].get('extmetadata', {})):
+                    return info + ('search',)
+            time.sleep(0.5)
     return None
 
 
 def is_free(meta):
     lic = (meta.get('LicenseShortName', {}).get('value') or '').lower()
-    return any(k in lic for k in ('public domain', 'pd', 'cc0', 'cc by'))
+    return any(k in lic for k in ('public domain', 'pd', 'cc0', 'cc by', 'no restrictions'))
+
+
+def soft_cutout(img, seed):
+    """An organic, feathered vignette for scenes (landscapes, crowds) that have no single subject."""
+    import math, random
+    from PIL import ImageDraw, ImageFilter
+    rnd = random.Random(seed)
+    W, H = img.size
+    scale = 4
+    mw, mh = W // scale, H // scale
+    mask = Image.new('L', (mw, mh), 0)
+    waves = [(rnd.randint(2, 6), rnd.uniform(0, 6.28), rnd.uniform(0.02, 0.05)) for _ in range(4)]
+    pts = []
+    for i in range(360):
+        a = i / 360 * 2 * math.pi
+        r = 0.86 + sum(amp * math.sin(f * a + ph) for f, ph, amp in waves)
+        pts.append((mw / 2 + math.cos(a) * r * mw / 2, mh / 2 + math.sin(a) * r * mh / 2))
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(max(mw, mh) * 0.035)).resize((W, H), Image.BILINEAR)
+    out = img.convert('RGBA')
+    out.putalpha(mask)
+    return out
+
+
+def coverage(rgba):
+    a = rgba.getchannel('A').point(lambda v: 255 if v > 128 else 0)
+    return sum(a.histogram()[255:]) / (rgba.width * rgba.height)
 
 
 def main():
@@ -92,7 +130,7 @@ def main():
     for ev in events:
         eid = ev['id']
         out = os.path.join(CUT_DIR, f'{eid}.png')
-        todo = FORCE or eid in ONLY or not os.path.exists(out)
+        todo = FORCE or eid in ONLY or eid in REDO or not os.path.exists(out)
         if ONLY and eid not in ONLY:
             todo = False
         if not todo:
@@ -118,11 +156,18 @@ def main():
                 W, H = img.size
                 src = img.crop((int(crop[0] * W), int(crop[1] * H), int((crop[0] + crop[2]) * W), int((crop[1] + crop[3]) * H)))
 
-            cut = remove(src, session=session, post_process_mask=True)
+            if ev['painting'].get('mode') == 'soft':
+                cut = soft_cutout(src, eid)
+            else:
+                cut = remove(src, session=session, post_process_mask=True)
+                cov = coverage(cut)
+                if cov < 0.06 or cov > 0.93:
+                    print(f'   subject coverage {cov:.2f}, using soft edge instead', flush=True)
+                    cut = soft_cutout(src, eid)
             bbox = cut.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
             if bbox:
                 cut = cut.crop(bbox)
-            cut.thumbnail((1024, 1024))
+            cut.thumbnail((760, 760))
             cut.save(out)
 
             manifest[eid] = {
@@ -141,6 +186,9 @@ def main():
             print(f'   failed: {e}', flush=True)
         time.sleep(1)
 
+    if REDO:
+        with open(REDO_FILE, 'w') as f:
+            f.write('# Event ids to remake on the next run, one per line.\n')
     with open(MANIFEST, 'w') as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False, sort_keys=True)
 

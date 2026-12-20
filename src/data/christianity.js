@@ -42,7 +42,7 @@ export const CHRISTIANITY = [
     dateNote: 'Set before datable history.',
     refs: 'Genesis 4',
     summary: 'The first sons of Adam and Eve bring offerings to God. Jealous that Abel\u2019s is accepted, Cain kills his brother and becomes a wanderer.',
-    painting: { file: 'File:Tizian 090.jpg', search: 'Titian Cain and Abel Santa Maria della Salute', artist: 'Titian', title: 'Cain and Abel', year: '1542–44' },
+    painting: { file: 'File:Titian - Cain and Abel - WGA22778.jpg', search: 'Titian Cain and Abel Santa Maria della Salute', artist: 'Titian', title: 'Cain and Abel', year: '1542–44' },
   },
   {
     id: 'flood', year: -2348, lane: 'christianity',
@@ -51,7 +51,7 @@ export const CHRISTIANITY = [
     dateNote: 'Flood stories also appear in Mesopotamian texts such as the Epic of Gilgamesh.',
     refs: 'Genesis 6–9',
     summary: 'God sends a flood upon a violent world, saving Noah, his family and the animals in the ark. Afterwards he sets a rainbow in the clouds as a sign of his covenant never to flood the earth again.',
-    painting: { file: 'File:Edward Hicks - Noah\u2019s Ark.jpg', search: 'Edward Hicks Noah\'s Ark 1846', artist: 'Edward Hicks', title: 'Noah\u2019s Ark', year: '1846' },
+    painting: { file: 'File:The Deluge after restoration.jpg', search: 'Edward Hicks Noah\'s Ark 1846', artist: 'Michelangelo', title: 'The Deluge', year: '1508–09' },
   },
   {
     id: 'babel', year: -2240, lane: 'christianity',
@@ -71,7 +71,7 @@ export const CHRISTIANITY = [
     dateNote: 'Traditional biblical chronology. The historicity of the patriarchs is debated by historians.',
     refs: 'Genesis 12',
     summary: 'God calls Abram to leave Harran for a land he will be shown, promising to make of him a great nation through which all the families of the earth will be blessed.',
-    painting: { file: 'File:József Molnár - Abraham\u2019s Journey from Ur to Canaan - Google Art Project.jpg', search: 'József Molnár migration of Abraham', artist: 'József Molnár', title: 'Abraham\u2019s Journey from Ur to Canaan', year: '1850' },
+    painting: { file: 'File:Tissot The Caravan of Abraham.jpg', search: 'József Molnár migration of Abraham', artist: 'James Tissot', title: 'The Caravan of Abraham', year: 'c. 1896–1902' },
   },
   {
     id: 'isaac', year: -1900, lane: 'christianity',
@@ -89,7 +89,7 @@ export const CHRISTIANITY = [
     dateNote: 'Traditional biblical chronology.',
     refs: 'Genesis 28:10–22',
     summary: 'Fleeing his brother Esau, Jacob dreams of a stairway between earth and heaven with angels ascending and descending. He names the place Bethel, \u201chouse of God.\u201d',
-    painting: { file: 'File:William Blake - Jacob\u2019s Dream - Google Art Project.jpg', search: 'William Blake Jacob\'s Dream ladder', artist: 'William Blake', title: 'Jacob\u2019s Dream', year: 'c. 1805' },
+    painting: { file: 'File:William Blake - Jacob\u2019s Dream - Google Art Project.jpg', search: 'William Blake Jacob\'s Dream ladder', artist: 'William Blake', title: 'Jacob\u2019s Dream', year: 'c. 1805' , mode: 'soft'},
   },
   {
     id: 'joseph', year: -1700, lane: 'christianity',
@@ -118,7 +118,7 @@ export const CHRISTIANITY = [
     dateNote: '1 Kings 6:1 implies c. 1446 BC; many scholars favour the 13th century BC. The event is not attested outside the Bible.',
     refs: 'Exodus 14–15',
     summary: 'Pursued by Pharaoh\u2019s chariots, the Israelites pass through the sea on dry ground. The waters return over the Egyptian army, and Miriam leads the people in song.',
-    painting: { file: 'File:Nicolas Poussin - The Crossing of the Red Sea - Google Art Project.jpg', search: 'Nicolas Poussin Crossing of the Red Sea', artist: 'Nicolas Poussin', title: 'The Crossing of the Red Sea', year: '1632–34' },
+    painting: { file: 'File:Nicolas Poussin - The Crossing of the Red Sea - Google Art Project.jpg', search: 'Nicolas Poussin Crossing of the Red Sea', artist: 'Nicolas Poussin', title: 'The Crossing of the Red Sea', year: '1632–34' , crop: [0.0, 0.25, 0.55, 0.75]},
   },
   {
     id: 'sinai', year: -1440, lane: 'christianity',
@@ -156,7 +156,7 @@ export const CHRISTIANITY = [
     dateNote: 'Dated from the biblical regnal lists; no remains of the First Temple have been excavated.',
     refs: '1 Kings 6–8',
     summary: 'King Solomon builds a temple for the Lord in Jerusalem. At its dedication the ark of the covenant is brought in and the glory of the Lord fills the house.',
-    painting: { file: 'File:James Jacques Joseph Tissot - Solomon Dedicates the Temple at Jerusalem.jpg', search: 'Tissot Solomon dedicates the Temple at Jerusalem', artist: 'James Tissot', title: 'Solomon Dedicates the Temple at Jerusalem', year: 'c. 1896–1902' },
+    painting: { file: 'File:Tissot Solomon Dedicates the Temple at Jerusalem.jpg', search: 'Tissot Solomon dedicates the Temple at Jerusalem', artist: 'James Tissot', title: 'Solomon Dedicates the Temple at Jerusalem', year: 'c. 1896–1902' },
   },
   {
     id: 'elijah', year: -850, lane: 'christianity',
@@ -174,7 +174,7 @@ export const CHRISTIANITY = [
     dateNote: 'Recorded in the Babylonian Chronicles; Nebuchadnezzar\u2019s earlier capture of the city is dated precisely to 16 March 597 BC.',
     refs: '2 Kings 25; Jeremiah 39',
     summary: 'Nebuchadnezzar\u2019s army breaks through the walls of Jerusalem, burns Solomon\u2019s Temple and carries the people into exile in Babylon.',
-    painting: { file: 'File:Eduard Bendemann - Jeremiah at the Fall of Jerusalem.jpg', search: 'Bendemann Jeremiah fall of Jerusalem', artist: 'Eduard Bendemann', title: 'Jeremiah at the Fall of Jerusalem', year: '1872' },
+    painting: { file: 'File:Eduard Bendemann - Jeremiah at the Fall of Jerusalem.jpg', search: [], artist: 'Eduard Bendemann', title: 'Jeremiah at the Fall of Jerusalem', year: '1872' },
   },
 
   // ── Exile & Return ────────────────────────────────────────────────
@@ -212,7 +212,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Cyrus Cylinder records Cyrus\u2019 policy of returning exiled peoples and their gods.',
     refs: 'Ezra 1–6',
     summary: 'Cyrus of Persia allows the exiles to return. Under Zerubbabel they rebuild the Temple, dedicated around 516 BC.',
-    painting: { file: 'File:Cyrus restoring the vessels of the temple (Gustave Doré).jpg', search: 'Doré Cyrus restoring the vessels of the temple', artist: 'Gustave Doré', title: 'Cyrus Restoring the Vessels of the Temple', year: '1866' },
+    painting: { file: 'File:Cyrus restoring the vessels of the temple (Gustave Doré).jpg', search: 'Doré Cyrus restoring the vessels of the temple', artist: 'Gustave Doré', title: 'Cyrus Restoring the Vessels of the Temple', year: '1866' , crop: [0.35, 0.28, 0.4, 0.62]},
   },
 
   // ── Jesus & the Apostles ─────────────────────────────────────────
@@ -250,7 +250,7 @@ export const CHRISTIANITY = [
     dateNote: 'Passover in AD 30 or 33; both are argued from the calendar and Pilate\u2019s term of office.',
     refs: 'Mark 14; 1 Corinthians 11',
     summary: 'On the night he is betrayed Jesus shares bread and wine with his disciples: \u201cThis is my body\u2026 this is my blood of the new covenant.\u201d',
-    painting: { file: 'File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg', search: 'Leonardo da Vinci Last Supper', artist: 'Leonardo da Vinci', title: 'The Last Supper', year: '1495–98' },
+    painting: { file: 'File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg', search: 'Leonardo da Vinci Last Supper', artist: 'Leonardo da Vinci', title: 'The Last Supper', year: '1495–98' , crop: [0.3, 0.15, 0.4, 0.62]},
   },
   {
     id: 'crucifixion', year: 30.4, lane: 'christianity',
@@ -277,7 +277,7 @@ export const CHRISTIANITY = [
     dateNote: 'Fifty days after Passover.',
     refs: 'Acts 2',
     summary: 'The Holy Spirit comes upon the disciples like tongues of fire. Peter preaches to pilgrims from every nation, and about three thousand are baptised.',
-    painting: { file: 'File:Pentecostés (El Greco, 1597).jpg', search: 'El Greco Pentecost Prado', artist: 'El Greco', title: 'Pentecost', year: 'c. 1600' },
+    painting: { file: 'File:Pentecostés (El Greco, 1597).jpg', search: 'El Greco Pentecost Prado', artist: 'El Greco', title: 'Pentecost', year: 'c. 1600' , crop: [0.0, 0.14, 1.0, 0.86]},
   },
   {
     id: 'paul', year: 34, lane: 'christianity',
@@ -304,7 +304,7 @@ export const CHRISTIANITY = [
     dateNote: 'Recorded by Josephus; commemorated on the Arch of Titus in Rome.',
     refs: 'Mark 13 (foretold)',
     summary: 'Roman legions under Titus capture Jerusalem and burn the Second Temple, ending the Jewish revolt.',
-    painting: { file: 'File:David Roberts - The Siege and Destruction of Jerusalem by the Romans Under the Command of Titus, A.D. 70.jpg', search: 'David Roberts Siege and Destruction of Jerusalem Titus', artist: 'David Roberts', title: 'The Siege and Destruction of Jerusalem', year: '1850' },
+    painting: { file: 'File:David Roberts - The Siege and Destruction of Jerusalem by the Romans Under the Command of Titus, A.D. 70.jpg', search: 'David Roberts Siege and Destruction of Jerusalem Titus', artist: 'David Roberts', title: 'The Siege and Destruction of Jerusalem', year: '1850' , mode: 'soft', crop: [0.25, 0.2, 0.75, 0.65]},
   },
 
   // ── The Book through history ─────────────────────────────────────
@@ -333,7 +333,7 @@ export const CHRISTIANITY = [
     dateNote: 'Described by Lactantius and Eusebius; the next year the Edict of Milan grants Christians freedom of worship.',
     refs: '',
     summary: 'Before battle outside Rome, Constantine sees a sign in the sky and has his soldiers mark the Chi-Rho on their shields. He wins, and becomes the first Christian emperor.',
-    painting: { file: 'File:Raffael - Die Schlacht an der Milvischen Brücke.jpg', search: 'Battle of the Milvian Bridge Raphael Giulio Romano Vatican', artist: 'Giulio Romano (Raphael workshop)', title: 'The Battle of the Milvian Bridge', year: '1520–24' },
+    painting: { file: 'File:Giulio Romano - The Battle of the Milvian Bridge.jpg', search: 'Battle of the Milvian Bridge Raphael Giulio Romano Vatican', artist: 'Giulio Romano (Raphael workshop)', title: 'The Battle of the Milvian Bridge', year: '1520–24' , crop: [0.3, 0.1, 0.42, 0.8]},
   },
   {
     id: 'nicaea', year: 325, lane: 'christianity',
@@ -342,7 +342,7 @@ export const CHRISTIANITY = [
     dateNote: 'The first ecumenical council, called by Constantine at Nicaea (İznik, Turkey).',
     refs: '',
     summary: 'Some 250–300 bishops gather to settle the Arian controversy. They issue the Nicene Creed: \u201cWe believe in one God, the Father Almighty\u2026\u201d',
-    painting: { file: 'File:Nicaea icon.jpg', search: 'First Council of Nicaea icon Mega Meteoron', artist: 'Unknown icon painter', title: 'Icon of the First Council of Nicaea', year: '16th century' },
+    painting: { file: 'File:Nicaea icon.jpg', search: 'First Council of Nicaea icon Mega Meteoron', artist: 'Unknown icon painter', title: 'Icon of the First Council of Nicaea', year: '16th century' , crop: [0.0, 0.06, 1.0, 0.5]},
   },
   {
     id: 'crusade', year: 1095, lane: 'christianity',
@@ -351,7 +351,7 @@ export const CHRISTIANITY = [
     dateNote: 'Pope Urban II\u2019s sermon at the Council of Clermont, recorded by several chroniclers.',
     refs: '',
     summary: 'Urban II urges the knights of Europe to march to the aid of Byzantium and to Jerusalem. The First Crusade takes Jerusalem in 1099.',
-    painting: { file: 'File:Francesco Hayez 027.jpg', search: 'Francesco Hayez Pope Urban II Clermont', artist: 'Francesco Hayez', title: 'Pope Urban II in the Square of Clermont', year: '1835' },
+    painting: { file: 'File:Artgate Fondazione Cariplo - Hayez Francesco, Papa Urbano II sulla piazza di Clermont predica la prima crociata.jpg', search: 'Francesco Hayez Pope Urban II Clermont', artist: 'Francesco Hayez', title: 'Pope Urban II in the Square of Clermont', year: '1835' },
   },
   {
     id: 'luther', year: 1517, lane: 'christianity',
@@ -360,7 +360,7 @@ export const CHRISTIANITY = [
     dateNote: 'Luther sent the theses to his archbishop that day; whether he nailed them to the church door is debated.',
     refs: '',
     summary: 'In Wittenberg, the monk Martin Luther challenges the sale of indulgences. The Reformation follows, and in 1522 he publishes the New Testament in German.',
-    painting: { file: 'File:Ferdinand Pauwels - Luther hämmert seine 95 Thesen an die Tür.jpg', search: 'Ferdinand Pauwels Luther 95 Thesen', artist: 'Ferdinand Pauwels', title: 'Luther Nails His 95 Theses to the Door', year: '1872' },
+    painting: { file: 'File:Ferdinand Pauwels - Luther hammers his 95 theses to the door.jpg', search: 'Ferdinand Pauwels Luther 95 Thesen', artist: 'Ferdinand Pauwels', title: 'Luther Nails His 95 Theses to the Door', year: '1872' },
   },
   {
     id: 'gutenberg', year: 1455, lane: 'christianity',

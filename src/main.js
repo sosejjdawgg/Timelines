@@ -1,0 +1,556 @@
+import * as THREE from 'three';
+import {
+  EVENTS, LANES, CHAPTERS, ENGLAND_NAMES, CHRISTIAN_ERAS,
+  yearToDist, distToYear, MAX_DIST, formatYear, gridYears,
+} from './data/timeline.js';
+import { buildEventTexture, buildPlaceholderTexture, textCanvas } from './art.js';
+import { createDetail } from './detail.js';
+
+const BASE = import.meta.env.BASE_URL;
+
+// ── Board dimensions ──────────────────────────────────────────────
+const HALF = 12; // half-width of the flat floor
+const RIM = 10; // width of the curved rim on each side
+const RISE = 7; // how high the rim curls
+const START = -10;
+const END = MAX_DIST + 40;
+const LANE_X = { christianity: -HALF / 2, england: HALF / 2 };
+const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
+
+const FOG = new THREE.Color('#2b231d');
+
+function rimY(x) {
+  const t = Math.max(0, Math.abs(x) - HALF) / RIM;
+  return RISE * t * t;
+}
+
+// ── Renderer, scene, camera ───────────────────────────────────────
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(FOG, 60, 190);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 500);
+
+const rig = { camY: 8, back: 15, ahead: 30, lookY: 1.5 };
+function resize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const portrait = w / h < 0.85;
+  camera.fov = portrait ? 58 : 46;
+  Object.assign(rig, portrait
+    ? { camY: 22, back: 30, ahead: 58, lookY: 0 }
+    : { camY: 7, back: 14, ahead: 27, lookY: 0 });
+  scene.fog.near = portrait ? 110 : 80;
+  scene.fog.far = portrait ? 320 : 280;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ── Board ─────────────────────────────────────────────────────────
+const boardUniforms = {
+  uGold: { value: new THREE.Color(laneById.christianity.color) },
+  uRed: { value: new THREE.Color(laneById.england.color) },
+  uFocus: { value: 0 },
+  uHalf: { value: HALF },
+  fogColor: { value: FOG },
+  fogNear: { value: 60 },
+  fogFar: { value: 190 },
+};
+{
+  const geo = new THREE.PlaneGeometry(2 * (HALF + RIM), END - START, 120, 300);
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, 0, -(START + END) / 2);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, rimY(pos.getX(i)));
+  geo.computeVertexNormals();
+  const mat = new THREE.ShaderMaterial({
+    uniforms: boardUniforms,
+    vertexShader: /* glsl */ `
+      varying vec3 vPos; varying float vDepth;
+      void main() {
+        vPos = position;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vDepth = -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uGold, uRed, fogColor; uniform float uFocus, uHalf, fogNear, fogFar;
+      varying vec3 vPos; varying float vDepth;
+      void main() {
+        float x = vPos.x;
+        vec3 col = vec3(0.085, 0.072, 0.062);
+        // faint lane wash
+        float lane = smoothstep(uHalf + 2.0, uHalf - 6.0, abs(x));
+        col += mix(uRed, uGold, step(x, 0.0)) * 0.045 * lane;
+        // pool of light around "now"
+        float d = vPos.z + uFocus;
+        col += vec3(1.0, 0.85, 0.6) * 0.07 * exp(-d * d / 300.0) * lane;
+        // centre divider
+        col += vec3(0.9, 0.8, 0.6) * 0.09 * smoothstep(0.12, 0.0, abs(x));
+        // rim shading
+        float rim = smoothstep(uHalf, uHalf + 10.0, abs(x));
+        col = mix(col, vec3(0.13, 0.11, 0.095), rim * 0.6);
+        float fog = smoothstep(fogNear, fogFar, vDepth);
+        gl_FragColor = vec4(mix(col, fogColor, fog), 1.0);
+      }`,
+  });
+  const board = new THREE.Mesh(geo, mat);
+  scene.add(board);
+}
+
+// Grid lines, rim rulers and year labels
+{
+  const minor = [];
+  const major = [];
+  const rim = [];
+  const majorYears = new Set();
+  for (const y of gridYears()) {
+    const z = -yearToDist(y);
+    const isMajor = y % 1000 === 0 || y === 0 || (y > -1000 && y < 0 && y % 500 === 0);
+    (isMajor ? major : minor).push(-HALF, 0.01, z, HALF, 0.01, z);
+    if (isMajor) majorYears.add(y);
+    // ruler ticks on both rims, longer for major
+    for (const s of [-1, 1]) {
+      const x0 = s * (HALF + RIM * 0.62);
+      const x1 = s * (HALF + RIM * (isMajor ? 1.0 : 0.86));
+      rim.push(x0, rimY(x0) + 0.02, z, x1, rimY(x1) + 0.02, z);
+    }
+    const label = textSprite(formatYear(y), isMajor ? 2.1 : 1.4, isMajor ? 0.9 : 0.55);
+    label.position.set(-(HALF + RIM + 3.2), RISE + 0.6, z);
+    scene.add(label);
+    const label2 = label.clone();
+    label2.position.x *= -1;
+    scene.add(label2);
+  }
+  // fine ticks between grid lines (every ~1.2 units)
+  for (let z = -START; z > -END; z -= 1.2) {
+    for (const s of [-1, 1]) {
+      const x0 = s * (HALF + RIM * 0.62);
+      const x1 = s * (HALF + RIM * 0.74);
+      rim.push(x0, rimY(x0) + 0.02, z, x1, rimY(x1) + 0.02, z);
+    }
+  }
+  const lines = (arr, color, opacity) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+    return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+  };
+  scene.add(lines(minor, '#f4ead8', 0.07));
+  scene.add(lines(major, '#f4ead8', 0.22));
+  scene.add(lines(rim, '#f4ead8', 0.32));
+
+  // rim edge curves
+  for (const s of [-1, 1]) {
+    const pts = [];
+    for (const f of [0.62, 1.0]) {
+      const x = s * (HALF + RIM * f);
+      pts.push(x, rimY(x) + 0.02, -START, x, rimY(x) + 0.02, -END);
+    }
+    scene.add(lines(pts, '#f4ead8', 0.45));
+  }
+}
+
+function textSprite(text, height, opacity = 1) {
+  const c = textCanvas(text, { font: '600 72px "Cormorant Garamond", Georgia, serif', color: '#f4ead8' });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity, depthWrite: false }));
+  s.scale.set((height * c.width) / c.height, height, 1);
+  return s;
+}
+
+// Era / name bands painted on the floor
+function addBands(bands, laneId) {
+  const lane = laneById[laneId];
+  const x = LANE_X[laneId];
+  for (const b of bands) {
+    const z = -yearToDist(b.from);
+    const c = textCanvas(b.name.toUpperCase(), {
+      font: '600 92px "Cormorant Garamond", Georgia, serif', color: lane.glow, letterSpacing: 18,
+      sub: b.note, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
+    });
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const w = Math.min(HALF - 1.2, (2.3 * c.width) / c.height);
+    const h = (w * c.height) / c.width;
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.5, depthWrite: false, fog: true }),
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, 0.03, z - h / 2 - 0.8);
+    scene.add(m);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([x - HALF / 2 + 0.3, 0.02, z, x + HALF / 2 - 0.3, 0.02, z], 3));
+    scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.color, transparent: true, opacity: 0.6 })));
+  }
+}
+addBands(CHRISTIAN_ERAS, 'christianity');
+addBands(ENGLAND_NAMES, 'england');
+
+// "Now" line
+const nowLine = new THREE.Mesh(
+  new THREE.PlaneGeometry(2 * HALF, 0.12),
+  new THREE.MeshBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
+);
+nowLine.rotation.x = -Math.PI / 2;
+scene.add(nowLine);
+
+// ── Dust ──────────────────────────────────────────────────────────
+const dust = (() => {
+  const n = 900;
+  const arr = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    arr[i * 3] = (Math.random() - 0.5) * 80;
+    arr[i * 3 + 1] = Math.random() * 30;
+    arr[i * 3 + 2] = -Math.random() * 160;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const x = c.getContext('2d');
+  const grd = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(255,236,200,1)');
+  grd.addColorStop(1, 'rgba(255,236,200,0)');
+  x.fillStyle = grd;
+  x.fillRect(0, 0, 64, 64);
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({
+    size: 0.22, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.55,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  scene.add(pts);
+  return pts;
+})();
+
+// ── Events ────────────────────────────────────────────────────────
+const glowTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,255,255,0.9)');
+  g.addColorStop(0.35, 'rgba(255,255,255,0.25)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+})();
+
+const FIG_H = 8; // world height of a cut-out figure
+const FIG_MAX_W = 10.5;
+const MIN_GAP = 7;
+const items = [];
+{
+  const last = {};
+  const side = {};
+  for (const ev of EVENTS) {
+    let d = yearToDist(ev.year);
+    if (last[ev.lane] !== undefined) d = Math.max(d, last[ev.lane] + MIN_GAP * 0.55);
+    last[ev.lane] = d;
+    side[ev.lane] = -(side[ev.lane] || -1); // zig-zag so scenes don't hide each other
+    const lane = laneById[ev.lane];
+    const x = LANE_X[ev.lane] + side[ev.lane] * 2.7;
+    const z = -d;
+
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
+    sprite.position.set(x, 0, z);
+    sprite.userData.ev = ev;
+    sprite.visible = false;
+    scene.add(sprite);
+
+    const glow = new THREE.Mesh(
+      new THREE.PlaneGeometry(7, 3.6),
+      new THREE.MeshBasicMaterial({ map: glowTex, color: lane.glow, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
+    );
+    glow.rotation.x = -Math.PI / 2;
+    glow.position.set(x, 0.04, z);
+    scene.add(glow);
+
+    // a thin thread to the true date when the scene had to be nudged
+    const trueZ = -yearToDist(ev.year);
+    if (Math.abs(trueZ - z) > 0.5) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([x, 0.03, z, LANE_X[ev.lane], 0.03, trueZ], 3));
+      scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.glow, transparent: true, opacity: 0.35 })));
+    }
+
+    items.push({ ev, sprite, glow, x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
+  }
+}
+
+let manifest = {};
+function applyArt(it, { canvas, footY, figFrac, figAspect }) {
+  const old = it.sprite.material.map;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  it.sprite.material.map = tex;
+  it.sprite.material.needsUpdate = true;
+  old?.dispose();
+  // wide scenes are capped by width so they don't swamp the lane
+  const figH = Math.min(FIG_H, FIG_MAX_W / figAspect);
+  const worldH = figH / figFrac;
+  it.baseScale = new THREE.Vector3((worldH * canvas.width) / canvas.height, worldH, 1);
+  it.sprite.scale.copy(it.baseScale);
+  it.sprite.center.set(0.5, footY);
+  it.sprite.visible = true;
+}
+
+async function loadArt() {
+  await document.fonts.ready;
+  for (const it of items) applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
+  try {
+    const r = await fetch(`${BASE}cutouts/manifest.json`, { cache: 'no-cache' });
+    if (r.ok) manifest = await r.json();
+  } catch { /* no cut-outs yet */ }
+  // nearest scenes first, a few at a time
+  const queue = items.filter((it) => manifest[it.ev.id]?.cutout);
+  const next = () => {
+    if (!queue.length) return null;
+    queue.sort((a, b) => Math.abs(-a.z - p - 20) - Math.abs(-b.z - p - 20));
+    return queue.shift();
+  };
+  const worker = async () => {
+    for (let it = next(); it; it = next()) {
+      const img = new Image();
+      img.src = `${BASE}${manifest[it.ev.id].cutout}`;
+      try {
+        await img.decode();
+        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane]));
+      } catch { /* keep the placeholder */ }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+}
+loadArt();
+
+// ── Navigation ────────────────────────────────────────────────────
+const firstD = yearToDist(EVENTS[0].year);
+const MIN_P = Math.max(0, firstD - 12);
+const MAX_P = MAX_DIST;
+let p = MIN_P;
+let target = MIN_P;
+let vel = 0;
+const clampP = (v) => Math.min(MAX_P, Math.max(MIN_P, v));
+
+window.addEventListener('wheel', (e) => {
+  if (detail.isOpen()) return;
+  e.preventDefault();
+  vel += e.deltaY * (e.deltaMode === 1 ? 0.9 : 0.028);
+  dismissHint();
+}, { passive: false });
+
+let drag = null;
+canvas.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY, lastY: e.clientY, t: performance.now(), moved: 0 };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', (e) => {
+  pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  pointerActive = true;
+  if (!drag) return;
+  const dy = e.clientY - drag.lastY;
+  drag.lastY = e.clientY;
+  drag.moved += Math.abs(dy) + Math.abs(e.movementX || 0);
+  if (drag.moved > 6) canvas.classList.add('dragging');
+  // pulling the board toward you moves you forward in time
+  const k = 0.09 * (900 / Math.max(500, innerHeight));
+  target = clampP(target + dy * k);
+  vel = dy * k * 0.6;
+  dismissHint();
+});
+canvas.addEventListener('pointerup', (e) => {
+  canvas.classList.remove('dragging');
+  if (drag && drag.moved < 8) {
+    pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    const hit = pick();
+    if (hit) detail.open(hit.ev);
+  }
+  drag = null;
+});
+canvas.addEventListener('pointerleave', () => { pointerActive = false; });
+
+window.addEventListener('keydown', (e) => {
+  if (detail.isOpen()) return;
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') { vel -= 4; }
+  if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { vel += 4; }
+});
+
+function stepToEvent(dir) {
+  const ds = items.map((it) => -it.z).sort((a, b) => a - b);
+  const next = dir > 0 ? ds.find((d) => d > target + 1.5) : [...ds].reverse().find((d) => d < target - 1.5);
+  if (next !== undefined) { target = clampP(next); vel = 0; }
+}
+document.getElementById('stepFwd').onclick = () => stepToEvent(1);
+document.getElementById('stepBack').onclick = () => stepToEvent(-1);
+
+const hint = document.getElementById('hint');
+let hintGone = false;
+function dismissHint() {
+  if (hintGone) return;
+  hintGone = true;
+  setTimeout(() => hint.classList.add('gone'), 1500);
+}
+
+// ── Picking ───────────────────────────────────────────────────────
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2(-9, -9);
+let pointerActive = false;
+function pick() {
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(items.filter((i) => i.sprite.visible && i.sprite.material.opacity > 0.3).map((i) => i.sprite));
+  return hits.length ? items.find((i) => i.sprite === hits[0].object) : null;
+}
+
+// ── HUD ───────────────────────────────────────────────────────────
+const nowYear = document.getElementById('nowYear');
+const eraEls = { christianity: document.getElementById('eraChristianity'), england: document.getElementById('eraEngland') };
+const lanesEl = document.getElementById('lanes');
+const pills = LANES.map((l) => {
+  const el = document.createElement('div');
+  el.className = 'lane-pill';
+  el.textContent = l.name;
+  el.style.background = `linear-gradient(180deg, ${l.color}, ${shade(l.color, -0.25)})`;
+  lanesEl.appendChild(el);
+  return { lane: l, el };
+});
+function shade(hex, f) {
+  const c = new THREE.Color(hex);
+  c.multiplyScalar(1 + f);
+  return `#${c.getHexString()}`;
+}
+
+const track = document.getElementById('scrubTrack');
+const fill = document.getElementById('scrubFill');
+const thumb = document.getElementById('scrubThumb');
+const toFrac = (d) => (d - MIN_P) / (MAX_P - MIN_P);
+for (const ch of CHAPTERS) {
+  const m = document.createElement('div');
+  m.className = 'scrub-mark';
+  m.style.left = `${toFrac(yearToDist(ch.year)) * 100}%`;
+  m.innerHTML = `<span>${ch.name}</span>`;
+  track.appendChild(m);
+}
+for (const it of items) {
+  const dot = document.createElement('div');
+  dot.className = 'scrub-dot';
+  dot.style.left = `${toFrac(-it.z) * 100}%`;
+  dot.style.top = it.ev.lane === 'christianity' ? '10px' : '19px';
+  dot.style.background = laneById[it.ev.lane].glow;
+  track.appendChild(dot);
+}
+let scrubbing = false;
+function scrubTo(e) {
+  const r = track.getBoundingClientRect();
+  const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  target = clampP(MIN_P + f * (MAX_P - MIN_P));
+  vel = 0;
+  dismissHint();
+}
+track.addEventListener('pointerdown', (e) => { scrubbing = true; track.setPointerCapture(e.pointerId); scrubTo(e); });
+track.addEventListener('pointermove', (e) => { if (scrubbing) scrubTo(e); });
+track.addEventListener('pointerup', () => { scrubbing = false; });
+
+function eraAt(bands, year) {
+  const b = bands.find((x) => year >= x.from && year < x.to);
+  return b ? b.name : '';
+}
+
+// ── Detail view ───────────────────────────────────────────────────
+const detail = createDetail({
+  events: items.map((i) => i.ev),
+  lanes: laneById,
+  base: BASE,
+  getManifest: () => manifest,
+  onShow: (ev) => {
+    const it = items.find((i) => i.ev === ev);
+    if (it) { target = clampP(-it.z - 4); vel = 0; }
+  },
+});
+
+// ── Loop ──────────────────────────────────────────────────────────
+const clock = new THREE.Clock();
+const v3 = new THREE.Vector3();
+let hovered = null;
+
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta());
+  const t = clock.elapsedTime;
+
+  target = clampP(target + vel * dt * 6);
+  vel *= Math.pow(0.04, dt);
+  p += (target - p) * (1 - Math.pow(0.0008, dt));
+
+  const camZ = -p + rig.back;
+  camera.position.set(Math.sin(t * 0.15) * 0.25, rig.camY + Math.sin(t * 0.21) * 0.08, camZ);
+  camera.lookAt(0, rig.lookY, -p - rig.ahead);
+  nowLine.position.set(0, 0.035, -p);
+  boardUniforms.uFocus.value = p;
+  boardUniforms.fogNear.value = scene.fog.near;
+  boardUniforms.fogFar.value = scene.fog.far;
+
+  // dust drifts and wraps around the camera
+  const dp = dust.geometry.attributes.position;
+  for (let i = 0; i < dp.count; i++) {
+    let z = dp.getZ(i);
+    let y = dp.getY(i) + dt * 0.12;
+    if (y > 30) y = 0;
+    if (z > camZ + 5) z -= 160;
+    if (z < camZ - 155) z += 160;
+    dp.setY(i, y);
+    dp.setZ(i, z);
+  }
+  dp.needsUpdate = true;
+
+  // hover
+  const h = pointerActive && !drag && !detail.isOpen() ? pick() : null;
+  if (h !== hovered) {
+    hovered = h;
+    canvas.classList.toggle('hovering', !!h);
+  }
+
+  for (const it of items) {
+    const rel = it.z - camZ; // negative = in front of camera
+    const near = THREE.MathUtils.smoothstep(-rel, 3, 12); // fade as it passes the camera
+    it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
+    it.sprite.material.opacity = near;
+    it.glow.material.opacity = 0.45 * near + it.hover * 0.5;
+    it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 + it.hover * 0.35;
+    if (it.baseScale) {
+      const s = 1 + it.hover * 0.07;
+      it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
+    }
+  }
+
+  // HUD
+  const year = distToYear(p);
+  nowYear.textContent = formatYear(year);
+  eraEls.christianity.textContent = eraAt(CHRISTIAN_ERAS, year) || 'Before Creation (in Ussher\u2019s count)';
+  eraEls.england.textContent = eraAt(ENGLAND_NAMES, year);
+  const f = toFrac(p);
+  fill.style.width = `${f * 100}%`;
+  thumb.style.left = `${f * 100}%`;
+  for (const { lane, el } of pills) {
+    v3.set(LANE_X[lane.id], 0, -p + 2).project(camera);
+    const half = el.offsetWidth / 2 + 8;
+    el.style.left = `${Math.min(innerWidth - half, Math.max(half, ((v3.x + 1) / 2) * innerWidth))}px`;
+  }
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// for testing: window.__timeline.go(year)
+window.__timeline = {
+  go(year) { target = p = clampP(yearToDist(year) - 4); vel = 0; },
+  open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
+};
