@@ -18,11 +18,9 @@ export const CHAPTERS = [
   { year: -587, name: 'Exile' },
   { year: -5, name: 'Jesus' },
   { year: 43, name: 'Britannia' },
-  { year: 312, name: 'Constantine' },
   { year: 597, name: 'Saxon England' },
-  { year: 1066, name: 'Norman Conquest' },
+  { year: 1066, name: 'Normans' },
   { year: 1517, name: 'Reformation' },
-  { year: 1707, name: 'Great Britain' },
 ];
 
 export const EVENTS = [...CHRISTIANITY, ...ENGLAND].sort((a, b) => a.year - b.year);
@@ -38,19 +36,23 @@ const KNOTS = [
   [-1400, 175],
   [-1000, 205],
   [-500, 250],
-  [-60, 285],
-  [-5, 300],
-  [35, 360],
-  [130, 395],
+  [-60, 280],
+  [-5, 296],
+  [26, 312],
+  [29, 330],
+  [31, 350],
+  [36, 366],
+  [75, 386],
+  [130, 400],
   [450, 440],
-  [1000, 500],
-  [1250, 535],
-  [1500, 565],
-  [1700, 610],
-  [1850, 640],
-  [2030, 675],
+  [1000, 490],
+  [1250, 525],
+  [1500, 560],
+  [1700, 600],
+  [1850, 630],
+  [2030, 665],
 ];
-export const SCALE = 2.4;
+export const SCALE = 1.45;
 
 export function yearToDist(y) {
   if (y <= KNOTS[0][0]) return KNOTS[0][1] * SCALE;
@@ -95,3 +97,14 @@ export function gridYears() {
   for (let y = 200; y <= 2000; y += 100) out.push(y);
   return out;
 }
+
+// Chapters of the Christianity lane, drawn as bands like England's names.
+export const CHRISTIAN_ERAS = [
+  { from: -4004, to: -2000, name: 'Primeval history', note: 'Genesis 1\u201311 \u00b7 undated' },
+  { from: -2000, to: -1500, name: 'The Patriarchs', note: 'Abraham, Isaac, Jacob, Joseph' },
+  { from: -1500, to: -1050, name: 'Exodus & Conquest', note: 'Moses and Joshua' },
+  { from: -1050, to: -587, name: 'The Kingdoms', note: 'Saul, David, Solomon, the prophets' },
+  { from: -587, to: -5, name: 'Exile & Return', note: 'Babylon, Persia, the Second Temple' },
+  { from: -5, to: 100, name: 'Jesus & the Apostles', note: 'The New Testament' },
+  { from: 100, to: 2030, name: 'The Church & the Book', note: 'Councils, scribes and printers' },
+];
