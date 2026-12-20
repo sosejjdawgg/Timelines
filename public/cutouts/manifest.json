@@ -674,6 +674,21 @@
    185
   ]
  },
+ "jerusalem-falls": {
+  "artist": "James Tissot",
+  "credit": "https://thejewishmuseum.org/collection/26577-the-flight-of-the-prisoners Jacques Joseph Tissot",
+  "cutout": "cutouts/jerusalem-falls.png",
+  "date": "between circa 1896 and circa 1902date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1896-00-00T00:00:00Z/9,P1326,+1902-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Tissot The Flight of the Prisoners.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Tissot_The_Flight_of_the_Prisoners.jpg",
+  "painting": "paintings/jerusalem-falls.jpg",
+  "size": [
+   760,
+   519
+  ]
+ },
  "joseph": {
   "artist": "Konstantin Flavitsky",
   "credit": "Konstantin Flavitsky",
@@ -837,6 +852,21 @@
   "size": [
    760,
    526
+  ]
+ },
+ "pytheas": {
+  "artist": "",
+  "credit": "BabelStone, 21 August 2010",
+  "cutout": "cutouts/pytheas.png",
+  "date": "",
+  "file": "File:British Museum Battersea Shield.jpg",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Battersea_Shield.jpg",
+  "painting": "paintings/pytheas.jpg",
+  "size": [
+   314,
+   760
   ]
  },
  "red-sea": {
