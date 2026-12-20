@@ -509,6 +509,21 @@
    856
   ]
  },
+ "island": {
+  "artist": "Diliff",
+  "credit": "Own work",
+  "cutout": "cutouts/island.png",
+  "date": "2009-05-04",
+  "file": "File:Seven Sisters Panorama, East Sussex, England - May 2009.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Seven_Sisters_Panorama,_East_Sussex,_England_-_May_2009.jpg",
+  "painting": "paintings/island.jpg",
+  "size": [
+   1024,
+   349
+  ]
+ },
  "jacob": {
   "artist": "William Blake",
   "credit": "The William Blake Archive",
@@ -627,6 +642,21 @@
   "size": [
    826,
    849
+  ]
+ },
+ "magna-carta": {
+  "artist": "Internet Archive Book Images",
+  "credit": "https://www.flickr.com/photos/internetarchivebookimages/14591427000/ Source book page: https://archive.org/stream/07470918.9.emory.edu/07470918_9#page/n588/mode/1up",
+  "cutout": "cutouts/magna-carta.png",
+  "date": "1907",
+  "file": "File:The Catholic encyclopedia (Volume 9); an international work of reference on the constitution, doctrine, discipline and history of the Catholic Church (1907) (14591427000).jpg",
+  "license": "No restrictions",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Catholic_encyclopedia_(Volume_9);_an_international_work_of_reference_on_the_constitution,_doctrine,_discipline_and_history_of_the_Catholic_Church_(1907)_(14591427000).jpg",
+  "painting": "paintings/magna-carta.jpg",
+  "size": [
+   636,
+   1024
   ]
  },
  "nativity": {
