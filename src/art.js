@@ -24,9 +24,12 @@ function silhouette(img, w, h, color) {
 function haloFrom(W, H, draw) {
   const c = make(W, H);
   const x = c.getContext('2d');
-  x.filter = 'blur(18px)';
+  x.filter = 'blur(30px)';
   draw(x);
-  x.filter = 'blur(6px)';
+  draw(x);
+  x.filter = 'blur(14px)';
+  draw(x);
+  x.filter = 'blur(5px)';
   draw(x);
   return c;
 }
