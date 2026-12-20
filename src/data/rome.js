@@ -6,7 +6,9 @@ export const ROME_NAMES = [
   { from: -509, to: -27, name: 'Roman Republic', note: 'Senate and consuls' },
   { from: -27, to: 395, name: 'Roman Empire', note: 'From Augustus' },
   { from: 395, to: 476, name: 'East & West', note: 'The empire divided' },
-  { from: 476, to: 1453, name: 'Byzantine Empire', note: 'Rome continues in Constantinople' },
+  { from: 476, to: 800, name: 'Byzantine Empire', note: 'Rome continues in Constantinople' },
+  { from: 800, to: 1453, name: 'Two Romes', note: 'Byzantium in the east, the Holy Roman Empire in the west' },
+  { from: 1453, to: 1806, name: 'Holy Roman Empire', note: 'Emperors elected, crowned by popes' },
 ];
 
 export const ROME = [

@@ -32,12 +32,13 @@ const END = MAX_DIST + 40;
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 
 // ── Lanes: which are on, where they sit (animated when toggled) ───
-const LANE_KEY = 'timelines.lanes.v1';
-const laneOn = Object.fromEntries(LANES.map((l) => [l.id, true]));
+const LANE_KEY = 'timelines.lanes.v2';
+const DEFAULT_LANES = ['england', 'christianity', 'rome']; // the rest are switched on from the Lanes menu
+const laneOn = Object.fromEntries(LANES.map((l) => [l.id, DEFAULT_LANES.includes(l.id)]));
 try {
   const saved = JSON.parse(localStorage.getItem(LANE_KEY) || 'null');
   if (saved) for (const id in saved) if (id in laneOn) laneOn[id] = !!saved[id];
-  if (!LANES.some((l) => laneOn[l.id])) for (const id in laneOn) laneOn[id] = true;
+  if (!LANES.some((l) => laneOn[l.id])) for (const id in laneOn) laneOn[id] = DEFAULT_LANES.includes(id);
 } catch { /* private mode */ }
 const laneX = {}; // current x of each lane centre (before the phone squeeze)
 const laneXT = {}; // where it is heading
@@ -45,19 +46,29 @@ const laneVis = {}; // 0..1 fade
 let laneW = (2 * HALF) / LANES.length; // current
 let laneWT = laneW;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
-function layoutTargets() {
+// Christianity sits in the centre. The other lanes alternate left and right of it,
+// busiest first, so the lanes with the fewest scenes end up at the sides.
+const sceneCount = {};
+for (const ev of EVENTS) sceneCount[ev.lane] = (sceneCount[ev.lane] || 0) + 1;
+function laneOrder() {
   const on = LANES.filter((l) => laneOn[l.id]);
+  const centre = on.find((l) => l.id === 'christianity');
+  const rest = on.filter((l) => l !== centre)
+    .sort((a, b) => (sceneCount[b.id] || 0) - (sceneCount[a.id] || 0) || LANES.indexOf(a) - LANES.indexOf(b));
+  const left = [];
+  const right = [];
+  rest.forEach((l, i) => (i % 2 ? right : left).push(l));
+  return [...left.reverse(), ...(centre ? [centre] : []), ...right];
+}
+function layoutTargets() {
+  const on = laneOrder();
   laneWT = (2 * HALF) / on.length;
   on.forEach((l, i) => { laneXT[l.id] = -HALF + laneWT * (i + 0.5); });
-  // a hidden lane slides to where its neighbours close up
-  LANES.forEach((l, i) => {
-    if (laneOn[l.id]) return;
-    const after = LANES.slice(i + 1).find((m) => laneOn[m.id]);
-    laneXT[l.id] = after ? laneXT[after.id] - laneWT / 2 : HALF;
-  });
+  // a lane being switched off fades out where it stands; one never yet shown waits in the centre
+  for (const l of LANES) if (laneXT[l.id] === undefined) laneXT[l.id] = 0;
 }
 layoutTargets();
-for (const l of LANES) { laneX[l.id] = laneXT[l.id]; laneVis[l.id] = laneOn[l.id] ? 1 : 0; }
+for (const l of LANES) { laneX[l.id] = laneXT[l.id] ?? 0; laneVis[l.id] = laneOn[l.id] ? 1 : 0; }
 laneW = laneWT;
 // phones can't see the board's full width at the now line, so everything on it is squeezed in
 const squeeze = () => (rig.portrait ? 0.62 : 1);
@@ -639,7 +650,7 @@ for (const it of items) {
 // Lane pills sit under their lanes, never overlap, and shrink to two letters when there isn't room.
 let pillW = null; // full-label widths, measured once fonts are in
 function layoutPills(k) {
-  const vis = pills.filter((x) => !x.el.hidden);
+  const vis = pills.filter((x) => !x.el.hidden).sort((a, b) => laneXT[a.lane.id] - laneXT[b.lane.id]);
   if (!vis.length) return;
   const GAP = 6;
   const M = 12;
@@ -671,8 +682,9 @@ window.addEventListener('resize', () => { if (pillW) pillW.stale = true; });
 // Show, hide and stack everything that depends on which lanes are on.
 function applyLanes() {
   layoutTargets();
-  const on = LANES.filter((l) => laneOn[l.id]);
+  const on = laneOrder();
   boardUniforms.uN.value = on.length;
+  if (pillW) pillW.stale = true; // newly shown labels need measuring
   on.forEach((l, i) => boardUniforms.uCols.value[i].set(l.color));
   const row = Object.fromEntries(on.map((l, i) => [l.id, i]));
   const step = Math.min(6, 18 / Math.max(1, on.length - 1));
