@@ -65,6 +65,7 @@ html, body {
   color: var(--muted); font: italic 500 21px/1 var(--serif);
 }
 .settings-btn svg { display: none; }
+.sky-btn { right: calc(162px + env(safe-area-inset-right)); }
 .settings-btn:hover, .settings-btn[aria-expanded='true'] { color: var(--ink); }
 .settings {
   position: fixed; z-index: 6; top: calc(70px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right));
@@ -190,6 +191,7 @@ html, body {
   animation: float 6s ease-in-out infinite;
 }
 .detail-hero.no-cutout .detail-painting { opacity: 1; filter: none; transform: none; }
+.detail-hero.whole .detail-painting { opacity: 1; filter: none; transform: none; object-fit: contain; padding: 18px; }
 .detail-body { padding: 36px 40px 30px; }
 .detail-lane { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600; }
 .detail-body h1 {
@@ -315,7 +317,7 @@ body.idle #scene { cursor: none; }
   color: var(--muted); font: italic 500 21px/1 var(--serif); transition: opacity 0.5s ease;
 }
 .story-btn:hover, .story-btn[aria-expanded='true'] { color: var(--ink); }
-body.idle .story-btn { opacity: 0; pointer-events: none; transition: opacity 1.8s ease; }
+body.idle :is(.story-btn, .sky-btn) { opacity: 0; pointer-events: none; transition: opacity 1.8s ease; }
 .story {
   position: fixed; inset: 0; z-index: 9; overflow-y: auto; overscroll-behavior: contain;
   background: rgba(14, 11, 9, 0.97); animation: fade 0.3s ease; user-select: text;
@@ -361,6 +363,7 @@ body.idle .story-btn { opacity: 0; pointer-events: none; transition: opacity 1.8
 .story-go:hover { border-color: var(--gold); color: var(--gold); }
 @media (max-width: 760px) {
   .story-btn { right: calc(78px + env(safe-area-inset-right)); font-size: 19px; }
+  .sky-btn { right: calc(138px + env(safe-area-inset-right)); font-size: 19px; }
   .story-event h3 { font-size: 27px; }
   .story-summary { font-size: 18px; }
 }

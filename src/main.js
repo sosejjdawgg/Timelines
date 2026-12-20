@@ -6,6 +6,7 @@ import {
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
 import { createStory } from './story.js';
+import { createSky } from './sky.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -110,8 +111,12 @@ function layoutTargets() {
 layoutTargets();
 for (const l of LANES) { laneX[l.id] = laneXT[l.id] ?? 0; laneVis[l.id] = laneOn[l.id] ? 1 : 0; }
 laneW = laneWT;
-// phones can't see the board's full width at the now line, so everything on it is squeezed in
-const squeeze = () => (rig.portrait ? 0.62 : 1);
+// The screen can't always see the board's full width where scenes stand, so the lanes are drawn
+// in toward the middle just enough that the outermost lanes' scenes stay on screen. This follows
+// the number of lanes on and the shape of the screen.
+let kSq = 0.62;
+let kSqSet = false;
+const squeeze = () => kSq;
 
 const FOG = new THREE.Color('#2b231d');
 
@@ -129,6 +134,39 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(FOG, 60, 190);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 500);
+
+// ── Atmosphere: a night sky behind everything, and dust drifting in the air ──
+const VIS_KEY = 'timelines.visuals';
+const visuals = { sky: true, map: true, dust: true, sound: true };
+try { Object.assign(visuals, JSON.parse(localStorage.getItem(VIS_KEY) || '{}')); } catch { /* private mode */ }
+const sky = createSky(renderer);
+sky.set(visuals);
+renderer.autoClear = false;
+const dust = (() => {
+  const n = 900;
+  const arr = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    arr[i * 3] = (Math.random() - 0.5) * 80;
+    arr[i * 3 + 1] = Math.random() * 30;
+    arr[i * 3 + 2] = -Math.random() * 160;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const x = c.getContext('2d');
+  const grd = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(255,236,200,1)');
+  grd.addColorStop(1, 'rgba(255,236,200,0)');
+  x.fillStyle = grd;
+  x.fillRect(0, 0, 64, 64);
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({
+    size: 0.22, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  scene.add(pts);
+  return pts;
+})();
 
 const rig = { camY: 8, back: 15, ahead: 30, lookY: 1.5, portrait: false };
 const rimLabels = [];
@@ -631,8 +669,10 @@ function crawl(dt) {
 }
 
 let drag = null;
+let skyDragging = false;
 canvas.addEventListener('pointerdown', (e) => {
-  drag = { x: e.clientX, y: e.clientY, lastY: e.clientY, t: performance.now(), moved: 0 };
+  drag = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), moved: 0, axis: null };
+  sky.hold();
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', (e) => {
@@ -640,9 +680,24 @@ canvas.addEventListener('pointermove', (e) => {
   pointerActive = true;
   if (!drag) return;
   const dy = e.clientY - drag.lastY;
+  const dx = e.clientX - drag.lastX;
   drag.lastY = e.clientY;
-  drag.moved += Math.abs(dy) + Math.abs(e.movementX || 0);
+  drag.lastX = e.clientX;
+  drag.moved += Math.abs(dy) + Math.abs(dx);
   if (drag.moved > 6) canvas.classList.add('dragging');
+  // a sideways drag turns the sky; an up-and-down drag travels through time
+  if (!drag.axis && drag.moved > 10) {
+    const tx = Math.abs(e.clientX - drag.x);
+    const ty = Math.abs(e.clientY - drag.y);
+    drag.axis = sky.enabled && tx > ty * 1.3 ? 'x' : 'y';
+  }
+  if (drag.axis === 'x') {
+    const now = performance.now();
+    sky.spin(dx, (now - drag.t) / 1000);
+    drag.t = now;
+    skyDragging = true;
+    return;
+  }
   // pulling the board toward you moves you forward in time
   const k = 0.09 * (900 / Math.max(500, innerHeight));
   target = clampP(target + dy * k);
@@ -651,6 +706,7 @@ canvas.addEventListener('pointermove', (e) => {
 });
 canvas.addEventListener('pointerup', (e) => {
   canvas.classList.remove('dragging');
+  skyDragging = false;
   if (wokeByTap) { wokeByTap = false; drag = null; return; }
   if (drag && drag.moved < 8) {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
@@ -808,7 +864,7 @@ const MAX_WAIT = 3 * TURN; // never move a scene further than this from its date
 let spacingKey = '';
 function spaceScenes() {
   const on = laneOrder();
-  const key = `${on.map((l) => l.id).join()}|${rig.portrait}`;
+  const key = `${on.map((l) => l.id).join()}|${rig.portrait}|${kSq.toFixed(2)}`;
   if (key === spacingKey) return;
   spacingKey = key;
   // on a phone every lane shares the screen; on a wide screen only near neighbours do
@@ -1002,10 +1058,46 @@ applyLanes();
     panel.hidden = !v;
     if (v) sortRows();
     btn.setAttribute('aria-expanded', String(v));
-    if (v) list.querySelector('input')?.focus();
+    if (v) { document.getElementById('visuals').hidden = true; list.querySelector('input')?.focus(); }
   };
   btn.onclick = (e) => { e.stopPropagation(); open(panel.hidden); };
   document.getElementById('settingsClose').onclick = () => { open(false); btn.focus(); };
+  panel.addEventListener('pointerdown', (e) => e.stopPropagation());
+  window.addEventListener('pointerdown', () => { if (!panel.hidden) open(false); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+}
+// Sky: switch the atmosphere on and off
+{
+  const btn = document.getElementById('skyBtn');
+  const panel = document.getElementById('visuals');
+  const list = document.getElementById('visualToggles');
+  const rows = [
+    ['sky', 'Night sky', 'stars behind the board'],
+    ['map', 'Star map', 'constellations and grid'],
+    ['dust', 'Floating dust', 'motes drifting in the air'],
+    ['sound', 'Click sounds', 'when the sky turns'],
+  ];
+  for (const [key, name, note] of rows) {
+    const lab = document.createElement('label');
+    lab.className = 'toggle';
+    lab.style.setProperty('--c', '#b8913f');
+    lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${name}</span><span class="tnote">${note}</span>`;
+    const input = lab.querySelector('input');
+    input.checked = !!visuals[key];
+    input.onchange = () => {
+      visuals[key] = input.checked;
+      sky.set(visuals);
+      try { localStorage.setItem(VIS_KEY, JSON.stringify(visuals)); } catch { /* private mode */ }
+    };
+    list.appendChild(lab);
+  }
+  const open = (v) => {
+    panel.hidden = !v;
+    btn.setAttribute('aria-expanded', String(v));
+    if (v) { document.getElementById('settings').hidden = true; list.querySelector('input')?.focus(); }
+  };
+  btn.onclick = (e) => { e.stopPropagation(); open(panel.hidden); };
+  document.getElementById('visualsClose').onclick = () => { open(false); btn.focus(); };
   panel.addEventListener('pointerdown', (e) => e.stopPropagation());
   window.addEventListener('pointerdown', () => { if (!panel.hidden) open(false); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
@@ -1093,6 +1185,13 @@ function frame() {
   for (const l of LANES) {
     laneX[l.id] += (laneXT[l.id] - laneX[l.id]) * ease;
     laneVis[l.id] += ((laneOn[l.id] ? 1 : 0) - laneVis[l.id]) * ease;
+  }
+  {
+    const halfView = Math.max(1, depthAt(0, 0, -p - SPOT_AT - 2)) * tanH;
+    const outer = Math.max(1, HALF - laneW / 2); // centre of the outermost lane
+    const want = Math.min(rig.portrait ? 0.62 : 1, (halfView * (rig.portrait ? 0.5 : 0.72)) / outer);
+    kSq = kSqSet ? kSq + (want - kSq) * ease : want;
+    kSqSet = true;
   }
   const k = squeeze();
   boardUniforms.uK.value = k;
@@ -1341,6 +1440,28 @@ function frame() {
   thumb.style.left = `${f * 100}%`;
   layoutPills(k);
 
+  // dust drifts and wraps around the camera
+  const dm = dust.material;
+  dm.opacity += ((visuals.dust ? 0.5 : 0) - dm.opacity) * (1 - Math.pow(0.02, dt));
+  dust.visible = dm.opacity > 0.005;
+  if (dust.visible) {
+    const dp = dust.geometry.attributes.position;
+    const cz = camera.position.z;
+    for (let i = 0; i < dp.count; i++) {
+      let z = dp.getZ(i);
+      let y = dp.getY(i) + dt * 0.12 * still;
+      if (y > 30) y = 0;
+      if (z > cz + 5) z -= 160;
+      if (z < cz - 155) z += 160;
+      dp.setY(i, y);
+      dp.setZ(i, z);
+    }
+    dp.needsUpdate = true;
+  }
+  renderer.clear();
+  sky.update(dt, camera, skyDragging);
+  sky.render();
+  renderer.clearDepth();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }

@@ -26,6 +26,12 @@
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
       <span>Lanes</span>
     </button>
+    <button class="settings-btn sky-btn" id="skyBtn" aria-expanded="false" aria-controls="visuals"><span>Sky</span></button>
+    <section class="settings" id="visuals" hidden role="dialog" aria-label="Sky and atmosphere">
+      <header><button id="visualsClose" aria-label="Close">&times;</button></header>
+      <div class="toggles" id="visualToggles"></div>
+      <p class="order-hint">Drag sideways anywhere to turn the sky.</p>
+    </section>
     <button class="story-btn" id="storyBtn" aria-expanded="false" aria-controls="story">Read</button>
     <section class="story" id="story" hidden role="dialog" aria-label="The story in order">
       <header class="story-bar">
