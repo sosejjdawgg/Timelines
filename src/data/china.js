@@ -34,7 +34,7 @@ export const CHINA = [
     dateNote: 'Told in Han dynasty texts. The paired, serpent-tailed figures were painted on silk for tombs in Turpan in the Tang dynasty.',
     refs: 'Ying Shao, Fengsu Tongyi (2nd century AD)',
     summary: 'The goddess N\u00fcwa shapes the first people from yellow clay. With her brother and husband Fuxi, who gives humanity the trigrams, fishing nets and marriage, she is drawn with a serpent\u2019s tail entwined with his.',
-    painting: { search: ['Fuxi Nuwa Astana silk painting', 'Fu Xi and Nüwa Xinjiang painting'], artist: 'Tang dynasty, Astana tombs', title: 'Fuxi and N\u00fcwa', year: '7th\u20138th century' },
+    painting: { file: 'File:Anonymous-Fuxi and Nüwa.jpg', search: ['Fuxi Nuwa Astana silk painting'], artist: 'Tang dynasty, Astana tombs', title: 'Fuxi and Nüwa', year: '7th–8th century' },
   },
   {
     id: 'nuwa-sky', year: -10001, lane: 'china',
@@ -43,7 +43,7 @@ export const CHINA = [
     dateNote: 'Written down in the Huainanzi, about 139 BC.',
     refs: 'Huainanzi 6 (c. 139 BC); Liezi 5',
     summary: 'The water god Gonggong smashes into Mount Buzhou, a pillar of the sky. Heaven cracks, fire and flood pour out, and N\u00fcwa melts five-coloured stones to patch the sky and props it up on the legs of a giant turtle.',
-    painting: { search: ['Nüwa mending the sky painting', 'Nuwa repairs the sky Xiao Yuncong'], artist: '', title: 'N\u00fcwa Mends the Sky', year: '' },
+    painting: { file: 'File:Mawangdui silk banner from tomb no1.jpg', search: ['Mawangdui silk banner'], artist: 'Han dynasty, Mawangdui tomb 1', title: 'The Mawangdui banner, crowned by a serpent-bodied deity often read as Nüwa', year: 'c. 168 BC' },
   },
   // ── Dated history ────────────────────────────────────────────────
   {
@@ -53,7 +53,7 @@ export const CHINA = [
     dateNote: 'Radiocarbon dates from Banpo and other Yangshao sites. Millet farming on the Yellow River is older still, around 7000 BC.',
     refs: 'Liu & Chen, The Archaeology of China (2012)',
     summary: 'Farming villages like Banpo, near modern Xi\u2019an, grow millet, keep pigs and paint their pottery with fish, faces and spirals.',
-    painting: { search: ['Yangshao painted pottery basin human face fish Banpo', 'Yangshao culture painted pottery'], artist: 'Yangshao culture', title: 'Painted pottery', year: 'c. 4500 BC' },
+    painting: { file: 'File:Banpo basin with human face and fish designs.JPG', search: ['Banpo bowl', 'Yangshao culture painted pottery'], artist: 'Yangshao culture, Banpo', title: 'Basin with human face and fish', year: 'c. 4500 BC' },
   },
   {
     id: 'liangzhu', year: -3300, lane: 'china',
@@ -71,7 +71,7 @@ export const CHINA = [
     dateNote: 'A legendary ruler. The date comes from later chronologies, not from evidence of the time.',
     refs: 'Sima Qian, Shiji 1 (c. 94 BC)',
     summary: 'Huangdi, the Yellow Emperor, defeats his rivals and is remembered as the ancestor of the Chinese people. Tradition credits his court with the calendar, medicine and silk.',
-    painting: { search: ['Yellow Emperor Huangdi portrait Ma Lin', 'Huangdi Yellow Emperor painting'], artist: '', title: 'The Yellow Emperor', year: '' },
+    painting: { file: 'File:Huang Di.png', search: ['Huangdi Yellow Emperor painting'], artist: '', title: 'The Yellow Emperor', year: '' },
   },
   {
     id: 'yu', year: -2070, lane: 'china',
@@ -125,7 +125,7 @@ export const CHINA = [
     dateNote: 'Qin Shi Huang unified the Warring States in 221 BC; his terracotta army was found in 1974.',
     refs: 'Sima Qian, Shiji 6',
     summary: 'The king of Qin conquers the last rival state and calls himself First Emperor. He unifies weights, coins and writing, links walls in the north, and is buried with an army of clay soldiers.',
-    painting: { search: ['Terracotta Army Xian', 'Terracotta warriors pit 1'], artist: '', title: 'The Terracotta Army', year: 'c. 210 BC' },
+    painting: { file: 'File:Terracotta army xian.jpg', search: ['Terracotta Army Xian warriors'], artist: '', title: 'The Terracotta Army', year: 'c. 210 BC' },
   },
   {
     id: 'silk-road', year: -130, lane: 'china',
@@ -143,16 +143,16 @@ export const CHINA = [
     dateNote: 'Recorded in the Records of the Three Kingdoms; the novel version is much later.',
     refs: 'Chen Shou, Sanguozhi; Romance of the Three Kingdoms',
     summary: 'Cao Cao\u2019s great fleet is burned on the Yangtze by the allies Sun Quan and Liu Bei. China splits into the Three Kingdoms, a story retold for centuries.',
-    painting: { search: ['Battle of Red Cliffs painting', 'Red Cliff Chibi painting Qing'], artist: '', title: 'The Battle of Red Cliffs', year: '' },
+    painting: { file: 'File:Night Excursion to the Red Cliff, by Huang Shen.jpg', search: ['Red Cliff painting'], artist: 'Huang Shen', title: 'Night Excursion to the Red Cliff', year: '18th century', mode: 'soft' },
   },
   {
     id: 'tang', year: 641, lane: 'china',
     title: 'The Tang Court',
     date: 'AD 641', dating: 'historical',
-    dateNote: 'The painting records the Tibetan envoy who came to arrange Princess Wencheng\u2019s marriage.',
+    dateNote: 'Tang court painters like Yan Liben recorded the envoys who came to Chang\u2019an; in 641 one came from Tibet to escort Princess Wencheng to her marriage.',
     refs: 'Old Book of Tang 196',
     summary: 'Under Emperor Taizong, Chang\u2019an is the largest city in the world, full of traders, monks and envoys. A Tang princess is sent to marry the king of Tibet.',
-    painting: { search: ['Yan Liben Emperor Taizong Receiving the Tibetan Envoy', 'Bunianjian Yan Liben'], artist: 'Yan Liben', title: 'Emperor Taizong Receiving the Tibetan Envoy', year: '7th century' },
+    painting: { file: 'File:Tribute Bearers by Yan Liben and Yan Lide. Palace Museum, Beijing.jpg', search: ['Yan Liben Tribute Bearers'], artist: 'Yan Liben and Yan Lide', title: 'Tribute Bearers', year: '7th century' },
   },
   {
     id: 'diamond-sutra', year: 868, lane: 'china',
@@ -170,7 +170,7 @@ export const CHINA = [
     dateNote: 'Painted by Zhang Zeduan in the Northern Song capital, Kaifeng.',
     refs: 'Palace Museum, Beijing',
     summary: 'The Song capital teems with boats, bridges, inns and crowds. Song China invents gunpowder weapons, movable type and paper money.',
-    painting: { search: ['Along the River During the Qingming Festival Zhang Zeduan', 'Qingming Shanghe Tu'], artist: 'Zhang Zeduan', title: 'Along the River During the Qingming Festival', year: 'c. 1100' },
+    painting: { search: ['Along the River During the Qingming Festival Zhang Zeduan', 'Qingming Shanghe Tu'], artist: 'Zhang Zeduan', title: 'Along the River During the Qingming Festival', year: 'c. 1100', mode: 'soft', crop: [0.42, 0, 0.16, 1] },
   },
   {
     id: 'kublai', year: 1271, lane: 'china',
@@ -206,7 +206,7 @@ export const CHINA = [
     dateNote: 'The second of his six southern inspection tours, painted in twelve scrolls by Wang Hui and his workshop.',
     refs: 'Metropolitan Museum of Art, 1979.5',
     summary: 'The Manchu Qing dynasty, which took Beijing in 1644, wins over its Chinese subjects. Its longest-reigning emperor travels the Grand Canal to see his empire for himself.',
-    painting: { search: ['Kangxi Emperor Southern Inspection Tour scroll', 'Wang Hui Kangxi southern tour'], artist: 'Wang Hui and assistants', title: 'The Kangxi Emperor\u2019s Southern Inspection Tour', year: '1691\u201398' },
+    painting: { search: ['Kangxi Emperor Southern Inspection Tour scroll', 'Wang Hui Kangxi southern tour'], artist: 'Wang Hui and assistants', title: 'The Kangxi Emperor’s Southern Inspection Tour', year: '1691–98', mode: 'soft', crop: [0.4, 0, 0.12, 1] },
   },
   {
     id: 'opium-war', year: 1841, lane: 'china',
@@ -215,7 +215,7 @@ export const CHINA = [
     dateNote: 'Ended by the Treaty of Nanjing, which ceded Hong Kong to Britain.',
     refs: 'Treaty of Nanking (1842)',
     summary: 'When China tries to stop the British opium trade, Britain sends warships. The iron steamer Nemesis destroys Chinese junks, and the \u201ccentury of humiliation\u201d begins.',
-    painting: { search: ['Nemesis destroying Chinese war junks Edward Duncan', 'Nemesis Chinese junks 1841'], artist: 'Edward Duncan', title: 'The Nemesis Destroying Chinese War Junks', year: '1843' },
+    painting: { file: 'File:Destroying Chinese war junks, by E. Duncan (1843).jpg', search: ['Nemesis destroying Chinese war junks'], artist: 'Edward Duncan', title: 'The Nemesis Destroying Chinese War Junks', year: '1843' },
   },
   {
     id: 'last-emperor', year: 1912, lane: 'china',
@@ -224,6 +224,6 @@ export const CHINA = [
     dateNote: 'Puyi abdicated at six years old after the Xinhai Revolution.',
     refs: 'Edict of Abdication of the Qing Emperor (1912)',
     summary: 'After two thousand years of emperors, the boy emperor Puyi gives up the throne and China becomes a republic.',
-    painting: { search: ['Puyi child emperor photograph', 'Xuantong Emperor Puyi'], artist: '', title: 'Puyi, the Xuantong Emperor', year: 'c. 1909' },
+    painting: { file: 'File:PuYi 1909.jpg', search: ['Puyi child emperor photograph'], artist: '', title: 'Puyi, the Xuantong Emperor', year: '1909' },
   },
 ];
