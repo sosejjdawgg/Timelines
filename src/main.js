@@ -578,7 +578,7 @@ function frame() {
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
     it.sprite.material.opacity = vis;
     it.glow.material.opacity = (0.5 * vis + it.hover * 0.5) * shrink;
-    const zx = rig.portrait ? LANE_X[it.ev.lane] + Math.sign(it.x - LANE_X[it.ev.lane]) * 0.8 : it.x;
+    const zx = rig.portrait ? LANE_X[it.ev.lane] * 0.7 + Math.sign(it.x - LANE_X[it.ev.lane]) * 0.8 : it.x;
     it.sprite.position.x = it.glow.position.x = zx;
     it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 + it.hover * 0.35 - drop;
     if (it.baseScale) {
@@ -620,7 +620,7 @@ function frame() {
   fill.style.width = `${f * 100}%`;
   thumb.style.left = `${f * 100}%`;
   for (const { lane, el } of pills) {
-    v3.set(LANE_X[lane.id], 0, -p + 2).project(camera);
+    v3.set(LANE_X[lane.id] * (rig.portrait ? 0.7 : 1), 0, -p + 2).project(camera);
     const half = el.offsetWidth / 2 + 8;
     el.style.left = `${Math.min(innerWidth - half, Math.max(half, ((v3.x + 1) / 2) * innerWidth))}px`;
   }
