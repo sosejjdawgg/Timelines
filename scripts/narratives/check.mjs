@@ -2,11 +2,11 @@
 // Usage: node scripts/narratives/check.mjs [--coverage]
 import { NARRATIVES } from '../../src/data/narratives.js';
 import { SOURCES } from '../../src/data/sources.js';
-import { CHRISTIANITY } from '../../src/data/christianity.js';
-import { ENGLAND } from '../../src/data/england.js';
+import { SCANS } from '../../src/data/scans.js';
+import { EVENTS } from '../../src/data/timeline.js';
 
 const KINDS = ['accepted', 'scholarship', 'tradition', 'myth', 'legend', 'heresy', 'polemic'];
-const events = [...CHRISTIANITY, ...ENGLAND];
+const events = EVENTS;
 const ids = new Set(events.map((e) => e.id));
 const errors = [];
 const used = new Set();
@@ -18,6 +18,8 @@ function checkCites(where, cites) {
     if (!SOURCES[key]) errors.push(`${where}: unknown source "${key}"`);
     else used.add(key);
     if (loc !== undefined && typeof loc !== 'string') errors.push(`${where}: location must be a string`);
+    const phrase = c[2];
+    if (phrase !== undefined && !SCANS[key]?.ia) errors.push(`${where}: search phrase given but ${key} has no Internet Archive scan`);
   }
 }
 
@@ -42,8 +44,10 @@ for (const [key, s] of Object.entries(SOURCES)) {
   if (!used.has(key)) console.warn(`warning: source ${key} is never cited`);
 }
 
+for (const key of Object.keys(SCANS)) if (!SOURCES[key]) errors.push(`scans: ${key} is not in sources.js`);
+
 const missing = events.filter((e) => !NARRATIVES[e.id]).map((e) => e.id);
-console.log(`${Object.keys(NARRATIVES).length}/${events.length} events have narratives, ${Object.keys(SOURCES).length} sources.`);
+console.log(`${Object.keys(NARRATIVES).length}/${events.length} events have narratives, ${Object.keys(SOURCES).length} sources, ${Object.keys(SCANS).length} with scans.`);
 if (process.argv.includes('--coverage')) console.log(`Still to research: ${missing.join(', ')}`);
 
 if (errors.length) {

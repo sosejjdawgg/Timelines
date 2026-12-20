@@ -2,6 +2,7 @@
 
 import { NARRATIVES } from './data/narratives.js';
 import { SOURCES } from './data/sources.js';
+import { sourceLine } from './cite.js';
 
 const DATING = {
   primeval: 'Undated story',
@@ -98,10 +99,10 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     function marker(cites) {
       const sup = document.createElement('sup');
       sup.className = 'cite';
-      (cites || []).forEach(([key, loc]) => {
+      (cites || []).forEach(([key, loc, phrase]) => {
         if (!SOURCES[key]) return;
         const id = `${key}|${loc || ''}`;
-        if (!index.has(id)) { order.push([key, loc]); index.set(id, order.length); }
+        if (!index.has(id)) { order.push([key, loc, phrase]); index.set(id, order.length); } else if (phrase) order[index.get(id) - 1][2] ||= phrase;
         const n = index.get(id);
         const b = document.createElement('button');
         b.type = 'button';
@@ -174,25 +175,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     $('dAccounts').hidden = narratives.length === 0;
 
     sourcesList.textContent = '';
-    order.forEach(([key, loc]) => {
-      const s = SOURCES[key];
-      const li = document.createElement('li');
-      if (s.author) li.append(document.createTextNode(`${s.author}, `));
-      const t = document.createElement('cite');
-      t.textContent = s.title;
-      li.append(t, document.createTextNode(`, ${[s.publisher, s.year].filter(Boolean).join(', ')}`));
-      if (loc) li.append(document.createTextNode(` \u2014 ${loc}`));
-      if (s.url) {
-        li.append(document.createTextNode(' \u00b7 '));
-        const a = document.createElement('a');
-        a.href = s.url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = 'link';
-        li.append(a);
-      }
-      sourcesList.append(li);
-    });
+    order.forEach(([key, loc, phrase]) => sourcesList.append(sourceLine(document.createElement('li'), key, loc, phrase)));
     $('dSourcesWrap').hidden = order.length === 0;
     root.querySelector('.detail-card').scrollTop = 0;
   }
