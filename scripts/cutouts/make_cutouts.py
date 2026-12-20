@@ -149,15 +149,26 @@ def main():
             if not is_free(meta):
                 print(f'   skipped, licence: {meta.get("LicenseShortName", {}).get("value")}', flush=True)
                 continue
-            img = Image.open(io.BytesIO(get(info.get('thumburl') or info['url']).content)).convert('RGB')
-            img.thumbnail((1600, 1600))
-            img.save(os.path.join(PAINT_DIR, f'{eid}.jpg'), quality=86)
-
             crop = ev['painting'].get('crop')  # optional [x, y, w, h] as fractions
+            url = info.get('thumburl') or info['url']
+            ow, oh = info.get('width', 0), info.get('height', 0)
+            if not crop and oh and ow / oh > 2.4:  # a long scroll: keep a 3:2 window from its middle
+                f = 1.5 * oh / ow
+                crop = [0.5 - f / 2, 0, f, 1]
+            # long hand scrolls: a 1280px thumbnail is only a few dozen pixels tall, so ask for
+            # one wide enough that the cropped part still has detail
+            if crop and info.get('thumburl') and ow > 1280 and '/1280px-' in url:
+                want = min(ow, int(1600 / max(crop[2], crop[3] * oh / ow if ow else 1)), 12000)
+                url = url.replace('/1280px-', f'/{want}px-')
+            img = Image.open(io.BytesIO(get(url).content)).convert('RGB')
             src = img
             if crop:
                 W, H = img.size
                 src = img.crop((int(crop[0] * W), int(crop[1] * H), int((crop[0] + crop[2]) * W), int((crop[1] + crop[3]) * H)))
+            shown = (src if crop else img).copy()
+            shown.thumbnail((1600, 1600))
+            shown.save(os.path.join(PAINT_DIR, f'{eid}.jpg'), quality=86)
+            src = shown
 
             soft = ev['painting'].get('mode') == 'soft'
             if soft:

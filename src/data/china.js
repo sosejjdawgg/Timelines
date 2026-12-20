@@ -71,7 +71,7 @@ export const CHINA = [
     dateNote: 'A legendary ruler. The date comes from later chronologies, not from evidence of the time.',
     refs: 'Sima Qian, Shiji 1 (c. 94 BC)',
     summary: 'Huangdi, the Yellow Emperor, defeats his rivals and is remembered as the ancestor of the Chinese people. Tradition credits his court with the calendar, medicine and silk.',
-    painting: { file: 'File:Huang Di.png', search: ['Huangdi Yellow Emperor painting'], artist: '', title: 'The Yellow Emperor', year: '' },
+    painting: { file: 'File:Portraits of Famous Men - Yellow Emperor (Huangdi).jpg', search: ['Huangdi Yellow Emperor painting'], artist: 'Anonymous', title: 'Portraits of Famous Men: the Yellow Emperor', year: '' },
   },
   {
     id: 'yu', year: -2070, lane: 'china',
@@ -143,7 +143,7 @@ export const CHINA = [
     dateNote: 'Recorded in the Records of the Three Kingdoms; the novel version is much later.',
     refs: 'Chen Shou, Sanguozhi; Romance of the Three Kingdoms',
     summary: 'Cao Cao\u2019s great fleet is burned on the Yangtze by the allies Sun Quan and Liu Bei. China splits into the Three Kingdoms, a story retold for centuries.',
-    painting: { file: 'File:Night Excursion to the Red Cliff, by Huang Shen.jpg', search: ['Red Cliff painting'], artist: 'Huang Shen', title: 'Night Excursion to the Red Cliff', year: '18th century', mode: 'soft' },
+    painting: { file: 'File:Chibi.jpg', search: ['Battle of Red Cliffs painting'], artist: '', title: 'The Battle of Red Cliffs', year: '', mode: 'soft' },
   },
   {
     id: 'tang', year: 641, lane: 'china',
@@ -170,7 +170,7 @@ export const CHINA = [
     dateNote: 'Painted by Zhang Zeduan in the Northern Song capital, Kaifeng.',
     refs: 'Palace Museum, Beijing',
     summary: 'The Song capital teems with boats, bridges, inns and crowds. Song China invents gunpowder weapons, movable type and paper money.',
-    painting: { search: ['Along the River During the Qingming Festival Zhang Zeduan', 'Qingming Shanghe Tu'], artist: 'Zhang Zeduan', title: 'Along the River During the Qingming Festival', year: 'c. 1100', mode: 'soft', crop: [0.42, 0, 0.16, 1] },
+    painting: { file: 'File:Along the River During the Qingming Festival (detail of original).jpg', search: ['Along the River During the Qingming Festival Zhang Zeduan'], artist: 'Zhang Zeduan', title: 'Along the River During the Qingming Festival', year: 'c. 1100', mode: 'soft' },
   },
   {
     id: 'kublai', year: 1271, lane: 'china',
@@ -206,7 +206,7 @@ export const CHINA = [
     dateNote: 'The second of his six southern inspection tours, painted in twelve scrolls by Wang Hui and his workshop.',
     refs: 'Metropolitan Museum of Art, 1979.5',
     summary: 'The Manchu Qing dynasty, which took Beijing in 1644, wins over its Chinese subjects. Its longest-reigning emperor travels the Grand Canal to see his empire for himself.',
-    painting: { search: ['Kangxi Emperor Southern Inspection Tour scroll', 'Wang Hui Kangxi southern tour'], artist: 'Wang Hui and assistants', title: 'The Kangxi Emperor’s Southern Inspection Tour', year: '1691–98', mode: 'soft', crop: [0.4, 0, 0.12, 1] },
+    painting: { file: "File:Kangxi Emperor's Southern Tour (detail).jpg", search: ['Kangxi Emperor Southern Inspection Tour scroll'], artist: 'Wang Hui and assistants', title: 'The Kangxi Emperor’s Southern Inspection Tour', year: '1691–98', mode: 'soft' },
   },
   {
     id: 'opium-war', year: 1841, lane: 'china',
