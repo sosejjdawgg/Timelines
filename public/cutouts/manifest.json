@@ -119,6 +119,21 @@
    701
   ]
  },
+ "augustus": {
+  "artist": "Till Niermann",
+  "credit": "Own work",
+  "cutout": "cutouts/augustus.png",
+  "date": "20 October 2007 (according to Exif data)",
+  "file": "File:Statue-Augustus.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+  "painting": "paintings/augustus.jpg",
+  "size": [
+   446,
+   760
+  ]
+ },
  "babel": {
   "artist": "Pieter Bruegel the Elder",
   "credit": "Levels adjusted from File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project.jpg, originally from Google Art Project.",
@@ -269,6 +284,21 @@
    603
   ]
  },
+ "colosseum": {
+  "artist": "Jean-Léon Gérôme",
+  "credit": "phxart.org : Gallery, Pic",
+  "cutout": "cutouts/colosseum.png",
+  "date": "1872",
+  "file": "File:Jean-Leon Gerome Pollice Verso.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg",
+  "painting": "paintings/colosseum.jpg",
+  "size": [
+   465,
+   472
+  ]
+ },
  "constantine": {
   "artist": "Giulio Romano",
   "credit": "See below.",
@@ -282,6 +312,21 @@
   "size": [
    489,
    594
+  ]
+ },
+ "constantinople": {
+  "artist": "Byzantine mosaicist, ca. 1000",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "cutout": "cutouts/constantinople.png",
+  "date": "circa 1000date QS:P571,+1000-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Byzantinischer Mosaizist um 1000 002.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Byzantinischer_Mosaizist_um_1000_002.jpg",
+  "painting": "paintings/constantinople.jpg",
+  "size": [
+   617,
+   760
   ]
  },
  "creation": {
@@ -419,6 +464,51 @@
    527
   ]
  },
+ "fall-constantinople": {
+  "artist": "Jean-Joseph Benjamin-Constant",
+  "credit": "Art Renewal Center Museum, image 10603.",
+  "cutout": "cutouts/fall-constantinople.png",
+  "date": "1876date QS:P571,+1876-00-00T00:00:00Z/9",
+  "file": "File:Benjamin-Constant-The Entry of Mahomet II into Constantinople-1876.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin-Constant-The_Entry_of_Mahomet_II_into_Constantinople-1876.jpg",
+  "painting": "paintings/fall-constantinople.jpg",
+  "size": [
+   590,
+   760
+  ]
+ },
+ "fall-west": {
+  "artist": "Thomas Cole",
+  "credit": "Explore Thomas Cole[dead link]",
+  "cutout": "cutouts/fall-west.png",
+  "date": "1836date QS:P571,+1836-00-00T00:00:00Z/9",
+  "file": "File:Cole Thomas The Course of Empire Destruction 1836.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg",
+  "painting": "paintings/fall-west.jpg",
+  "size": [
+   760,
+   517
+  ]
+ },
+ "fire-rome": {
+  "artist": "Hubert Robert",
+  "credit": "HAHxg_lHmo6TqQ at Google Cultural Institute, zoom level maximum",
+  "cutout": "cutouts/fire-rome.png",
+  "date": "1785date QS:P571,+1785-00-00T00:00:00Z/9",
+  "file": "File:Hubert Robert - The Fire of Rome - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Hubert_Robert_-_The_Fire_of_Rome_-_Google_Art_Project.jpg",
+  "painting": "paintings/fire-rome.jpg",
+  "size": [
+   760,
+   601
+  ]
+ },
  "flood": {
   "artist": "Michelangelo",
   "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"m/michelan/3sistina/1genesis/2flood/02_3ce2\"",
@@ -479,6 +569,21 @@
    760
   ]
  },
+ "hannibal": {
+  "artist": "J. M. W. Turner",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "cutout": "cutouts/hannibal.png",
+  "date": "1810-1812",
+  "file": "File:Joseph Mallord William Turner 081.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_081.jpg",
+  "painting": "paintings/hannibal.jpg",
+  "size": [
+   760,
+   479
+  ]
+ },
  "hastings": {
   "artist": "Myrabella",
   "credit": "Own work",
@@ -492,6 +597,21 @@
   "size": [
    760,
    424
+  ]
+ },
+ "ides": {
+  "artist": "Jean-Léon Gérôme",
+  "credit": "Walters Art Museum: Home page Info about artwork",
+  "cutout": "cutouts/ides.png",
+  "date": "between 1859 and 1867date QS:P571,+1850-00-00T00:00:00Z/7,P1319,+1859-00-00T00:00:00Z/9,P1326,+1867-00-00T00:00:00Z/9",
+  "file": "File:Jean-Léon Gérôme - The Death of Caesar - Walters 37884.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Death_of_Caesar_-_Walters_37884.jpg",
+  "painting": "paintings/ides.jpg",
+  "size": [
+   760,
+   459
   ]
  },
  "isaac": {
@@ -704,6 +824,21 @@
    704
   ]
  },
+ "pompeii": {
+  "artist": "Karl Bryullov",
+  "credit": "tAFrCGFUhXM8Jg at Google Cultural Institute zoom level scaled down from second highest",
+  "cutout": "cutouts/pompeii.png",
+  "date": "(1830 - 1833)",
+  "file": "File:Karl Brullov - The Last Day of Pompeii - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_Brullov_-_The_Last_Day_of_Pompeii_-_Google_Art_Project.jpg",
+  "painting": "paintings/pompeii.jpg",
+  "size": [
+   760,
+   526
+  ]
+ },
  "red-sea": {
   "artist": "Nicolas Poussin",
   "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
@@ -717,6 +852,21 @@
   "size": [
    760,
    628
+  ]
+ },
+ "republic": {
+  "artist": "Jacques-Louis David",
+  "credit": "http://www.artchive.com/artchive/D/david/brutus.jpg.html",
+  "cutout": "cutouts/republic.png",
+  "date": "1789date QS:P571,+1789-00-00T00:00:00Z/9",
+  "file": "File:David Brutus.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Brutus.jpg",
+  "painting": "paintings/republic.jpg",
+  "size": [
+   403,
+   477
   ]
  },
  "resurrection": {
@@ -746,6 +896,36 @@
   "painting": "paintings/return.jpg",
   "size": [
    604,
+   760
+  ]
+ },
+ "romulus": {
+  "artist": "Peter Paul Rubens",
+  "credit": "jQFP5Ycr2w9OUg at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/romulus.png",
+  "date": "(1615 - 1616)",
+  "file": "File:Peter Paul Rubens - Romulus and Remus - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Romulus_and_Remus_-_Google_Art_Project.jpg",
+  "painting": "paintings/romulus.jpg",
+  "size": [
+   760,
+   484
+  ]
+ },
+ "sack-rome": {
+  "artist": "Joseph-Noël Sylvestre",
+  "credit": "Historia No121",
+  "cutout": "cutouts/sack-rome.png",
+  "date": "1890date QS:P571,+1890-00-00T00:00:00Z/9",
+  "file": "File:Sack of Rome by the Visigoths on 24 August 410 by JN Sylvestre 1890.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Sack_of_Rome_by_the_Visigoths_on_24_August_410_by_JN_Sylvestre_1890.jpg",
+  "painting": "paintings/sack-rome.jpg",
+  "size": [
+   279,
    760
   ]
  },
@@ -852,6 +1032,21 @@
   "size": [
    760,
    528
+  ]
+ },
+ "trajan": {
+  "artist": "National Museum Wales",
+  "credit": "National Museum Wales",
+  "cutout": "cutouts/trajan.png",
+  "date": "2013",
+  "file": "File:Trajan's Column, Rome.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Trajan%27s_Column,_Rome.jpg",
+  "painting": "paintings/trajan.jpg",
+  "size": [
+   435,
+   445
   ]
  },
  "tudors": {
