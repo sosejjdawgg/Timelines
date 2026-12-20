@@ -1,0 +1,692 @@
+{
+ "ad70": {
+  "artist": "David Roberts",
+  "credit": "http://jerusalem.nottingham.ac.uk/items/show/62",
+  "cutout": "cutouts/ad70.png",
+  "date": "1850date QS:P571,+1850-00-00T00:00:00Z/9",
+  "file": "File:David Roberts - The Siege and Destruction of Jerusalem by the Romans Under the Command of Titus, A.D. 70.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_The_Siege_and_Destruction_of_Jerusalem_by_the_Romans_Under_the_Command_of_Titus,_A.D._70.jpg",
+  "painting": "paintings/ad70.jpg",
+  "size": [
+   85,
+   71
+  ]
+ },
+ "agincourt": {
+  "artist": "",
+  "credit": "Antoine Leduc, Sylvie Leluc et Olivier Renaudeau (dir.), D'Azincourt à Marignan. Chevaliers et bombardes, 1415-1515, Paris, Gallimard / Musée de l'armée, 2015, p. 18-19, ISBN 978-2-07-014949-0",
+  "cutout": "cutouts/agincourt.png",
+  "date": "between 1470 and 1480date QS:P571,+1450-00-00T00:00:00Z/7,P1319,+1470-00-00T00:00:00Z/9,P1326,+1480-00-00T00:00:00Z/9",
+  "file": "File:Schlacht von Azincourt.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Schlacht_von_Azincourt.jpg",
+  "painting": "paintings/agincourt.jpg",
+  "size": [
+   1024,
+   682
+  ]
+ },
+ "armada": {
+  "artist": "Philip James de Loutherbourg",
+  "credit": "https://www.rmg.co.uk/collections/objects/rmgc-object-11756",
+  "cutout": "cutouts/armada.png",
+  "date": "1796",
+  "file": "File:Loutherbourg-Spanish Armada.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Loutherbourg-Spanish_Armada.jpg",
+  "painting": "paintings/armada.jpg",
+  "size": [
+   1024,
+   788
+  ]
+ },
+ "athelstan": {
+  "artist": "See description",
+  "credit": "The National Portrait Gallery History of the Kings and Queens of England by David Williamson, 1998",
+  "cutout": "cutouts/athelstan.png",
+  "date": "circa 930",
+  "file": "File:Athelstan.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Athelstan.jpg",
+  "painting": "paintings/athelstan.jpg",
+  "size": [
+   752,
+   1024
+  ]
+ },
+ "athens": {
+  "artist": "Raphael",
+  "credit": "Royal Collection of the United Kingdom",
+  "cutout": "cutouts/athens.png",
+  "date": "1515date QS:P571,+1515-00-00T00:00:00Z/9",
+  "file": "File:V&A - Raphael, St Paul Preaching in Athens (1515).jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg",
+  "painting": "paintings/athens.jpg",
+  "size": [
+   320,
+   598
+  ]
+ },
+ "babel": {
+  "artist": "Pieter Bruegel the Elder",
+  "credit": "Levels adjusted from File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project.jpg, originally from Google Art Project.",
+  "cutout": "cutouts/babel.png",
+  "date": "1563date QS:P571,+1563-00-00T00:00:00Z/9",
+  "file": "File:Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
+  "painting": "paintings/babel.jpg",
+  "size": [
+   1024,
+   856
+  ]
+ },
+ "baptism": {
+  "artist": "Piero della Francesca",
+  "credit": "National Gallery, London, online collection",
+  "cutout": "cutouts/baptism.png",
+  "date": "after 1451date QS:P571,+1451-00-00T00:00:00Z/7,P1319,+1451-00-00T00:00:00Z/9",
+  "file": "File:Piero della Francesca - Battesimo di Cristo (National Gallery, London).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg",
+  "painting": "paintings/baptism.jpg",
+  "size": [
+   956,
+   862
+  ]
+ },
+ "belshazzar": {
+  "artist": "Rembrandt",
+  "credit": "www.nationalgallery.org.uk : Home : Info",
+  "cutout": "cutouts/belshazzar.png",
+  "date": "circa 1635-1638",
+  "file": "File:Rembrandt-Belsazar.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt-Belsazar.jpg",
+  "painting": "paintings/belshazzar.jpg",
+  "size": [
+   981,
+   928
+  ]
+ },
+ "bush": {
+  "artist": "anonymous",
+  "credit": "Art UK",
+  "cutout": "cutouts/bush.png",
+  "date": "between 1600 and 1629date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1600-00-00T00:00:00Z/9,P1326,+1629-00-00T00:00:00Z/9",
+  "file": "File:Domenico Fetti (c.1589-1624) (after) - Moses and the Burning Bush - 1298273 - National Trust.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Domenico_Fetti_(c.1589-1624)_(after)_-_Moses_and_the_Burning_Bush_-_1298273_-_National_Trust.jpg",
+  "painting": "paintings/bush.jpg",
+  "size": [
+   597,
+   1024
+  ]
+ },
+ "cain-abel": {
+  "artist": "Titian",
+  "credit": "Museo Nacional del Prado online",
+  "cutout": "cutouts/cain-abel.png",
+  "date": "circa 1562date QS:P571,+1562-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Titian - Self-portrait (Museo del Prado).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Titian_-_Self-portrait_(Museo_del_Prado).jpg",
+  "painting": "paintings/cain-abel.jpg",
+  "size": [
+   780,
+   1024
+  ]
+ },
+ "civil-war": {
+  "artist": "Anthony van Dyck",
+  "credit": "http://www.allartpainting.com/charles-i-in-three-positions-p-3861.html",
+  "cutout": "cutouts/civil-war.png",
+  "date": "June 1635date QS:P571,+1635-06-00T00:00:00Z/10",
+  "file": "File:Charles I in Three Positions.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_I_in_Three_Positions.jpg",
+  "painting": "paintings/civil-war.jpg",
+  "size": [
+   900,
+   714
+  ]
+ },
+ "creation": {
+  "artist": "Michelangelo",
+  "credit": "See below.",
+  "cutout": "cutouts/creation.png",
+  "date": "circa 1511date QS:P571,+1511-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Michelangelo - Creation of Adam (cropped).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+  "painting": "paintings/creation.jpg",
+  "size": [
+   1024,
+   461
+  ]
+ },
+ "crucifixion": {
+  "artist": "Diego Velázquez",
+  "credit": "https://www.museodelprado.es/coleccion/obra-de-arte/cristo-crucificado/72cbb57e-f622-4531-9b25-27ff0a9559d7 (Museo del Prado)",
+  "cutout": "cutouts/crucifixion.png",
+  "date": "circa 1632date QS:P571,+1632-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Cristo crucificado.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg",
+  "painting": "paintings/crucifixion.jpg",
+  "size": [
+   847,
+   1024
+  ]
+ },
+ "crusade": {
+  "artist": "Francesco Hayez",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "cutout": "cutouts/crusade.png",
+  "date": "from 1866 until 1867date QS:P,+1866-00-00T00:00:00Z/8,P580,+1866-00-00T00:00:00Z/9,P582,+1867-00-00T00:00:00Z/9",
+  "file": "File:Francesco Hayez - Odalisca che legge, 1867.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Francesco_Hayez_-_Odalisca_che_legge,_1867.jpg",
+  "painting": "paintings/crusade.jpg",
+  "size": [
+   959,
+   1024
+  ]
+ },
+ "daniel": {
+  "artist": "Peter Paul Rubens",
+  "credit": "qgE_ZHxscNNGbA at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/daniel.png",
+  "date": "between circa 1614 and circa 1616date QS:P571,+1614-00-00T00:00:00Z/8,P1319,+1614-00-00T00:00:00Z/9,P1326,+1616-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Sir Peter Paul Rubens - Daniel in the Lions' Den - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg",
+  "painting": "paintings/daniel.jpg",
+  "size": [
+   327,
+   515
+  ]
+ },
+ "david": {
+  "artist": "Osmar Schindler (1869-1927)",
+  "credit": "http://www.schmidt-auktionen.de/",
+  "cutout": "cutouts/david.png",
+  "date": "1888",
+  "file": "File:Osmar Schindler David und Goliath.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Osmar_Schindler_David_und_Goliath.jpg",
+  "painting": "paintings/david.jpg",
+  "size": [
+   462,
+   673
+  ]
+ },
+ "dead-sea": {
+  "artist": "Photographs by Ardon Bar Hama, author of original document is unknown.",
+  "credit": "Website of The Israel Museum, Jerusalem, see link.",
+  "cutout": "cutouts/dead-sea.png",
+  "date": "+/- second century BC",
+  "file": "File:Great Isaiah Scroll.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll.jpg",
+  "painting": "paintings/dead-sea.jpg",
+  "size": [
+   1024,
+   319
+  ]
+ },
+ "elijah": {
+  "artist": "Giuseppe Angeli",
+  "credit": "http://www.nga.gov/content/ngaweb/Collection/art-object-page.41685.html",
+  "cutout": "cutouts/elijah.png",
+  "date": "1740",
+  "file": "File:Elijah Taken Up in a Chariot of Fire E11219.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Elijah_Taken_Up_in_a_Chariot_of_Fire_E11219.jpg",
+  "painting": "paintings/elijah.jpg",
+  "size": [
+   487,
+   691
+  ]
+ },
+ "exile": {
+  "artist": "Eduard Bendemann",
+  "credit": "cropped version from http://www.buddenbrookhaus.de/index.php?getfile=flyer-babylon-v2.indd.pdf",
+  "cutout": "cutouts/exile.png",
+  "date": "circa 1832date QS:P571,+1832-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Eduard Bendemann- Die trauernden Juden im Exil um 1832.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Eduard_Bendemann-_Die_trauernden_Juden_im_Exil_um_1832.jpg",
+  "painting": "paintings/exile.jpg",
+  "size": [
+   1024,
+   509
+  ]
+ },
+ "fall": {
+  "artist": "Peter Paul Rubens / Jan Brueghel the Elder",
+  "credit": "Geheugen van Nederland : Home : Info : Pic",
+  "cutout": "cutouts/fall.png",
+  "date": "1615",
+  "file": "File:Jan Brueghel de Oude en Peter Paul Rubens - Het aards paradijs met de zondeval van Adam en Eva.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_Brueghel_de_Oude_en_Peter_Paul_Rubens_-_Het_aards_paradijs_met_de_zondeval_van_Adam_en_Eva.jpg",
+  "painting": "paintings/fall.jpg",
+  "size": [
+   374,
+   527
+  ]
+ },
+ "great-fire": {
+  "artist": "Unknown artistUnknown artist",
+  "credit": "museumoflondonprints.com",
+  "cutout": "cutouts/great-fire.png",
+  "date": "1675date QS:P571,+1675-00-00T00:00:00Z/9",
+  "file": "File:Great Fire London.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Fire_London.jpg",
+  "painting": "paintings/great-fire.jpg",
+  "size": [
+   988,
+   71
+  ]
+ },
+ "gutenberg": {
+  "artist": "NYC Wanderer (Kevin Eng)",
+  "credit": "originally posted to Flickr as Gutenberg Bible",
+  "cutout": "cutouts/gutenberg.png",
+  "date": "2009-05-28 16:18:51",
+  "file": "File:Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg",
+  "license": "CC BY-SA 2.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg",
+  "painting": "paintings/gutenberg.jpg",
+  "size": [
+   1024,
+   702
+  ]
+ },
+ "hastings": {
+  "artist": "Myrabella",
+  "credit": "Own work",
+  "cutout": "cutouts/hastings.png",
+  "date": "1070sdate QS:P,+1070-00-00T00:00:00Z/8 - Photograph: 2013-03-07",
+  "file": "File:Bayeux Tapestry scene57 Harold death.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene57_Harold_death.jpg",
+  "painting": "paintings/hastings.jpg",
+  "size": [
+   1024,
+   892
+  ]
+ },
+ "isaac": {
+  "artist": "Caravaggio",
+  "credit": "Self-scanned",
+  "cutout": "cutouts/isaac.png",
+  "date": "circa 1603date QS:P571,+1603-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Sacrifice of Isaac-Caravaggio (Uffizi).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg",
+  "painting": "paintings/isaac.jpg",
+  "size": [
+   1024,
+   856
+  ]
+ },
+ "jacob": {
+  "artist": "William Blake",
+  "credit": "The William Blake Archive",
+  "cutout": "cutouts/jacob.png",
+  "date": "1805",
+  "file": "File:Blake jacobsladder.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Blake_jacobsladder.jpg",
+  "painting": "paintings/jacob.jpg",
+  "size": [
+   804,
+   1024
+  ]
+ },
+ "jericho": {
+  "artist": "James Tissot",
+  "credit": "https://thejewishmuseum.org/collection/26411-the-seven-trumpets-of-jericho-les-trompettes-de-jericho",
+  "cutout": "cutouts/jericho.png",
+  "date": "between circa 1896 and circa 1902date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1896-00-00T00:00:00Z/9,P1326,+1902-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Tissot The Seven Trumpets of Jericho.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Tissot_The_Seven_Trumpets_of_Jericho.jpg",
+  "painting": "paintings/jericho.jpg",
+  "size": [
+   366,
+   185
+  ]
+ },
+ "joseph": {
+  "artist": "Konstantin Flavitsky",
+  "credit": "Konstantin Flavitsky",
+  "cutout": "cutouts/joseph.png",
+  "date": "1855date QS:P571,+1855-00-00T00:00:00Z/9",
+  "file": "File:Konstantin Flavitsky 001.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Konstantin_Flavitsky_001.jpg",
+  "painting": "paintings/joseph.jpg",
+  "size": [
+   1024,
+   565
+  ]
+ },
+ "kjv": {
+  "artist": "Church of England",
+  "credit": "http://dewey.library.upenn.edu/sceti/printedbooksNew/index.cfm?TextID=kjbible&amp;PagePosition=1",
+  "cutout": "cutouts/kjv.png",
+  "date": "1611",
+  "file": "File:King-James-Version-Bible-first-edition-title-page-1611.png",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:King-James-Version-Bible-first-edition-title-page-1611.png",
+  "painting": "paintings/kjv.jpg",
+  "size": [
+   423,
+   701
+  ]
+ },
+ "last-supper": {
+  "artist": "Leonardo da Vinci",
+  "credit": "Online Taken on 23 July 2013",
+  "cutout": "cutouts/last-supper.png",
+  "date": "from 1495 until 1498date QS:P571,+1495-00-00T00:00:00Z/8,P580,+1495-00-00T00:00:00Z/9,P582,+1498-00-00T00:00:00Z/9",
+  "file": "File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+  "painting": "paintings/last-supper.jpg",
+  "size": [
+   1024,
+   195
+  ]
+ },
+ "luther": {
+  "artist": "Ferdinand Pauwels",
+  "credit": "https://www.meisterdrucke.de/kunstdrucke/Ferdinand-Wilhelm-Pauwels/97515/Luther-vor-Kardinal-Cajetan-während-der-Kontroverse-seiner-95-Thesen,-1870.html",
+  "cutout": "cutouts/luther.png",
+  "date": "1870",
+  "file": "File:Luther und Cayetan Gemälde von Powels.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Luther_und_Cayetan_Gem%C3%A4lde_von_Powels.jpg",
+  "painting": "paintings/luther.jpg",
+  "size": [
+   980,
+   711
+  ]
+ },
+ "nativity": {
+  "artist": "Gerard van Honthorst",
+  "credit": "Google Art Project",
+  "cutout": "cutouts/nativity.png",
+  "date": "1622",
+  "file": "File:Gerard van Honthorst - Adoration of the Shepherds (1622).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg",
+  "painting": "paintings/nativity.jpg",
+  "size": [
+   963,
+   683
+  ]
+ },
+ "nicaea": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "FOI CHRETIENNE &amp; QUESTIONS/REPONSES.. Médiathèque chrétienne.. Archived from the original on 2007-02-17.",
+  "cutout": "cutouts/nicaea.png",
+  "date": "",
+  "file": "File:Nicaea icon.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Nicaea_icon.jpg",
+  "painting": "paintings/nicaea.jpg",
+  "size": [
+   768,
+   1024
+  ]
+ },
+ "paul": {
+  "artist": "Caravaggio",
+  "credit": "Self-scanned",
+  "cutout": "cutouts/paul.png",
+  "date": "circa 1600-1601",
+  "file": "File:Conversion on the Way to Damascus-Caravaggio (c.1600-1).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg",
+  "painting": "paintings/paul.jpg",
+  "size": [
+   775,
+   1024
+  ]
+ },
+ "pentecost": {
+  "artist": "El Greco",
+  "credit": "Museo Prado",
+  "cutout": "cutouts/pentecost.png",
+  "date": "circa 1600date QS:P571,+1600-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Pentecostés (El Greco, c. 1600) Prado.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
+  "painting": "paintings/pentecost.jpg",
+  "size": [
+   472,
+   1024
+  ]
+ },
+ "red-sea": {
+  "artist": "Nicolas Poussin",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "cutout": "cutouts/red-sea.png",
+  "date": "1633-1637",
+  "file": "File:Nicolas Poussin - Le Passage de la mer Rouge.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Le_Passage_de_la_mer_Rouge.jpg",
+  "painting": "paintings/red-sea.jpg",
+  "size": [
+   445,
+   291
+  ]
+ },
+ "resurrection": {
+  "artist": "Carl Heinrich Bloch",
+  "credit": "http://masterpieceart.net/carl-heinrich-bloch/",
+  "cutout": "cutouts/resurrection.png",
+  "date": "2009-08-30",
+  "file": "File:Carl Heinrich Bloch - The Resurrection.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_The_Resurrection.jpg",
+  "painting": "paintings/resurrection.jpg",
+  "size": [
+   814,
+   1024
+  ]
+ },
+ "return": {
+  "artist": "Gustave Doré",
+  "credit": "Doré's English Bible",
+  "cutout": "cutouts/return.png",
+  "date": "1866",
+  "file": "File:104.Cyrus Restores the Vessels of the Temple.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg",
+  "painting": "paintings/return.jpg",
+  "size": [
+   1024,
+   803
+  ]
+ },
+ "sermon": {
+  "artist": "Carl Bloch",
+  "credit": "https://freechristimages.com/bible-stories/sermon-on-the-mount.html and Carl Bloch, p. 313, ISBN 9788798746591",
+  "cutout": "cutouts/sermon.png",
+  "date": "1877",
+  "file": "File:Bloch-SermonOnTheMount.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Bloch-SermonOnTheMount.jpg",
+  "painting": "paintings/sermon.jpg",
+  "size": [
+   884,
+   1024
+  ]
+ },
+ "sinai": {
+  "artist": "Rembrandt",
+  "credit": "Google Arts &amp; Culture — kQHX7sr3-DlCHA",
+  "cutout": "cutouts/sinai.png",
+  "date": "1659date QS:P571,+1659-00-00T00:00:00Z/9",
+  "file": "File:Rembrandt - Moses with the Ten Commandments - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+  "painting": "paintings/sinai.jpg",
+  "size": [
+   658,
+   1024
+  ]
+ },
+ "sinaiticus": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "Codex Sinaiticus (Gregory-Aland no. א or 01)",
+  "cutout": "cutouts/sinaiticus.png",
+  "date": "This manuscript was written in the 4th century, but its history between then and its appearance in the British Library is unknown.",
+  "file": "File:Codex Sinaiticus Matthew 6,4-32.JPG",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Codex_Sinaiticus_Matthew_6,4-32.JPG",
+  "painting": "paintings/sinaiticus.jpg",
+  "size": [
+   760,
+   746
+  ]
+ },
+ "stonehenge": {
+  "artist": "John Constable",
+  "credit": "QwG39cxEne2qGQ at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/stonehenge.png",
+  "date": "(1835 (painted) - 1835)",
+  "file": "File:John Constable - Stonehenge - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Stonehenge_-_Google_Art_Project.jpg",
+  "painting": "paintings/stonehenge.jpg",
+  "size": [
+   776,
+   364
+  ]
+ },
+ "trafalgar": {
+  "artist": "J. M. W. Turner",
+  "credit": "Downloaded from http://www.nmm.ac.uk/mag/images/700/BHC0565_700.jpg",
+  "cutout": "cutouts/trafalgar.png",
+  "date": "between 1822 and 1824date QS:P,+1822-00-00T00:00:00Z/8,P1319,+1822-00-00T00:00:00Z/9,P1326,+1824-00-00T00:00:00Z/9",
+  "file": "File:Turner, The Battle of Trafalgar (1822).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Turner,_The_Battle_of_Trafalgar_(1822).jpg",
+  "painting": "paintings/trafalgar.jpg",
+  "size": [
+   706,
+   688
+  ]
+ },
+ "tudors": {
+  "artist": "Hans Holbein the Younger",
+  "credit": "Google Arts &amp; Culture — bwFsEOEPkei3Lw",
+  "cutout": "cutouts/tudors.png",
+  "date": "1537",
+  "file": "File:Hans Holbein, the Younger, Around 1497-1543 - Portrait of Henry VIII of England - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger,_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg",
+  "painting": "paintings/tudors.jpg",
+  "size": [
+   745,
+   1024
+  ]
+ },
+ "union": {
+  "artist": "Michael Dahl",
+  "credit": "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof. This may be due to recognition of the \"sweat of the brow\" doctrine, allowing works to be eligible for protection through skil",
+  "cutout": "cutouts/union.png",
+  "date": "1705",
+  "file": "File:Dahl, Michael - Queen Anne - NPG 6187.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Dahl,_Michael_-_Queen_Anne_-_NPG_6187.jpg",
+  "painting": "paintings/union.jpg",
+  "size": [
+   586,
+   1024
+  ]
+ },
+ "victoria": {
+  "artist": "George Hayter",
+  "credit": "Royal Collection RCIN 401213",
+  "cutout": "cutouts/victoria.png",
+  "date": "between circa 1838 and circa 1840date QS:P,+1850-00-00T00:00:00Z/7,P1319,+1838-00-00T00:00:00Z/9,P1326,+1840-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Sir George Hayter (1792-1871) - Queen Victoria (1819-1901) - RCIN 401213 - Royal Collection.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_George_Hayter_(1792-1871)_-_Queen_Victoria_(1819-1901)_-_RCIN_401213_-_Royal_Collection.jpg",
+  "painting": "paintings/victoria.jpg",
+  "size": [
+   1024,
+   964
+  ]
+ },
+ "vulgate": {
+  "artist": "Caravaggio",
+  "credit": "Self-scanned",
+  "cutout": "cutouts/vulgate.png",
+  "date": "between 1605 and 1606date QS:P571,+1605-00-00T00:00:00Z/8,P1319,+1605-00-00T00:00:00Z/9,P1326,+1606-00-00T00:00:00Z/9",
+  "file": "File:Saint Jerome Writing-Caravaggio (1605-6).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg",
+  "painting": "paintings/vulgate.jpg",
+  "size": [
+   1024,
+   737
+  ]
+ }
+}
