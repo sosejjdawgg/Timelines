@@ -432,16 +432,18 @@ const items = [];
     scene.add(cap);
 
     // a thin thread to the true date when the scene had to be nudged
+    // a thin thread back to the true date, shown whenever the scene has been moved to make room
     const trueZ = -eventDist(ev);
     let thread = null;
-    if (ev.dating !== 'primeval' && Math.abs(trueZ - z) > 0.5) {
+    if (ev.dating !== 'primeval') {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.03, z, 0, 0.03, trueZ], 3));
       thread = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.glow, transparent: true, opacity: 0.35 }));
+      thread.visible = false;
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, clip, cap, glow, thread, side: side[ev.lane], x, z, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, clip, cap, glow, thread, trueZ, side: side[ev.lane], x, z, z0: z, zT: z, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
@@ -700,6 +702,40 @@ document.fonts.ready.then(() => { if (pillW) pillW.stale = true; });
 window.addEventListener('resize', () => { if (pillW) pillW.stale = true; });
 
 // Show, hide and stack everything that depends on which lanes are on.
+// Scenes from lanes that sit close on screen and arrive at nearly the same moment would cover
+// each other, so they queue: each waits just long enough behind the one before it to have the
+// stage to itself. This re-runs whenever the lanes or the screen shape change.
+const TURN = 7; // depth a scene needs to itself
+const MAX_WAIT = 3 * TURN; // never move a scene further than this from its date
+let spacingKey = '';
+function spaceScenes() {
+  const on = laneOrder();
+  const key = `${on.map((l) => l.id).join()}|${rig.portrait}`;
+  if (key === spacingKey) return;
+  spacingKey = key;
+  // on a phone every lane shares the screen; on a wide screen only near neighbours do
+  const reach = rig.portrait ? Infinity : 12;
+  const kx = squeeze();
+  const placed = [];
+  const order = items.filter((it) => laneOn[it.ev.lane]).sort((a, b) => b.z0 - a.z0 || laneXT[a.ev.lane] - laneXT[b.ev.lane]);
+  for (const it of order) {
+    const x = laneXT[it.ev.lane] * kx;
+    let z = it.z0;
+    for (let moved = true; moved;) {
+      moved = false;
+      for (const o of placed) {
+        if (Math.abs(o.x - x) < reach && Math.abs(o.z - z) < TURN - 1e-3 && o.z - TURN >= it.z0 - MAX_WAIT && o.z - TURN < z) {
+          z = o.z - TURN;
+          moved = true;
+        }
+      }
+    }
+    placed.push({ x, z });
+    it.zT = z;
+  }
+  for (const it of items) if (!laneOn[it.ev.lane]) it.zT = it.z0;
+}
+
 function applyLanes() {
   layoutTargets();
   const on = laneOrder();
@@ -980,6 +1016,14 @@ function frame() {
   const starAhead = star ? -p - star.z : 0;
   const starSpot = star ? star.spot || 0 : 0;
 
+  spaceScenes();
+  const zEase = 1 - Math.pow(0.02, dt);
+  for (const it of items) {
+    if (Math.abs(it.zT - it.z) > 0.001) {
+      it.z += (it.zT - it.z) * zEase;
+      it.sprite.position.z = it.glow.position.z = it.z;
+    }
+  }
   for (const it of items) {
     it.spot = (it.spot || 0) + ((it === star ? starNeed : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
@@ -994,7 +1038,7 @@ function frame() {
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, 8, 12.5))
       * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
-      * (1 - 0.4 * prox);
+      * (1 - 0.2 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
     it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
@@ -1003,15 +1047,16 @@ function frame() {
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
     let zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
-    zx += (camera.position.x - zx) * 0.85 * it.spot; // the star walks to centre stage
-    if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 3 : 5);
+    zx += (camera.position.x - zx) * 0.3 * it.spot; // a crowded scene leans a little toward the middle
+    if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 1 : 1.5);
     it.sprite.position.x = it.glow.position.x = zx;
     it.sprite.renderOrder = it.glow.renderOrder = it.spot > 0.3 ? 5 : 0;
     if (it.thread) {
       const tp = it.thread.geometry.attributes.position;
-      tp.setX(0, zx); tp.setX(1, lx); tp.needsUpdate = true;
-      it.thread.material.opacity = 0.35 * lv;
-      it.thread.visible = lv > 0.01;
+      tp.setX(0, zx); tp.setZ(0, it.z); tp.setX(1, lx); tp.needsUpdate = true;
+      const off = Math.min(1, Math.abs(it.trueZ - it.z) / 1.5);
+      it.thread.material.opacity = 0.35 * lv * off;
+      it.thread.visible = lv > 0.01 && off > 0.05;
     }
     it.sprite.position.y = Math.sin(t * 0.8 + it.phase) * 0.12 * still + it.hover * 0.35 - drop
       - curveDrop(depthAt(zx, 0, it.z)); // follow the floor over the horizon
@@ -1020,10 +1065,10 @@ function frame() {
       // fit to the screen: before the swell a figure takes at most ~26% of the height (and 36% of the width) on a phone
       const viewH = 2 * Math.max(1, depthAt(zx, it.figH * 0.5, it.z)) * tanV;
       const L = THREE.MathUtils.lerp;
-      const fit = Math.min(1 + it.spot * 0.6,
-        (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.42 : 0.5, it.spot)) / it.figH,
-        (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.8 : 0.42, it.spot)) / it.figW);
-      const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot);
+      const fit = Math.min(1 + it.spot * 0.12,
+        (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.37 : 0.49, it.spot)) / it.figH,
+        (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.52 : 0.33, it.spot)) / it.figW);
+      const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot * 0.3);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
       // where this scene would sit on screen without any spotlight, to judge how crowded a moment is
       const fit0 = Math.min(1, (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
@@ -1037,7 +1082,7 @@ function frame() {
       const cx = ((v3.x + 1) / 2) * innerWidth;
       const by = ((1 - v3.y) / 2) * innerHeight + h0 * it.sprite.center.y;
       it.nbox = [cx - w0 / 2, by - h0, cx + w0 / 2, by];
-      it.nvis = v3.z < 1 ? vis / Math.max(0.6, 1 - 0.4 * prox) : 0;
+      it.nvis = v3.z < 1 ? vis / Math.max(0.8, 1 - 0.2 * prox) : 0;
     }
     if (it.capAspect) {
       it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(passed, 0.5, 3));
@@ -1103,8 +1148,20 @@ function frame() {
     f.bar.material.opacity = (0.05 + 0.4 * lit) * gone;
   }
 
-  // HUD
-  const year = distToYear(p);
+  // HUD: the date follows the scene you are looking at. Between scenes it reads the board at the
+  // focus point; as a scene arrives there, it settles on that scene's own date.
+  let nx = null;
+  let nxGap = Infinity;
+  for (const it of items) {
+    if (!laneOn[it.ev.lane]) continue;
+    const gap = Math.abs(-p - it.z - SPOT_AT);
+    if (gap < nxGap) { nxGap = gap; nx = it; }
+  }
+  let year = distToYear(p + SPOT_AT);
+  if (nx && nx.ev.dating !== 'primeval' && year !== null) {
+    const w = THREE.MathUtils.smoothstep(1 - nxGap / 5, 0, 1);
+    year = Math.round(THREE.MathUtils.lerp(year, nx.ev.year, w));
+  }
   if (year === null) {
     nowYear.textContent = 'Before history';
     const myths = { christianity: 'Genesis 1\u201311', china: 'Myths of the beginning' };
@@ -1117,9 +1174,7 @@ function frame() {
       if (eraEls[l.id].textContent !== txt) eraEls[l.id].textContent = txt;
     }
   }
-  let nx = null;
-  for (const it of items) if (laneOn[it.ev.lane] && -it.z > p - 1 && (!nx || -it.z < -nx.z)) nx = it;
-  // under the year, one line: the age the next scene belongs to, in its lane's colour
+  // under the year, one line: the age the scene in view belongs to, in its lane's colour
   for (const l of LANES) {
     const show = !!nx && nx.ev.lane === l.id && !!eraEls[l.id].textContent;
     if (eraRows[l.id].hidden === show) eraRows[l.id].hidden = !show;
@@ -1143,4 +1198,7 @@ requestAnimationFrame(frame);
 window.__timeline = {
   go(year) { target = p = clampP(year === null ? 0 : yearToDist(year) - 4); vel = 0; },
   open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
+  at(d) { target = p = clampP(d); vel = 0; },
+  scene(id) { const it = items.find((i) => i.ev.id === id); if (it) { target = p = clampP(-it.zT - SPOT_AT); vel = 0; } },
+  depths() { return items.filter((it) => laneOn[it.ev.lane] && -it.z < 120).map((it) => [it.ev.id, +(-it.z0).toFixed(1), +(-it.zT).toFixed(1)]); },
 };
