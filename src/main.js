@@ -46,7 +46,7 @@ function resize() {
   camera.fov = portrait ? 62 : 46;
   Object.assign(rig, portrait
     ? { camY: 24, back: 27, ahead: 30, lookY: 0, portrait: true }
-    : { camY: 7, back: 14, ahead: 27, lookY: 0, portrait: false });
+    : { camY: 8, back: 17, ahead: 28, lookY: 0, portrait: false });
   for (const l of rimLabels) l.s.visible = !portrait || l.major;
   scene.fog.near = portrait ? 110 : 80;
   scene.fog.far = portrait ? 320 : 280;
