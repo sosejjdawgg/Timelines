@@ -1195,9 +1195,9 @@
   "painting": "paintings/marathon.jpg",
   "size": [
    760,
-   302
+   567
   ],
-  "soft": false
+  "soft": true
  },
  "narmer": {
   "artist": "anonymous",
