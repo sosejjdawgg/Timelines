@@ -74,7 +74,8 @@ function caption(ctx, ev, lane, cx, top, maxW) {
  * Returns the canvas and where the figure's feet sit (footY, from the bottom)
  * and how much of the canvas height the figure fills (figFrac).
  */
-export function buildEventTexture(img, ev, lane, { soft = false } = {}) {
+export function buildEventTexture(img, ev, lane, { soft = false, framed = false, crop = null } = {}) {
+  if (framed) return buildFramedTexture(img, lane, crop);
   const MAX = 640;
   const k = Math.min(MAX / img.naturalWidth, MAX / img.naturalHeight);
   const fw = Math.round(img.naturalWidth * k);
@@ -138,6 +139,84 @@ export function buildEventTexture(img, ev, lane, { soft = false } = {}) {
   ctx.drawImage(fig, fx, fy);
 
   return { canvas: c, footY: 1 - (fy + fh) / H, figFrac: fh / H, figAspect: fw / fh };
+}
+
+/**
+ * A painting that can't be cut out cleanly is shown whole instead, mounted like a leaf from
+ * an album: a band of the lane's pigment, a gilded hairline, and a shadow on the floor.
+ */
+function buildFramedTexture(img, lane, crop) {
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  const [sx, sy, sw, sh] = crop ? [crop[0] * iw, crop[1] * ih, crop[2] * iw, crop[3] * ih] : [0, 0, iw, ih];
+  const MAX = 620;
+  const k = Math.min(MAX / sw, MAX / sh);
+  const fw = Math.round(sw * k);
+  const fh = Math.round(sh * k);
+  const mount = 9; // pigment band
+  const pad = 44;
+  const ow = fw + mount * 2;
+  const oh = fh + mount * 2;
+  const W = ow + pad * 2;
+  const H = pad + oh + 40;
+  const c = make(W, H);
+  const ctx = c.getContext('2d');
+  const ox = pad;
+  const oy = pad;
+
+  // contact shadow where it stands on the floor
+  ctx.save();
+  ctx.translate(W / 2, oy + oh);
+  ctx.scale(1, 0.12);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, ow * 0.55);
+  g.addColorStop(0, 'rgba(0,0,0,0.6)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, ow * 0.55, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // cast shadow, down and right like the cut-outs
+  ctx.save();
+  ctx.filter = 'blur(14px)';
+  ctx.fillStyle = 'rgba(0,0,0,0.75)';
+  ctx.fillRect(ox + 7, oy + 12, ow, oh);
+  ctx.restore();
+
+  // the mount: the lane's pigment, darkened at the edges
+  ctx.fillStyle = lane.color;
+  ctx.fillRect(ox, oy, ow, oh);
+  const mg = ctx.createLinearGradient(ox, oy, ox + ow, oy + oh);
+  mg.addColorStop(0, 'rgba(255,230,190,0.18)');
+  mg.addColorStop(1, 'rgba(0,0,0,0.35)');
+  ctx.fillStyle = mg;
+  ctx.fillRect(ox, oy, ow, oh);
+
+  // the painting, under the same warm varnish as the cut-outs
+  const fx = ox + mount;
+  const fy = oy + mount;
+  ctx.save();
+  ctx.filter = 'saturate(1.06) contrast(1.07)';
+  ctx.drawImage(img, sx, sy, sw, sh, fx, fy, fw, fh);
+  ctx.restore();
+  const lg = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
+  lg.addColorStop(0, 'rgba(255,214,150,0.12)');
+  lg.addColorStop(0.55, 'rgba(255,214,150,0)');
+  lg.addColorStop(1, 'rgba(30,18,8,0.14)');
+  ctx.fillStyle = lg;
+  ctx.fillRect(fx, fy, fw, fh);
+
+  // gilded hairlines: one round the painting, one round the mount
+  ctx.strokeStyle = '#e6c27a';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(fx - 1, fy - 1, fw + 2, fh + 2);
+  ctx.globalAlpha = 0.55;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(ox + 0.75, oy + 0.75, ow - 1.5, oh - 1.5);
+  ctx.globalAlpha = 1;
+
+  return { canvas: c, footY: 1 - (oy + oh) / H, figFrac: oh / H, figAspect: ow / oh };
 }
 
 /** A scene's title and date, drawn once and shown near the now line at a fixed screen size. */

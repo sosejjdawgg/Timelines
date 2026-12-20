@@ -165,10 +165,12 @@ def main():
             if crop:
                 W, H = img.size
                 src = img.crop((int(crop[0] * W), int(crop[1] * H), int((crop[0] + crop[2]) * W), int((crop[1] + crop[3]) * H)))
-            shown = (src if crop else img).copy()
+            # the site crops an explicit crop itself, so keep the whole painting; only an automatic
+            # scroll crop is saved cropped
+            shown = (img if ev['painting'].get('crop') else src).copy()
             shown.thumbnail((1600, 1600))
             shown.save(os.path.join(PAINT_DIR, f'{eid}.jpg'), quality=86)
-            src = shown
+            src.thumbnail((1600, 1600))
 
             soft = ev['painting'].get('mode') == 'soft'
             if soft:
