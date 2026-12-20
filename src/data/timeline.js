@@ -5,9 +5,9 @@ import { ROME, ROME_NAMES } from './rome.js';
 export { ENGLAND_NAMES, ROME_NAMES };
 
 export const LANES = [
+  { id: 'england', name: 'England', color: '#d6434f', glow: '#ff7a7a' },
   { id: 'christianity', name: 'Christianity', color: '#e8b04a', glow: '#ffd37a' },
   { id: 'rome', name: 'Rome', color: '#8a4fd0', glow: '#c39bff' },
-  { id: 'england', name: 'England', color: '#d6434f', glow: '#ff7a7a' },
 ];
 
 // Chapters shown on the bottom scrubber.

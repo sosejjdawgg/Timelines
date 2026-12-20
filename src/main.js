@@ -15,7 +15,7 @@ const RISE = 7; // how high the rim curls
 const START = -10;
 const END = MAX_DIST + 40;
 const LANE_W = (2 * HALF) / 3;
-const LANE_X = { christianity: -LANE_W, rome: 0, england: LANE_W };
+const LANE_X = { england: -LANE_W, christianity: 0, rome: LANE_W };
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 
 const FOG = new THREE.Color('#2b231d');
@@ -92,7 +92,7 @@ const boardUniforms = {
         // faint lane wash
         float lane = smoothstep(uHalf + 2.0, uHalf - 6.0, abs(x));
         float third = uHalf / 3.0;
-        vec3 tint = x < -third ? uGold : (x > third ? uRed : uPurple);
+        vec3 tint = x < -third ? uRed : (x > third ? uPurple : uGold);
         col += tint * 0.05 * lane;
         // lane dividers
         col += vec3(0.9, 0.8, 0.6) * 0.07 * smoothstep(0.12, 0.0, abs(abs(x) - third));
@@ -477,7 +477,7 @@ for (const it of items) {
   const dot = document.createElement('div');
   dot.className = 'scrub-dot';
   dot.style.left = `${toFrac(-it.z) * 100}%`;
-  dot.style.top = `${{ christianity: 8, rome: 14, england: 20 }[it.ev.lane]}px`;
+  dot.style.top = `${{ england: 8, christianity: 14, rome: 20 }[it.ev.lane]}px`;
   dot.style.background = laneById[it.ev.lane].glow;
   track.appendChild(dot);
 }
