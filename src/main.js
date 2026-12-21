@@ -901,14 +901,16 @@ function restyleLane(id, repaint) {
 // Scenes from lanes that sit close on screen and arrive at nearly the same moment would cover
 // each other, so they queue: each waits just long enough behind the one before it to have the
 // stage to itself. This re-runs whenever the lanes or the screen shape change.
-const TURN = 7; // depth a scene needs to itself
-const MAX_WAIT = 3 * TURN; // never move a scene further than this from its date
+let TURN = 7; // depth a scene needs to itself (more on a phone, where every lane shares the screen)
+let MAX_WAIT = 3 * TURN; // never move a scene further than this from its date
 let spacingKey = '';
 function spaceScenes() {
   const on = laneOrder();
   const key = `${on.map((l) => l.id).join()}|${rig.portrait}|${kSq.toFixed(2)}`;
   if (key === spacingKey) return;
   spacingKey = key;
+  TURN = rig.portrait ? 9 : 7;
+  MAX_WAIT = 3 * TURN;
   // on a phone every lane shares the screen; on a wide screen only near neighbours do
   const reach = rig.portrait ? Infinity : 12;
   const kx = squeeze();
@@ -926,10 +928,27 @@ function spaceScenes() {
         }
       }
     }
-    placed.push({ x, z });
+    // then step sideways, if that gives it clearer air from the scenes just before it
+    const step = rig.portrait ? 4.2 : 6.5;
+    const edge = rig.portrait ? 6 : HALF * kx * 0.95;
+    let best = 0;
+    let bestCost = Infinity;
+    for (const off of [0, -step, step, -2 * step, 2 * step]) {
+      const nx = x + off;
+      if (off && Math.abs(nx) > edge) continue;
+      let cost = Math.abs(off) / step * 0.18;
+      for (const o of placed) {
+        const dz = o.z - z;
+        if (dz > 26) continue;
+        cost += Math.max(0, 1 - Math.abs(o.x - nx) / (rig.portrait ? 5.5 : 8)) * Math.exp(-(dz * dz) / 160);
+      }
+      if (cost < bestCost - 1e-6) { bestCost = cost; best = off; }
+    }
+    placed.push({ x: x + best, z });
     it.zT = z;
+    it.dodgeT = best;
   }
-  for (const it of items) if (!laneOn[it.ev.lane]) it.zT = it.z0;
+  for (const it of items) if (!laneOn[it.ev.lane]) { it.zT = it.z0; it.dodgeT = 0; }
 }
 
 function applyLanes() {
@@ -1249,14 +1268,17 @@ function frame() {
   {
     const halfView = Math.max(1, depthAt(0, 0, -pn - SPOT_AT - 2)) * tanH;
     const outer = Math.max(1, HALF - laneW / 2); // centre of the outermost lane
-    const want = Math.min(rig.portrait ? 0.62 : 1, (halfView * (rig.portrait ? 0.5 : 0.72)) / outer);
+    // with more lanes on, each scene is smaller, so the lanes can run nearer the screen's edges
+    const many = THREE.MathUtils.smoothstep(boardUniforms.uN.value, 3, 7);
+    const reachOut = rig.portrait ? 0.52 + 0.2 * many : 0.74 + 0.14 * many;
+    const want = Math.min(rig.portrait ? 0.7 : 1, (halfView * reachOut) / outer);
     kSq = kSqSet ? kSq + (want - kSq) * ease : want;
     kSqSet = true;
   }
   const k = squeeze();
   boardUniforms.uK.value = k;
   // with many lanes on, every scene gives up a little size so they don't pile up
-  const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.3);
+  const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.38);
   placeFloorBits();
 
   // where the bent floor meets the sky, in screen pixels from the bottom, and how far away that is
@@ -1327,6 +1349,7 @@ function frame() {
       it.z += (it.zT - it.z) * zEase;
       it.sprite.position.z = it.glow.position.z = it.z;
     }
+    it.dodge = (it.dodge || 0) + ((it.dodgeT || 0) - (it.dodge || 0)) * zEase;
   }
   for (const id in absorb) absorb[id] = 0;
   for (const it of items) {
@@ -1353,7 +1376,7 @@ function frame() {
     it.glow.material.opacity = (0.22 * vis + it.hover * 0.4) * shrink;
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
-    let zx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+    let zx = lx + it.side * Math.min(3, laneW * 0.3) * k + it.dodge;
     zx += (camera.position.x - zx) * 0.3 * it.spot; // a crowded scene leans a little toward the middle
     if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 1 : 1.5);
     it.sprite.position.x = it.glow.position.x = zx;
@@ -1399,7 +1422,7 @@ function frame() {
       const fit0 = Math.min(1, (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
         (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
       const s0 = swell * shrink * fit0 * crowd;
-      const hx = lx + it.side * Math.min(2.4, laneW * 0.22) * k;
+      const hx = lx + it.side * Math.min(3, laneW * 0.3) * k + it.dodge;
       v3.set(hx, it.sprite.position.y, it.z).project(camera);
       const px = innerHeight / viewH;
       const w0 = it.baseScale.x * s0 * px;
