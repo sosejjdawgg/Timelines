@@ -9,6 +9,44 @@ function make(w, h) {
   return c;
 }
 
+/** Trim a cut-out to the part that is actually painted, so the figure is centred on its lane and
+ *  label rather than on the empty paper around it. */
+function trimAlpha(img) {
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  const S = 256;
+  const k = Math.min(1, S / Math.max(iw, ih));
+  const w = Math.max(1, Math.round(iw * k));
+  const h = Math.max(1, Math.round(ih * k));
+  const c = make(w, h);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, w, h);
+  let data;
+  try { data = x.getImageData(0, 0, w, h).data; } catch { return img; }
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) {
+    for (let i = 0; i < w; i++) {
+      if (data[(y * w + i) * 4 + 3] > 24) {
+        if (i < x0) x0 = i;
+        if (i > x1) x1 = i;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 < 0) return img;
+  const sx = Math.max(0, Math.floor((x0 - 1) / k));
+  const sy = Math.max(0, Math.floor((y0 - 1) / k));
+  const sw = Math.min(iw, Math.ceil((x1 + 2) / k)) - sx;
+  const sh = Math.min(ih, Math.ceil((y1 + 2) / k)) - sy;
+  if (sw >= iw * 0.97 && sh >= ih * 0.97) return img;
+  const out = make(sw, sh);
+  out.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  out.naturalWidth = sw;
+  out.naturalHeight = sh;
+  return out;
+}
+
 function silhouette(img, w, h, color) {
   const c = make(w, h);
   const x = c.getContext('2d');
@@ -91,6 +129,7 @@ function caption(ctx, ev, lane, cx, top, maxW) {
  */
 export function buildEventTexture(img, ev, lane, { soft = false, framed = false, crop = null } = {}) {
   if (framed) return buildFramedTexture(img, lane, crop);
+  img = trimAlpha(img);
   const MAX = 640;
   const k = Math.min(MAX / img.naturalWidth, MAX / img.naturalHeight);
   const fw = Math.round(img.naturalWidth * k);

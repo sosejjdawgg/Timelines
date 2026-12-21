@@ -1,6 +1,7 @@
 // A night sky behind the board: a faint star field, a few constellations drawn like an old
 // star map, and a ratcheting spin you can give it by dragging sideways.
 import * as THREE from 'three';
+import { uLin, LIN_DECL, LIN_OUT } from './linear.js';
 
 const R = 100; // radius of the sky sphere
 const LAT = 51.5; // seen from about London's latitude
@@ -61,6 +62,7 @@ const VERT = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * w;
   }`;
 const FRAG = /* glsl */ `
+  ${LIN_DECL}
   uniform float uOpacity;
   varying float vA;
   varying vec3 vTint;
@@ -71,6 +73,7 @@ const FRAG = /* glsl */ `
     float a = (core * core * 1.5 + smoothstep(0.12, 0.0, d)) * vA * uOpacity;
     if (a < 0.003) discard;
     gl_FragColor = vec4(vTint, a);
+    ${LIN_OUT}
   }`;
 const LINE_VERT = /* glsl */ `
   varying float vA;
@@ -80,10 +83,11 @@ const LINE_VERT = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * w;
   }`;
 const LINE_FRAG = /* glsl */ `
+  ${LIN_DECL}
   uniform vec3 uColor;
   uniform float uOpacity;
   varying float vA;
-  void main() { gl_FragColor = vec4(uColor, vA * uOpacity); }`;
+  void main() { gl_FragColor = vec4(uColor, vA * uOpacity); ${LIN_OUT} }`;
 
 export function createSky(renderer) {
   const scene = new THREE.Scene();
@@ -147,14 +151,14 @@ export function createSky(renderer) {
   g.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 3));
   const starMat = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime, uPx, uOpacity: { value: 0 } },
+    uniforms: { uTime, uPx, uLin, uOpacity: { value: 0 } },
   });
   sphere.add(new THREE.Points(g, starMat));
 
   // the dome: night deepening from the warm horizon, with the Milky Way's glow
   const domeMat = new THREE.ShaderMaterial({
     side: THREE.BackSide, transparent: true, depthWrite: false,
-    uniforms: { uOpacity: { value: 0 }, uPole: { value: gp }, uHorizon: { value: new THREE.Color('#2b231d') }, uZenith: { value: new THREE.Color('#0e1019') } },
+    uniforms: { uLin, uOpacity: { value: 0 }, uPole: { value: gp }, uHorizon: { value: new THREE.Color('#2b231d') }, uZenith: { value: new THREE.Color('#0e1019') } },
     vertexShader: /* glsl */ `
       varying vec3 vLocal;
       varying float vAlt;
@@ -165,6 +169,7 @@ export function createSky(renderer) {
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
+      ${LIN_DECL}
       uniform float uOpacity;
       uniform vec3 uPole, uHorizon, uZenith;
       varying vec3 vLocal;
@@ -176,6 +181,7 @@ export function createSky(renderer) {
         float band = exp(-g * g / 0.012) * lumps * smoothstep(0.0, 0.25, vAlt);
         col += vec3(0.11, 0.1, 0.09) * band;
         gl_FragColor = vec4(col, uOpacity);
+        ${LIN_OUT}
       }`,
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(R * 1.2, 48, 24), domeMat);
@@ -185,7 +191,7 @@ export function createSky(renderer) {
   // the star map: constellation figures and a faint graticule, in old gold
   const lineMat = (opacity) => new THREE.ShaderMaterial({
     vertexShader: LINE_VERT, fragmentShader: LINE_FRAG, transparent: true, depthWrite: false,
-    uniforms: { uColor: { value: new THREE.Color('#e6c27a') }, uOpacity: { value: 0 }, base: { value: opacity } },
+    uniforms: { uLin, uColor: { value: new THREE.Color('#e6c27a') }, uOpacity: { value: 0 }, base: { value: opacity } },
   });
   const figPos = [];
   for (const f of Object.values(FIGURES)) {
