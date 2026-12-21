@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   EVENTS, LANES, CHAPTERS, LANE_NAMES,
-  yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears,
+  yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears, FOLD_KEY, FOLDED,
 } from './data/timeline.js';
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
@@ -1197,6 +1197,16 @@ applyLanes();
     glowOn = glowIn.checked;
     try { localStorage.setItem(GLOW_KEY, glowOn ? '1' : '0'); } catch { /* private mode */ }
   };
+  // folding long gaps changes the whole board, so the page is rebuilt, coming back to the same scene
+  const foldIn = document.getElementById('foldToggle');
+  foldIn.checked = FOLDED;
+  foldIn.onchange = () => {
+    try {
+      localStorage.setItem(FOLD_KEY, foldIn.checked ? '1' : '0');
+      if (focusId) sessionStorage.setItem('timelines.resume', focusId);
+    } catch { /* private mode */ }
+    location.reload();
+  };
   const hotIn = document.getElementById('hotToggle');
   hotIn.checked = hotOn;
   hotIn.onchange = () => {
@@ -1323,6 +1333,9 @@ const absorb = {}; // how much each lane's line is swallowing a scene right now
 const lightPos = new THREE.Vector2(0.5, 0.6);
 const perf = { n: 0, t: 0 };
 let focusId = null; // the scene in view, for the Read panel
+let resumeId = null; // after the page is rebuilt, go back to this scene
+try { resumeId = sessionStorage.getItem('timelines.resume'); sessionStorage.removeItem('timelines.resume'); } catch { /* private mode */ }
+let frames = 0;
 const hot = {}; // how lit each lane is, 0..1
 const barOf = {}; // each lane's coloured line on screen: { x, y } in CSS px
 // The now line sits low on the screen, just above the lane names; scenes begin their fall there.
@@ -1641,6 +1654,11 @@ function frame() {
     if (gap < nxGap) { nxGap = gap; nx = it; }
   }
   if (nx) focusId = nx.ev.id;
+  if (resumeId && ++frames > 3) {
+    const it = items.find((i) => i.ev.id === resumeId);
+    if (it) { target = p = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; }
+    resumeId = null;
+  }
   let year = distToYear(pn + SPOT_AT);
   if (nx && nx.ev.dating !== 'primeval' && year !== null) {
     const w = THREE.MathUtils.smoothstep(1 - nxGap / 5, 0, 1);
