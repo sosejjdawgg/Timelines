@@ -284,6 +284,7 @@ html, body {
 @media (max-width: 760px) {
   .now { left: 16px; top: 14px; }
   .now-year { font-size: 40px; }
+  .now-year.long { font-size: 28px; padding-top: 6px; }
   .settings { top: calc(64px + env(safe-area-inset-top)); right: 16px; }
   .scrub-mark span { display: none; }
   .detail-card { grid-template-columns: 1fr; }
