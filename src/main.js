@@ -600,7 +600,7 @@ const items = [];
     sprite.material.customProgramCacheKey = () => 'horizon-clip';
     // an optional glow in the lane's colour, laid behind the scene
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-      transparent: true, depthWrite: false, depthTest: false, fog: true, blending: THREE.AdditiveBlending, color: new THREE.Color(lane.glow).multiplyScalar(1.7), opacity: 0,
+      transparent: true, depthWrite: false, depthTest: false, fog: true, blending: THREE.AdditiveBlending, color: new THREE.Color(lane.glow).multiplyScalar(1.3), opacity: 0,
     }));
     halo.material.onBeforeCompile = sprite.material.onBeforeCompile;
     halo.material.customProgramCacheKey = () => 'horizon-clip';
@@ -980,7 +980,7 @@ function restyleLane(id, repaint) {
     if (it.ev.lane !== id) continue;
     it.dot.style.background = l.glow;
     it.glow.material.color.set(l.glow);
-    it.halo.material.color.set(l.glow).multiplyScalar(1.7);
+    it.halo.material.color.set(l.glow).multiplyScalar(1.3);
     it.thread?.material.color.set(l.glow);
   }
   if (repaint) repaintLane(id);
