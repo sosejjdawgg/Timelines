@@ -1497,6 +1497,15 @@ function frame() {
     let zx = lx + it.dodge;
     zx += (camera.position.x - zx) * 0.3 * it.spot; // a crowded scene leans a little toward the middle
     if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 1 : 1.5);
+    // a title near the screen's edge is kept on screen, and the scene moves with it, so the
+    // picture always stands centred over its own title
+    if (it.capAspect) {
+      const depth = Math.max(1, depthAt(zx, 0, it.z));
+      const perPx = (2 * depth * tanV) / innerHeight;
+      const w = it.capH * ((rig.portrait ? 20 : 24) / 54) * it.capAspect * perPx;
+      const halfView = depth * tanH - 12 * perPx;
+      if (w < 2 * halfView) zx = THREE.MathUtils.clamp(zx, camera.position.x - halfView + w / 2, camera.position.x + halfView - w / 2);
+    }
     it.sprite.position.x = it.glow.position.x = zx;
     it.sprite.renderOrder = it.glow.renderOrder = it.spot > 0.3 ? 5 : 0;
     if (it.thread) {
@@ -1567,9 +1576,7 @@ function frame() {
         const perPx = (2 * depth * tanV) / innerHeight; // world units per CSS pixel here
         const hPx = it.capH * ((rig.portrait ? 20 : 24) / 54); // title line in CSS px
         const w = hPx * it.capAspect * perPx;
-        // keep the caption's box 12px inside the screen
-        const halfView = depth * tanH - 12 * perPx;
-        const cx = THREE.MathUtils.clamp(zx, -halfView + w / 2, halfView - w / 2);
+        const cx = it.sprite.position.x; // the title always sits under its picture
         it.cap.scale.set(w, hPx * perPx, 1);
         it.cap.position.set(cx, it.sprite.position.y - 0.25, it.z + 0.01);
       }
