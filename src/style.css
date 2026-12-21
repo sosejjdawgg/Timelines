@@ -355,6 +355,8 @@ body.idle :is(.story-btn, .sky-btn) { opacity: 0; pointer-events: none; transiti
 }
 .story-chapter::after { content: ''; flex: 1; height: 1px; background: rgba(232, 176, 74, 0.25); }
 .story-chapter[hidden], .story-event[hidden] { display: none; }
+.story-event.current { scroll-margin-top: 130px; }
+.story-event.current h3 { color: var(--glow); }
 .story-event { padding: 26px 0 22px; border-bottom: 1px solid rgba(244, 234, 216, 0.08); }
 .story-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; }
 .story-lane { color: var(--glow); font-weight: 600; }

@@ -1307,6 +1307,7 @@ createStory({
   base: BASE,
   getManifest: () => manifest,
   onOpen: (ev) => detail.open(ev),
+  getFocus: () => ({ id: focusId, lanesOn: { ...laneOn } }),
 });
 
 // ── Loop ──────────────────────────────────────────────────────────
@@ -1321,6 +1322,7 @@ const FALL = 3.2; // how far past the now line a scene takes to sink into its la
 const absorb = {}; // how much each lane's line is swallowing a scene right now
 const lightPos = new THREE.Vector2(0.5, 0.6);
 const perf = { n: 0, t: 0 };
+let focusId = null; // the scene in view, for the Read panel
 const hot = {}; // how lit each lane is, 0..1
 const barOf = {}; // each lane's coloured line on screen: { x, y } in CSS px
 // The now line sits low on the screen, just above the lane names; scenes begin their fall there.
@@ -1638,6 +1640,7 @@ function frame() {
     const gap = Math.abs(-pn - it.z - SPOT_AT);
     if (gap < nxGap) { nxGap = gap; nx = it; }
   }
+  if (nx) focusId = nx.ev.id;
   let year = distToYear(pn + SPOT_AT);
   if (nx && nx.ev.dating !== 'primeval' && year !== null) {
     const w = THREE.MathUtils.smoothstep(1 - nxGap / 5, 0, 1);
