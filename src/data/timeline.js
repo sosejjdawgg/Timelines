@@ -42,7 +42,7 @@ export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPO
 
 // Time is not linear on the board: busy centuries get more room.
 // [year, distance along the board]
-const KNOTS = [
+let KNOTS = [
   [-7000, 0],
   [-4100, 40],
   [-3800, 70],
@@ -115,6 +115,35 @@ export function distToYear(d) {
     }
   }
   return KNOTS[KNOTS.length - 1][0];
+}
+
+// Folding: long empty stretches between scenes can be shortened. Gaps up to FOLD_KEEP stay as
+// they are; anything longer keeps only a share of its extra length. Short gaps are untouched.
+export const FOLD_KEY = 'timelines.fold';
+const FOLD_KEEP = 9; // board units, before SCALE
+const FOLD_SHARE = 0.25;
+export let FOLDED = false;
+try { FOLDED = localStorage.getItem(FOLD_KEY) === '1'; } catch { /* private mode */ }
+if (FOLDED) {
+  const plain = (y) => axisDist(y) / SCALE;
+  const last = KNOTS[KNOTS.length - 1];
+  const stops = [...new Set([KNOTS[0][1], ...EVENTS.filter((e) => e.dating !== 'primeval').map((e) => plain(e.year)), last[1]])].sort((a, b) => a - b);
+  const folded = [0];
+  for (let i = 1; i < stops.length; i++) {
+    const g = stops[i] - stops[i - 1];
+    folded.push(folded[i - 1] + (g > FOLD_KEEP ? FOLD_KEEP + (g - FOLD_KEEP) * FOLD_SHARE : g));
+  }
+  const fold = (u) => {
+    for (let i = 1; i < stops.length; i++) {
+      if (u <= stops[i]) return folded[i - 1] + ((u - stops[i - 1]) / (stops[i] - stops[i - 1] || 1)) * (folded[i] - folded[i - 1]);
+    }
+    return folded[folded.length - 1];
+  };
+  // the folded board is still straight lines between points: the old knots, plus every scene
+  const pts = new Map();
+  for (const [y, d] of KNOTS) pts.set(y, d);
+  for (const e of EVENTS) if (e.dating !== 'primeval' && e.year > KNOTS[0][0] && e.year < last[0]) pts.set(e.year, plain(e.year));
+  KNOTS = [...pts.entries()].sort((a, b) => a[0] - b[0]).map(([y, d]) => [y, fold(d)]);
 }
 
 export const MAX_DIST = PRELUDE + KNOTS[KNOTS.length - 1][1] * SCALE;
