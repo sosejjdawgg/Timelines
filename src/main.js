@@ -7,6 +7,8 @@ import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCa
 import { createDetail } from './detail.js';
 import { createStory } from './story.js';
 import { createSky } from './sky.js';
+import { createCinema } from './cinema.js';
+import { uLin, LIN_DECL, LIN_OUT } from './linear.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -137,7 +139,7 @@ const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 500);
 
 // ── Atmosphere: a night sky behind everything, and dust drifting in the air ──
 const VIS_KEY = 'timelines.visuals';
-const visuals = { sky: true, map: true, dust: true, sound: true };
+const visuals = { sky: true, map: true, dust: true, sound: true, cinema: true };
 try { Object.assign(visuals, JSON.parse(localStorage.getItem(VIS_KEY) || '{}')); } catch { /* private mode */ }
 const sky = createSky(renderer);
 sky.set(visuals);
@@ -168,12 +170,79 @@ const dust = (() => {
   return pts;
 })();
 
+const cinema = createCinema(renderer);
+cinema.amount = visuals.cinema ? 1 : 0;
+
+// embers: a few brighter sparks rising slowly, caught by the bloom
+const embers = (() => {
+  const n = 160;
+  const arr = new Float32Array(n * 3);
+  const sp = [];
+  for (let i = 0; i < n; i++) {
+    arr[i * 3] = (Math.random() - 0.5) * 60;
+    arr[i * 3 + 1] = Math.random() * 18;
+    arr[i * 3 + 2] = -Math.random() * 140;
+    sp.push(0.25 + Math.random() * 0.6, Math.random() * 6.28);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({
+    size: 0.32, map: dust.material.map, color: new THREE.Color('#ffb25c').multiplyScalar(2.2), transparent: true, opacity: 0,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  pts.userData.sp = sp;
+  scene.add(pts);
+  return pts;
+})();
+
+// low mist drifting over the floor, lit warm toward the horizon
+const mist = (() => {
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uTime: { value: 0 }, uAmt: { value: 0 }, uLin },
+    vertexShader: /* glsl */ `
+      varying vec3 vW; varying float vDepth;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vW = w.xyz;
+        vec4 mvPosition = viewMatrix * w;
+        vDepth = -mvPosition.z;
+        ${CURVE_GLSL}
+        gl_Position = projectionMatrix * mvPosition;
+      }`,
+    fragmentShader: /* glsl */ `
+      ${LIN_DECL}
+      uniform float uTime, uAmt; varying vec3 vW; varying float vDepth;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p) {
+        vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+      }
+      float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * noise(p); p *= 2.03; a *= 0.5; } return s; }
+      void main() {
+        vec2 q = vW.xz * 0.045 + vec2(uTime * 0.012, uTime * 0.02);
+        float n = fbm(q + fbm(q * 1.7 - uTime * 0.01));
+        float m = smoothstep(0.42, 0.85, n);
+        float a = m * smoothstep(8.0, 30.0, vDepth) * (1.0 - smoothstep(150.0, 230.0, vDepth)) * 0.16 * uAmt;
+        vec3 col = mix(vec3(0.55, 0.5, 0.45), vec3(1.0, 0.78, 0.5), smoothstep(40.0, 160.0, vDepth));
+        gl_FragColor = vec4(col, a);
+        ${LIN_OUT}
+      }`,
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(90, 260, 1, 60), mat);
+  m.rotation.x = -Math.PI / 2;
+  m.renderOrder = -2;
+  scene.add(m);
+  return m;
+})();
+
 const rig = { camY: 8, back: 15, ahead: 30, lookY: 1.5, portrait: false };
 const rimLabels = [];
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.setSize(w, h, false);
+  cinema.setSize(w, h);
   camera.aspect = w / h;
   const portrait = w / h < 0.85;
   camera.fov = portrait ? 62 : 46;
@@ -189,13 +258,19 @@ window.addEventListener('resize', resize);
 resize();
 
 // ── Board ─────────────────────────────────────────────────────────
+// The floor, its banks and everything drawn flat on it narrow together with the lanes, so the
+// lanes always run right up to the foot of the banks.
+const boardGroup = new THREE.Group();
+scene.add(boardGroup);
 const MAX_LANES = 8;
 const boardUniforms = {
   uCols: { value: Array.from({ length: MAX_LANES }, () => new THREE.Color()) },
   uN: { value: 3 },
+  uHot: { value: new Array(MAX_LANES).fill(0) },
   uK: { value: 1 },
   uFocus: { value: 0 },
   uTime: { value: 0 },
+  uLin,
   uHalf: { value: HALF },
   fogColor: { value: FOG },
   fogNear: { value: 60 },
@@ -220,7 +295,8 @@ const boardUniforms = {
         gl_Position = projectionMatrix * mvPosition;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uCols[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uTime, uHalf, uN, uK, fogNear, fogFar;
+    ${LIN_DECL}
+      uniform vec3 uCols[${MAX_LANES}]; uniform float uHot[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uTime, uHalf, uN, uK, fogNear, fogFar;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) {
         vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -231,18 +307,24 @@ const boardUniforms = {
         float x = vPos.x;
         vec3 col = vec3(0.085, 0.072, 0.062);
         // faint lane wash
-        float lane = smoothstep(uHalf + 2.0, uHalf - 6.0, abs(x));
-        float xs = x / uK; // lane space (phones squeeze the lanes inward)
+        float lane = smoothstep(uHalf + 0.4, uHalf - 2.5, abs(x));
+        float xs = x; // lane space (the whole board is narrowed with the lanes)
         float lw = 2.0 * uHalf / uN;
         float fi = clamp(floor((xs + uHalf) / lw), 0.0, uN - 1.0);
         vec3 tint = uCols[0];
-        for (int i = 0; i < ${MAX_LANES}; i++) if (float(i) == fi) tint = uCols[i];
+        float hot = 0.0;
+        for (int i = 0; i < ${MAX_LANES}; i++) if (float(i) == fi) { tint = uCols[i]; hot = uHot[i]; }
         float inLanes = step(abs(xs), uHalf);
-        col += tint * 0.06 * lane * inLanes;
+        // the lane whose scene is about to drop lights up, brightest around the now line
+        float dd = vPos.z + uFocus;
+        float near = exp(-dd * dd / 900.0);
+        float edgeIn = smoothstep(0.0, 0.5, min(fract((xs + uHalf) / lw), 1.0 - fract((xs + uHalf) / lw)) * lw);
+        col += tint * (0.06 + hot * (0.05 + 0.22 * near) * (0.55 + 0.45 * edgeIn)) * lane * inLanes;
         // lane dividers
         float fr = fract((xs + uHalf) / lw);
         float dv = min(fr, 1.0 - fr) * lw * uK;
         col += vec3(0.9, 0.8, 0.6) * 0.07 * smoothstep(0.12, 0.0, dv) * step(abs(xs), uHalf - 0.3);
+        col += tint * hot * 0.5 * (0.35 + near) * smoothstep(0.2, 0.0, dv) * inLanes; // its edges glow
         // pool of light around "now"
         float d = vPos.z + uFocus;
         col += vec3(1.0, 0.85, 0.6) * 0.07 * exp(-d * d / 300.0) * lane;
@@ -279,10 +361,11 @@ const boardUniforms = {
         col = mix(col, bank, onRim * smoothstep(uHalf, uHalf + 0.6, ax) + 0.0);
         float fog = smoothstep(fogNear, fogFar, vDepth) * (1.0 - 0.35 * onRim); // the banks stand out of the haze a little
         gl_FragColor = vec4(mix(col, fogColor, fog), 1.0);
+        ${LIN_OUT}
       }`,
   });
   const board = new THREE.Mesh(geo, mat);
-  scene.add(board);
+  boardGroup.add(board);
 }
 
 // Dates projected onto the frets: big condensed type lying on the floor,
@@ -331,7 +414,7 @@ async function buildFretLabels() {
     );
     bar.rotation.x = -Math.PI / 2;
     bar.position.set(0, 0.03, z);
-    scene.add(bar);
+    boardGroup.add(bar);
     fretLabels.push({ m, m2, bar, z, mw, h, padW: (PAD * h) / c.height, base: isMajor ? 0.42 : 0.24 });
   }
 }
@@ -360,14 +443,14 @@ async function buildFretLabels() {
     const label2 = label.clone();
     label2.position.x *= -1;
     scene.add(label2);
-    rimLabels.push({ s: label, major: isMajor }, { s: label2, major: isMajor });
+    rimLabels.push({ s: label, major: isMajor, x: label.position.x }, { s: label2, major: isMajor, x: label2.position.x });
   }
   const lines = (arr, color, opacity) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
     return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
   };
-  scene.add(lines(major, '#f4ead8', 0.12));
+  boardGroup.add(lines(major, '#f4ead8', 0.12));
 
   // rim edge curves
   for (const s of [-1, 1]) {
@@ -376,7 +459,7 @@ async function buildFretLabels() {
       const x = s * (HALF + RIM * f);
       pts.push(x, rimY(x) + 0.02, -START, x, rimY(x) + 0.02, -END);
     }
-    scene.add(lines(pts, '#f4ead8', 0.18));
+    boardGroup.add(lines(pts, '#f4ead8', 0.18));
   }
 }
 
@@ -460,7 +543,7 @@ addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', 
 {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute([-HALF, 0.02, -(PRELUDE - 2), HALF, 0.02, -(PRELUDE - 2)], 3));
-  scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
+  boardGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
 }
 buildFretLabels();
 for (const l of LANES) addBands(LANE_NAMES[l.id], l.id);
@@ -472,7 +555,7 @@ const nowLine = new THREE.Mesh(
   new THREE.MeshBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
 );
 nowLine.rotation.x = -Math.PI / 2;
-scene.add(nowLine);
+boardGroup.add(nowLine);
 
 // ── Events ────────────────────────────────────────────────────────
 const glowTex = (() => {
@@ -866,6 +949,8 @@ function layoutPills(k) {
     barOf[x.lane.id] = { x: xs[i], y: top + x.el.offsetTop };
     const f = Math.min(1, absorb[x.lane.id] || 0);
     if (Math.abs((x.flare || 0) - f) > 0.01) { x.flare = f; x.el.style.setProperty('--flare', f.toFixed(3)); }
+    const h = Math.min(1, hot[x.lane.id] || 0);
+    if (Math.abs((x.lit || 0) - h) > 0.01) { x.lit = h; x.el.style.setProperty('--lit', h.toFixed(3)); }
   }
 }
 document.fonts.ready.then(() => { if (pillW) pillW.stale = true; });
@@ -928,15 +1013,17 @@ function spaceScenes() {
         }
       }
     }
-    // then step sideways, if that gives it clearer air from the scenes just before it
-    const step = rig.portrait ? 4.2 : 6.5;
-    const edge = rig.portrait ? 6 : HALF * kx * 0.95;
+    // then step sideways within its own lane, if that gives it clearer air from the scenes just
+    // before it. A scene never leaves its lane, so it always stands over its lane's label.
+    const half = (laneWT * kx) / 2;
+    const room = Math.max(0, half - (rig.portrait ? 0.6 : 1.2));
     let best = 0;
     let bestCost = Infinity;
-    for (const off of [0, -step, step, -2 * step, 2 * step]) {
+    for (const f of [0, -0.5, 0.5, -1, 1]) {
+      const off = f * room;
       const nx = x + off;
-      if (off && Math.abs(nx) > edge) continue;
-      let cost = Math.abs(off) / step * 0.18;
+      // a slight lean to the zig-zag side, so neighbours in one lane alternate
+      let cost = Math.abs(f) * 0.12 - (Math.sign(f) === it.side ? 0.05 : 0);
       for (const o of placed) {
         const dz = o.z - z;
         if (dz > 26) continue;
@@ -1135,7 +1222,8 @@ applyLanes();
   const rows = [
     ['sky', 'Night sky', 'stars behind the board'],
     ['map', 'Star map', 'constellations and grid'],
-    ['dust', 'Floating dust', 'motes drifting in the air'],
+    ['cinema', 'Cinematic light', 'bloom, light shafts, film grade'],
+    ['dust', 'Floating dust', 'motes and embers in the air'],
     ['sound', 'Click sounds', 'when the sky turns'],
   ];
   for (const [key, name, note] of rows) {
@@ -1222,6 +1310,9 @@ let hovered = null;
 const SPOT_AT = 4; // how far ahead of the now line the star stands
 const FALL = 3.2; // how far past the now line a scene takes to sink into its lane's line
 const absorb = {}; // how much each lane's line is swallowing a scene right now
+const lightPos = new THREE.Vector2(0.5, 0.6);
+const perf = { n: 0, t: 0 };
+const hot = {}; // how lit each lane is, 0..1
 const barOf = {}; // each lane's coloured line on screen: { x, y } in CSS px
 // The now line sits low on the screen, just above the lane names; scenes begin their fall there.
 // It is placed by where it lands on screen, so it holds on any screen shape.
@@ -1270,13 +1361,17 @@ function frame() {
     const outer = Math.max(1, HALF - laneW / 2); // centre of the outermost lane
     // with more lanes on, each scene is smaller, so the lanes can run nearer the screen's edges
     const many = THREE.MathUtils.smoothstep(boardUniforms.uN.value, 3, 7);
-    const reachOut = rig.portrait ? 0.52 + 0.2 * many : 0.74 + 0.14 * many;
-    const want = Math.min(rig.portrait ? 0.7 : 1, (halfView * reachOut) / outer);
+    const reachOut = rig.portrait ? 0.58 + 0.2 * many : 0.78 + 0.14 * many;
+    const want = Math.min(rig.portrait ? 0.78 : 1, (halfView * reachOut) / outer);
     kSq = kSqSet ? kSq + (want - kSq) * ease : want;
     kSqSet = true;
   }
   const k = squeeze();
   boardUniforms.uK.value = k;
+  if (boardGroup.scale.x !== k) {
+    boardGroup.scale.x = k;
+    for (const l of rimLabels) l.s.position.x = l.x * k;
+  }
   // with many lanes on, every scene gives up a little size so they don't pile up
   const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.38);
   placeFloorBits();
@@ -1352,6 +1447,20 @@ function frame() {
     it.dodge = (it.dodge || 0) + ((it.dodgeT || 0) - (it.dodge || 0)) * zEase;
   }
   for (const id in absorb) absorb[id] = 0;
+  // the lane whose scene drops next is lit, to show whose age is arriving
+  {
+    let next = null;
+    let nextAhead = Infinity;
+    for (const it of items) {
+      if (!laneOn[it.ev.lane]) continue;
+      const a = -pn - it.z;
+      if (a > -FALL * 0.6 && a < nextAhead) { nextAhead = a; next = it; }
+    }
+    const want = next ? 1 - THREE.MathUtils.smoothstep(nextAhead, 8, 22) : 0;
+    const he = 1 - Math.pow(0.05, dt);
+    for (const l of LANES) hot[l.id] = (hot[l.id] || 0) + (((next && next.ev.lane === l.id) ? want : 0) - (hot[l.id] || 0)) * he;
+    laneOrder().forEach((l, i) => { boardUniforms.uHot.value[i] = hot[l.id] * laneVis[l.id]; });
+  }
   for (const it of items) {
     it.spot = (it.spot || 0) + ((it === star ? starNeed : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
@@ -1376,7 +1485,7 @@ function frame() {
     it.glow.material.opacity = (0.22 * vis + it.hover * 0.4) * shrink;
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
-    let zx = lx + it.side * Math.min(3, laneW * 0.3) * k + it.dodge;
+    let zx = lx + it.dodge;
     zx += (camera.position.x - zx) * 0.3 * it.spot; // a crowded scene leans a little toward the middle
     if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 1 : 1.5);
     it.sprite.position.x = it.glow.position.x = zx;
@@ -1422,7 +1531,7 @@ function frame() {
       const fit0 = Math.min(1, (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
         (viewH * camera.aspect * (rig.portrait ? 0.46 : 0.3)) / it.figW);
       const s0 = swell * shrink * fit0 * crowd;
-      const hx = lx + it.side * Math.min(3, laneW * 0.3) * k + it.dodge;
+      const hx = lx + it.dodge;
       v3.set(hx, it.sprite.position.y, it.z).project(camera);
       const px = innerHeight / viewH;
       const w0 = it.baseScale.x * s0 * px;
@@ -1491,7 +1600,7 @@ function frame() {
     const far = 1 - THREE.MathUtils.smoothstep(d, rig.portrait ? 70 : 90, rig.portrait ? 110 : 140);
     const o = (f.base + 0.45 * lit) * gone * far;
     const nearZ = f.z + f.h * kd + 0.25; // the label's edge nearest the camera is the narrowest part of the view
-    const edge = Math.min(HALF - 0.6, Math.max(0, depthAt(0, 0, nearZ)) * tanH * gutter);
+    const edge = Math.min(HALF * k - 0.6, Math.max(0, depthAt(0, 0, nearZ)) * tanH * gutter);
     f.m.scale.setScalar(kd);
     f.m.position.x = -edge - f.padW * kd + (f.mw * kd) / 2;
     f.m.position.z = f.z + (f.h * kd) / 2 + 0.25;
@@ -1499,7 +1608,7 @@ function frame() {
     if (f.m2) {
       f.m2.visible = !rig.portrait;
       f.m2.material.opacity = o;
-      f.m2.position.x = HALF - 0.6 + f.padW - f.mw / 2;
+      f.m2.position.x = HALF * k - 0.6 + f.padW - f.mw / 2;
     }
     f.bar.material.opacity = (0.05 + 0.4 * lit) * gone;
   }
@@ -1563,11 +1672,58 @@ function frame() {
     }
     dp.needsUpdate = true;
   }
-  renderer.clear();
+  // embers rise, sway and wrap around the camera
+  const em = embers.material;
+  em.opacity += ((visuals.dust ? 0.85 : 0) - em.opacity) * (1 - Math.pow(0.02, dt));
+  embers.visible = em.opacity > 0.005;
+  if (embers.visible) {
+    const ep = embers.geometry.attributes.position;
+    const sp = embers.userData.sp;
+    const cz = camera.position.z;
+    for (let i = 0; i < ep.count; i++) {
+      let y = ep.getY(i) + dt * sp[i * 2] * 0.6;
+      let z = ep.getZ(i);
+      const x = ep.getX(i) + Math.sin(t * 0.7 + sp[i * 2 + 1]) * dt * 0.25;
+      if (y > 18) y = 0;
+      if (z > cz + 5) z -= 140;
+      if (z < cz - 135) z += 140;
+      ep.setXYZ(i, x, y, z);
+    }
+    ep.needsUpdate = true;
+  }
+  mist.position.set(0, 0.45, camera.position.z - 130);
+  mist.material.uniforms.uTime.value = t;
+  mist.material.uniforms.uAmt.value = cinema.amount;
+  mist.visible = cinema.amount > 0.01;
+
+  // if the frame rate sags with the full finish on, fall back to its lighter form
+  if (visuals.cinema && !cinema.lite && !navigator.webdriver) {
+    perf.n++; perf.t += dt;
+    if (perf.t > 4) { if (perf.t / perf.n > 1 / 38) cinema.lite = true; perf.n = 0; perf.t = 0; }
+  }
+  cinema.amount += ((visuals.cinema ? 1 : 0) - cinema.amount) * (1 - Math.pow(0.05, dt));
+  const filmOn = cinema.amount > 0.01;
+  uLin.value = filmOn ? 1 : 0;
   sky.update(dt, camera, skyDragging);
-  sky.render();
-  renderer.clearDepth();
-  renderer.render(scene, camera);
+  const horizonUv = THREE.MathUtils.clamp((horizonNdc + 1) / 2, 0.2, 0.95);
+  lightPos.set(0.5 + (star ? 0 : 0), horizonUv + 0.01);
+  cinema.render({
+    draw: () => {
+      renderer.clear();
+      sky.render();
+      renderer.clearDepth();
+      renderer.render(scene, camera);
+    },
+    drawOcc: () => {
+      const vis = [dust.visible, embers.visible, mist.visible];
+      dust.visible = embers.visible = mist.visible = false;
+      renderer.render(scene, camera);
+      [dust.visible, embers.visible, mist.visible] = vis;
+    },
+    light: lightPos,
+    horizon: horizonUv,
+    time: t,
+  });
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

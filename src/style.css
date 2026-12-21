@@ -51,16 +51,20 @@ html, body {
   padding: 0 10px; border: 0; border-top: 2px solid var(--c); border-radius: 0; background: none;
   font: 600 19px/1 var(--serif); font-variant: small-caps; letter-spacing: 0.04em; text-transform: lowercase;
   color: var(--c); white-space: nowrap; transition: opacity 0.3s;
+  text-shadow: 0 0 calc(var(--lit, 0) * 14px) var(--c);
+  filter: brightness(calc(1 + var(--lit, 0) * 0.35));
 }
 /* a scene sinking into its lane's line makes the line flare and breathe light upward */
 .lane-pill::before {
   content: ''; position: absolute; left: -4px; right: -4px; top: -2px; height: 2px; pointer-events: none;
-  background: var(--c); opacity: var(--flare, 0); transform: scaleY(calc(1 + var(--flare, 0) * 1.5));
-  box-shadow: 0 0 calc(6px + var(--flare, 0) * 36px) calc(var(--flare, 0) * 6px) var(--c);
+  background: var(--c); opacity: max(var(--flare, 0), calc(var(--lit, 0) * 0.8));
+  transform: scaleY(calc(1 + max(var(--flare, 0) * 1.5, var(--lit, 0) * 0.5)));
+  box-shadow: 0 0 calc(6px + max(var(--flare, 0) * 36px, var(--lit, 0) * 16px)) calc(var(--flare, 0) * 6px) var(--c);
 }
 .lane-pill::after {
   content: ''; position: absolute; left: -8px; right: -8px; bottom: 100%; height: 80px; pointer-events: none;
-  background: linear-gradient(to top, var(--c), transparent); opacity: calc(var(--flare, 0) * 0.85);
+  background: linear-gradient(to top, var(--c), transparent);
+  opacity: max(calc(var(--flare, 0) * 0.85), calc(var(--lit, 0) * 0.3));
 }
 .lane-pill[hidden] { display: none; }
 .lane-pill .abbr { display: none; }
