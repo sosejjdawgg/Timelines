@@ -58,6 +58,9 @@ function styleLane(l) {
 for (const l of LANES) styleLane(l);
 let glowOn = false;
 try { glowOn = localStorage.getItem(GLOW_KEY) === '1'; } catch { /* private mode */ }
+const HOT_KEY = 'timelines.hotLane';
+let hotOn = false;
+try { hotOn = localStorage.getItem(HOT_KEY) === '1'; } catch { /* private mode */ }
 let glowAmt = glowOn ? 1 : 0;
 
 const LANE_KEY = 'timelines.lanes.v2';
@@ -1194,6 +1197,12 @@ applyLanes();
     glowOn = glowIn.checked;
     try { localStorage.setItem(GLOW_KEY, glowOn ? '1' : '0'); } catch { /* private mode */ }
   };
+  const hotIn = document.getElementById('hotToggle');
+  hotIn.checked = hotOn;
+  hotIn.onchange = () => {
+    hotOn = hotIn.checked;
+    try { localStorage.setItem(HOT_KEY, hotOn ? '1' : '0'); } catch { /* private mode */ }
+  };
   resetBtn.onclick = () => {
     customOrder = null;
     try { localStorage.removeItem(ORDER_KEY); } catch { /* private mode */ }
@@ -1456,7 +1465,7 @@ function frame() {
       const a = -pn - it.z;
       if (a > -FALL * 0.6 && a < nextAhead) { nextAhead = a; next = it; }
     }
-    const want = next ? 1 - THREE.MathUtils.smoothstep(nextAhead, 8, 22) : 0;
+    const want = next && hotOn ? 1 - THREE.MathUtils.smoothstep(nextAhead, 8, 22) : 0;
     const he = 1 - Math.pow(0.05, dt);
     for (const l of LANES) hot[l.id] = (hot[l.id] || 0) + (((next && next.ev.lane === l.id) ? want : 0) - (hot[l.id] || 0)) * he;
     laneOrder().forEach((l, i) => { boardUniforms.uHot.value[i] = hot[l.id] * laneVis[l.id]; });
@@ -1629,10 +1638,12 @@ function frame() {
   }
   if (year === null) {
     nowYear.textContent = 'Before history';
+    nowYear.classList.add('long');
     const myths = { christianity: 'Genesis 1\u201311', china: 'Myths of the beginning' };
     for (const l of LANES) eraEls[l.id].textContent = myths[l.id] || '';
   } else {
     nowYear.textContent = formatYear(year);
+    nowYear.classList.remove('long');
     for (const l of LANES) {
       const bands = LANE_NAMES[l.id];
       const txt = eraAt(bands, year);

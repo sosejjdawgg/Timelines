@@ -23,7 +23,7 @@ export function createCinema(renderer) {
   const blurA = target(1, 1);
   const blurB = target(1, 1);
   const streak = target(1, 1);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.45, 0.9);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.45, 1.0);
   bloom.renderToScreen = false;
 
   // light shafts: march from each pixel toward the light, gathering what isn't blocked
@@ -78,7 +78,7 @@ export function createCinema(renderer) {
           float f = float(i);
           vec3 c = texture2D(tIn, vUv + vec2(f * uPx * 3.0, 0.0)).rgb;
           float l = dot(c, vec3(0.299, 0.587, 0.114));
-          acc += c * smoothstep(0.82, 1.4, l) * exp(-abs(f) / 9.0);
+          acc += c * smoothstep(1.05, 1.8, l) * exp(-abs(f) / 9.0); // only true highlights (sparks, glints), never pale paper
         }
         gl_FragColor = vec4(acc * 0.09, 1.0);
       }`,
@@ -132,7 +132,7 @@ export function createCinema(renderer) {
         col = mix(col, texture2D(tBlur, uv).rgb, clamp((far + near) * uAmt * uFull, 0.0, 1.0));
         // light from the horizon, and its shafts through the scenes
         vec4 rr = texture2D(tRays, uv);
-        col += uRayCol * rr.rgb * (1.0 - 0.75 * rr.a) * 0.32 * uRays * uAmt * uFull;
+        col += uRayCol * rr.rgb * (1.0 - 0.92 * rr.a) * 0.32 * uRays * uAmt * uFull;
         col += texture2D(tStreak, uv).rgb * vec3(1.0, 0.82, 0.6) * uAmt * uFull;
         col = mix(col, grade(col), uAmt);
         // vignette
