@@ -6,7 +6,7 @@ import { CHAPTERS } from './data/timeline.js';
 import { KINDS } from './detail.js';
 import { sourceLine } from './cite.js';
 
-export function createStory({ events, lanes, base, getManifest, onOpen }) {
+export function createStory({ events, lanes, base, getManifest, onOpen, getFocus = () => ({}) }) {
   const root = document.getElementById('story');
   const body = document.getElementById('storyBody');
   const chipsEl = document.getElementById('storyLanes');
@@ -27,6 +27,7 @@ export function createStory({ events, lanes, base, getManifest, onOpen }) {
     const entry = NARRATIVES[ev.id] || {};
     const art = el('article', 'story-event');
     art.dataset.lane = ev.lane;
+    art.dataset.id = ev.id;
     art.style.setProperty('--glow', lane.glow);
 
     const head = el('header', 'story-head');
@@ -77,16 +78,18 @@ export function createStory({ events, lanes, base, getManifest, onOpen }) {
     return art;
   }
 
+  const chips = {};
   function build() {
     built = true;
     const marks = CHAPTERS.filter((c) => c.year !== undefined);
     let ci = -1;
+    let before = false;
     [...events].sort((a, b) => a.year - b.year).forEach((ev) => {
       while (ci + 1 < marks.length && ev.year >= marks[ci + 1].year) {
         ci += 1;
         body.append(el('h2', 'story-chapter', marks[ci].name));
       }
-      if (ci === -1) { ci = -0.5; body.append(el('h2', 'story-chapter', 'Before history')); }
+      if (ci === -1 && !before) { before = true; body.append(el('h2', 'story-chapter', 'Before history')); }
       body.append(chapter(ev));
     });
 
@@ -95,6 +98,7 @@ export function createStory({ events, lanes, base, getManifest, onOpen }) {
       b.type = 'button';
       b.style.setProperty('--k', lane.glow);
       b.setAttribute('aria-pressed', 'true');
+      chips[lane.id] = b;
       b.onclick = () => {
         if (off.has(lane.id)) off.delete(lane.id); else off.add(lane.id);
         b.setAttribute('aria-pressed', String(!off.has(lane.id)));
@@ -117,7 +121,21 @@ export function createStory({ events, lanes, base, getManifest, onOpen }) {
 
   function open() {
     if (!built) build();
+    // read the same lanes the board shows, opened at the scene in view
+    const { id, lanesOn } = getFocus();
+    if (lanesOn) {
+      off.clear();
+      for (const l of Object.keys(lanes)) if (!lanesOn[l]) off.add(l);
+      for (const [l, b] of Object.entries(chips)) b.setAttribute('aria-pressed', String(!off.has(l)));
+      filter();
+    }
     root.hidden = false;
+    body.querySelectorAll('.story-event.current').forEach((a) => a.classList.remove('current'));
+    const at = id && body.querySelector(`.story-event[data-id="${CSS.escape(id)}"]`);
+    if (at && !at.hidden) {
+      at.classList.add('current');
+      requestAnimationFrame(() => at.scrollIntoView({ block: 'start' }));
+    } else root.scrollTop = 0;
     btn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('reading');
   }
