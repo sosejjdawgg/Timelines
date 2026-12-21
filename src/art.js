@@ -62,13 +62,32 @@ function silhouette(img, w, h, color) {
 function haloFrom(W, H, draw) {
   const c = make(W, H);
   const x = c.getContext('2d');
-  x.filter = 'blur(30px)';
+  x.filter = 'blur(22px)';
   draw(x);
+  x.filter = 'blur(10px)';
   draw(x);
-  x.filter = 'blur(14px)';
-  draw(x);
-  x.filter = 'blur(5px)';
-  draw(x);
+  x.filter = 'none';
+  // fade to nothing before the canvas edge, so the glow never ends in a hard box
+  const m = make(W, H);
+  const mx = m.getContext('2d');
+  const e = Math.min(36, W / 4, H / 4);
+  mx.filter = `blur(${Math.round(e / 2)}px)`;
+  mx.fillStyle = '#fff';
+  mx.fillRect(e, e, W - 2 * e, H - 2 * e);
+  x.globalCompositeOperation = 'destination-in';
+  x.drawImage(m, 0, 0);
+  return c;
+}
+
+/** Make a shape mask solid: faint leftover haze in a cut-out's transparent area is dropped,
+ *  so the glow follows the figure and not the rectangle of the original picture. */
+function solidify(c) {
+  const x = c.getContext('2d', { willReadFrequently: true });
+  let img;
+  try { img = x.getImageData(0, 0, c.width, c.height); } catch { return c; }
+  const d = img.data;
+  for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 110 ? 255 : 0;
+  x.putImageData(img, 0, 0);
   return c;
 }
 
@@ -170,7 +189,7 @@ export function buildEventTexture(img, ev, lane, { soft = false, framed = false,
     ctx.restore();
 
     // gilded edge, a hairline
-    const gold = silhouette(img, fw, fh, '#e6c27a');
+    const gold = solidify(silhouette(img, fw, fh, '#e6c27a'));
     const r = 2.5;
     for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
       ctx.drawImage(gold, fx + Math.cos(a) * r, fy + Math.sin(a) * r);
@@ -192,7 +211,7 @@ export function buildEventTexture(img, ev, lane, { soft = false, framed = false,
   gx.fillRect(0, 0, fw, fh);
   ctx.drawImage(fig, fx, fy);
 
-  const white = silhouette(img, fw, fh, '#fff');
+  const white = solidify(silhouette(img, fw, fh, '#fff'));
   const halo = haloFrom(W, H, (x) => x.drawImage(white, fx, fy));
   return { canvas: c, halo, footY: 1 - (fy + fh) / H, figFrac: fh / H, figAspect: fw / fh };
 }
