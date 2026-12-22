@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   EVENTS, LANES, CHAPTERS, LANE_NAMES,
-  yearToDist, distToYear, eventDist, layoutAxis, PRELUDE, MAX_DIST, formatYear, gridYears, FOLD_KEY, FOLDED,
+  yearToDist, distToYear, eventDist, layoutAxis, PRELUDE, MAX_DIST, formatYear, gridYears, inLane, FOLD_KEY, FOLDED,
 } from './data/timeline.js';
 import { isMinor } from './data/categories.js';
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
@@ -76,8 +76,8 @@ try {
 // first scene). A lane switched on this way is not saved over the reader's own choice.
 const [linkKind, linkId] = location.hash.slice(1).split('/');
 const linked = linkKind === 'event' ? EVENTS.find((e) => e.id === linkId)
-  : linkKind === 'lane' ? EVENTS.find((e) => e.lane === linkId) : undefined;
-if (linked) laneOn[linked.lane] = true;
+  : linkKind === 'lane' ? EVENTS.find((e) => inLane(e, linkId)) : undefined;
+if (linked) laneOn[linkKind === 'lane' ? linkId : linked.lane] = true;
 // Each lane's minor events can be switched off, leaving only its turning points.
 const MINOR_KEY = 'timelines.minor';
 const minorOn = Object.fromEntries(LANES.map((l) => [l.id, true]));
@@ -86,7 +86,10 @@ try {
   if (saved) for (const id in saved) if (id in minorOn) minorOn[id] = !!saved[id];
 } catch { /* private mode */ }
 if (linked && linkKind === 'event' && isMinor(linked)) minorOn[linked.lane] = true;
-const onBoard = (ev) => laneOn[ev.lane] && (minorOn[ev.lane] || !isMinor(ev));
+const laneShows = (ev, id) => laneOn[id] && (minorOn[id] || !isMinor(ev));
+// The lane a scene stands in: its own, or for a battle whose own lane isn't showing it, Historic battles.
+const seatOf = (ev) => (laneShows(ev, ev.lane) ? ev.lane : ev.battle && laneShows(ev, 'battles') ? 'battles' : null);
+const onBoard = (ev) => seatOf(ev) !== null;
 // Things that stand at a year on the board; moved whenever the years are laid out afresh.
 const placers = [];
 function atYear(place) { placers.push(place); place(); }
@@ -616,9 +619,10 @@ const items = [];
 {
   const side = {};
   for (const ev of [...EVENTS].sort((a, b) => eventDist(a) - eventDist(b))) {
-    side[ev.lane] = -(side[ev.lane] || -1); // zig-zag so scenes don't hide each other
-    const lane = laneById[ev.lane];
-    const x = laneX[ev.lane];
+    const seat = seatOf(ev) || ev.lane;
+    side[seat] = -(side[seat] || -1); // zig-zag so scenes don't hide each other
+    const lane = laneById[seat];
+    const x = laneX[seat];
     const z = -eventDist(ev);
 
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
@@ -669,8 +673,47 @@ const items = [];
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, halo, clip, cap, glow, thread, trueZ: z, side: side[ev.lane], x, z, z0: z, zT: z, show: onBoard(ev) ? 1 : 0, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, lane: seat, sprite, halo, clip, cap, glow, thread, trueZ: z, side: side[seat], x, z, z0: z, zT: z, show: onBoard(ev) ? 1 : 0, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
+}
+
+// A battle standing in its own lane leaves a small pair of crossed swords in Historic battles, at the
+// same moment, so that lane is never missing one. Tapping the swords opens the battle.
+const swordTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = 'rgba(18,15,13,0.72)';
+  x.beginPath(); x.arc(64, 64, 60, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = x.fillStyle = '#fff';
+  x.lineWidth = 3;
+  x.beginPath(); x.arc(64, 64, 58, 0, Math.PI * 2); x.stroke();
+  for (const flip of [1, -1]) {
+    x.save();
+    x.translate(64, 64); x.scale(flip, 1); x.rotate(Math.PI / 4);
+    x.beginPath(); x.moveTo(0, -46); x.lineTo(4.5, -37); x.lineTo(4.5, 20); x.lineTo(-4.5, 20); x.lineTo(-4.5, -37); x.closePath(); x.fill();
+    x.fillRect(-13, 20, 26, 5);
+    x.fillRect(-3, 25, 6, 14);
+    x.beginPath(); x.arc(0, 41, 5, 0, Math.PI * 2); x.fill();
+    x.restore();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+})();
+const SWORDS = 2.4; // world size, at most
+for (const it of items) {
+  if (!it.ev.battle || it.ev.lane === 'battles') continue;
+  it.swords = new THREE.Sprite(new THREE.SpriteMaterial({ map: swordTex, color: laneById.battles.glow, transparent: true, depthWrite: false, depthTest: false, fog: true, opacity: 0 }));
+  it.swords.center.set(0.5, 0);
+  it.swords.renderOrder = -1;
+  it.swords.visible = false;
+  scene.add(it.swords);
+}
+function pickSwords() {
+  raycaster.setFromCamera(pointer, camera);
+  const [hit] = raycaster.intersectObjects(items.filter((i) => i.swords?.visible && i.swords.material.opacity > 0.3).map((i) => i.swords));
+  return hit ? items.find((i) => i.swords === hit.object) : null;
 }
 
 let manifest = {};
@@ -702,7 +745,7 @@ function applyArt(it, { canvas, halo, footY, figFrac, figAspect }) {
 }
 
 function paintCaption(it) {
-  const c = buildCaptionTexture(it.ev, laneById[it.ev.lane]);
+  const c = buildCaptionTexture(it.ev, laneById[it.lane]);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const old = it.cap.material.map;
@@ -716,7 +759,7 @@ function paintCaption(it) {
 function repaintLane(id) {
   const lane = laneById[id];
   for (const it of items) {
-    if (it.ev.lane !== id || !it.baseScale) continue;
+    if (it.lane !== id || !it.baseScale) continue;
     paintCaption(it);
     applyArt(it, it.art ? buildEventTexture(it.art.img, it.ev, lane, it.art.opts) : buildPlaceholderTexture(it.ev, lane));
   }
@@ -759,7 +802,7 @@ function tendArt() {
   for (const it of wanted) {
     if (it.baseScale) continue;
     paintCaption(it);
-    applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
+    applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.lane]));
   }
   for (const it of wanted) {
     if (artLoading >= 4) break;
@@ -779,7 +822,7 @@ async function paintScene(it) {
     await img.decode();
     if (it.artAsked === ask) { // not let go in the meantime
       it.art = { img, opts: { framed, crop: framed ? it.ev.painting?.crop : null } };
-      applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], it.art.opts));
+      applyArt(it, buildEventTexture(img, it.ev, laneById[it.lane], it.art.opts));
     }
   } catch { /* keep the placeholder */ }
   artLoading--;
@@ -887,7 +930,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (wokeByTap) { wokeByTap = false; drag = null; return; }
   if (drag && drag.moved < 8) {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    const hit = pick();
+    const hit = pick() || pickSwords();
     if (hit) detail.open(hit.ev);
   }
   drag = null;
@@ -901,7 +944,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 function stepToEvent(dir, lane) {
-  const ds = items.filter((it) => onBoard(it.ev) && (!lane || it.ev.lane === lane)).map((it) => -it.zT).sort((a, b) => a - b);
+  const ds = items.filter((it) => onBoard(it.ev) && (!lane || it.lane === lane || inLane(it.ev, lane))).map((it) => -it.zT).sort((a, b) => a - b);
   const at = target - nowOff + SPOT_AT; // the scene now in its moment
   const next = dir > 0 ? ds.find((d) => d > at + 1.5) : [...ds].reverse().find((d) => d < at - 1.5);
   if (next !== undefined) { target = clampP(next + nowOff - SPOT_AT); vel = 0; }
@@ -969,7 +1012,7 @@ for (const ch of CHAPTERS) {
 for (const it of items) {
   const dot = document.createElement('div');
   dot.className = 'scrub-dot';
-  dot.style.background = laneById[it.ev.lane].glow;
+  dot.style.background = laneById[it.lane].glow;
   track.appendChild(dot);
   it.dot = dot;
 }
@@ -1034,11 +1077,9 @@ function restyleLane(id, repaint) {
     row.querySelector('.tname').textContent = l.name;
   }
   for (const it of items) {
-    if (it.ev.lane !== id) continue;
-    it.dot.style.background = l.glow;
-    it.glow.material.color.set(l.glow);
-    it.halo.material.color.set(l.glow).multiplyScalar(1.3);
-    it.thread?.material.color.set(l.glow);
+    if (id === 'battles') it.swords?.material.color.set(l.glow);
+    if (it.lane !== id) continue;
+    tintScene(it, l);
   }
   if (repaint) repaintLane(id);
 }
@@ -1059,8 +1100,8 @@ function layBoard() {
     let d = eventDist(it.ev);
     it.trueZ = -d;
     if (onBoard(it.ev)) {
-      if (last[it.ev.lane] !== undefined) d = Math.max(d, last[it.ev.lane] + LANE_GAP);
-      last[it.ev.lane] = d;
+      if (last[it.lane] !== undefined) d = Math.max(d, last[it.lane] + LANE_GAP);
+      last[it.lane] = d;
     }
     it.z0 = -d;
     it.dot.style.left = `${toFrac(d) * 100}%`;
@@ -1100,9 +1141,9 @@ function spaceScenes() {
   const reach = rig.portrait ? Infinity : 12;
   const kx = squeeze();
   const placed = [];
-  const order = items.filter((it) => onBoard(it.ev)).sort((a, b) => b.z0 - a.z0 || laneXT[a.ev.lane] - laneXT[b.ev.lane]);
+  const order = items.filter((it) => onBoard(it.ev)).sort((a, b) => b.z0 - a.z0 || laneXT[a.lane] - laneXT[b.lane]);
   for (const it of order) {
-    const x = laneXT[it.ev.lane] * kx;
+    const x = laneXT[it.lane] * kx;
     let z = it.z0;
     for (let moved = true; moved;) {
       moved = false;
@@ -1142,8 +1183,26 @@ function spaceScenes() {
   }
 }
 
+// A battle moves between its own lane and Historic battles as lanes are switched.
+function reseat() {
+  for (const it of items) {
+    const seat = seatOf(it.ev);
+    if (!seat || seat === it.lane) continue;
+    it.lane = seat;
+    tintScene(it, laneById[seat]);
+    letGo(it); // its title and frame are painted in the lane's colour
+  }
+}
+function tintScene(it, l) {
+  it.dot.style.background = l.glow;
+  it.glow.material.color.set(l.glow);
+  it.halo.material.color.set(l.glow).multiplyScalar(1.3);
+  it.thread?.material.color.set(l.glow);
+}
+
 function applyLanes() {
   layoutTargets();
+  reseat();
   const on = laneOrder();
   boardUniforms.uN.value = on.length;
   if (pillW) pillW.stale = true; // newly shown labels need measuring
@@ -1151,7 +1210,7 @@ function applyLanes() {
   const row = Object.fromEntries(on.map((l, i) => [l.id, i]));
   const step = Math.min(6, 18 / Math.max(1, on.length - 1));
   for (const it of items) {
-    const r = row[it.ev.lane];
+    const r = row[it.lane];
     it.dot.hidden = !onBoard(it.ev);
     if (r !== undefined) it.dot.style.top = `${4 + r * step}px`;
   }
@@ -1168,7 +1227,7 @@ applyLanes();
   const btn = document.getElementById('settingsBtn');
   const panel = document.getElementById('settings');
   const list = document.getElementById('laneToggles');
-  const count = (id, test) => EVENTS.filter((ev) => ev.lane === id && test(ev)).length;
+  const count = (id, test) => EVENTS.filter((ev) => inLane(ev, id) && test(ev)).length;
   const inputs = {};
   const rows = {};
   const recounts = [];
@@ -1610,7 +1669,7 @@ function frame() {
   boardUniforms.fogFar.value = scene.fog.far;
 
   // hover
-  const h = pointerActive && !drag && !detail.isOpen() ? pick() : null;
+  const h = pointerActive && !drag && !detail.isOpen() ? pick() || pickSwords() : null;
   if (h !== hovered) {
     hovered = h;
     canvas.classList.toggle('hovering', !!h);
@@ -1672,7 +1731,7 @@ function frame() {
     }
     const want = next && hotOn ? 1 - THREE.MathUtils.smoothstep(nextAhead, 8, 22) : 0;
     const he = 1 - Math.pow(0.05, dt);
-    for (const l of LANES) hot[l.id] = (hot[l.id] || 0) + (((next && next.ev.lane === l.id) ? want : 0) - (hot[l.id] || 0)) * he;
+    for (const l of LANES) hot[l.id] = (hot[l.id] || 0) + (((next && next.lane === l.id) ? want : 0) - (hot[l.id] || 0)) * he;
     laneOrder().forEach((l, i) => { boardUniforms.uHot.value[i] = hot[l.id] * laneVis[l.id]; });
   }
   for (const it of items) {
@@ -1680,6 +1739,7 @@ function frame() {
     if (it.show < 0.01 || Math.abs(-pn - it.z) > 200) {
       it.sprite.visible = it.halo.visible = it.glow.visible = it.cap.visible = false;
       if (it.thread) it.thread.visible = false;
+      if (it.swords) it.swords.visible = false;
       it.cap.material.opacity = it.spot = it.nvis = it.capWant = 0;
       continue;
     }
@@ -1693,19 +1753,29 @@ function frame() {
     const fall = THREE.MathUtils.smoothstep(passed, 0, FALL);
     const shrink = 1 - 0.35 * fall;
     const drop = 0;
-    const lv = Math.min(laneVis[it.ev.lane], it.show);
+    const lv = Math.min(laneVis[it.lane], it.show);
     // neighbours of the star step aside and dim a little
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, FALL, FALL + 0.6))
       * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
       * (1 - 0.2 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
+    if (it.swords) {
+      const m = it.lane !== 'battles' && laneShows(it.ev, 'battles') ? laneVis.battles : 0;
+      it.swords.material.opacity = vis * m;
+      it.swords.visible = vis * m > 0.01;
+      const mx = laneX.battles * k;
+      const md = depthAt(mx, 0, it.z);
+      const size = Math.min(SWORDS, ((rig.portrait ? 40 : 48) * 2 * Math.max(1, md) * tanV) / innerHeight); // never larger than a thumb
+      it.swords.scale.set(size, size, 1);
+      it.swords.position.set(mx, 0.1 - curveDrop(md), it.z);
+    }
     it.glow.visible = lv > 0.01;
     it.hover += ((hovered === it ? 1 : 0) - it.hover) * (1 - Math.pow(0.001, dt));
     it.sprite.material.opacity = vis;
     it.glow.material.opacity = (0.22 * vis + it.hover * 0.4) * shrink;
     // zig-zag either side of the lane centre so neighbours don't hide each other
-    const lx = laneX[it.ev.lane] * k;
+    const lx = laneX[it.lane] * k;
     let zx = lx + it.dodge;
     if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 1 : 1.5);
     // every scene stays seated in its own lane
@@ -1750,7 +1820,7 @@ function frame() {
         (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.52 : 0.33, it.spot)) / it.figW);
       const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot * 0.3);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
-      const bar = barOf[it.ev.lane];
+      const bar = barOf[it.lane];
       if (fall > 0 && bar) {
         // where the lane's line is, at this scene's depth; sink until the whole scene is under it
         const pxPerUnit = innerHeight / viewH;
@@ -1766,7 +1836,7 @@ function frame() {
         it.sprite.position.x = it.glow.position.x = THREE.MathUtils.lerp(it.sprite.position.x, gx, pull);
         it.sprite.position.y = THREE.MathUtils.lerp(it.sprite.position.y, gy, pull);
         it.clip.value = Math.max(it.clip.value, (innerHeight - bar.y) * renderer.getPixelRatio());
-        absorb[it.ev.lane] = Math.max(absorb[it.ev.lane] || 0, Math.sin(Math.PI * Math.min(1, fall * 1.1)) * lv);
+        absorb[it.lane] = Math.max(absorb[it.lane] || 0, Math.sin(Math.PI * Math.min(1, fall * 1.1)) * lv);
       }
       // where this scene would sit on screen without any spotlight, to judge how crowded a moment is
       const fit0 = Math.min(1, (viewH * (rig.portrait ? 0.34 : 0.46)) / it.figH,
@@ -1888,7 +1958,7 @@ function frame() {
   }
   // under the year, one line: the age the scene in view belongs to, in its lane's colour
   for (const l of LANES) {
-    const show = !!nx && nx.ev.lane === l.id && !!eraEls[l.id].textContent;
+    const show = !!nx && nx.lane === l.id && !!eraEls[l.id].textContent;
     if (eraRows[l.id].hidden === show) eraRows[l.id].hidden = !show;
   }
   const f = toFrac(p);

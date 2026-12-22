@@ -1,7 +1,7 @@
 // Plain HTML pages for readers and search engines: one per event, one per lane, the study guides
 // and the study index, all written from the same data as the 3D board.
 import { readFileSync } from 'node:fs';
-import { EVENTS, LANES, LANE_NAMES, formatYear } from '../../src/data/timeline.js';
+import { EVENTS, LANES, LANE_NAMES, formatYear, inLane as belongs } from '../../src/data/timeline.js';
 import { NARRATIVES } from '../../src/data/narratives.js';
 import { SOURCES } from '../../src/data/sources.js';
 import { scanLinks } from '../../src/data/scans.js';
@@ -9,6 +9,7 @@ import { PLAIN, LANE_PAGES, GUIDES } from '../../src/data/study.js';
 import { DATING, KINDS } from '../../src/detail.js';
 import { creditFor } from '../../src/credit.js';
 import { CATEGORIES } from '../../src/data/categories.js';
+import { overText } from '../../src/data/battles.js';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json', root)));
@@ -17,7 +18,8 @@ const byId = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 const plainName = (ev) => PLAIN[ev.id] || ev.title;
 const undated = (ev) => ev.dating === 'primeval';
-const inLane = (id) => EVENTS.filter((e) => e.lane === id);
+const inLane = (id) => EVENTS.filter((e) => belongs(e, id));
+const athome = (id) => EVENTS.filter((e) => e.lane === id);
 
 for (const g of GUIDES) for (const id of g.events) if (!byId[id]) throw new Error(`study guide ${g.id}: no event "${id}"`);
 for (const id of Object.keys(PLAIN)) if (!byId[id]) throw new Error(`study.js PLAIN: no event "${id}"`);
@@ -113,7 +115,7 @@ function meanwhile(ev) {
   if (undated(ev)) return [];
   const reach = ev.year < -1000 ? 300 : ev.year < 1000 ? 100 : 60;
   return LANES.filter((l) => l.id !== ev.lane)
-    .map((l) => inLane(l.id).filter((e) => !undated(e)).sort((a, b) => Math.abs(a.year - ev.year) - Math.abs(b.year - ev.year))[0])
+    .map((l) => athome(l.id).filter((e) => !undated(e)).sort((a, b) => Math.abs(a.year - ev.year) - Math.abs(b.year - ev.year))[0])
     .filter((e) => e && Math.abs(e.year - ev.year) <= reach)
     .sort((a, b) => a.year - b.year);
 }
@@ -146,7 +148,7 @@ function eventPage(ev, site, sizes) {
   }).join('');
   const claims = entry.claims || {};
 
-  const lanemates = inLane(ev.lane);
+  const lanemates = athome(ev.lane);
   const at = lanemates.indexOf(ev);
   const near = meanwhile(ev);
   const guides = GUIDES.filter((g) => g.events.includes(ev.id));
@@ -194,6 +196,7 @@ ${m ? `<figure class="hero${s.h > s.w ? ' tall' : ''}">
 </figure>` : ''}
 <p class="lead">${esc(ev.summary)}${marks(claims.summary)}</p>
 <p><a class="go" href="${up}#event/${ev.id}">See it on the 3D timeline</a></p>
+${ev.battle ? `<section><h2>The battle</h2><dl class="battle"><dt>Sides</dt><dd>${ev.battle.sides.map(esc).join(' <i>against</i> ')}</dd><dt>Fought over</dt><dd>${esc(overText(ev.battle.over))}</dd><dt>Won by</dt><dd>${esc(ev.battle.won)}</dd></dl>${ev.lane === 'battles' ? '' : `<p><a href="${up}timeline/battles/">All historic battles</a></p>`}</section>` : ''}
 ${ev.dateNote ? `<section><h2>How we know the date</h2><p>${esc(ev.dateNote)}${marks(claims.dateNote)}</p></section>` : ''}
 ${ev.refs ? `<section><h2>Where to read about it</h2><p>${esc(ev.refs)}${marks(claims.refs)}</p></section>` : ''}
 ${narratives.length ? `<section class="accounts"><h2>Different accounts</h2>
