@@ -133,7 +133,6 @@ export const LANE_PAGES = {
   mesopotamia: { title: 'Mesopotamia and Persia timeline', intro: 'Sumer, Akkad, Assyria, Babylon and Persia, from the first shrines and the first writing to the caliphs of Baghdad, the Mongols and the shahs.' },
   china: { title: 'Chinese dynasties timeline', intro: 'From the creation myths and the painted pots of the Yellow River, through the dynasties, to the last emperor and the People’s Republic.' },
   greece: { title: 'Ancient Greece timeline', intro: 'From the palace of Knossos to the closing of the schools of Athens, by way of Homer, Marathon, Socrates and Alexander.' },
-  battles: { title: 'Historic battles timeline', intro: 'Battles and sieges fought over land, religion and political power, from Megiddo to Normandy, with who fought, what for, and who won.' },
 };
 
 // Guides follow a question across the lanes. Events are listed in the order they should be read.

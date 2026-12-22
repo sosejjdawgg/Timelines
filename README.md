@@ -2,7 +2,7 @@
 
 **Live site: https://sosejjdawgg.github.io/Timelines/**
 
-A 3D timeline you pull yourself through. Christianity runs down the centre, from Creation through the history of the Bible, with **England** (from Doggerland to the United Kingdom, under each of its names) and **Rome** (from Romulus through Byzantium and the Holy Roman Empire to 1806) either side. More lanes, **Egypt**, **Mesopotamia & Persia**, **Ancient Greece**, **China** and **Historic battles**, can be switched on from the **Lanes** menu; the busiest lanes sit nearest the centre and the quietest at the edges. The undated stories of Genesis 1–11 sit in their own "Before history" zone at the start, before dated history begins.
+A 3D timeline you pull yourself through. Christianity runs down the centre, from Creation through the history of the Bible, with **England** (from Doggerland to the United Kingdom, under each of its names) and **Rome** (from Romulus through Byzantium and the Holy Roman Empire to 1806) either side. Three more lanes, **Egypt**, **Mesopotamia & Persia** and **Ancient Greece**, can be switched on from the **Lanes** menu; the busiest lanes sit nearest the centre and the quietest at the edges. The undated stories of Genesis 1–11 sit in their own "Before history" zone at the start, before dated history begins.
 
 Every event is a cut-out from a public-domain painting, styled with a glow, a gilded edge and a reflection on the floor. Tap a scene to see the full painting, the story, how certain the date is, and the painting's credit and licence.
 
@@ -21,7 +21,6 @@ Scroll, drag, use the arrow keys or the bar at the bottom to move through time.
 - `src/data/categories.js`: the kinds of event, and what makes one `major` or `minor`.
 - `src/data/narratives.js` and `src/data/narratives/<lane>.js`: for each event, which sources its summary and date rest on, the accepted account, and the rival ones (other faiths, legends, heresies, rival parties, modern scholarship).
 - `src/data/sources.js` and `src/data/sources/<lane>.js`: the bibliography those cite. A key may appear only once across all the files. `src/data/scans.js` links some of them to page scans and free texts.
-- `src/data/battles.js`: the Historic battles lane. A battle already in another lane is listed under `SHARED_BATTLES` with its sides, what it was fought over and who won. It stays one event, shown in its own lane while that is on, with crossed swords in this one. A battle with no other lane goes in `BATTLES`.
 - `src/data/timeline.js`: lanes, eras, and how years map to distance on the board. Busy centuries get more room, and the board stretches so that no two dates crowd each other.
 
 ### Adding an event
