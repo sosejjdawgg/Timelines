@@ -462,7 +462,7 @@ export const ENGLAND = [
     dateNote: 'Letters from Italian envoys in London report the voyage. The landing place is disputed.',
     refs: '',
     summary: 'With a licence from Henry VII, the Venetian John Cabot crosses the Atlantic in the little Matthew and sights land, probably Newfoundland.',
-    painting: { file: 'File:JohnCabotPainting.jpg', file: 'File:Bristol.john.cabot.500pix.jpg', search: 'Ernest Board Departure of John and Sebastian Cabot', artist: 'Giustino Menescardi', title: 'Giovanni Caboto', year: '1762', mode: 'soft' },
+    painting: { file: 'File:JohnCabotPainting.jpg', search: 'Ernest Board Departure of John and Sebastian Cabot', artist: 'Giustino Menescardi', title: 'Giovanni Caboto', year: '1762', mode: 'soft' },
   },
   {
     id: 'cloth-gold', year: 1520, lane: 'england', tier: 'minor', category: 'power',
