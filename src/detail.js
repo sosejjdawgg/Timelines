@@ -4,6 +4,7 @@ import { NARRATIVES } from './data/narratives.js';
 import { SOURCES } from './data/sources.js';
 import { sourceLine } from './cite.js';
 import { creditFor } from './credit.js';
+import { createViewer } from './viewer.js';
 import { CATEGORIES } from './data/categories.js';
 
 export const DATING = {
@@ -31,6 +32,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
   const root = document.getElementById('detail');
   const $ = (id) => document.getElementById(id);
   const hero = root.querySelector('.detail-hero');
+  const viewer = createViewer();
   let current = -1;
 
   function show(i) {
@@ -189,6 +191,19 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
     }
   }
 
+  // tapping the floating cut-out opens the painting it was cut from
+  // (the tap that opened the event can end in a click here too, so only a press that began here counts)
+  let pressed = false;
+  $('dOpen').addEventListener('pointerdown', () => { pressed = true; });
+  $('dOpen').onclick = (e) => {
+    const meant = pressed || e.detail === 0; // 0: from the keyboard or a screen reader
+    pressed = false;
+    if (!meant) return;
+    const ev = events[current];
+    const m = getManifest()[ev.id];
+    if (m) viewer.open({ src: `${base}${m.painting}`, page: m.page, ...creditFor(ev, m) });
+  };
+
   function close() {
     root.hidden = true;
     current = -1;
@@ -200,7 +215,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
   $('dPrev').onclick = () => step(-1);
   $('dNext').onclick = () => step(1);
   window.addEventListener('keydown', (e) => {
-    if (root.hidden) return;
+    if (root.hidden || viewer.isOpen()) return;
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
