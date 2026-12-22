@@ -915,11 +915,8 @@ export const CHINA_NARRATIVES = {
     },
     narratives: [
       { kind: 'accepted', tradition: 'The Tokyo tribunal', title: 'Organised murder',
-        text: 'The judges heard witnesses and burial records and found that more than 200,000 civilians and prisoners had been murdered, and about 20,000 women raped in the first month.',
-        cites: [['tokyoJudgment']] },
-      { kind: 'accepted', tradition: 'John Rabe', title: 'A German witness',
-        text: 'A businessman and Nazi party member who ran the safety zone wrote down what he saw day by day, and wrote to Hitler to ask for help.',
-        cites: [['rabe']] },
+        text: 'The judges heard witnesses and burial records and found that more than 200,000 civilians and prisoners had been murdered, and about 20,000 women raped in the first month. John Rabe, a German businessman who ran the safety zone, wrote down what he saw day by day.',
+        cites: [['tokyoJudgment'], ['rabe']] },
       { kind: 'polemic', tradition: 'Japanese denial', title: 'A claim that the evidence refutes',
         text: 'Some nationalist writers and politicians in Japan have said that it did not happen or was invented for propaganda. Historians, Japanese ones among them, reject this.',
         cites: [['yoshida']] },
