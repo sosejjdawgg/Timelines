@@ -85,7 +85,7 @@ export const SHARED_BATTLES = {
   bosworth: b(['Henry Tudor', 'Richard III'], ['politics'], 'Henry Tudor'),
   'rome-1527': b(['Army of Charles V', 'Papal States'], ['politics'], 'Army of Charles V'),
   'charles-v': b(['Charles V and allies', 'Schmalkaldic League'], ['religion', 'politics'], 'Charles V'),
-  armada: b(['England and Dutch allies', 'Spain'], ['religion', 'politics'], 'England'),
+  armada: b(['England and Dutch allies', 'Spain, with Portugal'], ['religion', 'politics'], 'England'),
   'white-mountain': b(['Holy Roman Empire and Catholic League', 'Bohemian rebels'], ['religion', 'politics'], 'The Empire and the Catholic League'),
   lutzen: b(['Sweden and Protestant allies', 'Holy Roman Empire'], ['religion', 'politics'], 'Sweden, though its king was killed'),
   koxinga: b(['Koxinga, for the Ming', 'Dutch East India Company'], ['land', 'politics'], 'Koxinga'),
@@ -95,7 +95,7 @@ export const SHARED_BATTLES = {
   trafalgar: b(['Britain', 'France and Spain'], ['politics'], 'Britain'),
   austerlitz: b(['France', 'Austria and Russia'], ['politics', 'land'], 'France'),
   waterloo: b(['Britain, Prussia and allies', 'France'], ['politics'], 'Britain, Prussia and allies'),
-  'battle-britain': b(['Britain and allies', 'Germany and Italy'], ['politics', 'land'], 'Britain'),
+  'battle-britain': b(['Britain and allies', 'Germany and Italy'], ['politics'], 'Britain'),
   'd-day': b(['Allied powers', 'Germany'], ['politics', 'land'], 'Allied powers'),
 };
 
