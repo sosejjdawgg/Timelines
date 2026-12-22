@@ -3,8 +3,9 @@
 import { NARRATIVES } from './data/narratives.js';
 import { SOURCES } from './data/sources.js';
 import { sourceLine } from './cite.js';
+import { creditFor } from './credit.js';
 
-const DATING = {
+export const DATING = {
   primeval: 'Undated story',
   traditional: 'Traditional date',
   approximate: 'Approximate',
@@ -44,6 +45,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     $('dDate').textContent = ev.date;
     $('dDating').textContent = DATING[ev.dating] || '';
     renderNarratives(ev);
+    $('dStudy').href = `${base}events/${ev.id}/`;
 
     const painting = $('dPainting');
     const cutout = $('dCutout');
@@ -64,12 +66,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
 
     const credit = $('dCredit');
     credit.textContent = '';
-    const p = ev.painting;
-    // when the pipeline had to search for an image, credit what it actually found
-    const found = m && m.match === 'search';
-    const title = found ? m.file.replace(/^File:/, '').replace(/\.[a-z]+$/i, '') : p.title;
-    const artist = found ? m.artist : (m && m.artist) || p.artist;
-    const year = found ? m.date : p.year;
+    const { title, artist, year } = creditFor(ev, m);
     const line = document.createElement('div');
     const name = document.createElement('strong');
     name.textContent = title;

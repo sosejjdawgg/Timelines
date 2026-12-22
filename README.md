@@ -20,6 +20,14 @@ Scroll, drag, use the arrow keys or the bar at the bottom to move through time.
 - `src/data/christianity.js`, `src/data/rome.js` and `src/data/england.js`: the events. Each has a `dating` field (`primeval`, `traditional`, `approximate` or `historical`) and a `dateNote` saying why.
 - `src/data/timeline.js`: lanes, eras, and how years map to distance on the board (busy centuries get more room).
 
+## Study pages and search
+
+The build also writes plain HTML pages that search engines and students can read without the 3D board (`scripts/pages/`): `/events/<id>/`, `/timeline/<lane>/`, `/study/` and `sitemap.xml`. They come from the same event data, so a new event gets its page automatically.
+
+- `src/data/study.js`: the study guides, the lane introductions, and the plain search name for scenes with a poetic title.
+- `#event/<id>` and `#lane/<id>` on the main page open the board at that scene or lane.
+- The site's public address is set once, in `vite.config.js`. The trailer page (`public/trailer/index.html`) has its own copy.
+
 ## Painting cut-outs
 
 `.github/workflows/cutouts.yml` runs `scripts/cutouts/make_cutouts.py` whenever the event data changes. For each event it finds the painting on Wikimedia Commons, cuts out the subject with a background-removal model (BiRefNet via rembg), and commits `public/cutouts/<id>.png`, `public/paintings/<id>.jpg` and the credits in `public/cutouts/manifest.json`. Only public-domain or Creative Commons images are used.
