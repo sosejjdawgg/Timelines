@@ -740,7 +740,7 @@ export const ENGLAND = [
     date: '25 March 1807', dating: 'historical',
     dateNote: 'The 1807 Act ended the trade. Slavery itself was abolished in most of the empire by an Act of 1833, and it was the owners who were compensated.',
     refs: '',
-    summary: 'British ships had carried some three million Africans across the Atlantic. After twenty years of campaigning by Olaudah Equiano, Thomas Clarkson, William Wilberforce and many others, Parliament ends the trade.',
+    summary: 'British ships had carried more than three million Africans across the Atlantic. After twenty years of campaigning by Olaudah Equiano, Thomas Clarkson, William Wilberforce and many others, Parliament ends the trade.',
     painting: { file: 'File:Am I not a Man and a Brother, medallion modelled by William H. Hackwood, Wedgwood, Etruria, England, c. 1786, tinted stoneware - Brooklyn Museum - DSC09289.JPG', search: ['Olaudah Equiano 1789 frontispiece', 'Am I not a man and a brother medallion Wedgwood'], artist: 'William Hackwood for Wedgwood', title: '“Am I Not a Man and a Brother?”', year: '1787' },
   },
   {

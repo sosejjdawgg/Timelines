@@ -38,7 +38,7 @@ export function studyPages({ site }) {
       server.middlewares.use(async (req, res, next) => {
         const path = req.url.split('?')[0].slice(1);
         const key = path.endsWith('/') ? `${path}index.html` : path;
-        if (!/^(study|events|timeline|thumbs)\/|^(pages\.css|sitemap\.xml)$/.test(key)) return next();
+        if (!/^(study|events|timeline|trade|thumbs)\/|^(pages\.css|sitemap\.xml)$/.test(key)) return next();
         try {
           files ||= buildFiles(site);
           const body = (await files)[key];

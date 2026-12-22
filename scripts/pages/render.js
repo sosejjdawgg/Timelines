@@ -10,6 +10,7 @@ import { KINDS } from '../../src/detail.js';
 import { creditFor } from '../../src/credit.js';
 import { CATEGORIES, DATING, DATING_MEANS } from '../../src/data/categories.js';
 import { sameTime, undated } from '../../src/sametime.js';
+import { ROUTES, KINDS as ROUTE_KINDS, wayOf } from '../../src/data/routes.js';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json', root)));
@@ -72,7 +73,7 @@ function page({ site, path, title, heading, description, image, imageAlt, type =
 <body>
 <header class="top">
 <a class="brand" href="${up}">Timelines</a>
-<nav aria-label="Site"><a href="${up}study/">Study guides</a><a href="${up}">3D timeline</a></nav>
+<nav aria-label="Site"><a href="${up}study/">Study<span class="wide"> guides</span></a><a href="${up}trade/">Trade routes</a><a href="${up}">3D timeline</a></nav>
 </header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([n, p]) => `<a href="${up}${p}">${esc(n)}</a>`).join('<span aria-hidden="true"> / </span>')}</nav>
@@ -108,6 +109,31 @@ function sourceItem([key, loc, phrase]) {
   return `<li>${s.author ? `${esc(s.author)}, ` : ''}<cite>${esc(s.title)}</cite>, ${esc([s.publisher, s.year].filter(Boolean).join(', '))}${loc ? ` — ${esc(loc)}` : ''}${links.length ? `<span class="links">${links.join('')}</span>` : ''}</li>`;
 }
 
+// Every distinct source of a page, numbered once, with the little links that point at them.
+function citing(all) {
+  const cited = new Map();
+  for (const c of all) {
+    const k = `${c[0]}|${c[1] || ''}`;
+    if (!cited.has(k) || (c[2] && !cited.get(k)[2])) cited.set(k, c);
+  }
+  const order = [...cited.keys()];
+  return {
+    cited,
+    marks: (cites) => (cites || []).map((c) => {
+      const n = order.indexOf(`${c[0]}|${c[1] || ''}`) + 1;
+      return `<sup><a href="#source-${n}" aria-label="Source ${n}">${n}</a></sup>`;
+    }).join(''),
+    list: () => `<section class="sources"><h2>Sources</h2><ol>${[...cited.values()].map((c, i) => sourceItem(c).replace('<li>', `<li id="source-${i + 1}">`)).join('\n')}</ol></section>`,
+    citation: () => [...new Set([...cited.values()].map(([k]) => k))].map((k) => ({ '@type': 'CreativeWork', name: SOURCES[k].title, ...(SOURCES[k].author && { author: SOURCES[k].author }) })),
+  };
+}
+
+const citeThis = (title, url, last) => `<section class="citing"><h2>Cite this page</h2>
+<dl><dt>MLA</dt><dd>“${esc(title)}.” <i>Timelines</i>, ${esc(url)}.</dd>
+<dt>APA</dt><dd><i>${esc(title)}</i>. (n.d.). Timelines. ${esc(url)}</dd>
+<dt>Chicago</dt><dd>Timelines. “${esc(title)}.” ${esc(url)}.</dd></dl>
+<p class="aside">Add the date you read it if your style asks for one. For an essay, go to the ${last} and cite those too.</p></section>`;
+
 function eventPage(ev, site, sizes) {
   const lane = laneById[ev.lane];
   const m = manifest[ev.id];
@@ -123,22 +149,13 @@ function eventPage(ev, site, sizes) {
   const title = `${plain}${undated(ev) ? '' : ` (${ev.date})`} | Timelines`;
   const description = clip(undated(ev) ? ev.summary : `${ev.date}. ${ev.summary}`);
 
-  // every distinct source, numbered once
-  const cited = new Map();
-  for (const c of [...Object.values(entry.claims || {}).flat(), ...narratives.flatMap((n) => n.cites || [])]) {
-    const k = `${c[0]}|${c[1] || ''}`;
-    if (!cited.has(k) || (c[2] && !cited.get(k)[2])) cited.set(k, c);
-  }
-  const order = [...cited.keys()];
-  const marks = (cites) => (cites || []).map((c) => {
-    const n = order.indexOf(`${c[0]}|${c[1] || ''}`) + 1;
-    return `<sup><a href="#source-${n}" aria-label="Source ${n}">${n}</a></sup>`;
-  }).join('');
+  const { cited, marks, list, citation } = citing([...Object.values(entry.claims || {}).flat(), ...narratives.flatMap((n) => n.cites || [])]);
   const claims = entry.claims || {};
 
   const lanemates = inLane(ev.lane);
   const at = lanemates.indexOf(ev);
   const near = sameTime(ev, EVENTS);
+  const carried = ROUTES.filter((r) => r.scenes.includes(ev.id));
   const guides = GUIDES.filter((g) => g.events.includes(ev.id));
   const url = site + path;
 
@@ -155,7 +172,7 @@ function eventPage(ev, site, sizes) {
     author: publisher(site),
     publisher: publisher(site),
     ...(m && { image: site + m.painting }),
-    ...(cited.size && { citation: [...new Set([...cited.values()].map(([k]) => k))].map((k) => ({ '@type': 'CreativeWork', name: SOURCES[k].title, ...(SOURCES[k].author && { author: SOURCES[k].author }) })) }),
+    ...(cited.size && { citation: citation() }),
   }];
   if (m) {
     data.push({
@@ -186,16 +203,13 @@ ${m ? `<figure class="hero${s.h > s.w ? ' tall' : ''}">
 <p><a class="go" href="${up}#event/${ev.id}">See it on the 3D timeline</a></p>
 ${ev.dateNote ? `<section><h2>How we know the date</h2><p>${esc(ev.dateNote)}${marks(claims.dateNote)}</p><p class="aside">${esc(DATING_MEANS[ev.dating])}</p></section>` : ''}
 ${near.length ? `<section><h2>What happened at the same time</h2><ul class="near">${near.map(({ ev: e, gap }) => `<li style="--lane:${laneById[e.lane].glow}"><a href="${up}events/${e.id}/">${manifest[e.id] ? `<img src="${up}thumbs/${e.id}.webp" width="${sizes[e.id].tw}" height="${sizes[e.id].th}" alt="" loading="lazy">` : '<span></span>'}<span><span class="where">${esc(gap)}</span><strong>${esc(e.title)}</strong><span class="when">${esc(laneById[e.lane].name)} <span>${esc(e.date)}</span></span></span></a></li>`).join('')}</ul></section>` : ''}
+${carried.length ? `<section><h2>Carried along the trade routes</h2>${routeList(carried, up)}</section>` : ''}
 ${ev.refs ? `<section><h2>Where to read about it</h2><p>${esc(ev.refs)}${marks(claims.refs)}</p></section>` : ''}
 ${narratives.length ? `<section class="accounts"><h2>Different accounts</h2>
 ${narratives.map((n) => `<h3>${esc(n.title)}</h3><p class="who">${esc(KINDS[n.kind] || n.kind)}, ${esc(n.tradition)}</p><p>${esc(n.text)}${marks(n.cites)}</p>`).join('\n')}</section>` : ''}
-${cited.size ? `<section class="sources"><h2>Sources</h2><ol>${[...cited.values()].map((c, i) => sourceItem(c).replace('<li>', `<li id="source-${i + 1}">`)).join('\n')}</ol></section>` : ''}
+${cited.size ? list() : ''}
 ${guides.length ? `<section><h2>Study guides with this event</h2><ul>${guides.map((g) => `<li><a href="${up}study/${g.id}/">${esc(g.title)}</a></li>`).join('')}</ul></section>` : ''}
-<section class="citing"><h2>Cite this page</h2>
-<dl><dt>MLA</dt><dd>“${esc(ev.title)}.” <i>Timelines</i>, ${esc(url)}.</dd>
-<dt>APA</dt><dd><i>${esc(ev.title)}</i>. (n.d.). Timelines. ${esc(url)}</dd>
-<dt>Chicago</dt><dd>Timelines. “${esc(ev.title)}.” ${esc(url)}.</dd></dl>
-<p class="aside">Add the date you read it if your style asks for one. For an essay, go to the ${cited.size ? 'sources above' : ev.refs ? 'texts named above' : 'books and original texts behind this page'} and cite those too.</p></section>
+${citeThis(ev.title, url, cited.size ? 'sources above' : ev.refs ? 'texts named above' : 'books and original texts behind this page')}
 <nav class="step" aria-label="More in this timeline">
 ${at > 0 ? `<a rel="prev" href="${up}events/${lanemates[at - 1].id}/"><span>Before</span>${esc(lanemates[at - 1].title)}</a>` : '<span></span>'}
 ${at < lanemates.length - 1 ? `<a rel="next" href="${up}events/${lanemates[at + 1].id}/"><span>After</span>${esc(lanemates[at + 1].title)}</a>` : ''}
@@ -253,6 +267,69 @@ function guidePage(g, site, sizes) {
   });
 }
 
+
+function routeList(routes, up) {
+  return `<ul class="guides">${routes.map((r) => `<li style="--lane:${ROUTE_KINDS[r.kind].color}"><a href="${up}trade/${r.id}/"><p class="when">${esc(r.date)} <span>${esc(wayOf(r))}</span></p><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p></a></li>`).join('\n')}</ul>`;
+}
+
+const TRADE = {
+  title: 'Trade routes and technology',
+  intro: 'What crossed from one civilisation to another, when it arrived, and how we know: silk, paper, gunpowder, faiths, plague, and people sold as slaves.',
+};
+
+function routePage(r, site, sizes) {
+  const path = `trade/${r.id}/`;
+  const url = site + path;
+  const kind = ROUTE_KINDS[r.kind];
+  const way = wayOf(r);
+  const { marks, list, citation } = citing(Object.values(r.cites).flat());
+  const scenes = r.scenes.map((id) => byId[id]).sort((a, b) => a.year - b.year);
+  const cover = manifest[scenes.find((e) => manifest[e.id])?.id];
+  const at = ROUTES.indexOf(r);
+  return page({
+    site, path, title: `${r.title} (${r.date}) | Timelines`, heading: r.title, description: clip(`${r.short}, ${wayOf(r)}, ${r.date}. ${r.summary}`),
+    image: cover ? cover.painting : 'og.jpg', imageAlt: r.title, crumbs: [['Study guides', 'study/'], [TRADE.title, 'trade/']],
+    data: [{
+      '@type': ['Article', 'LearningResource'], headline: r.title, description: r.summary, url, mainEntityOfPage: url, inLanguage: 'en',
+      isAccessibleForFree: true, learningResourceType: 'Reference', author: publisher(site), publisher: publisher(site), citation: citation(),
+    }],
+    body: (up) => `<article style="--lane:${kind.color}">
+<header class="head">
+<h1>${esc(r.title)}</h1>
+<p class="plain">${esc(way)}</p>
+<p class="when">${esc(r.date)} <span>${esc(DATING[r.dating])}</span> <span>${esc(kind.name)}</span></p>
+</header>
+<p class="lead">${esc(r.summary)}${marks(r.cites.summary)}</p>
+<p><a class="go" href="${up}#route/${r.id}">See it on the 3D timeline</a></p>
+<section><h2>How we know the date</h2><p>${esc(r.dateNote)}${marks(r.cites.dateNote)}</p></section>
+<section><h2>What is uncertain</h2><p>${esc(r.doubt)}${marks(r.cites.doubt)}</p></section>
+<section><h2>Scenes on this route</h2>${sceneList(scenes, up, sizes, { lanes: true })}</section>
+${list()}
+${citeThis(r.title, url, 'sources above')}
+<nav class="step" aria-label="More trade routes">
+${at > 0 ? `<a rel="prev" href="${up}trade/${ROUTES[at - 1].id}/"><span>Before</span>${esc(ROUTES[at - 1].title)}</a>` : '<span></span>'}
+${at < ROUTES.length - 1 ? `<a rel="next" href="${up}trade/${ROUTES[at + 1].id}/"><span>After</span>${esc(ROUTES[at + 1].title)}</a>` : ''}
+</nav>
+</article>`,
+  });
+}
+
+function tradeIndex(site) {
+  const { title, intro } = TRADE;
+  const ages = [['The ancient world', -Infinity, 500], ['The Middle Ages', 500, 1492], ['The age of oceans', 1492, Infinity]];
+  return page({
+    site, path: 'trade/', title: `${title}: ${ROUTES.length} exchanges with dates | Timelines`, heading: title, description: clip(intro),
+    image: 'og.jpg', imageAlt: 'The Timelines 3D board with painted scenes', crumbs: [['Study guides', 'study/']],
+    data: [{
+      '@type': 'CollectionPage', name: title, description: intro, url: `${site}trade/`, isAccessibleForFree: true,
+      mainEntity: { '@type': 'ItemList', itemListElement: ROUTES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, url: `${site}trade/${r.id}/` })) },
+    }],
+    body: (up) => `<header class="head"><h1>${title}</h1><p class="lead">${esc(intro)}</p>
+<p>On the 3D timeline these are ribbons of light on the floor. Each lands in a lane at the date it arrived.</p></header>
+${ages.map(([name, from, to]) => `<section><h2>${name}</h2>${routeList(ROUTES.filter((r) => r.year >= from && r.year < to), up)}</section>`).join('\n')}`,
+  });
+}
+
 function studyIndex(site) {
   const title = 'History and Bible study guides';
   const description = `Free study guides to ancient history and the Bible: ${EVENTS.length} events with dates, how each date is known, paintings, essay questions and ready-made citations.`;
@@ -263,7 +340,8 @@ function studyIndex(site) {
     body: (up) => `<header class="head"><h1>${title}</h1>
 <p class="lead">Free to read, with no account. Every event says how its date is known, and separates what is attested from what is told by tradition.</p></header>
 <section><h2>Start from a question</h2><ul class="guides">${GUIDES.map((g) => `<li><a href="${up}study/${g.id}/"><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p></a></li>`).join('\n')}</ul></section>
-<section><h2>Start from a civilisation</h2><ul class="guides">${LANES.map((l) => `<li style="--lane:${l.glow}"><a href="${up}timeline/${l.id}/"><h3>${esc(LANE_PAGES[l.id].title)}</h3><p>${esc(LANE_PAGES[l.id].intro)}</p></a></li>`).join('\n')}</ul></section>
+<section><h2>Start from a civilisation</h2><ul class="guides">${LANES.map((l) => `<li style="--lane:${l.glow}"><a href="${up}timeline/${l.id}/"><h3>${esc(LANE_PAGES[l.id].title)}</h3><p>${esc(LANE_PAGES[l.id].intro)}</p></a></li>`).join('\n')}
+<li><a href="${up}trade/"><h3>${TRADE.title}</h3><p>${TRADE.intro}</p></a></li></ul></section>
 <section class="using"><h2>Using it for an essay</h2>
 <p>Look at the label beside each date first. “Historically attested” means there is a record or a find that fixes it. “Approximate” means the evidence gives a range. “Traditional date” means a later writer or a religious tradition supplied it. “Undated story” means it cannot be placed in time at all.</p>
 <p>Then follow the page to its sources. Where a free scan of an old edition exists, the link opens it. Quote the source itself, and use the citation at the foot of the page for anything you take from Timelines.</p>
@@ -280,6 +358,9 @@ export function renderPages(site, sizes) {
   out['study/index.html'] = studyIndex(site);
   for (const g of GUIDES) { out[`study/${g.id}/index.html`] = guidePage(g, site, sizes); urls.push({ path: `study/${g.id}/` }); }
   for (const l of LANES) { out[`timeline/${l.id}/index.html`] = lanePage(l, site, sizes); urls.push({ path: `timeline/${l.id}/` }); }
+  out['trade/index.html'] = tradeIndex(site);
+  urls.push({ path: 'trade/' });
+  for (const r of ROUTES) { out[`trade/${r.id}/index.html`] = routePage(r, site, sizes); urls.push({ path: `trade/${r.id}/` }); }
   for (const e of EVENTS) { out[`events/${e.id}/index.html`] = eventPage(e, site, sizes); urls.push({ path: `events/${e.id}/`, image: manifest[e.id]?.painting }); }
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

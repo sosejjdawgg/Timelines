@@ -13,6 +13,52 @@ function link(href, text, cls) {
   return a;
 }
 
+const sourceText = (s) => [s.author, s.title, s.publisher, s.year].filter(Boolean).join(', ');
+
+/** Numbers a page's citations, one number per source and location, and lists them in `list` (an
+ *  <ol>). `fill` puts text in an element with its citations after it; `finish` writes the list and
+ *  returns how many there are. */
+export function citations(list) {
+  const order = [];
+  const index = new Map();
+
+  function marker(cites) {
+    const sup = document.createElement('sup');
+    sup.className = 'cite';
+    (cites || []).forEach(([key, loc, phrase]) => {
+      if (!SOURCES[key]) return;
+      const id = `${key}|${loc || ''}`;
+      if (!index.has(id)) { order.push([key, loc, phrase]); index.set(id, order.length); } else if (phrase) order[index.get(id) - 1][2] ||= phrase;
+      const n = index.get(id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = n;
+      b.title = sourceText(SOURCES[key]) + (loc ? ` \u2014 ${loc}` : '');
+      b.onclick = () => {
+        const li = list.children[n - 1];
+        li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        li.classList.remove('flash');
+        void li.offsetWidth;
+        li.classList.add('flash');
+      };
+      sup.append(b);
+    });
+    return sup.childElementCount ? sup : document.createTextNode('');
+  }
+
+  return {
+    fill(el, text, cites) {
+      el.textContent = text || '';
+      if (text && cites) el.append(marker(cites));
+    },
+    finish() {
+      list.textContent = '';
+      order.forEach(([key, loc, phrase]) => list.append(sourceLine(document.createElement('li'), key, loc, phrase)));
+      return order.length;
+    },
+  };
+}
+
 export function sourceLine(el, key, loc, phrase) {
   const s = SOURCES[key];
   if (!s) return el;
