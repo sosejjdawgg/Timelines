@@ -299,10 +299,11 @@ function buildFramedTexture(img, lane, crop) {
 export function buildCaptionTexture(ev, lane) {
   const m = make(4, 4).getContext('2d');
   m.font = `700 54px ${SERIF}`;
-  const n = wrap(m, ev.title, 760).slice(0, 2).length;
-  const c = make(800, n * 54 + 60);
+  const lines = wrap(m, ev.title, 760).slice(0, 2);
+  const textW = Math.max(...lines.map((l) => measureSpaced(m, l, 0.5)));
+  const c = make(800, lines.length * 54 + 60);
   caption(c.getContext('2d'), ev, lane, 400, 4, 760);
-  return c;
+  return { canvas: c, textW };
 }
 
 /** Shown until a painting's cut-out has been made: a glowing seal with the title. */
