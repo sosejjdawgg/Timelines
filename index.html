@@ -75,10 +75,19 @@
         <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="foldToggle"><span class="sw"></span><span class="tname">Fold long gaps</span><span class="tnote">shorten long empty stretches</span></label>
       </div>
       <div class="pane" id="paneSky" role="tabpanel" hidden>
+        <h3 class="pane-head">Quality</h3>
+        <div class="quality" id="qualityPick" role="group" aria-label="Quality"></div>
+        <h3 class="pane-head">Atmosphere</h3>
         <div class="toggles" id="visualToggles"></div>
         <p class="order-hint">Drag sideways across the sky to turn it.</p>
       </div>
     </section>
+
+    <div class="perf-offer" id="perfOffer" hidden role="status">
+      <span>Running slowly?</span>
+      <button id="perfLow" type="button">Switch to Low</button>
+      <button id="perfKeep" type="button" aria-label="Keep High">&times;</button>
+    </div>
 
     <footer class="scrubber" id="scrubber">
       <div class="scrub-track" id="scrubTrack">

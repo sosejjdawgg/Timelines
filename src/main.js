@@ -140,14 +140,18 @@ function rimY(x) {
 // ── Renderer, scene, camera ───────────────────────────────────────
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-// Lower-end phones get a lighter start: fewer pixels, the lighter cinematic finish and less
-// dust. Every device then steps its resolution down if frames keep running slow.
-const LOW_END = (navigator.deviceMemory && navigator.deviceMemory <= 4)
-  || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-  || /Android [4-9]\b/.test(navigator.userAgent);
-const MAX_PR = Math.min(window.devicePixelRatio || 1, LOW_END ? 1.5 : 2);
-let pixelRatio = MAX_PR;
-renderer.setPixelRatio(pixelRatio);
+// Quality: High by default. Medium and Low trade sharpness and effects for speed; the app only
+// suggests Low when frames are clearly struggling, and never lowers quality by itself.
+const QUALITY_KEY = 'timelines.quality';
+let quality = 'high';
+try { quality = localStorage.getItem(QUALITY_KEY) || 'high'; } catch { /* private mode */ }
+const QUALITY = {
+  high: { pr: 2, lite: false, samples: 4, film: true, dust: 1 },
+  medium: { pr: 1.5, lite: true, samples: 0, film: true, dust: 0.5 },
+  low: { pr: 1, lite: true, samples: 0, film: false, dust: 0.25 },
+};
+const Q = () => QUALITY[quality] || QUALITY.high;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, Q().pr));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
@@ -162,7 +166,7 @@ const sky = createSky(renderer);
 sky.set(visuals);
 renderer.autoClear = false;
 const dust = (() => {
-  const n = LOW_END ? 350 : 900;
+  const n = 900;
   const arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     arr[i * 3] = (Math.random() - 0.5) * 80;
@@ -187,13 +191,13 @@ const dust = (() => {
   return pts;
 })();
 
-const cinema = createCinema(renderer, { samples: LOW_END ? 0 : 4 });
-cinema.lite = LOW_END;
+const cinema = createCinema(renderer, { samples: Q().samples });
+cinema.lite = Q().lite;
 cinema.amount = visuals.cinema ? 1 : 0;
 
 // embers: a few brighter sparks rising slowly, caught by the bloom
 const embers = (() => {
-  const n = LOW_END ? 60 : 160;
+  const n = 160;
   const arr = new Float32Array(n * 3);
   const sp = [];
   for (let i = 0; i < n; i++) {
@@ -1292,6 +1296,38 @@ applyLanes();
     list.appendChild(lab);
   }
 }
+// Quality: High, Medium or Low (the Sky tab of Settings)
+function applyQuality(q) {
+  quality = QUALITY[q] ? q : 'high';
+  try { localStorage.setItem(QUALITY_KEY, quality); } catch { /* private mode */ }
+  const c = Q();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, c.pr));
+  cinema.lite = c.lite;
+  cinema.setSamples(c.samples);
+  dust.geometry.setDrawRange(0, Math.round(dust.geometry.attributes.position.count * c.dust));
+  embers.geometry.setDrawRange(0, Math.round(embers.geometry.attributes.position.count * c.dust));
+  resize();
+  for (const b of document.querySelectorAll('#qualityPick button')) b.setAttribute('aria-pressed', String(b.dataset.q === quality));
+}
+{
+  const pickEl = document.getElementById('qualityPick');
+  for (const [q, name] of [['low', 'Low'], ['medium', 'Medium'], ['high', 'High']]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.q = q;
+    b.textContent = name;
+    b.onclick = () => { applyQuality(q); hideOffer(); };
+    pickEl.appendChild(b);
+  }
+  applyQuality(quality);
+}
+function offerLow() {
+  const el = document.getElementById('perfOffer');
+  el.hidden = false;
+  document.getElementById('perfLow').onclick = () => { applyQuality('low'); hideOffer(); };
+  document.getElementById('perfKeep').onclick = hideOffer;
+}
+function hideOffer() { document.getElementById('perfOffer').hidden = true; }
 // Study: a small menu holding the story reader and the study pages
 function closeStudy() {
   const m = document.getElementById('studyMenu');
@@ -1376,7 +1412,7 @@ const SPOT_AT = 4; // how far ahead of the now line the star stands
 const FALL = 3.2; // how far past the now line a scene takes to sink into its lane's line
 const absorb = {}; // how much each lane's line is swallowing a scene right now
 const lightPos = new THREE.Vector2(0.5, 0.6);
-const perf = { n: 0, t: 0, raw: 0 };
+const perf = { n: 0, t: 0, raw: 0, slow: 0, offered: false };
 let focusId = null; // the scene in view, for the Read panel
 let resumeId = null; // after the page is rebuilt, go back to this scene
 try { resumeId = sessionStorage.getItem('timelines.resume'); sessionStorage.removeItem('timelines.resume'); } catch { /* private mode */ }
@@ -1562,14 +1598,21 @@ function frame() {
     // every scene stays seated in its own lane
     const seat = laneW * k * 0.5;
     zx = THREE.MathUtils.clamp(zx, lx - seat, lx + seat);
-    // a title near the screen's edge is kept on screen, and the scene moves with it, so the
-    // picture always stands centred over its own title
+    // a title near the screen's edge is kept on screen. While the title shows, the scene leans
+    // with it, but never out of its own lane; scenes further off simply follow their lane.
+    it.capX = null;
     if (it.capAspect) {
       const depth = Math.max(1, depthAt(zx, 0, it.z));
       const perPx = (2 * depth * tanV) / innerHeight;
       const w = it.capH * ((rig.portrait ? 20 : 24) / 54) * it.capAspect * perPx;
       const halfView = depth * tanH - 12 * perPx;
-      if (w < 2 * halfView) zx = THREE.MathUtils.clamp(zx, camera.position.x - halfView + w / 2, camera.position.x + halfView - w / 2);
+      if (w < 2 * halfView) {
+        const cx = THREE.MathUtils.clamp(zx, camera.position.x - halfView + w / 2, camera.position.x + halfView - w / 2);
+        const seatRoom = laneW * k * 0.5;
+        const lean = THREE.MathUtils.clamp(cx - zx, lx - seatRoom - zx, lx + seatRoom - zx) * Math.min(1, (it.capWant || 0) * 1.5);
+        zx += lean;
+        it.capX = cx;
+      }
     }
     it.sprite.position.x = it.glow.position.x = zx;
     it.sprite.renderOrder = it.glow.renderOrder = it.spot > 0.3 ? 5 : 0;
@@ -1641,7 +1684,7 @@ function frame() {
         const perPx = (2 * depth * tanV) / innerHeight; // world units per CSS pixel here
         const hPx = it.capH * ((rig.portrait ? 20 : 24) / 54); // title line in CSS px
         const w = hPx * it.capAspect * perPx;
-        const cx = it.sprite.position.x; // the title always sits under its picture
+        const cx = it.capX ?? it.sprite.position.x; // under its picture, kept on screen
         it.cap.scale.set(w, hPx * perPx, 1);
         it.cap.position.set(cx, it.sprite.position.y - 0.25, it.z + 0.01);
       }
@@ -1785,24 +1828,16 @@ function frame() {
   mist.material.uniforms.uAmt.value = cinema.amount;
   mist.visible = cinema.amount > 0.01;
 
-  // if the frame rate sags with the full finish on, fall back to its lighter form
-  // if frames keep running slow, lighten the load a step at a time: first the cinematic finish,
-  // then the resolution, down to one pixel per screen pixel
-  if (!navigator.webdriver && !document.hidden) {
+  // watch the frame rate; if it stays poor, offer Low quality once
+  if (!navigator.webdriver && !document.hidden && quality !== 'low' && !perf.offered) {
     perf.n++; perf.t += perf.raw;
-    if (perf.t > 3) {
-      if (perf.t / perf.n > 1 / 40) {
-        if (visuals.cinema && !cinema.lite) cinema.lite = true;
-        else if (pixelRatio > 1) {
-          pixelRatio = Math.max(1, pixelRatio - 0.25);
-          renderer.setPixelRatio(pixelRatio);
-          resize();
-        }
-      }
+    if (perf.t > 4) {
+      perf.slow = perf.t / perf.n > 1 / 28 ? perf.slow + 1 : 0;
+      if (perf.slow >= 2) { perf.offered = true; offerLow(); }
       perf.n = 0; perf.t = 0;
     }
   }
-  cinema.amount += ((visuals.cinema ? 1 : 0) - cinema.amount) * (1 - Math.pow(0.05, dt));
+  cinema.amount += ((visuals.cinema && Q().film ? 1 : 0) - cinema.amount) * (1 - Math.pow(0.05, dt));
   const filmOn = cinema.amount > 0.01;
   uLin.value = filmOn ? 1 : 0;
   sky.update(dt, camera, skyDragging);
