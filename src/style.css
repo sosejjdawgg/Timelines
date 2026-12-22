@@ -52,6 +52,15 @@ html, body {
 .now-route:hover { text-decoration: underline; text-decoration-color: var(--k); text-underline-offset: 0.2em; }
 .now-route:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 
+/* the places a trade route joins, named at its two marks */
+.route-ends { position: fixed; inset: 0; pointer-events: none; }
+.route-ends[hidden] { display: none; }
+.route-ends span {
+  position: absolute; left: 0; top: 0; padding: 4px 9px; border: 1px solid var(--k); border-radius: 3px; background: rgba(10, 7, 6, 0.86);
+  color: var(--ink); font: 600 15px/1.2 var(--serif); white-space: nowrap; max-width: 60vw; overflow: hidden; text-overflow: ellipsis;
+}
+.route-ends .off-board { border-style: dashed; }
+
 /* what the board is filtered by, with steps to the scenes either side */
 .now-filter { display: flex; align-items: center; margin: 2px 0 0 -14px; pointer-events: auto; font: 600 19px/1 var(--serif); color: #e6c27a; }
 .now-filter[hidden], .now-filter button[hidden] { display: none; }

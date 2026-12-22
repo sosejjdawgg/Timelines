@@ -1,12 +1,12 @@
 // Trade, connectivity and technology: things, people and ideas that crossed from one lane to
-// another. They are not scenes. Each is drawn as a ribbon on the floor that lands at `year`, when
-// it arrived, and opens a page of its own (see src/routes.js, src/crossing.js).
+// another. They are not scenes. Each is drawn as a line from lane to lane at `year`, when it
+// arrived, and opens a page of its own (see src/routes.js, src/crossing.js).
 //
-//   kind     one of KINDS below; sets the ribbon's colour
+//   kind     one of KINDS below; sets the line's colour
 //   short    what crossed, for the one line under the year: "Silk: China to Parthia, 2nd century BC"
-//   from/to  `place` is what the reader sees. `lane` is where the ribbon meets the board; a place
+//   from/to  `place` is what the reader sees. `lane` is where the line meets the board; a place
 //            with no lane of its own (India, West Africa, the Americas) leaves it out, and the
-//            ribbon comes in over the bank instead. At least one end needs a lane.
+//            line starts or ends just off the board's edge instead. At least one end needs a lane.
 //   doubt    what is uncertain or disputed. Every exchange has one: say so plainly if it is little.
 //   scenes   ids of events on the board to go on to
 //   cites    [source key, location] for each of summary, dateNote and doubt

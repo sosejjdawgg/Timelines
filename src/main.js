@@ -409,11 +409,6 @@ const boardUniforms = {
         vec3 gold = vec3(0.9, 0.74, 0.45);
         float lit = 0.6 + 0.9 * exp(-d * d / 900.0); // the banks catch the light at the now line
         bank += gold * (0.15 * contour + 0.035 * hat * rim + 0.12 * rib) * lit;
-        // flecks of gold leaf that glint now and then
-        vec2 cell = floor(vec2(vPos.z * 1.2, ax * 1.2));
-        float fl = hash(cell);
-        float glint = step(0.985, fl) * pow(max(0.0, sin(uTime * (0.6 + fl) + fl * 60.0)), 18.0);
-        bank += gold * glint * 0.9 * onRim;
         // a gilded lip where the lanes meet the bank
         bank += gold * 0.22 * smoothstep(0.1, 0.0, abs(ax - uHalf - 0.05)) * lit;
         col = mix(col, bank, onRim * smoothstep(uHalf, uHalf + 0.6, ax) + 0.0);
@@ -600,7 +595,7 @@ addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', 
   g.setAttribute('position', new THREE.Float32BufferAttribute([-HALF, 0.02, -(PRELUDE - 2), HALF, 0.02, -(PRELUDE - 2)], 3));
   boardGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
 }
-const routes = createRoutes({ scene, half: HALF, rim: RIM, rise: RISE, curve: CURVE_GLSL });
+const routes = createRoutes({ scene, half: HALF, curve: CURVE_GLSL });
 atYear(() => routes.place(yearToDist));
 buildFretLabels();
 for (const l of LANES) addBands(LANE_NAMES[l.id], l.id);
@@ -909,11 +904,11 @@ canvas.addEventListener('pointerup', (e) => {
   if (wokeByTap) { wokeByTap = false; drag = null; return; }
   if (drag && drag.moved < 8) {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    const hit = pick();
-    if (hit) detail.open(hit.ev);
+    // the trade route is drawn over the pictures, so it is under the finger before they are
+    if (onNamedRoute(e.clientX, e.clientY, e.pointerType === 'mouse' ? 8 : 18)) crossing.open(crossed);
     else {
-      const route = routes.pick(e.clientX, e.clientY, floorToScreen, e.pointerType === 'mouse' ? 12 : 22);
-      if (route) crossing.open(route);
+      const hit = pick();
+      if (hit) detail.open(hit.ev);
     }
   }
   drag = null;
@@ -1644,7 +1639,7 @@ const detail = createDetail({
   },
 });
 
-// The page of a trade route, opened from its ribbon or from the line under the year.
+// The page of a trade route, opened from its line or its two marks, or from the line under the year.
 const crossing = createCrossing({
   events: EVENTS,
   lanes: laneById,
@@ -1658,16 +1653,57 @@ const crossing = createCrossing({
 });
 const nowRoute = document.getElementById('nowRoute');
 let crossed = null; // the route named under the year
+const endsEl = document.getElementById('routeEnds');
+const endTags = [...endsEl.children];
+const endW = [0, 0];
+let endsFor = ''; // what the two are written for
+// Taps on the tags are taken by the board under them, so that a swipe can start on one.
+const onEndTag = (x, y) => !endsEl.hidden && endTags.some((b) => {
+  const r = b.getBoundingClientRect();
+  return x > r.left - 8 && x < r.right + 8 && y > r.top - 8 && y < r.bottom + 8;
+});
+const onNamedRoute = (x, y, slop) => !!crossed && (onEndTag(x, y) || routes.hit(x, y, floorToScreen, slop));
 nowRoute.onclick = () => { if (crossed) crossing.open(crossed); };
 function nameRoute(route) {
   if (route === crossed) return;
   crossed = route;
   nowRoute.hidden = !route;
+  endsEl.hidden = !route;
   if (!route) return;
   nowRoute.style.setProperty('--k', ROUTE_KINDS[route.kind].color);
   const what = document.createElement('b');
   what.textContent = route.short;
   nowRoute.replaceChildren(what, `${wayOf(route)}, ${route.date}`);
+}
+// The places it joins are named at its two marks: in the lane's colour, or pointing off the edge if it has no lane on the board.
+function writeEnds() {
+  const ends = [crossed.from, crossed.to];
+  const on = ends.map((end) => !!end.lane && laneOn[end.lane]);
+  const [a, b] = routes.ends(crossed);
+  const key = `${crossed.id} ${on} ${a[0] < b[0]}`;
+  if (key === endsFor) return;
+  endsFor = key;
+  ends.forEach((end, i) => {
+    const place = end.place.replace(/^./, (c) => c.toUpperCase());
+    const left = i === 0 ? a[0] < b[0] : b[0] < a[0];
+    endTags[i].textContent = on[i] ? place : left ? `\u2039 ${place}` : `${place} \u203a`;
+    endTags[i].classList.toggle('off-board', !on[i]);
+    endTags[i].style.setProperty('--k', on[i] ? laneById[end.lane].glow : ROUTE_KINDS[crossed.kind].color);
+    endW[i] = endTags[i].offsetWidth;
+  });
+}
+function nameEnds() {
+  endsEl.hidden = !crossed;
+  if (!crossed) return;
+  writeEnds();
+  const spots = routes.ends(crossed).map(([x, y, z]) => floorToScreen(x, y, z));
+  if (!spots[0] || !spots[1]) { endsEl.hidden = true; return; }
+  const xs = spots.map((s, i) => THREE.MathUtils.clamp(s.x, endW[i] / 2 + 6, innerWidth - endW[i] / 2 - 6));
+  // where the two would run into each other, the start is named a line lower
+  const clash = Math.abs(xs[0] - xs[1]) < (endW[0] + endW[1]) / 2 + 4;
+  endTags.forEach((b, i) => {
+    b.style.transform = `translate(${xs[i].toFixed(1)}px, ${(spots[i].y + (clash && i === 0 ? 30 : 0)).toFixed(1)}px) translateX(-50%)`;
+  });
 }
 
 const story = createStory({
@@ -1772,9 +1808,10 @@ function frame() {
   placeFloorBits();
   routes.update({
     on: routesOn, dim: filter.isOn() ? 0.35 : 1, laneX: (id) => laneX[id], laneVis: (id) => laneVis[id],
-    k, now: pn, time: t, ease, portrait: rig.portrait, moving: still && Q().film,
+    k, now: pn, reach: (z) => Math.max(1, depthAt(0, 0, z)) * tanH, time: t, ease, moving: still && Q().film,
   });
   nameRoute(routes.crossing(pn));
+  nameEnds();
 
   // where the bent floor meets the sky, in screen pixels from the bottom, and how far away that is
   const vm = camera.matrixWorldInverse;
@@ -1796,11 +1833,10 @@ function frame() {
   boardUniforms.fogFar.value = scene.fog.far;
 
   // hover
-  const h = pointerActive && !drag && !reading() ? pick() : null;
-  if (h !== hovered) {
-    hovered = h;
-    canvas.classList.toggle('hovering', !!h);
-  }
+  const looking = pointerActive && !drag && !reading();
+  const overRoute = looking && onNamedRoute(((pointer.x + 1) / 2) * innerWidth, ((1 - pointer.y) / 2) * innerHeight, 8);
+  hovered = looking && !overRoute ? pick() : null;
+  canvas.classList.toggle('hovering', overRoute || !!hovered);
 
   let best = null;
   let bestScore = 0.15;
