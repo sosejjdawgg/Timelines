@@ -206,7 +206,7 @@ html, body {
 .detail-hero.no-cutout .detail-painting { opacity: 1; filter: none; transform: none; }
 .detail-hero.whole .detail-painting { opacity: 1; filter: none; transform: none; object-fit: contain; padding: 18px; }
 .detail-body { padding: 36px 40px 30px; }
-.detail-lane { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600; }
+.detail-lane { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600; padding-right: 44px; }
 .detail-body h1 {
   font-family: var(--serif); font-size: 44px; line-height: 1.02; font-weight: 600; margin: 10px 0 12px;
 }
