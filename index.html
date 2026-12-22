@@ -39,18 +39,14 @@
 
 
     <div class="lanes" id="lanes"></div>
-    <button class="settings-btn" id="settingsBtn" aria-label="Lanes and settings" aria-expanded="false" aria-controls="settings">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-      <span>Lanes</span>
-    </button>
-    <button class="settings-btn sky-btn" id="skyBtn" aria-expanded="false" aria-controls="visuals"><span>Sky</span></button>
-    <section class="settings" id="visuals" hidden role="dialog" aria-label="Sky and atmosphere">
-      <header><button id="visualsClose" aria-label="Close">&times;</button></header>
-      <div class="toggles" id="visualToggles"></div>
-      <p class="order-hint">Drag sideways anywhere to turn the sky.</p>
+    <nav class="topbar" aria-label="Menus">
+      <button class="top-btn" id="studyBtn" aria-expanded="false" aria-controls="studyMenu">Study</button>
+      <button class="top-btn" id="settingsBtn" aria-expanded="false" aria-controls="settings">Settings</button>
+    </nav>
+    <section class="panel menu" id="studyMenu" hidden aria-label="Study">
+      <button class="menu-item" id="storyBtn" type="button" aria-expanded="false" aria-controls="story"><span class="mi-name">Read the story</span><span class="mi-note">every scene in order, with its sources</span></button>
+      <a class="menu-item" href="study/"><span class="mi-name">Study guides</span><span class="mi-note">essay questions, a page for every event, citations</span></a>
     </section>
-    <a class="study-btn" href="study/">Study</a>
-    <button class="story-btn" id="storyBtn" aria-expanded="false" aria-controls="story">Read</button>
     <section class="story" id="story" hidden role="dialog" aria-label="The story in order">
       <header class="story-bar">
         <div class="story-title">The story, in order</div>
@@ -63,14 +59,25 @@
         <nav class="story-links" aria-label="Timelines by civilisation">%LANE_LINKS%</nav>
       </div>
     </section>
-    <section class="settings" id="settings" hidden role="dialog" aria-label="Lanes">
-      <header><button id="settingsClose" aria-label="Close">&times;</button></header>
-      <label class="toggle glow-row" style="--c:#e6c27a"><input type="checkbox" role="switch" id="glowToggle"><span class="sw"></span><span class="tname">Glow</span><span class="tnote">each scene in its lane&rsquo;s colour</span></label>
-      <label class="toggle glow-row" style="--c:#e6c27a"><input type="checkbox" role="switch" id="hotToggle"><span class="sw"></span><span class="tname">Light next lane</span><span class="tnote">the lane whose scene arrives next</span></label>
-      <label class="toggle glow-row" style="--c:#e6c27a"><input type="checkbox" role="switch" id="foldToggle"><span class="sw"></span><span class="tname">Fold long gaps</span><span class="tnote">shortens long empty stretches</span></label>
-      <div class="toggles" id="laneToggles"></div>
-      <p class="order-hint">Drag <span class="grip-ico" aria-hidden="true"></span> to reorder · top is left · tap the colour to rename or recolour</p>
-      <div class="presets"><button id="lanesAll">Show all</button><button id="lanesReset" hidden>Reset order</button></div>
+    <section class="panel settings" id="settings" hidden role="dialog" aria-label="Settings">
+      <header class="tabs" role="tablist">
+        <button role="tab" id="tabLanes" aria-selected="true" aria-controls="paneLanes">Lanes</button>
+        <button role="tab" id="tabSky" aria-selected="false" aria-controls="paneSky">Sky</button>
+        <button class="panel-close" id="settingsClose" aria-label="Close">&times;</button>
+      </header>
+      <div class="pane" id="paneLanes" role="tabpanel">
+        <div class="toggles" id="laneToggles"></div>
+        <p class="order-hint">Drag <span class="grip-ico" aria-hidden="true"></span> to reorder, left to right. Tap a colour to rename or recolour.</p>
+        <div class="presets"><button id="lanesAll">Show all</button><button id="lanesReset" hidden>Reset order</button></div>
+        <h3 class="pane-head">On the board</h3>
+        <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="glowToggle"><span class="sw"></span><span class="tname">Glow</span><span class="tnote">each scene in its lane&rsquo;s colour</span></label>
+        <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="hotToggle"><span class="sw"></span><span class="tname">Light the next lane</span><span class="tnote">where the next scene arrives</span></label>
+        <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="foldToggle"><span class="sw"></span><span class="tname">Fold long gaps</span><span class="tnote">shorten long empty stretches</span></label>
+      </div>
+      <div class="pane" id="paneSky" role="tabpanel" hidden>
+        <div class="toggles" id="visualToggles"></div>
+        <p class="order-hint">Drag sideways across the sky to turn it.</p>
+      </div>
     </section>
 
     <footer class="scrubber" id="scrubber">
