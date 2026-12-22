@@ -6,7 +6,7 @@
   "date": "early 14th centurydate QS:P,+1350-00-00T00:00:00Z/7,P4241,Q40719727",
   "file": "File:Balami - Tarikhnama - Abu'l-'Abbas al-Saffah is proclaimed the first 'Abbasid Caliph (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Balami_-_Tarikhnama_-_Abu%27l-%27Abbas_al-Saffah_is_proclaimed_the_first_%27Abbasid_Caliph_(cropped).jpg",
   "painting": "paintings/abbasid.jpg",
   "size": [
@@ -86,7 +86,7 @@
   "date": "circa 1840date QS:P571,+1840-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:The-hospitalier-marechal-matthieu-de-clermont-defending-the-walls-at-the-siege-of-acre-1291-dominique-papety.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The-hospitalier-marechal-matthieu-de-clermont-defending-the-walls-at-the-siege-of-acre-1291-dominique-papety.jpg",
   "painting": "paintings/acre.jpg",
   "size": [
@@ -214,7 +214,7 @@
   "date": "",
   "file": "File:Jesuits at Akbar's court.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jesuits_at_Akbar%27s_court.jpg",
   "painting": "paintings/akbar.jpg",
   "size": [
@@ -304,13 +304,13 @@
   "soft": false
  },
  "algeria": {
-  "artist": "Justinien Nicolas Clary",
+  "artist": "Justinian Nicolas Clary",
   "credit": "Nationalmuseum",
   "cutout": "cutouts/algeria.webp",
   "date": "1841date QS:P571,+1841-00-00T00:00:00Z/9",
   "file": "File:ABD-EL-KADER, ca 1807-1883 (Justinian Nicolas Clary) - Nationalmuseum - 39509.tif",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:ABD-EL-KADER,_ca_1807-1883_(Justinian_Nicolas_Clary)_-_Nationalmuseum_-_39509.tif",
   "painting": "paintings/algeria.jpg",
   "size": [
@@ -326,7 +326,7 @@
   "date": "",
   "file": "File:Sargent - Alhambra, Patio de los Leones (Court of the Lions), 1879, nr. 748.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sargent_-_Alhambra,_Patio_de_los_Leones_(Court_of_the_Lions),_1879,_nr._748.jpg",
   "painting": "paintings/alhambra.jpg",
   "size": [
@@ -336,13 +336,13 @@
   "soft": true
  },
  "almohads": {
-  "artist": "Internet Archive Book Images",
+  "artist": "After an Almohad banner",
   "credit": "https://www.flickr.com/photos/internetarchivebookimages/14780336692/ https://archive.org/stream/espaasusmonument03barc/espaasusmonument03barc#page/n743/mode/1up*O'Callaghan, Joseph F. (2003) Reconquest and Crusade in Medieval Spain, The Middle Ages, University of Pennsylvania Press, p. 72 (Figure 2)",
   "cutout": "cutouts/almohads.webp",
   "date": "1884",
   "file": "File:España, sus monumentos y artes, su naturaleza e historia (1884) (14780336692).jpg",
   "license": "No restrictions",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Espa%C3%B1a,_sus_monumentos_y_artes,_su_naturaleza_e_historia_(1884)_(14780336692).jpg",
   "painting": "paintings/almohads.jpg",
   "size": [
@@ -406,7 +406,7 @@
   "date": "12th/13th century",
   "file": "File:Siege of Amorium.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Siege_of_Amorium.jpg",
   "painting": "paintings/amorium.jpg",
   "size": [
@@ -832,13 +832,13 @@
   "soft": false
  },
  "aurangzeb": {
-  "artist": "anonymous",
+  "artist": "Unknown Mughal painter",
   "credit": "http://jameelcentre.ashmolean.org/collection/6980/9856/0/12448",
   "cutout": "cutouts/aurangzeb.webp",
   "date": "circa 1655date QS:P571,+1655-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Aurangzeb.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Aurangzeb.png",
   "painting": "paintings/aurangzeb.jpg",
   "size": [
@@ -1078,7 +1078,7 @@
   "date": "1684-01-01 16:59:38",
   "file": "File:Christelijke gevangenen worden op een plein te Algiers als slaaf verkocht, Jan Luyken, 1684.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Christelijke_gevangenen_worden_op_een_plein_te_Algiers_als_slaaf_verkocht,_Jan_Luyken,_1684.jpg",
   "painting": "paintings/barbary.jpg",
   "size": [
@@ -1238,7 +1238,7 @@
   "date": "18th centurydate QS:P571,+1750-00-00T00:00:00Z/7[1]",
   "file": "File:Lunar phases al-Biruni.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg",
   "painting": "paintings/biruni.jpg",
   "size": [
@@ -1552,13 +1552,13 @@
   "soft": true
  },
  "caliphate-end": {
-  "artist": "Vandyk photographic studio",
+  "artist": "Vandyk studio",
   "credit": "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof. This may be due to recognition of the \"sweat of the brow\" doctrine, allowing works to be eligible for protection through skil",
   "cutout": "cutouts/caliphate-end.webp",
   "date": "19 November 1931date QS:P571,+1931-11-19T00:00:00Z/11",
   "file": "File:Caliph Abdulmecid II of the Ottoman Empire.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Caliph_Abdulmecid_II_of_the_Ottoman_Empire.jpg",
   "painting": "paintings/caliphate-end.jpg",
   "size": [
@@ -1798,7 +1798,7 @@
   "date": "23 February 2011, 18:41 (according to Exif data)",
   "file": "File:The Islamic Republic 064 (8497546795).jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Islamic_Republic_064_(8497546795).jpg",
   "painting": "paintings/chaldiran.jpg",
   "size": [
@@ -1904,13 +1904,13 @@
   "soft": true
  },
  "chittor": {
-  "artist": "Composition designed by the Mughal court artist Miskina, with details painted by Bhura for the left side and Sarwan for the right side",
+  "artist": "Mughal court workshop",
   "credit": "Akbarnama https://collections.vam.ac.uk/item/O9617/painting/",
   "cutout": "cutouts/chittor.webp",
   "date": "between 1590 and 1595date QS:P571,+1590-00-00T00:00:00Z/8,P1319,+1590-00-00T00:00:00Z/9,P1326,+1595-00-00T00:00:00Z/9",
   "file": "File:1567-A mine explodes during the siege of Chitor-left-Akbarnama-large.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:1567-A_mine_explodes_during_the_siege_of_Chitor-left-Akbarnama-large.jpg",
   "painting": "paintings/chittor.jpg",
   "size": [
@@ -2032,13 +2032,13 @@
   "soft": true
  },
  "coffee": {
-  "artist": "Amedeo Preziosi",
+  "artist": "Amadeo Preziosi",
   "credit": "http://www.artst.org/orientalism/preziosi/",
   "cutout": "cutouts/coffee.webp",
   "date": "19th centurydate QS:P571,+1850-00-00T00:00:00Z/7",
   "file": "File:Preziosi - Ottoman Coffee House 1862.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Preziosi_-_Ottoman_Coffee_House_1862.jpg",
   "painting": "paintings/coffee.jpg",
   "size": [
@@ -2160,13 +2160,13 @@
   "soft": false
  },
  "cordoba-martyrs": {
-  "artist": "Anonymous, Andalusian",
+  "artist": "Unknown Andalusian painter",
   "credit": "http://www.bibliotecadiocesanacordoba.es/imagenes/fundacion/eulogio.JPG",
   "cutout": "cutouts/cordoba-martyrs.webp",
   "date": "17th centurydate QS:P,+1650-00-00T00:00:00Z/7",
   "file": "File:EulogioCordovamart.JPG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:EulogioCordovamart.JPG",
   "painting": "paintings/cordoba-martyrs.jpg",
   "size": [
@@ -2182,7 +2182,7 @@
   "date": "2024-04-18",
   "file": "File:Córdoba - Mezquita-Catedral - Interior - 01.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_-_Mezquita-Catedral_-_Interior_-_01.jpg",
   "painting": "paintings/cordoba-mosque.jpg",
   "size": [
@@ -2342,7 +2342,7 @@
   "date": "2009-01-25 11:54",
   "file": "File:The Great Umayyed Mosque of Damascus, Syria western portico, mosaic depicting a continuous landscape.jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria_western_portico,_mosaic_depicting_a_continuous_landscape.jpg",
   "painting": "paintings/damascus-mosque.jpg",
   "size": [
@@ -2464,13 +2464,13 @@
   "soft": true
  },
  "delhi-1857": {
-  "artist": "Robert Montgomery Martin",
+  "artist": "Unknown engraver",
   "credit": "A print from THE INDIAN EMPIRE by R. Montgomery MARTIN - Published in London and New York. c. 1860 http://www.asiafinest.com/forum/lofiversion/index.php/t119636.html",
   "cutout": "cutouts/delhi-1857.webp",
   "date": "1860date QS:P571,+1860-00-00T00:00:00Z/9",
   "file": "File:\"Capture of the King of Delhi by Captain Hodson\".jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:%22Capture_of_the_King_of_Delhi_by_Captain_Hodson%22.jpg",
   "painting": "paintings/delhi-1857.jpg",
   "size": [
@@ -2582,7 +2582,7 @@
   "date": "before 1900date QS:P,+1900-00-00T00:00:00Z/7,P1326,+1900-00-00T00:00:00Z/9",
   "file": "File:Gustav Bauernfeind - At the Dome of the Rock and the Fountain of Qayt Bay, Jerusalem (late 19thC) (Sotheby's) n11434-cwtmf-t1-02-a.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Gustav_Bauernfeind_-_At_the_Dome_of_the_Rock_and_the_Fountain_of_Qayt_Bay,_Jerusalem_(late_19thC)_(Sotheby%27s)_n11434-cwtmf-t1-02-a.jpg",
   "painting": "paintings/dome-rock.jpg",
   "size": [
@@ -2944,13 +2944,13 @@
   "soft": true
  },
  "famagusta": {
-  "artist": "anonymous",
+  "artist": "H. Letter",
   "credit": "Art UK",
   "cutout": "cutouts/famagusta.webp",
   "date": "16th centurydate QS:P,+1550-00-00T00:00:00Z/7",
   "file": "File:H. Letter (active late 16th C) - The Battle of Lepanto, 7 October 1571 - BHC0261 - National Maritime Museum.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:H._Letter_(active_late_16th_C)_-_The_Battle_of_Lepanto,_7_October_1571_-_BHC0261_-_National_Maritime_Museum.jpg",
   "painting": "paintings/famagusta.jpg",
   "size": [
@@ -3222,7 +3222,7 @@
   "date": "2023-10-09 16:10:10",
   "file": "File:Temple 3 - Sariputta Stupa - Nalanda Mahavihara (10).jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Temple_3_-_Sariputta_Stupa_-_Nalanda_Mahavihara_(10).jpg",
   "painting": "paintings/ghurids.jpg",
   "size": [
@@ -3334,7 +3334,7 @@
   "date": "",
   "file": "File:David Roberts Alhambra and Albaicin.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_Alhambra_and_Albaicin.jpg",
   "painting": "paintings/granada-1066.jpg",
   "size": [
@@ -3590,7 +3590,7 @@
   "date": "1839date QS:P571,+1839-00-00T00:00:00Z/9",
   "file": "File:David Roberts - Church of the Holy Sepulchre, Jerusalem - 1927.103 - Cleveland Museum of Art.tif",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_Church_of_the_Holy_Sepulchre,_Jerusalem_-_1927.103_-_Cleveland_Museum_of_Art.tif",
   "painting": "paintings/hakim.jpg",
   "size": [
@@ -3600,13 +3600,13 @@
   "soft": true
  },
  "hallaj": {
-  "artist": "Darvish Mahmud Mesnevi Khan",
+  "artist": "Darvish Mahmud",
   "credit": "https://twitter.com/Sarvaloha/status/1648476192784416774",
   "cutout": "cutouts/hallaj.webp",
   "date": "ca.1590's",
   "file": "File:The execution of Husain ibn Mansur al-Hallaj outside the gates of Baghdad in 922, from the Tarjuma-i Thawaqib-i manaqib, by Darvish Mahmud Mesnevi Khan. Baghdad, circa 1590's.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_execution_of_Husain_ibn_Mansur_al-Hallaj_outside_the_gates_of_Baghdad_in_922,_from_the_Tarjuma-i_Thawaqib-i_manaqib,_by_Darvish_Mahmud_Mesnevi_Khan._Baghdad,_circa_1590%27s.jpg",
   "painting": "paintings/hallaj.jpg",
   "size": [
@@ -3712,13 +3712,13 @@
   "soft": true
  },
  "haytham": {
-  "artist": "file: myself; artwork drawn by Adolph Boÿ, engraved by Jeremias Falck",
+  "artist": "Johannes Hevelius",
   "credit": "Johannes Hevelius, Selenographia",
   "cutout": "cutouts/haytham.webp",
   "date": "1647",
   "file": "File:Hevelius Selenographia frontispiece.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hevelius_Selenographia_frontispiece.png",
   "painting": "paintings/haytham.jpg",
   "size": [
@@ -3776,13 +3776,13 @@
   "soft": false
  },
  "hijra": {
-  "artist": "Yahya ibn Mahmud al-Wasiti",
+  "artist": "Yahya al-Wasiti",
   "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
   "cutout": "cutouts/hijra.webp",
   "date": "634 H. / 1236-1237 AD.",
   "file": "File:Yahyâ ibn Mahmûd al-Wâsitî 005.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Yahy%C3%A2_ibn_Mahm%C3%BBd_al-W%C3%A2sit%C3%AE_005.jpg",
   "painting": "paintings/hijra.jpg",
   "size": [
@@ -3814,7 +3814,7 @@
   "date": "8th centurydate QS:P571,+750-00-00T00:00:00Z/7",
   "file": "File:Qur'an folio in Hijazi script (BnF, Arabe 334, f. 32r).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Qur%27an_folio_in_Hijazi_script_(BnF,_Arabe_334,_f._32r).jpg",
   "painting": "paintings/hira.jpg",
   "size": [
@@ -3974,7 +3974,7 @@
   "date": "2017-08-27 10:58:35",
   "file": "File:Statue d'Ibn Khaldoun - تمثال ابن خلدون - Statue of Ibn Khaldun.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Statue_d%27Ibn_Khaldoun_-_%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86_-_Statue_of_Ibn_Khaldun.jpg",
   "painting": "paintings/ibn-khaldun.jpg",
   "size": [
@@ -4112,13 +4112,13 @@
   "soft": true
  },
  "isis": {
-  "artist": "DFID - UK Department for International Development (picture: Rachel Unkovic/International Rescue Committee)",
+  "artist": "DFID",
   "credit": "https://www.flickr.com/photos/dfid/14915495042/",
   "cutout": "cutouts/isis.webp",
   "date": "2014-08-13",
   "file": "File:Yazidi refugees.jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Yazidi_refugees.jpg",
   "painting": "paintings/isis.jpg",
   "size": [
@@ -4192,13 +4192,13 @@
   "soft": true
  },
  "jazari": {
-  "artist": "al-Jazari",
+  "artist": "Farrukh ibn Abd al-Latif",
   "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
   "cutout": "cutouts/jazari.webp",
   "date": "dated A.H. 715/A.D. 1315",
   "file": "File:\"The Elephant Clock\", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DP234075.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:%22The_Elephant_Clock%22,_Folio_from_a_Book_of_the_Knowledge_of_Ingenious_Mechanical_Devices_by_al-Jazari_MET_DP234075.jpg",
   "painting": "paintings/jazari.jpg",
   "size": [
@@ -4454,7 +4454,7 @@
   "date": "1297",
   "file": "File:Edited Khalili Collection Hajj and Arts of Pilgrimage arc.pp 0211.04 The Kaaba photo by M Sadiq Bey ca. 1880-ccbysa3.0.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edited_Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_arc.pp_0211.04_The_Kaaba_photo_by_M_Sadiq_Bey_ca._1880-ccbysa3.0.jpg",
   "painting": "paintings/kaaba-burns.jpg",
   "size": [
@@ -4582,7 +4582,7 @@
   "date": "between 1397 and 1398date QS:P571,+1397-00-00T00:00:00Z/8,P1319,+1397-00-00T00:00:00Z/9,P1326,+1398-00-00T00:00:00Z/9",
   "file": "File:Genghis Khan's sermon to the people of Bukhara.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Genghis_Khan%27s_sermon_to_the_people_of_Bukhara.jpg",
   "painting": "paintings/khwarazm.jpg",
   "size": [
@@ -5072,13 +5072,13 @@
   "soft": true
  },
  "malacca": {
-  "artist": "Woodbury &amp; Page (Fotostudio). niet bekend / unknown (Fotograaf/photographer).",
+  "artist": "Woodbury & Page",
   "credit": "Wereldmuseum Amsterdam",
   "cutout": "cutouts/malacca.webp",
   "date": "circa 1870date QS:P,+1870-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:COLLECTIE TROPENMUSEUM De moskee van Demak TMnr 60005222.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_moskee_van_Demak_TMnr_60005222.jpg",
   "painting": "paintings/malacca.jpg",
   "size": [
@@ -5318,7 +5318,7 @@
   "date": "ca. 1630-1660 CE",
   "file": "File:Ottoman tile depicting Mecca ca 1630-1660-649x1080.png",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ottoman_tile_depicting_Mecca_ca_1630-1660-649x1080.png",
   "painting": "paintings/mecca-taken.jpg",
   "size": [
@@ -5408,13 +5408,13 @@
   "soft": false
  },
  "mohacs": {
-  "artist": "1558 Ottoman artist",
+  "artist": "Ottoman court workshop",
   "credit": "(in English) (1986) Süleymanname: The Illustrated History of Süleyman the Magnificent, National Gallery of Art, pp. 130−137 ISBN: 978-0-89468-088-5.",
   "cutout": "cutouts/mohacs.webp",
   "date": "1558",
   "file": "File:1526-Sultan Suleiman with his solaks (cropped) during the Battle of Mohacs (double page)-Suleymanname.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:1526-Sultan_Suleiman_with_his_solaks_(cropped)_during_the_Battle_of_Mohacs_(double_page)-Suleymanname.jpg",
   "painting": "paintings/mohacs.jpg",
   "size": [
@@ -5526,7 +5526,7 @@
   "date": "1909-04",
   "file": "File:Gertrude Bell Archive (Album L 1909 - Iraq -L 068).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Gertrude_Bell_Archive_(Album_L_1909_-_Iraq_-L_068).jpg",
   "painting": "paintings/mutawakkil.jpg",
   "size": [
@@ -5830,7 +5830,7 @@
   "date": "between circa 1574 and circa 1595date QS:P,+1550-00-00T00:00:00Z/7,P1319,+1574-00-00T00:00:00Z/9,P1326,+1595-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Taqi al din.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Taqi_al_din.jpg",
   "painting": "paintings/observatory.jpg",
   "size": [
@@ -5974,7 +5974,7 @@
   "date": "1598",
   "file": "File:Battle of Panipat (20 April 1526). Baburnama of 1598.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Panipat_(20_April_1526)._Baburnama_of_1598.jpg",
   "painting": "paintings/panipat.jpg",
   "size": [
@@ -6054,7 +6054,7 @@
   "date": "1947",
   "file": "File:Partition of Punjab, India 1947.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Partition_of_Punjab,_India_1947.jpg",
   "painting": "paintings/partition.jpg",
   "size": [
@@ -6534,7 +6534,7 @@
   "date": "the parchment was carbon-dated to 568–645 (2σ CI)",
   "file": "File:Birmingham Quran manuscript full.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_full.jpg",
   "painting": "paintings/quran-codex.jpg",
   "size": [
@@ -6566,7 +6566,7 @@
   "date": "Late 18th century (verso); c. 1680–1770 (folio as a whole)",
   "file": "File:Saint Rabia of Basra and her attendant.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Rabia_of_Basra_and_her_attendant.jpg",
   "painting": "paintings/rabia.jpg",
   "size": [
@@ -6608,13 +6608,13 @@
   "soft": true
  },
  "razi": {
-  "artist": "Sotheby's",
+  "artist": "Unknown scribe",
   "credit": "https://www.sothebys.com/en/buy/auction/2026/arts-of-the-islamic-world-india-l26220/abu-bakr-muhammad-ibn-zakariyya-al-razi-known-as?locale=en",
   "cutout": "cutouts/razi.webp",
   "date": "1219",
   "file": "File:Abu Bakr Muhammad ibn Zakariyya al-Razi (known as Rhazes or Rasis, d.925), Kitab al-iklil fi'l-tibb, a treatise on medicine and health, probably Iraq, Abbasid, dated 1219.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Abu_Bakr_Muhammad_ibn_Zakariyya_al-Razi_(known_as_Rhazes_or_Rasis,_d.925),_Kitab_al-iklil_fi%27l-tibb,_a_treatise_on_medicine_and_health,_probably_Iraq,_Abbasid,_dated_1219.jpg",
   "painting": "paintings/razi.jpg",
   "size": [
@@ -6768,13 +6768,13 @@
   "soft": false
  },
  "ridda": {
-  "artist": "Original Artist Unknown; original media file: Khalili Collections",
+  "artist": "Unknown illuminator",
   "credit": "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_mss_0276_fol_16b-17a.jpg",
   "cutout": "cutouts/ridda.webp",
   "date": "1265",
   "file": "File:Edited-Khalili Collection Hajj and Arts of Pilgrimage mss 0276 fol 16b-17a-illustration of Medina dated 1265 AH (1848-9 AD)ccbysa3.0.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edited-Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_mss_0276_fol_16b-17a-illustration_of_Medina_dated_1265_AH_(1848-9_AD)ccbysa3.0.jpg",
   "painting": "paintings/ridda.jpg",
   "size": [
@@ -6806,7 +6806,7 @@
   "date": "1514-15.",
   "file": "File:Raphael - Battle of Ostia.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_Battle_of_Ostia.jpg",
   "painting": "paintings/rome-846.jpg",
   "size": [
@@ -7264,13 +7264,13 @@
   "soft": true
  },
  "shajar": {
-  "artist": "Internet Archive Book Images",
+  "artist": "After Gustave Doré",
   "credit": "https://www.flickr.com/photos/internetarchivebookimages/14586839097/ Source book page: https://archive.org/stream/greatestnations05elli/greatestnations05elli#page/n116/mode/1up",
   "cutout": "cutouts/shajar.webp",
   "date": "1900",
   "file": "File:The story of the greatest nations, from the dawn of history to the twentieth century - a comprehensive history, founded upon the leading authorities, including a complete chronology of the world, and (14586839097).jpg",
   "license": "No restrictions",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_story_of_the_greatest_nations,_from_the_dawn_of_history_to_the_twentieth_century_-_a_comprehensive_history,_founded_upon_the_leading_authorities,_including_a_complete_chronology_of_the_world,_and_(14586839097).jpg",
   "painting": "paintings/shajar.jpg",
   "size": [
@@ -7488,13 +7488,13 @@
   "soft": false
  },
  "sokoto": {
-  "artist": "Internet Archive Book Images",
+  "artist": "After Heinrich Barth",
   "credit": "https://www.flickr.com/photos/internetarchivebookimages/14778733904/ Source book page: https://archive.org/stream/travelsdiscoveri02bart/travelsdiscoveri02bart#page/n154/mode/1up",
   "cutout": "cutouts/sokoto.webp",
   "date": "1859",
   "file": "File:Travels and discoveries in North and Central Africa. From the journal of an expedition undertaken under the auspices of H.B.M.'s government, in the years 1849-1855 (1859) (14778733904).jpg",
   "license": "No restrictions",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Travels_and_discoveries_in_North_and_Central_Africa._From_the_journal_of_an_expedition_undertaken_under_the_auspices_of_H.B.M.%27s_government,_in_the_years_1849-1855_(1859)_(14778733904).jpg",
   "painting": "paintings/sokoto.jpg",
   "size": [
@@ -7558,7 +7558,7 @@
   "date": "2011-07-25",
   "file": "File:Somnath temple ruins (1869).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Somnath_temple_ruins_(1869).jpg",
   "painting": "paintings/somnath.jpg",
   "size": [
@@ -7830,7 +7830,7 @@
   "date": "1883date QS:P571,+1883-00-00T00:00:00Z/9",
   "file": "File:Edwin Lord Weeks - The Taj Mahal - Walters 37316.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edwin_Lord_Weeks_-_The_Taj_Mahal_-_Walters_37316.jpg",
   "painting": "paintings/taj.jpg",
   "size": [
@@ -7878,7 +7878,7 @@
   "date": "1871date QS:P571,+1871-00-00T00:00:00Z/9",
   "file": "File:El rey Don Rodrigo arengando a sus tropas en la batalla de Guadalete (Museo del Prado).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:El_rey_Don_Rodrigo_arengando_a_sus_tropas_en_la_batalla_de_Guadalete_(Museo_del_Prado).jpg",
   "painting": "paintings/tariq.jpg",
   "size": [
@@ -8054,7 +8054,7 @@
   "date": "2007-11",
   "file": "File:Timbuktu-manuscripts-astronomy-tables.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-tables.jpg",
   "painting": "paintings/timbuktu.jpg",
   "size": [
@@ -8214,7 +8214,7 @@
   "date": "18th centurydate QS:P,+1750-00-00T00:00:00Z/7",
   "file": "File:Levni 16 Young Woman, Sleeping Beauty.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Levni_16_Young_Woman,_Sleeping_Beauty.jpg",
   "painting": "paintings/tulip.jpg",
   "size": [
@@ -8310,7 +8310,7 @@
   "date": "1902",
   "file": "File:John Fulleylove (1845-1908) - Interior of the Mosque of Omar, Jerusalem - L.F1.1923.0.0 - Leicester Town Hall.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:John_Fulleylove_(1845-1908)_-_Interior_of_the_Mosque_of_Omar,_Jerusalem_-_L.F1.1923.0.0_-_Leicester_Town_Hall.jpg",
   "painting": "paintings/umar-jerusalem.jpg",
   "size": [
@@ -8928,13 +8928,13 @@
   "soft": true
  },
  "zanzibar": {
-  "artist": "Coutinho brothers (Life time: started their first commercial photographic enterprises on the island of Zanzibar in the 1870s)",
+  "artist": "Coutinho Brothers",
   "credit": "Original publication: postcard Immediate source: http://www.omanisilver.com/contents/en-us/p206.html",
   "cutout": "cutouts/zanzibar.webp",
   "date": "creation: 1890, publication:1907",
   "file": "File:Tippu Tip (Muhammed el Murjebi also Hemed bin Mohammed).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Tippu_Tip_(Muhammed_el_Murjebi_also_Hemed_bin_Mohammed).jpg",
   "painting": "paintings/zanzibar.jpg",
   "size": [

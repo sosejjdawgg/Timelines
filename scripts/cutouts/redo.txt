@@ -1,1 +1,26 @@
 # Event ids to remake on the next run, one per line.
+badr
+qurayza
+siffin
+dome-rock
+kahina
+tariq
+tours
+talas
+cordoba-martyrs
+qarawiyyin
+bukhari
+abd-rahman
+qarmatians
+jazari
+rumi
+acre
+osman
+delhi-1398
+mehmed
+suleymaniye
+taj
+aurangzeb
+karbala-1802
+armenian
+iran-1979
