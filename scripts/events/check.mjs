@@ -1,7 +1,8 @@
 // Checks that every event is complete and filed properly.
 // Usage: node scripts/events/check.mjs [--summary]
-import { EVENTS, LANES } from '../../src/data/timeline.js';
+import { EVENTS, LANES, inLane } from '../../src/data/timeline.js';
 import { CATEGORIES, TIERS } from '../../src/data/categories.js';
+import { OVER, SHARED_BATTLES } from '../../src/data/battles.js';
 
 const DATINGS = ['primeval', 'traditional', 'approximate', 'historical'];
 const lanes = new Set(LANES.map((l) => l.id));
@@ -20,12 +21,21 @@ for (const ev of EVENTS) {
   if (!Number.isFinite(ev.year)) bad('year must be a number');
   else if (ev.dating !== 'primeval' && (ev.year < -7000 || ev.year > 2030)) bad(`year ${ev.year} is off the board`);
   for (const f of ['title', 'date', 'dateNote', 'summary']) if (!ev[f]) bad(`missing ${f}`);
+  if (ev.lane === 'battles' && !ev.battle) bad('a battle needs its `battle` record');
+  if (ev.battle) {
+    const { sides, over, won } = ev.battle;
+    if (!(sides?.length >= 2)) bad('a battle needs at least two sides');
+    if (!over?.length || over.some((o) => !Object.hasOwn(OVER, o))) bad(`a battle is fought over ${Object.keys(OVER).join(', ')}`);
+    if (!won) bad('a battle needs `won`');
+  }
   if (!ev.painting?.title || !(ev.painting.file || ev.painting.search)) bad('painting needs a title, and a file or a search');
 }
 
+for (const id of Object.keys(SHARED_BATTLES)) if (!seen.has(id)) errors.push(`battles.js: no event "${id}"`);
+
 if (process.argv.includes('--summary')) {
   for (const l of LANES) {
-    const here = EVENTS.filter((e) => e.lane === l.id);
+    const here = EVENTS.filter((e) => inLane(e, l.id));
     const by = Object.keys(CATEGORIES).map((c) => `${c} ${here.filter((e) => e.category === c).length}`).join(', ');
     console.log(`${l.name}: ${here.length} (${here.filter((e) => e.tier === 'major').length} major, ${here.filter((e) => e.tier === 'minor').length} minor) · ${by}`);
   }
