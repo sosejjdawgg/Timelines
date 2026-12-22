@@ -41,6 +41,7 @@
         <button type="button" id="nowFilterNext" aria-label="Next lit scene">&#x203A;</button>
         <button type="button" id="nowFilterClear" aria-label="Clear the filter">&times;</button>
       </div>
+      <button type="button" class="now-route" id="nowRoute" hidden></button>
     </aside>
 
 
@@ -60,6 +61,7 @@
     <section class="panel menu" id="studyMenu" hidden aria-label="Study">
       <button class="menu-item" id="storyBtn" type="button" aria-expanded="false" aria-controls="story"><span class="mi-name">Read the story</span><span class="mi-note">every scene in order, with its sources</span></button>
       <a class="menu-item" href="study/"><span class="mi-name">Study guides</span><span class="mi-note">essay questions, a page for every event, citations</span></a>
+      <a class="menu-item" href="trade/"><span class="mi-name">Trade routes</span><span class="mi-note">what crossed between civilisations, and when</span></a>
     </section>
     <section class="story" id="story" hidden role="dialog" aria-label="The story in order">
       <header class="story-bar">
@@ -87,6 +89,7 @@
         <h3 class="pane-head">On the board</h3>
         <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="glowToggle"><span class="sw"></span><span class="tname">Glow</span><span class="tnote">each scene in its lane&rsquo;s colour</span></label>
         <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="hotToggle"><span class="sw"></span><span class="tname">Light the next lane</span><span class="tnote">where the next scene arrives</span></label>
+        <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="routesToggle"><span class="sw"></span><span class="tname">Trade routes</span><span class="tnote">what crossed between lanes</span></label>
         <label class="toggle opt" style="--c:#e6c27a"><input type="checkbox" role="switch" id="foldToggle"><span class="sw"></span><span class="tname">Fold long gaps</span><span class="tnote">shorten long empty stretches</span></label>
       </div>
       <div class="pane" id="paneSky" role="tabpanel" hidden>
@@ -139,6 +142,10 @@
             <h2>What happened at the same time</h2>
             <ol class="same" id="dSameList"></ol>
           </section>
+          <section class="detail-spot" id="dRoutes" hidden>
+            <h2>Carried along the trade routes</h2>
+            <ul class="same routes" id="dRouteList"></ul>
+          </section>
           <section id="dRefsWrap">
             <h2>Where to read about it</h2>
             <p class="detail-refs" id="dRefs"></p>
@@ -160,6 +167,44 @@
         </div>
         <button class="detail-nav prev" id="dPrev" aria-label="Previous event">&#x2039;</button>
         <button class="detail-nav next" id="dNext" aria-label="Next event">&#x203A;</button>
+      </article>
+    </div>
+
+    <div class="detail" id="crossing" hidden>
+      <div class="detail-backdrop" data-close></div>
+      <article class="detail-card plain" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+        <button class="detail-close" data-close aria-label="Close">&times;</button>
+        <div class="detail-body">
+          <button class="detail-back" id="cBack" type="button" hidden></button>
+          <div class="detail-lane" id="cKind"></div>
+          <h1 id="cTitle" tabindex="-1"></h1>
+          <p class="detail-plain" id="cWay"></p>
+          <div class="detail-date"><span id="cDate"></span><em id="cDating"></em></div>
+          <p class="detail-summary" id="cSummary"></p>
+          <div class="crossing-lanes" id="cLanes"></div>
+          <section class="detail-spot">
+            <h2>How we know the date</h2>
+            <p class="detail-note" id="cNote"></p>
+          </section>
+          <section class="detail-spot">
+            <h2>What is uncertain</h2>
+            <p class="detail-note" id="cDoubt"></p>
+          </section>
+          <section class="detail-spot">
+            <h2>Scenes on this route</h2>
+            <ul class="same" id="cScenes"></ul>
+          </section>
+          <section class="detail-sources">
+            <h2>Sources</h2>
+            <ol id="cSources"></ol>
+          </section>
+          <section>
+            <h2>Study this route</h2>
+            <ul class="detail-study" id="cStudy"></ul>
+          </section>
+        </div>
+        <button class="detail-nav prev" id="cPrev" aria-label="Previous trade route">&#x2039;</button>
+        <button class="detail-nav next" id="cNext" aria-label="Next trade route">&#x203A;</button>
       </article>
     </div>
 

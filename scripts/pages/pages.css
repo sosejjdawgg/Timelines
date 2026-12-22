@@ -73,6 +73,7 @@ li { margin-bottom: 8px; }
 .guides a { display: block; padding: 18px 0; text-decoration: none; color: inherit; }
 .guides h3 { margin: 0 0 4px; font-size: 26px; }
 .guides p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.guides .when { color: var(--lane); }
 .az { padding: 0; list-style: none; columns: 2; column-gap: 32px; font-size: 15px; line-height: 1.45; }
 .az li { break-inside: avoid; margin: 0; }
 .az a { display: block; padding: 6px 0; text-decoration: none; }
@@ -86,6 +87,9 @@ li { margin-bottom: 8px; }
 .foot nav a { padding: 8px 0; text-decoration: none; }
 
 @media (max-width: 560px) {
+  .top nav { gap: 14px; }
+  .top nav a { font-size: 14px; white-space: nowrap; }
+  .top nav .wide { display: none; }
   .scenes a { grid-template-columns: 96px 1fr; gap: 16px; }
   .scenes img { width: 96px; height: 116px; }
   .az { columns: 1; }

@@ -3,6 +3,7 @@
 import { NARRATIVES } from '../../src/data/narratives.js';
 import { SOURCES } from '../../src/data/sources.js';
 import { SCANS } from '../../src/data/scans.js';
+import { ROUTES } from '../../src/data/routes.js';
 import { EVENTS } from '../../src/data/timeline.js';
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -39,6 +40,8 @@ for (const [id, entry] of Object.entries(NARRATIVES)) {
   });
   if (!(entry.narratives || []).some((n) => n.kind === 'accepted')) errors.push(`${id}: no accepted narrative`);
 }
+
+for (const r of ROUTES) for (const [field, cites] of Object.entries(r.cites || {})) checkCites(`route ${r.id}.${field}`, cites);
 
 for (const [key, s] of Object.entries(SOURCES)) {
   if (!s.title || !s.year || !s.kind) errors.push(`source ${key}: needs title, year and kind`);

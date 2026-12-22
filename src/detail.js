@@ -1,13 +1,13 @@
 // The expanded view when a scene is tapped.
 
 import { NARRATIVES } from './data/narratives.js';
-import { SOURCES } from './data/sources.js';
-import { sourceLine } from './cite.js';
+import { citations } from './cite.js';
 import { creditFor } from './credit.js';
 import { createViewer } from './viewer.js';
 import { CATEGORIES, DATING, DATING_MEANS } from './data/categories.js';
 import { PLAIN, GUIDES } from './data/study.js';
 import { sameTime } from './sametime.js';
+import { ROUTES, KINDS as ROUTE_KINDS, wayOf } from './data/routes.js';
 
 export const KINDS = {
   accepted: 'Accepted',
@@ -19,17 +19,13 @@ export const KINDS = {
   polemic: 'Rival account',
 };
 
-function sourceText(s) {
-  return [s.author, s.title, s.publisher, s.year].filter(Boolean).join(', ');
-}
-
-export function createDetail({ events, lanes, base, getManifest, onShow, isShown = () => true }) {
+export function createDetail({ events, lanes, base, getManifest, onShow, onRoute, isShown = () => true }) {
   const root = document.getElementById('detail');
   const $ = (id) => document.getElementById(id);
   const hero = root.querySelector('.detail-hero');
   const viewer = createViewer();
   let current = -1;
-  let cameFrom = null; // the event whose "same time" list led here
+  let cameFrom = null; // what led here: an event (by its "same time" list), or a trade route as { title, reopen }
 
   function show(i, from = null) {
     cameFrom = from;
@@ -50,6 +46,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
     $('dBack').textContent = from ? `\u2039 Back to ${from.title}` : '';
     renderNarratives(ev);
     renderSameTime(ev);
+    renderRoutes(ev);
     renderStudy(ev);
 
     const painting = $('dPainting');
@@ -140,6 +137,22 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
     list.append(...rows);
   }
 
+  // what the trade routes brought to this scene, or took from it
+  function renderRoutes(ev) {
+    const routes = ROUTES.filter((r) => r.scenes.includes(ev.id));
+    $('dRoutes').hidden = !routes.length;
+    $('dRouteList').replaceChildren(...routes.map((r) => {
+      const li = el('li');
+      li.style.setProperty('--lane', ROUTE_KINDS[r.kind].color);
+      const b = el('button');
+      b.type = 'button';
+      b.append(el('span', 'same-gap', wayOf(r)), el('span', 'same-title', r.title), el('span', 'same-where', r.date));
+      b.onclick = () => { close(); onRoute(r, ev); };
+      li.append(b);
+      return li;
+    }));
+  }
+
   function renderStudy(ev) {
     const links = [
       ...GUIDES.filter((g) => g.events.includes(ev.id)).map((g) => [`study/${g.id}/`, `${g.title}: study guide`]),
@@ -158,38 +171,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
   function renderNarratives(ev) {
     const entry = NARRATIVES[ev.id] || {};
     const claims = entry.claims || {};
-    const order = [];
-    const index = new Map();
-    const sourcesList = $('dSources');
-
-    function marker(cites) {
-      const sup = document.createElement('sup');
-      sup.className = 'cite';
-      (cites || []).forEach(([key, loc, phrase]) => {
-        if (!SOURCES[key]) return;
-        const id = `${key}|${loc || ''}`;
-        if (!index.has(id)) { order.push([key, loc, phrase]); index.set(id, order.length); } else if (phrase) order[index.get(id) - 1][2] ||= phrase;
-        const n = index.get(id);
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = n;
-        b.title = sourceText(SOURCES[key]) + (loc ? ` \u2014 ${loc}` : '');
-        b.onclick = () => {
-          const li = sourcesList.children[n - 1];
-          li.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          li.classList.remove('flash');
-          void li.offsetWidth;
-          li.classList.add('flash');
-        };
-        sup.append(b);
-      });
-      return sup.childElementCount ? sup : document.createTextNode('');
-    }
-
-    function fill(el, text, cites) {
-      el.textContent = text || '';
-      if (text && cites) el.append(marker(cites));
-    }
+    const { fill, finish } = citations($('dSources'));
     fill($('dSummary'), ev.summary, claims.summary);
     fill($('dNote'), ev.dateNote, claims.dateNote);
     fill($('dRefs'), ev.refs, claims.refs);
@@ -241,9 +223,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
     }
     $('dAccounts').hidden = narratives.length === 0;
 
-    sourcesList.textContent = '';
-    order.forEach(([key, loc, phrase]) => sourcesList.append(sourceLine(document.createElement('li'), key, loc, phrase)));
-    $('dSourcesWrap').hidden = order.length === 0;
+    $('dSourcesWrap').hidden = finish() === 0;
     // the card scrolls on a phone, the text beside the picture on a wider screen
     for (const c of ['.detail-card', '.detail-body']) root.querySelector(c).scrollTop = 0;
   }
@@ -277,7 +257,9 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
   });
-  $('dBack').onclick = () => { if (cameFrom) go(cameFrom); };
+  $('dBack').onclick = () => {
+    if (cameFrom?.reopen) { const { reopen } = cameFrom; close(); reopen(); } else if (cameFrom) go(cameFrom);
+  };
   $('dPrev').onclick = () => step(-1);
   $('dNext').onclick = () => step(1);
   window.addEventListener('keydown', (e) => {
@@ -288,7 +270,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
   });
 
   return {
-    open: (ev) => show(events.indexOf(ev)),
+    open: (ev, from) => show(events.indexOf(ev), from),
     isOpen: () => !root.hidden,
   };
 }

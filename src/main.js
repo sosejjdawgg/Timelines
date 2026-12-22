@@ -7,6 +7,9 @@ import { isMinor } from './data/categories.js';
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
 import { createStory } from './story.js';
+import { createRoutes } from './routes.js';
+import { createCrossing } from './crossing.js';
+import { ROUTES, KINDS as ROUTE_KINDS, wayOf } from './data/routes.js';
 import { createFilter } from './filter.js';
 import { createSky } from './sky.js';
 import { createCinema } from './cinema.js';
@@ -63,6 +66,9 @@ try { glowOn = localStorage.getItem(GLOW_KEY) === '1'; } catch { /* private mode
 const HOT_KEY = 'timelines.hotLane';
 let hotOn = false;
 try { hotOn = localStorage.getItem(HOT_KEY) === '1'; } catch { /* private mode */ }
+const ROUTES_KEY = 'timelines.routes';
+let routesOn = true;
+try { routesOn = localStorage.getItem(ROUTES_KEY) !== '0'; } catch { /* private mode */ }
 let glowAmt = glowOn ? 1 : 0;
 
 const LANE_KEY = 'timelines.lanes.v2';
@@ -73,12 +79,17 @@ try {
   if (saved) for (const id in saved) if (id in laneOn) laneOn[id] = !!saved[id];
   if (!LANES.some((l) => laneOn[l.id])) for (const id in laneOn) laneOn[id] = DEFAULT_LANES.includes(id);
 } catch { /* private mode */ }
-// Study pages link in with #event/<id> (opens that scene) or #lane/<id> (starts that lane at its
-// first scene). A lane switched on this way is not saved over the reader's own choice.
+// Study pages link in with #event/<id> (opens that scene), #lane/<id> (starts that lane at its
+// first scene) or #route/<id> (opens that trade route, with the lanes it joins). A lane switched on this way is not saved over the reader's own choice.
 const [linkKind, linkId] = location.hash.slice(1).split('/');
 const linked = linkKind === 'event' ? EVENTS.find((e) => e.id === linkId)
   : linkKind === 'lane' ? EVENTS.find((e) => e.lane === linkId) : undefined;
 if (linked) laneOn[linked.lane] = true;
+const linkedRoute = linkKind === 'route' ? ROUTES.find((r) => r.id === linkId) : undefined;
+if (linkedRoute) {
+  routesOn = true;
+  for (const end of [linkedRoute.from, linkedRoute.to]) if (end.lane) laneOn[end.lane] = true;
+}
 // Each lane's minor events can be switched off, leaving only its turning points.
 const MINOR_KEY = 'timelines.minor';
 const minorOn = Object.fromEntries(LANES.map((l) => [l.id, true]));
@@ -589,6 +600,8 @@ addFloorText('DATED HISTORY BEGINS', 'From here on, scenes sit at their dates', 
   g.setAttribute('position', new THREE.Float32BufferAttribute([-HALF, 0.02, -(PRELUDE - 2), HALF, 0.02, -(PRELUDE - 2)], 3));
   boardGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#fff1d0', transparent: true, opacity: 0.7 })));
 }
+const routes = createRoutes({ scene, half: HALF, rim: RIM, rise: RISE, curve: CURVE_GLSL });
+atYear(() => routes.place(yearToDist));
 buildFretLabels();
 for (const l of LANES) addBands(LANE_NAMES[l.id], l.id);
 resize(); // now that rim labels exist
@@ -747,6 +760,7 @@ async function loadArt() {
     if (r.ok) manifest = await r.json();
   } catch { /* no cut-outs yet */ }
   if (linked && linkKind === 'event') detail.open(linked);
+  if (linkedRoute) crossing.open(linkedRoute);
   artReady = true;
 }
 // Only the scenes near the reader are kept painted: there are far too many to hold at once on a
@@ -809,8 +823,9 @@ let target = MIN_P;
 let vel = 0;
 const clampP = (v) => Math.min(MAX_DIST, Math.max(MIN_P, v));
 
+const reading = () => detail.isOpen() || crossing.isOpen();
 window.addEventListener('wheel', (e) => {
-  if (detail.isOpen()) return;
+  if (reading()) return;
   e.preventDefault();
   vel += e.deltaY * (e.deltaMode === 1 ? 0.9 : 0.028);
   dismissHint();
@@ -835,7 +850,7 @@ for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstar
   window.addEventListener(type, wake, { capture: true, passive: true });
 }
 function crawl(dt) {
-  const busy = detail.isOpen() || !document.getElementById('settings').hidden || drag || scrubbing;
+  const busy = reading() || !document.getElementById('settings').hidden || drag || scrubbing;
   if (!idle && !busy && performance.now() - lastInput > IDLE_MS) {
     idle = true;
     document.body.classList.add('idle');
@@ -896,13 +911,17 @@ canvas.addEventListener('pointerup', (e) => {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     const hit = pick();
     if (hit) detail.open(hit.ev);
+    else {
+      const route = routes.pick(e.clientX, e.clientY, floorToScreen, e.pointerType === 'mouse' ? 12 : 22);
+      if (route) crossing.open(route);
+    }
   }
   drag = null;
 });
 canvas.addEventListener('pointerleave', () => { pointerActive = false; });
 
 window.addEventListener('keydown', (e) => {
-  if (detail.isOpen()) return;
+  if (reading()) return;
   if (e.key === 'ArrowUp' || e.key === 'PageUp') { vel -= 4; }
   if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { vel += 4; }
 });
@@ -996,6 +1015,15 @@ function pick() {
   return under[0]?.it || null;
 }
 
+/** Where a point on the bent board lands on screen, in CSS px; null behind the camera. */
+function floorToScreen(x, y, z) {
+  pickV.set(x, y, z).applyMatrix4(camera.matrixWorldInverse);
+  if (pickV.z > -1) return null;
+  pickV.y -= curveDrop(-pickV.z);
+  pickV.applyMatrix4(camera.projectionMatrix);
+  return { x: ((pickV.x + 1) / 2) * innerWidth, y: ((1 - pickV.y) / 2) * innerHeight };
+}
+
 // ── HUD ───────────────────────────────────────────────────────────
 const nowYear = document.getElementById('nowYear');
 const erasEl = document.getElementById('nowEras');
@@ -1047,7 +1075,7 @@ let pillW = null; // full-label widths, measured once fonts are in
 function layoutPills(k) {
   const vis = pills.filter((x) => !x.el.hidden).sort((a, b) => laneXT[a.lane.id] - laneXT[b.lane.id]);
   if (!vis.length) return;
-  const GAP = 6;
+  let GAP = 6;
   const M = 12;
   if (!pillW || pillW.stale) {
     lanesEl.classList.remove('compact');
@@ -1056,6 +1084,7 @@ function layoutPills(k) {
   const full = vis.reduce((a, x) => a + pillW[x.lane.id] + GAP, -GAP);
   const compact = full > innerWidth - 2 * M;
   lanesEl.classList.toggle('compact', compact);
+  if (compact) GAP = Math.max(0, Math.min(GAP, (innerWidth - 2 * M - 44 * vis.length) / (vis.length - 1)));
   const w = vis.map((x) => (compact ? 44 : pillW[x.lane.id]));
   const xs = vis.map((x) => {
     v3.set(laneX[x.lane.id] * k, 0, -p + 2).project(camera);
@@ -1281,6 +1310,7 @@ function closeOtherMenus(keep) {
 }
 
 // Settings: switch lanes on and off
+let showLane;
 {
   const btn = document.getElementById('settingsBtn');
   const panel = document.getElementById('settings');
@@ -1451,6 +1481,13 @@ function closeOtherMenus(keep) {
     hotOn = hotIn.checked;
     try { localStorage.setItem(HOT_KEY, hotOn ? '1' : '0'); } catch { /* private mode */ }
   };
+  const routesIn = document.getElementById('routesToggle');
+  routesIn.checked = routesOn;
+  routesIn.onchange = () => {
+    routesOn = routesIn.checked;
+    try { localStorage.setItem(ROUTES_KEY, routesOn ? '1' : '0'); } catch { /* private mode */ }
+  };
+  showLane = (id) => { laneOn[id] = true; inputs[id].checked = true; applyLanes(); sortRows(); };
   resetBtn.onclick = () => {
     customOrder = null;
     try { localStorage.removeItem(ORDER_KEY); } catch { /* private mode */ }
@@ -1600,11 +1637,38 @@ const detail = createDetail({
   base: BASE,
   getManifest: () => manifest,
   isShown: isLit,
+  onRoute: (route, ev) => crossing.open(route, ev),
   onShow: (ev) => {
     const it = items.find((i) => i.ev === ev);
     if (it) { target = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; }
   },
 });
+
+// The page of a trade route, opened from its ribbon or from the line under the year.
+const crossing = createCrossing({
+  events: EVENTS,
+  lanes: laneById,
+  base: BASE,
+  getManifest: () => manifest,
+  isLaneOn: (id) => laneOn[id],
+  showLane: (id) => showLane(id),
+  isShown: routes.shown,
+  onShow: (route) => { target = clampP(routes.viewFrom(route) + nowOff); vel = 0; },
+  onScene: (ev, route) => detail.open(ev, route && { title: route.title, reopen: () => crossing.open(route) }),
+});
+const nowRoute = document.getElementById('nowRoute');
+let crossed = null; // the route named under the year
+nowRoute.onclick = () => { if (crossed) crossing.open(crossed); };
+function nameRoute(route) {
+  if (route === crossed) return;
+  crossed = route;
+  nowRoute.hidden = !route;
+  if (!route) return;
+  nowRoute.style.setProperty('--k', ROUTE_KINDS[route.kind].color);
+  const what = document.createElement('b');
+  what.textContent = route.short;
+  nowRoute.replaceChildren(what, `${wayOf(route)}, ${route.date}`);
+}
 
 const story = createStory({
   events: items.map((i) => i.ev),
@@ -1706,6 +1770,11 @@ function frame() {
   // with many lanes on, every scene gives up a little size so they don't pile up
   const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.38);
   placeFloorBits();
+  routes.update({
+    on: routesOn, dim: filter.isOn() ? 0.35 : 1, laneX: (id) => laneX[id], laneVis: (id) => laneVis[id],
+    k, now: pn, time: t, ease, portrait: rig.portrait, moving: still && Q().film,
+  });
+  nameRoute(routes.crossing(pn));
 
   // where the bent floor meets the sky, in screen pixels from the bottom, and how far away that is
   const vm = camera.matrixWorldInverse;
@@ -1727,7 +1796,7 @@ function frame() {
   boardUniforms.fogFar.value = scene.fog.far;
 
   // hover
-  const h = pointerActive && !drag && !detail.isOpen() ? pick() : null;
+  const h = pointerActive && !drag && !reading() ? pick() : null;
   if (h !== hovered) {
     hovered = h;
     canvas.classList.toggle('hovering', !!h);
