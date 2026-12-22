@@ -4,6 +4,7 @@
 import { NARRATIVES } from './data/narratives.js';
 import { CHAPTERS } from './data/timeline.js';
 import { KINDS } from './detail.js';
+import { isMinor } from './data/categories.js';
 import { sourceLine } from './cite.js';
 
 export function createStory({ events, lanes, base, getManifest, onOpen, getFocus = () => ({}) }) {
@@ -12,6 +13,7 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
   const chipsEl = document.getElementById('storyLanes');
   const btn = document.getElementById('storyBtn');
   const off = new Set();
+  let minorOn = {}; // lanes whose minor events are switched off in Settings leave them out here too
   let built = false;
 
   function el(tag, cls, text) {
@@ -28,6 +30,7 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
     const art = el('article', 'story-event');
     art.dataset.lane = ev.lane;
     art.dataset.id = ev.id;
+    if (isMinor(ev)) art.dataset.minor = '';
     art.style.setProperty('--glow', lane.glow);
 
     const head = el('header', 'story-head');
@@ -109,7 +112,7 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
   }
 
   function filter() {
-    body.querySelectorAll('.story-event').forEach((a) => { a.hidden = off.has(a.dataset.lane); });
+    body.querySelectorAll('.story-event').forEach((a) => { a.hidden = off.has(a.dataset.lane) || ('minor' in a.dataset && minorOn[a.dataset.lane] === false); });
     // hide chapter headings with nothing showing under them
     body.querySelectorAll('.story-chapter').forEach((h) => {
       let n = h.nextElementSibling;
@@ -122,7 +125,8 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
   function open() {
     if (!built) build();
     // read the same lanes the board shows, opened at the scene in view
-    const { id, lanesOn } = getFocus();
+    const { id, lanesOn, minorOn: minors } = getFocus();
+    if (minors) minorOn = minors;
     if (lanesOn) {
       off.clear();
       for (const l of Object.keys(lanes)) if (!lanesOn[l]) off.add(l);

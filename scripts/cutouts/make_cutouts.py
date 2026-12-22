@@ -4,11 +4,13 @@ For every event in the timeline:
   1. find the painting on Wikimedia Commons (exact file title, else a search),
   2. save the full painting to public/paintings/<id>.jpg for the detail view,
   3. cut the main subject out with a background-removal model (BiRefNet via rembg),
-  4. save it, trimmed, to public/cutouts/<id>.png,
+  4. save it, trimmed, to public/cutouts/<id>.webp (older ones are .png),
   5. record credit and licence in public/cutouts/manifest.json.
 
 Existing cut-outs are kept unless FORCE=1 or the id is listed in ONLY.
-Runs in GitHub Actions (see .github/workflows/cutouts.yml).
+Runs in GitHub Actions (see .github/workflows/cutouts.yml), split into parts that work side by side:
+SHARD=2/8 makes every eighth missing scene and writes public/cutouts/part-2.json, which
+merge_parts.py then folds into the manifest.
 """
 import io, json, os, re, subprocess, sys, time
 import requests
@@ -30,6 +32,7 @@ REDO = set()
 if os.path.exists(REDO_FILE):
     REDO = {l.split('#')[0].strip() for l in open(REDO_FILE) if l.split('#')[0].strip()}
 MODEL = os.environ.get('MODEL', 'birefnet-general')
+SHARD, SHARDS = (int(n) for n in os.environ.get('SHARD', '0/1').split('/'))
 
 http = requests.Session()
 http.headers['User-Agent'] = 'timeline-cutouts/0.1 (open-source art pipeline; python-requests)'
@@ -46,16 +49,27 @@ def get(url, **kw):
     r.raise_for_status()
 
 
+def api(params):
+    """Ask Commons. When it is busy it answers 200 with an error inside, so wait and ask again."""
+    for attempt in range(7):
+        r = get(API, params=params).json()
+        if 'error' not in r:
+            return r
+        print(f'   Commons says {r["error"].get("code")}, waiting', flush=True)
+        time.sleep(4 * (attempt + 1))
+    return r
+
+
 def strip_html(s):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip()
 
 
 def imageinfo(title):
-    r = get(API, params={
+    r = api({
         'action': 'query', 'format': 'json', 'formatversion': 2, 'redirects': 1,
         'titles': title, 'prop': 'imageinfo',
         'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1280,
-    }).json()
+    })
     pages = r.get('query', {}).get('pages', [])
     if not pages or pages[0].get('missing') or 'imageinfo' not in pages[0]:
         return None
@@ -63,10 +77,10 @@ def imageinfo(title):
 
 
 def search(q):
-    r = get(API, params={
+    r = api({
         'action': 'query', 'format': 'json', 'formatversion': 2, 'list': 'search',
         'srnamespace': 6, 'srlimit': 10, 'srsearch': q,
-    }).json()
+    })
     for hit in r.get('query', {}).get('search', []):
         if re.search(r'\.(jpe?g|png|tiff?)$', hit['title'], re.I):
             yield hit['title']
@@ -127,16 +141,22 @@ def main():
     os.makedirs(CUT_DIR, exist_ok=True)
     os.makedirs(PAINT_DIR, exist_ok=True)
 
-    from rembg import new_session, remove
-    session = new_session(MODEL)
+    session = None  # the model is only loaded if something needs cutting out
+    made = {}
+    missing = 0
 
     for ev in events:
         eid = ev['id']
-        out = os.path.join(CUT_DIR, f'{eid}.png')
-        todo = FORCE or eid in ONLY or eid in REDO or not os.path.exists(out)
+        out = os.path.join(CUT_DIR, f'{eid}.webp')
+        old = os.path.join(CUT_DIR, f'{eid}.png')
+        done = os.path.exists(out) or os.path.exists(old)
+        todo = FORCE or eid in ONLY or eid in REDO or not done
         if ONLY and eid not in ONLY:
             todo = False
         if not todo:
+            continue
+        missing += 1
+        if missing % SHARDS != SHARD:
             continue
         print(f'— {eid}', flush=True)
         try:
@@ -159,7 +179,9 @@ def main():
             # one wide enough that the cropped part still has detail
             if crop and info.get('thumburl') and ow > 1280 and '/1280px-' in url:
                 want = min(ow, int(1600 / max(crop[2], crop[3] * oh / ow if ow else 1)), 12000)
-                url = url.replace('/1280px-', f'/{want}px-')
+                # Wikimedia only serves a few fixed widths; past the largest, take the original
+                size = next((w for w in (1920, 3840) if want <= w < ow), None)
+                url = url.replace('/1280px-', f'/{size}px-') if size else info['url']
             img = Image.open(io.BytesIO(get(url).content)).convert('RGB')
             src = img
             if crop:
@@ -176,6 +198,9 @@ def main():
             if soft:
                 cut = soft_cutout(src, eid)
             else:
+                if session is None:
+                    from rembg import new_session, remove
+                    session = new_session(MODEL)
                 cut = remove(src, session=session, post_process_mask=True)
                 cov = coverage(cut)
                 if cov < 0.06 or cov > 0.93:
@@ -188,9 +213,9 @@ def main():
             if bbox:
                 cut = cut.crop(bbox)
             cut.thumbnail((760, 760))
-            cut.save(out)
+            cut.save(out, quality=88, method=6)
 
-            manifest[eid] = {
+            made[eid] = {
                 'file': title, 'match': how,
                 'page': info.get('descriptionurl'),
                 'artist': strip_html(meta.get('Artist', {}).get('value')),
@@ -198,7 +223,7 @@ def main():
                 'license': strip_html(meta.get('LicenseShortName', {}).get('value')),
                 'credit': strip_html(meta.get('Credit', {}).get('value'))[:300],
                 'painting': f'paintings/{eid}.jpg',
-                'cutout': f'cutouts/{eid}.png',
+                'cutout': f'cutouts/{eid}.webp',
                 'size': list(cut.size),
                 'soft': soft,  # no clean subject: the site shows the whole painting in a frame
             }
@@ -207,6 +232,20 @@ def main():
             print(f'   failed: {e}', flush=True)
         time.sleep(1)
 
+    if SHARDS > 1:
+        with open(os.path.join(CUT_DIR, f'part-{SHARD}.json'), 'w') as f:
+            json.dump(made, f, ensure_ascii=False)
+        return
+    finish(manifest, made)
+
+
+def finish(manifest, made):
+    """Save the manifest, drop any .png a new .webp replaces, and empty the redo list."""
+    manifest.update(made)
+    for eid in made:
+        old = os.path.join(CUT_DIR, f'{eid}.png')
+        if os.path.exists(old):
+            os.remove(old)
     if REDO:
         with open(REDO_FILE, 'w') as f:
             f.write('# Event ids to remake on the next run, one per line.\n')

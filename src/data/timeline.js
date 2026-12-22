@@ -41,8 +41,8 @@ export const CHAPTERS = [
 export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE, ...CHINA].sort((a, b) => a.year - b.year);
 
 // Time is not linear on the board: busy centuries get more room.
-// [year, distance along the board]
-let KNOTS = [
+// [year, distance along the board], before any scenes ask for more (see layoutAxis)
+const BASE_KNOTS = [
   [-7000, 0],
   [-4100, 40],
   [-3800, 70],
@@ -71,6 +71,7 @@ let KNOTS = [
   [1850, 689],
   [2030, 724],
 ];
+let KNOTS = BASE_KNOTS;
 export const SCALE = 1.45;
 
 // "Before history": the undated stories of Genesis 1–11 sit in their own zone
@@ -90,16 +91,17 @@ export function yearToDist(y) {
   return PRELUDE + axisDist(y);
 }
 
-function axisDist(y) {
-  if (y <= KNOTS[0][0]) return KNOTS[0][1] * SCALE;
-  for (let i = 1; i < KNOTS.length; i++) {
-    const [y1, d1] = KNOTS[i];
+const axisDist = (y) => along(KNOTS, y) * SCALE;
+function along(knots, y) {
+  if (y <= knots[0][0]) return knots[0][1];
+  for (let i = 1; i < knots.length; i++) {
+    const [y1, d1] = knots[i];
     if (y <= y1) {
-      const [y0, d0] = KNOTS[i - 1];
-      return (d0 + ((y - y0) / (y1 - y0)) * (d1 - d0)) * SCALE;
+      const [y0, d0] = knots[i - 1];
+      return d0 + ((y - y0) / (y1 - y0)) * (d1 - d0);
     }
   }
-  return KNOTS[KNOTS.length - 1][1] * SCALE;
+  return knots[knots.length - 1][1];
 }
 
 /** null while in the "Before history" zone */
@@ -124,29 +126,37 @@ const FOLD_KEEP = 9; // board units, before SCALE
 const FOLD_SHARE = 0.25;
 export let FOLDED = false;
 try { FOLDED = localStorage.getItem(FOLD_KEY) === '1'; } catch { /* private mode */ }
-if (FOLDED) {
-  const plain = (y) => axisDist(y) / SCALE;
-  const last = KNOTS[KNOTS.length - 1];
-  const stops = [...new Set([KNOTS[0][1], ...EVENTS.filter((e) => e.dating !== 'primeval').map((e) => plain(e.year)), last[1]])].sort((a, b) => a - b);
-  const folded = [0];
-  for (let i = 1; i < stops.length; i++) {
-    const g = stops[i] - stops[i - 1];
-    folded.push(folded[i - 1] + (g > FOLD_KEEP ? FOLD_KEEP + (g - FOLD_KEEP) * FOLD_SHARE : g));
-  }
-  const fold = (u) => {
-    for (let i = 1; i < stops.length; i++) {
-      if (u <= stops[i]) return folded[i - 1] + ((u - stops[i - 1]) / (stops[i] - stops[i - 1] || 1)) * (folded[i] - folded[i - 1]);
-    }
-    return folded[folded.length - 1];
-  };
-  // the folded board is still straight lines between points: the old knots, plus every scene
-  const pts = new Map();
-  for (const [y, d] of KNOTS) pts.set(y, d);
-  for (const e of EVENTS) if (e.dating !== 'primeval' && e.year > KNOTS[0][0] && e.year < last[0]) pts.set(e.year, plain(e.year));
-  KNOTS = [...pts.entries()].sort((a, b) => a[0] - b[0]).map(([y, d]) => [y, fold(d)]);
-}
 
-export const MAX_DIST = PRELUDE + KNOTS[KNOTS.length - 1][1] * SCALE;
+/** Lay the years out along the board for the scenes now showing. No two scenes at different dates
+ *  are left closer than `room` (world units), so a crowded century stretches instead of bunching;
+ *  where there is already enough room, nothing moves. Call again when the scenes shown change. */
+export let MAX_DIST = 0;
+export function layoutAxis(events, room = 0) {
+  const start = BASE_KNOTS[0];
+  const end = BASE_KNOTS[BASE_KNOTS.length - 1];
+  const scenesAt = new Map(); // place on the plain board -> how many scenes stand there
+  const years = new Set();
+  for (const e of events) {
+    if (e.dating === 'primeval') continue;
+    const u = along(BASE_KNOTS, e.year);
+    scenesAt.set(u, (scenesAt.get(u) || 0) + 1);
+    if (e.year > start[0] && e.year < end[0]) years.add(e.year);
+  }
+  const stops = [...new Set([start[1], ...scenesAt.keys(), end[1]])].sort((a, b) => a - b);
+  const placed = [0];
+  for (let i = 1; i < stops.length; i++) {
+    let g = Math.max(stops[i] - stops[i - 1], ((scenesAt.get(stops[i - 1]) || 0) * room) / SCALE);
+    if (FOLDED && g > FOLD_KEEP) g = Math.max(FOLD_KEEP + (g - FOLD_KEEP) * FOLD_SHARE, room / SCALE);
+    placed.push(placed[i - 1] + g);
+  }
+  // the new board is still straight lines between points: the old knots, plus every scene
+  const onto = stops.map((u, i) => [u, placed[i]]);
+  const pts = new Map(BASE_KNOTS);
+  for (const y of years) pts.set(y, along(BASE_KNOTS, y));
+  KNOTS = [...pts].sort((a, b) => a[0] - b[0]).map(([y, u]) => [y, along(onto, u)]);
+  MAX_DIST = PRELUDE + KNOTS[KNOTS.length - 1][1] * SCALE;
+}
+layoutAxis(EVENTS);
 
 export function formatYear(y) {
   y = Math.round(y);
