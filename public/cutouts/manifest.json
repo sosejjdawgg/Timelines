@@ -320,18 +320,18 @@
   "soft": true
  },
  "anarchy": {
-  "artist": "Unknown authorUnknown author",
-  "credit": "Scan aus Buch: Die Salier: Macht im Wandel; [Ausstellung Die Salier. Macht im Wandel] / [Hrsg. Historisches Museum der Pfalz, Speyer; Institut für Fränkisch-Pfälzische Geschichte und Landeskunde, Heidelberg. Konzept Ausstellungspubl. Teil Katalog, München 2011, S. 352.",
+  "artist": "PurpleHz",
+  "credit": "Own work; alternative at http://imagesonline.bl.uk/imagemap/?cat_id=44&amp;last_cat_id=4&amp;level=2&amp;page=30&amp;search=Events+-and-+Movements+(Historical)&amp;selectedLevels[0]=Historical",
   "cutout": "cutouts/anarchy.webp",
-  "date": "12th centurydate QS:P,+1150-00-00T00:00:00Z/7",
-  "file": "File:Krönungsbild. Evangeliar Heinrichs des Löwen.JPG",
+  "date": "2006-11-17",
+  "file": "File:Empress Mathilda.png",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Kr%C3%B6nungsbild._Evangeliar_Heinrichs_des_L%C3%B6wen.JPG",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Empress_Mathilda.png",
   "painting": "paintings/anarchy.jpg",
   "size": [
-   596,
-   760
+   445,
+   589
   ],
   "soft": false
  },
@@ -591,6 +591,22 @@
   ],
   "soft": true
  },
+ "athens-plague": {
+  "artist": "Michiel Sweerts",
+  "credit": "Image: http://collections.lacma.org/sites/default/files/remote_images/piction/ma-31770455-O3.jpg Gallery: http://collections.lacma.org/node/183358 archive copy at the Wayback Machine",
+  "cutout": "cutouts/athens-plague.webp",
+  "date": "between circa 1652 and circa 1654date QS:P571,+1652-00-00T00:00:00Z/8,P1319,+1652-00-00T00:00:00Z/9,P1326,+1654-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Plague in an Ancient City LACMA AC1997.10.1 (1 of 2).jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Plague_in_an_Ancient_City_LACMA_AC1997.10.1_(1_of_2).jpg",
+  "painting": "paintings/athens-plague.jpg",
+  "size": [
+   760,
+   531
+  ],
+  "soft": true
+ },
  "attila": {
   "artist": "Raphael",
   "credit": "See below.",
@@ -767,19 +783,35 @@
   ],
   "soft": true
  },
- "baghdad": {
-  "artist": "Guy Le Strange (24 July 1854 – 24 December 1933)",
-  "credit": "Guy Le Strange (1900). Baghdad During the Abbasid Caliphate from Contemporary Arabic and Persian Sources. Oxford: Clarendon Press, Map II.",
-  "cutout": "cutouts/baghdad.webp",
-  "date": "1900",
-  "file": "File:Round City in the Time of Mansur (Le Strange).png",
+ "bach": {
+  "artist": "Elias Gottlob Haussmann",
+  "credit": "https://www.jsbach.net/bass/elements/bach-hausmann.jpg",
+  "cutout": "cutouts/bach.webp",
+  "date": "1748date QS:P571,+1748-00-00T00:00:00Z/9",
+  "file": "File:Johann Sebastian Bach.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Round_City_in_the_Time_of_Mansur_(Le_Strange).png",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg",
+  "painting": "paintings/bach.jpg",
+  "size": [
+   602,
+   760
+  ],
+  "soft": false
+ },
+ "baghdad": {
+  "artist": "Abdul Qadir al-Rassam (1882 - 1952) – painter (Iraqi) Born in Baghdad, Iraq. Died in Baghdad, Iraq. Details on Google Art Project",
+  "credit": "UgEFYXJtWD2KWw at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/baghdad.webp",
+  "date": "1920date QS:P571,+1920-00-00T00:00:00Z/9",
+  "file": "File:Abdul Qadir al-Rassam - River Scene on the Banks of the Tigris - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Abdul_Qadir_al-Rassam_-_River_Scene_on_the_Banks_of_the_Tigris_-_Google_Art_Project.jpg",
   "painting": "paintings/baghdad.jpg",
   "size": [
    760,
-   544
+   494
   ],
   "soft": true
  },
@@ -976,34 +1008,34 @@
   "soft": false
  },
  "benedict": {
-  "artist": "Art School Project by Architects Richard Berndl and Adelberto Gressnigt (internal decoration). Photography by Wilfredor",
-  "credit": "Own work",
+  "artist": "Fra Angelico",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
   "cutout": "cutouts/benedict.webp",
-  "date": "1922, picture in 2016-12-17 14:48:58",
-  "file": "File:Monasterio de São Bento roof, São Paulo, Brazil.jpg",
-  "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Monasterio_de_S%C3%A3o_Bento_roof,_S%C3%A3o_Paulo,_Brazil.jpg",
+  "date": "1441",
+  "file": "File:Fra Angelico 031.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_031.jpg",
   "painting": "paintings/benedict.jpg",
   "size": [
-   440,
+   623,
    760
   ],
-  "soft": true
+  "soft": false
  },
  "black-death": {
-  "artist": "Adam Frans van der Meulen",
-  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+  "artist": "Unknown authorUnknown author",
+  "credit": "http://supotnitskiy.ru/stat/stat8.htm",
   "cutout": "cutouts/black-death.webp",
-  "date": "Unknown date",
-  "file": "File:Louis XIV at the Siege of Tournai, Seen from the North-East (June 21-25, 1667) MET 4701.jpg",
-  "license": "CC0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Louis_XIV_at_the_Siege_of_Tournai,_Seen_from_the_North-East_(June_21-25,_1667)_MET_4701.jpg",
+  "date": "14th centurydate QS:P,+1350-00-00T00:00:00Z/7",
+  "file": "File:Burying Plague Victims of Tournai.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Burying_Plague_Victims_of_Tournai.jpg",
   "painting": "paintings/black-death.jpg",
   "size": [
-   760,
-   574
+   393,
+   388
   ],
   "soft": true
  },
@@ -1199,6 +1231,22 @@
   ],
   "soft": false
  },
+ "cabot": {
+  "artist": "User Arpingstone on en.wikipedia",
+  "credit": "Taken by Adrian Pingstone in June 2004 and released to the public domain.",
+  "cutout": "cutouts/cabot.webp",
+  "date": "2004-06",
+  "file": "File:Bristol.john.cabot.500pix.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Bristol.john.cabot.500pix.jpg",
+  "painting": "paintings/cabot.jpg",
+  "size": [
+   495,
+   760
+  ],
+  "soft": true
+ },
  "caesar": {
   "artist": "",
   "credit": "https://wellcomeimages.org/indexplus/obf_images/d7/c1/3aad11854b8665275206e12806e6.jpg Gallery: https://wellcomeimages.org/indexplus/image/V0048276.html Wellcome Collection gallery (2018-03-27): https://wellcomecollection.org/works/apk8xraj CC-BY-4.0",
@@ -1359,6 +1407,22 @@
   ],
   "soft": false
  },
+ "carchemish": {
+  "artist": "unknown artist Details on Google Art Project",
+  "credit": "QAFcGuAYEoi2sA at Google Cultural Institute zoom level scaled down from maximum",
+  "cutout": "cutouts/carchemish.webp",
+  "date": "(604 BCE - 562 BCE)",
+  "file": "File:Processional Way, Babylon - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Processional_Way,_Babylon_-_Google_Art_Project.jpg",
+  "painting": "paintings/carchemish.jpg",
+  "size": [
+   760,
+   314
+  ],
+  "soft": false
+ },
  "carey": {
   "artist": "Unknown authorUnknown author",
   "credit": "William Carey: The Shoemaker Who Became the Founder of Modern Missions; John Brown Myers; London 1887",
@@ -1486,6 +1550,22 @@
    760
   ],
   "soft": false
+ },
+ "changping": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "中国历史博物馆保管部, ed. (2003) 中国历代名人画像谱 1, 福州: 海峡文艺出版社, p. 94 ISBN: 7806407855. http://www.rmlt.com.cn/News/201012/201012061440422007_1.html",
+  "cutout": "cutouts/changping.webp",
+  "date": "Ming Dynasty",
+  "file": "File:Bai Qi.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Bai_Qi.jpg",
+  "painting": "paintings/changping.jpg",
+  "size": [
+   609,
+   760
+  ],
+  "soft": true
  },
  "charlemagne": {
   "artist": "Friedrich Kaulbach",
@@ -1642,10 +1722,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Blmsstowe944fol6r.jpg",
   "painting": "paintings/cnut.jpg",
   "size": [
-   446,
+   483,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "colosseum": {
   "artist": "Jean-Léon Gérôme",
@@ -2799,6 +2879,22 @@
   ],
   "soft": true
  },
+ "great-army": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "The Life and Miracles of St. Edmund @ The Morgan Library &amp; Museum",
+  "cutout": "cutouts/great-army.webp",
+  "date": "12th centurydate QS:P,+1150-00-00T00:00:00Z/7",
+  "file": "File:Viking invasion (Pierpont Morgan Library MS M.736, folio 9v).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Viking_invasion_(Pierpont_Morgan_Library_MS_M.736,_folio_9v).jpg",
+  "painting": "paintings/great-army.jpg",
+  "size": [
+   532,
+   760
+  ],
+  "soft": true
+ },
  "great-exhibition": {
   "artist": "Henry Courtney Selous",
   "credit": "British Galleries",
@@ -3247,6 +3343,22 @@
   ],
   "soft": true
  },
+ "hyksos": {
+  "artist": "Image 1:A.D. Riddle Photograph of a 2-Dimentional object which is in the Public Domain, hence PD-Art applies Image 2: Brown University Photograph of a 2-Dimentional object which is in the Public Domain, hence PD-Art applies Image 3: Macquarie University Photograph of a 2-Dimentional object which is in the Public Domain, hence PD-Art applies",
+  "credit": "This image has been extracted from another file",
+  "cutout": "cutouts/hyksos.webp",
+  "date": "2020-06-29",
+  "file": "File:Procession of the Aamu, Tomb of Khnumhotep II (composite).jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Procession_of_the_Aamu,_Tomb_of_Khnumhotep_II_(composite).jpg",
+  "painting": "paintings/hyksos.jpg",
+  "size": [
+   760,
+   511
+  ],
+  "soft": true
+ },
  "hypatia": {
   "artist": "Charles William Mitchell",
   "credit": "Laing Art Gallery(if it doesn't show painting's webpage, put TWCMS : B8111 in the Object Number box and click Search; then click on the result to see the painting's details, description, etc. The TIFF image found there was converted to a JPEG image before uploading it to here. No other image editing",
@@ -3616,18 +3728,18 @@
   "soft": false
  },
  "josiah": {
-  "artist": "Internet Archive Book Images",
-  "credit": "https://www.flickr.com/photos/internetarchivebookimages/14783539783/ Source book page: https://archive.org/stream/medfordhistoricv13v16medf/medfordhistoricv13v16medf#page/n106/mode/1up",
+  "artist": "Philip Galle / Maarten van Heemskerck",
+  "credit": "Royal Library of Belgium",
   "cutout": "cutouts/josiah.webp",
-  "date": "1898",
-  "file": "File:The Medford historical register (1898) (14783539783).jpg",
-  "license": "No restrictions",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Medford_historical_register_(1898)_(14783539783).jpg",
+  "date": "1569",
+  "file": "File:Saphan Reading the Book of the Law to Josiah 1569 print by Maarten van Heemskerck, S.I 55716, Prints Department, Royal Library of Belgium.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Saphan_Reading_the_Book_of_the_Law_to_Josiah_1569_print_by_Maarten_van_Heemskerck,_S.I_55716,_Prints_Department,_Royal_Library_of_Belgium.jpg",
   "painting": "paintings/josiah.jpg",
   "size": [
-   584,
-   760
+   760,
+   647
   ],
   "soft": true
  },
@@ -3994,10 +4106,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Liang_Kai_-_Li_Bai_Strolling.jpg",
   "painting": "paintings/li-bai.jpg",
   "size": [
-   315,
+   299,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "liangzhu": {
   "artist": "Gary Lee Todd, Ph.D.",
@@ -4143,6 +4255,22 @@
   ],
   "soft": true
  },
+ "magi": {
+  "artist": "Gentile da Fabriano",
+  "credit": "Petar Milošević",
+  "cutout": "cutouts/magi.webp",
+  "date": "1423date QS:P571,+1423-00-00T00:00:00Z/9",
+  "file": "File:Adorazione dei Magi by Gentile da Fabriano - Predella.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Adorazione_dei_Magi_by_Gentile_da_Fabriano_-_Predella.jpg",
+  "painting": "paintings/magi.jpg",
+  "size": [
+   760,
+   498
+  ],
+  "soft": true
+ },
  "magna-carta": {
   "artist": "Internet Archive Book Images",
   "credit": "https://www.flickr.com/photos/internetarchivebookimages/14591427000/ Source book page: https://archive.org/stream/07470918.9.emory.edu/07470918_9#page/n588/mode/1up",
@@ -4188,6 +4316,22 @@
   "size": [
    604,
    760
+  ],
+  "soft": true
+ },
+ "manzikert": {
+  "artist": "Boccace, De Casibus",
+  "credit": "Bibliothèque nationale de France, manuscrit Français 232, folio 323",
+  "cutout": "cutouts/manzikert.webp",
+  "date": "2e quart du XVe siècle",
+  "file": "File:BnF Fr232 fol323 Alp Arslan Romanus.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:BnF_Fr232_fol323_Alp_Arslan_Romanus.jpg",
+  "painting": "paintings/manzikert.jpg",
+  "size": [
+   445,
+   596
   ],
   "soft": true
  },
@@ -4283,9 +4427,9 @@
   "painting": "paintings/mary-rose.jpg",
   "size": [
    760,
-   496
+   526
   ],
-  "soft": false
+  "soft": true
  },
  "mary-scots": {
   "artist": "Unidentified painter",
@@ -4431,6 +4575,22 @@
   ],
   "soft": false
  },
+ "mongols-baghdad": {
+  "artist": "Sayf al-vâhidî et al.",
+  "credit": "Rashid al-Din's Jami al-tarawikh; Bibliothèque nationale de France, Département des Manuscrits, Division orientale, Supplément persan 1113, fol. 180v-181",
+  "cutout": "cutouts/mongols-baghdad.webp",
+  "date": "Date of the painting: circa 1430-1434 [1]",
+  "file": "File:Bagdad1258.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Bagdad1258.jpg",
+  "painting": "paintings/mongols-baghdad.jpg",
+  "size": [
+   760,
+   575
+  ],
+  "soft": true
+ },
  "montfort": {
   "artist": "Enhancement by user WikiPremier Image from Gallica Digital Library Previous enhancement by user Ancalagon",
   "credit": "An Enhancement Edit from the following file: File:Simon_Leicester.jpg (Gallica Digital Library)",
@@ -4492,6 +4652,22 @@
   "size": [
    544,
    760
+  ],
+  "soft": false
+ },
+ "must-farm": {
+  "artist": "Völkerwanderer",
+  "credit": "Own work",
+  "cutout": "cutouts/must-farm.webp",
+  "date": "2012-12-08",
+  "file": "File:British Bronze Sword 1150 BC.JPG",
+  "license": "CC0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:British_Bronze_Sword_1150_BC.JPG",
+  "painting": "paintings/must-farm.jpg",
+  "size": [
+   685,
+   177
   ],
   "soft": false
  },
@@ -4563,17 +4739,17 @@
   "artist": "Rama",
   "credit": "Own work",
   "cutout": "cutouts/naram-sin.webp",
-  "date": "Unknown date",
-  "file": "File:Naram-Sin stele inscription in Elamite.jpg",
+  "date": "Taken on 25 May 2016, 15:16 (according to Exif data)",
+  "file": "File:Victory stele of Naram-Sin of Akkad-Sb 4-IMG 0556.jpg",
   "license": "CC BY-SA 3.0 fr",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Naram-Sin_stele_inscription_in_Elamite.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Victory_stele_of_Naram-Sin_of_Akkad-Sb_4-IMG_0556.jpg",
   "painting": "paintings/naram-sin.jpg",
   "size": [
-   299,
+   407,
    760
   ],
-  "soft": true
+  "soft": false
  },
  "narmer": {
   "artist": "anonymous",
@@ -5100,6 +5276,22 @@
   "size": [
    588,
    760
+  ],
+  "soft": true
+ },
+ "peterloo": {
+  "artist": "Richard Carlile",
+  "credit": "Manchester Libraries",
+  "cutout": "cutouts/peterloo.webp",
+  "date": "1819-10-01",
+  "file": "File:Peterloo Massacre.png",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Peterloo_Massacre.png",
+  "painting": "paintings/peterloo.jpg",
+  "size": [
+   760,
+   529
   ],
   "soft": true
  },
@@ -6239,6 +6431,22 @@
   ],
   "soft": false
  },
+ "somme": {
+  "artist": "John Singer Sargent",
+  "credit": "ygEoGPGLZRQzeg at Google Cultural Institute maximum zoom level",
+  "cutout": "cutouts/somme.webp",
+  "date": "1919date QS:P571,+1919-00-00T00:00:00Z/9",
+  "file": "File:Sargent, John Singer (RA) - Gassed - Google Art Project.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Sargent,_John_Singer_(RA)_-_Gassed_-_Google_Art_Project.jpg",
+  "painting": "paintings/somme.jpg",
+  "size": [
+   760,
+   532
+  ],
+  "soft": true
+ },
  "song": {
   "artist": "AnonymousUnknown author",
   "credit": "http://image.baidu.com/i?ct=503316480&amp;z=0&amp;tn=baiduimagedetail&amp;word=%CB%CE%CC%AB%D7%E6&amp;in=15872&amp;cl=2&amp;cm=1&amp;sc=0&amp;lm=-1&amp;pn=84&amp;rn=1&amp;di=51473681&amp;ln=590 please could someone provide the image's URL and the page's URL embedding/describing the image?",
@@ -6254,6 +6462,22 @@
    709
   ],
   "soft": false
+ },
+ "songs": {
+  "artist": "",
+  "credit": "認識古書. 典冊載籍－古代圖書精華展 (展覽). 臺北: 國立故宮博物院.",
+  "cutout": "cutouts/songs.webp",
+  "date": "Qing dynasty",
+  "file": "File:Shi Jing.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Shi_Jing.jpg",
+  "painting": "paintings/songs.jpg",
+  "size": [
+   760,
+   505
+  ],
+  "soft": true
  },
  "south-sea": {
   "artist": "Edward Matthew Ward",
@@ -6544,17 +6768,17 @@
   "soft": true
  },
  "thales": {
-  "artist": "John Knight Fotheringham",
-  "credit": "Historical eclipses : being the Halley lecture delivered 17 May 1921 Internet Archive identifier: historicaleclips00fothrich",
+  "artist": "Wilhelm Meyer",
+  "credit": "own scan",
   "cutout": "cutouts/thales.webp",
-  "date": "1921",
-  "file": "File:The eclipse of Thales (Historical eclipses).png",
+  "date": "1875date QS:P571,+1875-00-00T00:00:00Z/9",
+  "file": "File:Illustrerad Verldshistoria band I Ill 107.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:The_eclipse_of_Thales_(Historical_eclipses).png",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Illustrerad_Verldshistoria_band_I_Ill_107.jpg",
   "painting": "paintings/thales.jpg",
   "size": [
-   746,
+   499,
    760
   ],
   "soft": false
@@ -6624,18 +6848,18 @@
   "soft": false
  },
  "thespis": {
-  "artist": "Jebulon",
-  "credit": "Own work",
+  "artist": "Carole Raddato from FRANKFURT, Germany (FollowingHadrian); derivative work: Speravir",
+  "credit": "Mosaic depicting theatrical masks of Tragedy and Comedy, 2nd century AD, from Rome Thermae Decianae (?), Palazzo Nuovo, Capitoline Museums (12830396085).jpg",
   "cutout": "cutouts/thespis.webp",
-  "date": "2015-05-17 16:01:31",
-  "file": "File:Statue Menander Dionysus Theatre Athens Greece.jpg",
-  "license": "CC0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Statue_Menander_Dionysus_Theatre_Athens_Greece.jpg",
+  "date": "2014-02-08 13:17",
+  "file": "File:Mosaic depicting theatrical masks of Tragedy and Comedy (Thermae Decianae).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Mosaic_depicting_theatrical_masks_of_Tragedy_and_Comedy_(Thermae_Decianae).jpg",
   "painting": "paintings/thespis.jpg",
   "size": [
-   519,
-   760
+   760,
+   634
   ],
   "soft": true
  },
@@ -6782,6 +7006,22 @@
    760
   ],
   "soft": false
+ },
+ "tut-found": {
+  "artist": "Harry Burton",
+  "credit": "The New York Times photo archive, via their online store, Medelhavsmuseet: HB06",
+  "cutout": "cutouts/tut-found.webp",
+  "date": "3 January 1924 or 4 January 1924",
+  "file": "File:The Moment Carter Opens the Shrine.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Moment_Carter_Opens_the_Shrine.jpg",
+  "painting": "paintings/tut-found.jpg",
+  "size": [
+   559,
+   760
+  ],
+  "soft": true
  },
  "tutankhamun": {
   "artist": "Dawid Wdowczyk",
@@ -6976,18 +7216,18 @@
   "soft": true
  },
  "vatican-ii": {
-  "artist": "Panachy",
+  "artist": "Lothar Wolleh",
   "credit": "Own work",
   "cutout": "cutouts/vatican-ii.webp",
-  "date": "2015-12-28",
-  "file": "File:Jacob Parappally.jpeg",
-  "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Jacob_Parappally.jpeg",
+  "date": "3 June 2012 (upload date)",
+  "file": "File:Second Vatican Council by Lothar Wolleh 005.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Second_Vatican_Council_by_Lothar_Wolleh_005.jpg",
   "painting": "paintings/vatican-ii.jpg",
   "size": [
-   760,
-   530
+   746,
+   760
   ],
   "soft": true
  },
@@ -7390,6 +7630,22 @@
    760
   ],
   "soft": false
+ },
+ "yue-fei": {
+  "artist": "Liu Songnian",
+  "credit": "Modified version of en:Image:Four Generals of Song.jpg by . Modifications by Time3000",
+  "cutout": "cutouts/yue-fei.webp",
+  "date": "2007-08-19",
+  "file": "File:Four Generals of Song.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Generals_of_Song.jpg",
+  "painting": "paintings/yue-fei.jpg",
+  "size": [
+   24,
+   760
+  ],
+  "soft": true
  },
  "zama": {
   "artist": "anonymous",
