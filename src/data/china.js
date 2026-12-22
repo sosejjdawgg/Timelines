@@ -404,7 +404,7 @@ export const CHINA = [
     dateNote: 'Told in the official history of the Song.',
     refs: 'Songshi 1',
     summary: 'His soldiers wrap General Zhao Kuangyin in a yellow robe and make him emperor. He talks his generals into retiring over a cup of wine, and scholars run the state.',
-    painting: { file: 'File:Song Taizu, 0.jpg', search: 'Emperor Taizu of Song portrait', artist: 'Unknown painter', title: 'Emperor Taizu of Song', year: '11th century' },
+    painting: { file: 'File:Song Taizu, 0.jpg', search: 'Emperor Taizu of Song portrait', artist: 'Unknown painter', title: 'Emperor Taizu of Song', year: '11th century', mode: 'soft' },
   },
   {
     id: 'gunpowder-china', year: 1044, lane: 'china', tier: 'minor', category: 'invention',

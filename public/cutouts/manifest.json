@@ -18,7 +18,7 @@
  "abraham": {
   "artist": "James Tissot",
   "credit": "http://thejewishmuseum.org/collection/26684-the-caravan-of-abram",
-  "cutout": "cutouts/abraham.png",
+  "cutout": "cutouts/abraham.webp",
   "date": "before 1903date QS:P571,+1903-00-00T00:00:00Z/7,P1326,+1903-00-00T00:00:00Z/9",
   "file": "File:Tissot The Caravan of Abraham.jpg",
   "license": "Public domain",
@@ -26,15 +26,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tissot_The_Caravan_of_Abraham.jpg",
   "painting": "paintings/abraham.jpg",
   "size": [
-   570,
-   628
+   682,
+   691
   ],
   "soft": false
  },
  "academy": {
   "artist": "Raphael",
   "credit": "Stitched together from vatican.va",
-  "cutout": "cutouts/academy.png",
+  "cutout": "cutouts/academy.webp",
   "date": "1511date QS:P571,+1511-00-00T00:00:00Z/9",
   "file": "File:\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
   "license": "Public domain",
@@ -43,9 +43,9 @@
   "painting": "paintings/academy.jpg",
   "size": [
    760,
-   590
+   591
   ],
-  "soft": false
+  "soft": true
  },
  "academy-closes": {
   "artist": "",
@@ -226,7 +226,7 @@
  "alexandria": {
   "artist": "Placido Costanzi",
   "credit": "Walters Art Museum: Home page Info about artwork",
-  "cutout": "cutouts/alexandria.png",
+  "cutout": "cutouts/alexandria.webp",
   "date": "between 1736 and 1737date QS:P,+1736-00-00T00:00:00Z/8,P1319,+1736-00-00T00:00:00Z/9,P1326,+1737-00-00T00:00:00Z/9 Baroque (late 16th centurydate QS:P,+1550-00-00T00:00:00Z/7,P4241,Q40719766–1750sdate QS:P,+1750-00-00T00:00:00Z/8)",
   "file": "File:Placido Costanzi - Alexander the Great Founding Alexandria - Walters 37790.jpg",
   "license": "Public domain",
@@ -242,7 +242,7 @@
  "alfred": {
   "artist": "NickDenbow",
   "credit": "Own work",
-  "cutout": "cutouts/alfred.png",
+  "cutout": "cutouts/alfred.webp",
   "date": "circa 2017date QS:P,+2017-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Statue Of Alfred The Great in Winchester.jpg",
   "license": "CC BY-SA 4.0",
@@ -250,7 +250,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Statue_Of_Alfred_The_Great_in_Winchester.jpg",
   "painting": "paintings/alfred.jpg",
   "size": [
-   283,
+   279,
    760
   ],
   "soft": false
@@ -299,7 +299,7 @@
   "painting": "paintings/amesbury-archer.jpg",
   "size": [
    760,
-   284
+   285
   ],
   "soft": false
  },
@@ -330,10 +330,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Empress_Mathilda.png",
   "painting": "paintings/anarchy.jpg",
   "size": [
-   445,
-   589
+   437,
+   560
   ],
-  "soft": false
+  "soft": true
  },
  "anne-boleyn": {
   "artist": "After Hans Holbein the Younger",
@@ -346,7 +346,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kopie_naar_Hans_Holbein_de_Jonge_(1497of98-1543)_-_Anne_Bullen_(Anne_Boleyn)_-_Hever_Castle_8-05-2017_11-48-55.jpg",
   "painting": "paintings/anne-boleyn.jpg",
   "size": [
-   295,
+   366,
    760
   ],
   "soft": false
@@ -379,7 +379,7 @@
   "painting": "paintings/antikythera.jpg",
   "size": [
    760,
-   365
+   363
   ],
   "soft": false
  },
@@ -426,7 +426,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
   "painting": "paintings/aquinas.jpg",
   "size": [
-   605,
+   547,
    760
   ],
   "soft": false
@@ -458,10 +458,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
   "painting": "paintings/archimedes.jpg",
   "size": [
-   729,
+   580,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "aristarchus": {
   "artist": "Aristarchus of Samos",
@@ -498,7 +498,7 @@
  "armada": {
   "artist": "Philip James de Loutherbourg",
   "credit": "https://www.rmg.co.uk/collections/objects/rmgc-object-11756",
-  "cutout": "cutouts/armada.png",
+  "cutout": "cutouts/armada.webp",
   "date": "1796",
   "file": "File:Loutherbourg-Spanish Armada.jpg",
   "license": "Public domain",
@@ -506,10 +506,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Loutherbourg-Spanish_Armada.jpg",
   "painting": "paintings/armada.jpg",
   "size": [
-   700,
-   483
+   760,
+   515
   ],
-  "soft": false
+  "soft": true
  },
  "arthur": {
   "artist": "Charles Ernest Butler",
@@ -562,7 +562,7 @@
  "athelstan": {
   "artist": "See description",
   "credit": "The National Portrait Gallery History of the Kings and Queens of England by David Williamson, 1998",
-  "cutout": "cutouts/athelstan.png",
+  "cutout": "cutouts/athelstan.webp",
   "date": "circa 930",
   "file": "File:Athelstan.jpg",
   "license": "Public domain",
@@ -570,15 +570,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Athelstan.jpg",
   "painting": "paintings/athelstan.jpg",
   "size": [
-   587,
+   481,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "athens": {
   "artist": "Raphael",
   "credit": "Royal Collection of the United Kingdom",
-  "cutout": "cutouts/athens.png",
+  "cutout": "cutouts/athens.webp",
   "date": "1515date QS:P571,+1515-00-00T00:00:00Z/9",
   "file": "File:V&A - Raphael, St Paul Preaching in Athens (1515).jpg",
   "license": "Public domain",
@@ -586,8 +586,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg",
   "painting": "paintings/athens.jpg",
   "size": [
-   320,
-   598
+   760,
+   463
   ],
   "soft": false
  },
@@ -682,7 +682,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
   "painting": "paintings/augustine-hippo.jpg",
   "size": [
-   623,
+   663,
    760
   ],
   "soft": false
@@ -690,7 +690,7 @@
  "augustus": {
   "artist": "Till Niermann",
   "credit": "Own work",
-  "cutout": "cutouts/augustus.png",
+  "cutout": "cutouts/augustus.webp",
   "date": "20 October 2007 (according to Exif data)",
   "file": "File:Statue-Augustus.jpg",
   "license": "Public domain",
@@ -770,7 +770,7 @@
  "babel": {
   "artist": "Pieter Bruegel the Elder",
   "credit": "Levels adjusted from File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project.jpg, originally from Google Art Project.",
-  "cutout": "cutouts/babel.png",
+  "cutout": "cutouts/babel.webp",
   "date": "1563date QS:P571,+1563-00-00T00:00:00Z/9",
   "file": "File:Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
   "license": "Public domain",
@@ -778,8 +778,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
   "painting": "paintings/babel.jpg",
   "size": [
-   718,
-   635
+   760,
+   584
   ],
   "soft": false
  },
@@ -882,7 +882,7 @@
  "barbarossa": {
   "artist": "Hermann Wislicenus (1825-1899). Original uploader was James Steakley at de.wikipedia",
   "credit": "Transferred from de.wikipedia to Commons. by James Steakley using CommonsHelper. Original text : Ernst Schubert, Stätten sächsischer Kaiser (Leipzig 1990) S. 223.",
-  "cutout": "cutouts/barbarossa.png",
+  "cutout": "cutouts/barbarossa.webp",
   "date": "circa 1890date QS:P,+1890-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Barbarossas Erwachen (Wislicenus).jpg",
   "license": "Public domain",
@@ -890,7 +890,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Barbarossas_Erwachen_(Wislicenus).jpg",
   "painting": "paintings/barbarossa.jpg",
   "size": [
-   469,
+   468,
    615
   ],
   "soft": false
@@ -938,8 +938,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Bathsheba_at_Her_Bath_-_WGA19090.jpg",
   "painting": "paintings/bathsheba.jpg",
   "size": [
-   718,
-   760
+   760,
+   671
   ],
   "soft": false
  },
@@ -987,7 +987,7 @@
   "painting": "paintings/bede.jpg",
   "size": [
    760,
-   708
+   482
   ],
   "soft": false
  },
@@ -1010,7 +1010,7 @@
  "belshazzar": {
   "artist": "Rembrandt",
   "credit": "www.nationalgallery.org.uk : Home : Info",
-  "cutout": "cutouts/belshazzar.png",
+  "cutout": "cutouts/belshazzar.webp",
   "date": "circa 1635-1638",
   "file": "File:Rembrandt-Belsazar.jpg",
   "license": "Public domain",
@@ -1019,9 +1019,9 @@
   "painting": "paintings/belshazzar.jpg",
   "size": [
    760,
-   719
+   626
   ],
-  "soft": false
+  "soft": true
  },
  "benedict": {
   "artist": "Fra Angelico",
@@ -1234,7 +1234,7 @@
  "bush": {
   "artist": "anonymous",
   "credit": "Art UK",
-  "cutout": "cutouts/bush.png",
+  "cutout": "cutouts/bush.webp",
   "date": "between 1600 and 1629date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1600-00-00T00:00:00Z/9,P1326,+1629-00-00T00:00:00Z/9",
   "file": "File:Domenico Fetti (c.1589-1624) (after) - Moses and the Burning Bush - 1298273 - National Trust.jpg",
   "license": "Public domain",
@@ -1242,10 +1242,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Domenico_Fetti_(c.1589-1624)_(after)_-_Moses_and_the_Burning_Bush_-_1298273_-_National_Trust.jpg",
   "painting": "paintings/bush.jpg",
   "size": [
-   443,
+   568,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "cabot": {
   "artist": "Giustino Menescardi",
@@ -1282,7 +1282,7 @@
  "cain-abel": {
   "artist": "Titian",
   "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"t/tiziano/01b/4cain\"",
-  "cutout": "cutouts/cain-abel.png",
+  "cutout": "cutouts/cain-abel.webp",
   "date": "between 1542 and 1544date QS:P,+1542-00-00T00:00:00Z/8,P1319,+1542-00-00T00:00:00Z/9,P1326,+1544-00-00T00:00:00Z/9",
   "file": "File:Titian - Cain and Abel - WGA22778.jpg",
   "license": "Public domain",
@@ -1291,7 +1291,7 @@
   "painting": "paintings/cain-abel.jpg",
   "size": [
    760,
-   737
+   650
   ],
   "soft": false
  },
@@ -1435,9 +1435,9 @@
   "painting": "paintings/carchemish.jpg",
   "size": [
    760,
-   314
+   476
   ],
-  "soft": false
+  "soft": true
  },
  "carey": {
   "artist": "Unknown authorUnknown author",
@@ -1586,7 +1586,7 @@
  "charlemagne": {
   "artist": "Friedrich Kaulbach",
   "credit": "http://maximilianeum.mhn.de/stiftung/seiten/historische_galerie/karl.htm",
-  "cutout": "cutouts/charlemagne.png",
+  "cutout": "cutouts/charlemagne.webp",
   "date": "by 1903date QS:P,+1903-00-00T00:00:00Z/7,P1326,+1903-00-00T00:00:00Z/9",
   "file": "File:Friedrich Kaulbach - Krönung Karls des Großen.jpg",
   "license": "Public domain",
@@ -1594,15 +1594,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Friedrich_Kaulbach_-_Kr%C3%B6nung_Karls_des_Gro%C3%9Fen.jpg",
   "painting": "paintings/charlemagne.jpg",
   "size": [
-   505,
-   501
+   760,
+   481
   ],
-  "soft": false
+  "soft": true
  },
  "charles-v": {
   "artist": "Titian",
   "credit": "The Prado in Google Earth: Home page 7th level of zoom, JPEG compression quality: Photoshop 10.",
-  "cutout": "cutouts/charles-v.png",
+  "cutout": "cutouts/charles-v.webp",
   "date": "1548date QS:P571,+1548-00-00T00:00:00Z/9",
   "file": "File:Carlos V en Mühlberg, by Titian, from Prado in Google Earth.jpg",
   "license": "Public domain",
@@ -1626,8 +1626,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Geoffrey_Chaucer,_Tale_of_Melibee,_Ellesmere_Chaucer,_mssEL_26_C_9,_folio_153v.jpg",
   "painting": "paintings/chaucer.jpg",
   "size": [
-   760,
-   380
+   379,
+   553
   ],
   "soft": false
  },
@@ -1698,7 +1698,7 @@
  "cleopatra-death": {
   "artist": "Reginald Arthur",
   "credit": "http://www.artnet.com/artists/reginald-arthur/the-death-of-cleopatra-the-stroke-of-death-etc-WRyM4_p6uUfAvYLNAshD7w2",
-  "cutout": "cutouts/cleopatra-death.png",
+  "cutout": "cutouts/cleopatra-death.webp",
   "date": "1892date QS:P571,+1892-00-00T00:00:00Z/9",
   "file": "File:The Death of Cleopatra arthur.jpg",
   "license": "Public domain",
@@ -1707,7 +1707,7 @@
   "painting": "paintings/cleopatra-death.jpg",
   "size": [
    760,
-   453
+   512
   ],
   "soft": false
  },
@@ -1786,10 +1786,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:King_-Holy_Roman_Emperor_Henry_IV_-_prays_to_abbot_-Hugh_of_Cluny-,_and_pleads_with_Matilda_-of_Canossa-,_from_Vita_Mathildis,_c._1115_(34295963116).jpg",
   "painting": "paintings/concordat.jpg",
   "size": [
-   632,
+   655,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "confucius": {
   "artist": "Wu Daozi, 685-758, Tang Dynasty.",
@@ -1810,7 +1810,7 @@
  "constantine": {
   "artist": "Giulio Romano",
   "credit": "See below.",
-  "cutout": "cutouts/constantine.png",
+  "cutout": "cutouts/constantine.webp",
   "date": "1520-24.",
   "file": "File:Giulio Romano - The Battle of the Milvian Bridge.jpg",
   "license": "Public domain",
@@ -1818,10 +1818,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg",
   "painting": "paintings/constantine.jpg",
   "size": [
-   489,
-   594
+   532,
+   646
   ],
-  "soft": false
+  "soft": true
  },
  "constantinople": {
   "artist": "Byzantine mosaicist, ca. 1000",
@@ -1858,7 +1858,7 @@
  "corinth": {
   "artist": "Tony Robert-Fleury",
   "credit": "http://www.politique-actu.com/philosophe/comment-enseigner-souverainete-citoyen-discours-interdit-manuel-dieguez-plus-grands-philosophes-contemporains/330197/",
-  "cutout": "cutouts/corinth.png",
+  "cutout": "cutouts/corinth.webp",
   "date": "1870date QS:P571,+1870-00-00T00:00:00Z/9",
   "file": "File:Robert-fleury-Le Dernier Jour de Corinthe.jpg",
   "license": "Public domain",
@@ -1866,15 +1866,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Robert-fleury-Le_Dernier_Jour_de_Corinthe.jpg",
   "painting": "paintings/corinth.jpg",
   "size": [
-   225,
-   208
+   655,
+   401
   ],
-  "soft": false
+  "soft": true
  },
  "creation": {
   "artist": "Michelangelo",
   "credit": "See below.",
-  "cutout": "cutouts/creation.png",
+  "cutout": "cutouts/creation.webp",
   "date": "circa 1511date QS:P571,+1511-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Michelangelo - Creation of Adam (cropped).jpg",
   "license": "Public domain",
@@ -1883,7 +1883,7 @@
   "painting": "paintings/creation.jpg",
   "size": [
    760,
-   342
+   344
   ],
   "soft": false
  },
@@ -1906,7 +1906,7 @@
  "crucifixion": {
   "artist": "Diego Velázquez",
   "credit": "https://www.museodelprado.es/coleccion/obra-de-arte/cristo-crucificado/72cbb57e-f622-4531-9b25-27ff0a9559d7 (Museo del Prado)",
-  "cutout": "cutouts/crucifixion.png",
+  "cutout": "cutouts/crucifixion.webp",
   "date": "circa 1632date QS:P571,+1632-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Cristo crucificado.jpg",
   "license": "Public domain",
@@ -1914,7 +1914,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg",
   "painting": "paintings/crucifixion.jpg",
   "size": [
-   629,
+   507,
    760
   ],
   "soft": false
@@ -1922,7 +1922,7 @@
  "crusade": {
   "artist": "Francesco Hayez",
   "credit": "Artgate Fondazione Cariplo",
-  "cutout": "cutouts/crusade.png",
+  "cutout": "cutouts/crusade.webp",
   "date": "1835date QS:P571,+1835-00-00T00:00:00Z/9",
   "file": "File:Artgate Fondazione Cariplo - Hayez Francesco, Papa Urbano II sulla piazza di Clermont predica la prima crociata.jpg",
   "license": "CC BY-SA 3.0",
@@ -1930,10 +1930,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Artgate_Fondazione_Cariplo_-_Hayez_Francesco,_Papa_Urbano_II_sulla_piazza_di_Clermont_predica_la_prima_crociata.jpg",
   "painting": "paintings/crusade.jpg",
   "size": [
-   700,
-   505
+   760,
+   530
   ],
-  "soft": false
+  "soft": true
  },
  "culloden": {
   "artist": "David Morier (1705-1770)",
@@ -2002,7 +2002,7 @@
  "daniel": {
   "artist": "Peter Paul Rubens",
   "credit": "qgE_ZHxscNNGbA at Google Cultural Institute maximum zoom level",
-  "cutout": "cutouts/daniel.png",
+  "cutout": "cutouts/daniel.webp",
   "date": "between circa 1614 and circa 1616date QS:P571,+1614-00-00T00:00:00Z/8,P1319,+1614-00-00T00:00:00Z/9,P1326,+1616-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Sir Peter Paul Rubens - Daniel in the Lions' Den - Google Art Project.jpg",
   "license": "Public domain",
@@ -2010,8 +2010,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg",
   "painting": "paintings/daniel.jpg",
   "size": [
-   327,
-   515
+   760,
+   451
   ],
   "soft": false
  },
@@ -2050,7 +2050,7 @@
  "david": {
   "artist": "Osmar Schindler (1869-1927)",
   "credit": "http://www.schmidt-auktionen.de/",
-  "cutout": "cutouts/david.png",
+  "cutout": "cutouts/david.webp",
   "date": "1888",
   "file": "File:Osmar Schindler David und Goliath.jpg",
   "license": "Public domain",
@@ -2058,8 +2058,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Osmar_Schindler_David_und_Goliath.jpg",
   "painting": "paintings/david.jpg",
   "size": [
-   462,
-   673
+   561,
+   675
   ],
   "soft": false
  },
@@ -2218,7 +2218,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Gheeraerts_Francis_Drake_1591.jpg",
   "painting": "paintings/drake.jpg",
   "size": [
-   544,
+   627,
    760
   ],
   "soft": false
@@ -2290,7 +2290,7 @@
  "elijah": {
   "artist": "Giuseppe Angeli",
   "credit": "http://www.nga.gov/content/ngaweb/Collection/art-object-page.41685.html",
-  "cutout": "cutouts/elijah.png",
+  "cutout": "cutouts/elijah.webp",
   "date": "1740",
   "file": "File:Elijah Taken Up in a Chariot of Fire E11219.jpg",
   "license": "Public domain",
@@ -2298,8 +2298,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Elijah_Taken_Up_in_a_Chariot_of_Fire_E11219.jpg",
   "painting": "paintings/elijah.jpg",
   "size": [
-   487,
-   691
+   760,
+   497
   ],
   "soft": false
  },
@@ -2346,7 +2346,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jean-Paul_Laurens_-_The_Byzantine_Emperor_Honorius_-_1880.jpg",
   "painting": "paintings/empire-divided.jpg",
   "size": [
-   476,
+   536,
    760
   ],
   "soft": false
@@ -2442,7 +2442,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Edwin_Long_-_Queen_Esther_-_Google_Art_Project.jpg",
   "painting": "paintings/esther.jpg",
   "size": [
-   635,
+   653,
    760
   ],
   "soft": false
@@ -2458,7 +2458,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Euklid2.jpg",
   "painting": "paintings/euclid.jpg",
   "size": [
-   388,
+   460,
    760
   ],
   "soft": false
@@ -2466,7 +2466,7 @@
  "exile": {
   "artist": "Eduard Bendemann",
   "credit": "cropped version from http://www.buddenbrookhaus.de/index.php?getfile=flyer-babylon-v2.indd.pdf",
-  "cutout": "cutouts/exile.png",
+  "cutout": "cutouts/exile.webp",
   "date": "circa 1832date QS:P571,+1832-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Eduard Bendemann- Die trauernden Juden im Exil um 1832.jpg",
   "license": "Public domain",
@@ -2498,7 +2498,7 @@
  "fall": {
   "artist": "Peter Paul Rubens / Jan Brueghel the Elder",
   "credit": "Geheugen van Nederland : Home : Info : Pic",
-  "cutout": "cutouts/fall.png",
+  "cutout": "cutouts/fall.webp",
   "date": "1615",
   "file": "File:Jan Brueghel de Oude en Peter Paul Rubens - Het aards paradijs met de zondeval van Adam en Eva.jpg",
   "license": "Public domain",
@@ -2506,8 +2506,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jan_Brueghel_de_Oude_en_Peter_Paul_Rubens_-_Het_aards_paradijs_met_de_zondeval_van_Adam_en_Eva.jpg",
   "painting": "paintings/fall.jpg",
   "size": [
-   374,
-   527
+   376,
+   529
   ],
   "soft": false
  },
@@ -2714,7 +2714,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Frederick_II_and_eagle.jpg",
   "painting": "paintings/frederick-ii.jpg",
   "size": [
-   531,
+   553,
    760
   ],
   "soft": false
@@ -2890,7 +2890,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Eugene_Guillaume_-_the_Gracchi_(cropped).jpg",
   "painting": "paintings/gracchi.jpg",
   "size": [
-   557,
+   558,
    760
   ],
   "soft": false
@@ -3074,7 +3074,7 @@
  "hadrian": {
   "artist": "William Bell Scott",
   "credit": "Art UK",
-  "cutout": "cutouts/hadrian.png",
+  "cutout": "cutouts/hadrian.webp",
   "date": "1857",
   "file": "File:William Bell Scott (1811-1890) - The Romans Cause a Wall to Be Built for the Protection of the South - 584365 - National Trust.jpg",
   "license": "Public domain",
@@ -3082,7 +3082,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:William_Bell_Scott_(1811-1890)_-_The_Romans_Cause_a_Wall_to_Be_Built_for_the_Protection_of_the_South_-_584365_-_National_Trust.jpg",
   "painting": "paintings/hadrian.jpg",
   "size": [
-   430,
+   415,
    760
   ],
   "soft": false
@@ -3122,7 +3122,7 @@
  "hammurabi": {
   "artist": "Mbzt",
   "credit": "Own work",
-  "cutout": "cutouts/hammurabi.png",
+  "cutout": "cutouts/hammurabi.webp",
   "date": "2011",
   "file": "File:P1050763 Louvre code Hammurabi face rwk.JPG",
   "license": "CC BY 3.0",
@@ -3186,7 +3186,7 @@
  "hastings": {
   "artist": "Myrabella",
   "credit": "Own work",
-  "cutout": "cutouts/hastings.png",
+  "cutout": "cutouts/hastings.webp",
   "date": "1070sdate QS:P,+1070-00-00T00:00:00Z/8 - Photograph: 2013-03-07",
   "file": "File:Bayeux Tapestry scene57 Harold death.jpg",
   "license": "Public domain",
@@ -3195,9 +3195,9 @@
   "painting": "paintings/hastings.jpg",
   "size": [
    760,
-   424
+   427
   ],
-  "soft": false
+  "soft": true
  },
  "hatshepsut": {
   "artist": "Diego Delso",
@@ -3298,7 +3298,7 @@
  "homer": {
   "artist": "William-Adolphe Bouguereau",
   "credit": "www.visipix.com 1 July 1998, 10:23:53",
-  "cutout": "cutouts/homer.png",
+  "cutout": "cutouts/homer.webp",
   "date": "1874date QS:P571,+1874-00-00T00:00:00Z/9",
   "file": "File:William-Adolphe Bouguereau (1825-1905) - Homer and his Guide (1874).jpg",
   "license": "Public domain",
@@ -3458,7 +3458,7 @@
  "isaac": {
   "artist": "Caravaggio",
   "credit": "Self-scanned",
-  "cutout": "cutouts/isaac.png",
+  "cutout": "cutouts/isaac.webp",
   "date": "circa 1603date QS:P571,+1603-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Sacrifice of Isaac-Caravaggio (Uffizi).jpg",
   "license": "Public domain",
@@ -3467,7 +3467,7 @@
   "painting": "paintings/isaac.jpg",
   "size": [
    760,
-   635
+   546
   ],
   "soft": false
  },
@@ -3482,7 +3482,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Raffael_-_The_Prophet_Isaiah_-_1511-1512.jpg",
   "painting": "paintings/isaiah.jpg",
   "size": [
-   501,
+   507,
    760
   ],
   "soft": false
@@ -3570,7 +3570,7 @@
  "jericho": {
   "artist": "James Tissot",
   "credit": "https://thejewishmuseum.org/collection/26411-the-seven-trumpets-of-jericho-les-trompettes-de-jericho",
-  "cutout": "cutouts/jericho.png",
+  "cutout": "cutouts/jericho.webp",
   "date": "between circa 1896 and circa 1902date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1896-00-00T00:00:00Z/9,P1326,+1902-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Tissot The Seven Trumpets of Jericho.jpg",
   "license": "Public domain",
@@ -3578,10 +3578,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tissot_The_Seven_Trumpets_of_Jericho.jpg",
   "painting": "paintings/jericho.jpg",
   "size": [
-   205,
-   185
+   432,
+   271
   ],
-  "soft": false
+  "soft": true
  },
  "jerusalem-1099": {
   "artist": "Émile Signol",
@@ -3658,7 +3658,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:St_Ignatius_of_Loyola_(1491-1556)_Founder_of_the_Jesuits.jpg",
   "painting": "paintings/jesuits.jpg",
   "size": [
-   443,
+   439,
    760
   ],
   "soft": false
@@ -3739,14 +3739,14 @@
   "painting": "paintings/jonah.jpg",
   "size": [
    760,
-   453
+   554
   ],
   "soft": false
  },
  "joseph": {
   "artist": "Konstantin Flavitsky",
   "credit": "Konstantin Flavitsky",
-  "cutout": "cutouts/joseph.png",
+  "cutout": "cutouts/joseph.webp",
   "date": "1855date QS:P571,+1855-00-00T00:00:00Z/9",
   "file": "File:Konstantin Flavitsky 001.jpg",
   "license": "Public domain",
@@ -3755,7 +3755,7 @@
   "painting": "paintings/joseph.jpg",
   "size": [
    760,
-   419
+   479
   ],
   "soft": false
  },
@@ -3898,15 +3898,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_d._J._-_The_Arrogance_of_Rehoboam_-_WGA11598.jpg",
   "painting": "paintings/kingdom-divides.jpg",
   "size": [
-   382,
-   331
+   760,
+   444
   ],
-  "soft": false
+  "soft": true
  },
  "kjv": {
   "artist": "Church of England",
   "credit": "http://dewey.library.upenn.edu/sceti/printedbooksNew/index.cfm?TextID=kjbible&amp;PagePosition=1",
-  "cutout": "cutouts/kjv.png",
+  "cutout": "cutouts/kjv.webp",
   "date": "1611",
   "file": "File:King-James-Version-Bible-first-edition-title-page-1611.png",
   "license": "Public domain",
@@ -3914,10 +3914,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:King-James-Version-Bible-first-edition-title-page-1611.png",
   "painting": "paintings/kjv.jpg",
   "size": [
-   423,
-   701
+   477,
+   760
   ],
-  "soft": false
+  "soft": true
  },
  "knossos": {
   "artist": "Jebulon",
@@ -3946,7 +3946,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E9%84%AD%E6%88%90%E5%8A%9F%E7%95%AB%E5%83%8F.jpg",
   "painting": "paintings/koxinga.jpg",
   "size": [
-   458,
+   419,
    760
   ],
   "soft": false
@@ -3954,7 +3954,7 @@
  "kublai": {
   "artist": "Liu Guandao",
   "credit": "Cambridge Illustrated History of China (1999), by Patricia B. Ebrey",
-  "cutout": "cutouts/kublai.png",
+  "cutout": "cutouts/kublai.webp",
   "date": "circa 1280date QS:P571,+1280-00-00T00:00:00Z/9,P1480,Q5727902 (至元17年)",
   "file": "File:Liu-Kuan-Tao-Jagd.JPG",
   "license": "Public domain",
@@ -3962,8 +3962,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Liu-Kuan-Tao-Jagd.JPG",
   "painting": "paintings/kublai.jpg",
   "size": [
-   641,
-   760
+   760,
+   726
   ],
   "soft": false
  },
@@ -4034,7 +4034,7 @@
  "last-emperor": {
   "artist": "Unknown authorUnknown author",
   "credit": "Illustrated London News, New York Tribune",
-  "cutout": "cutouts/last-emperor.png",
+  "cutout": "cutouts/last-emperor.webp",
   "date": "1909-02-28",
   "file": "File:PuYi 1909.jpg",
   "license": "Public domain",
@@ -4082,7 +4082,7 @@
  "last-supper": {
   "artist": "Leonardo da Vinci",
   "credit": "Online Taken on 23 July 2013",
-  "cutout": "cutouts/last-supper.png",
+  "cutout": "cutouts/last-supper.webp",
   "date": "from 1495 until 1498date QS:P571,+1495-00-00T00:00:00Z/8,P580,+1495-00-00T00:00:00Z/9,P582,+1498-00-00T00:00:00Z/9",
   "file": "File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
   "license": "Public domain",
@@ -4090,8 +4090,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
   "painting": "paintings/last-supper.jpg",
   "size": [
-   512,
-   179
+   760,
+   188
   ],
   "soft": false
  },
@@ -4178,7 +4178,7 @@
  "library": {
   "artist": "O. Von Corven, Colorized by K. Vail Abdelhamid",
   "credit": "File:Ancientlibraryalex.jpg",
-  "cutout": "cutouts/library.png",
+  "cutout": "cutouts/library.webp",
   "date": "19th century ADdate QS:P,+1850-00-00T00:00:00Z/7",
   "file": "File:The Great Library of Alexandria - Colorized.jpg",
   "license": "CC0",
@@ -4186,10 +4186,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Great_Library_of_Alexandria_-_Colorized.jpg",
   "painting": "paintings/library.jpg",
   "size": [
-   754,
+   753,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "lindisfarne": {
   "artist": "User:Schillerwein",
@@ -4219,14 +4219,14 @@
   "painting": "paintings/linear-b.jpg",
   "size": [
    760,
-   293
+   135
   ],
   "soft": false
  },
  "luther": {
   "artist": "Ferdinand Pauwels",
   "credit": "https://www.amazon.co.uk/Kunst-f%C3%BCr-Alle-Print-Poster/dp/B017H3UNJ0",
-  "cutout": "cutouts/luther.png",
+  "cutout": "cutouts/luther.webp",
   "date": "1872date QS:P571,+1872-00-00T00:00:00Z/9",
   "file": "File:Ferdinand Pauwels - Luther hammers his 95 theses to the door.jpg",
   "license": "Public domain",
@@ -4458,8 +4458,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Meytens_-_Empress_Maria_Theresa_-_Hofburg,_Maria-Theresien-Zimmer.png",
   "painting": "paintings/maria-theresa.jpg",
   "size": [
-   545,
-   713
+   652,
+   712
   ],
   "soft": false
  },
@@ -4490,7 +4490,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mary_Queen_of_Scots_in_captivity.jpg",
   "painting": "paintings/mary-scots.jpg",
   "size": [
-   458,
+   482,
    760
   ],
   "soft": false
@@ -4618,7 +4618,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:A_Seated_Portrait_of_Ming_Emperor_Taizu.jpg",
   "painting": "paintings/ming.jpg",
   "size": [
-   478,
+   479,
    760
   ],
   "soft": false
@@ -4698,7 +4698,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg",
   "painting": "paintings/musa.jpg",
   "size": [
-   544,
+   534,
    760
   ],
   "soft": false
@@ -4818,7 +4818,7 @@
  "nativity": {
   "artist": "Gerard van Honthorst",
   "credit": "Google Art Project",
-  "cutout": "cutouts/nativity.png",
+  "cutout": "cutouts/nativity.webp",
   "date": "1622",
   "file": "File:Gerard van Honthorst - Adoration of the Shepherds (1622).jpg",
   "license": "Public domain",
@@ -4827,7 +4827,7 @@
   "painting": "paintings/nativity.jpg",
   "size": [
    760,
-   539
+   584
   ],
   "soft": false
  },
@@ -4906,7 +4906,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Aneurin_Bevan_and_his_wife_Jenny_Lee_in_Corwen_(1466782).jpg",
   "painting": "paintings/nhs.jpg",
   "size": [
-   681,
+   701,
    760
   ],
   "soft": false
@@ -5106,7 +5106,7 @@
  "pangu": {
   "artist": "Wang Qi",
   "credit": "A copy of Sancai Tuhui from the Asian Library in the University of British Columbia",
-  "cutout": "cutouts/pangu.png",
+  "cutout": "cutouts/pangu.webp",
   "date": "circa 1607date QS:P,+1607-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Pangu.jpg",
   "license": "Public domain",
@@ -5210,7 +5210,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Patrick_Catholic_Church_(Junction_City,_Ohio)_-_stained_glass,_Saint_Patrick_-_detail.jpg",
   "painting": "paintings/patrick.jpg",
   "size": [
-   523,
+   545,
    760
   ],
   "soft": false
@@ -5266,7 +5266,7 @@
  "pentecost": {
   "artist": "El Greco",
   "credit": "Museo Prado",
-  "cutout": "cutouts/pentecost.png",
+  "cutout": "cutouts/pentecost.webp",
   "date": "circa 1600date QS:P571,+1600-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Pentecostés (El Greco, c. 1600) Prado.jpg",
   "license": "Public domain",
@@ -5274,15 +5274,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
   "painting": "paintings/pentecost.jpg",
   "size": [
-   367,
-   704
+   350,
+   760
   ],
   "soft": false
  },
  "pericles": {
   "artist": "Philipp Foltz",
   "credit": "Private Collection https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-864-5",
-  "cutout": "cutouts/pericles.png",
+  "cutout": "cutouts/pericles.webp",
   "date": "by 1877date QS:P,+1877-00-00T00:00:00Z/7,P1326,+1877-00-00T00:00:00Z/9",
   "file": "File:Discurso funebre pericles.PNG",
   "license": "Public domain",
@@ -5290,15 +5290,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Discurso_funebre_pericles.PNG",
   "painting": "paintings/pericles.jpg",
   "size": [
-   684,
-   438
+   719,
+   491
   ],
   "soft": false
  },
  "persepolis": {
   "artist": "Phillip Maiwald (Nikopol)",
   "credit": "Own work",
-  "cutout": "cutouts/persepolis.png",
+  "cutout": "cutouts/persepolis.webp",
   "date": "2008-09-03",
   "file": "File:Persepolis stairs of the Apadana relief.jpg",
   "license": "CC BY-SA 3.0",
@@ -5355,7 +5355,7 @@
   "painting": "paintings/pharos.jpg",
   "size": [
    760,
-   584
+   612
   ],
   "soft": false
  },
@@ -5450,8 +5450,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:DelarocheKingEdward.jpg",
   "painting": "paintings/princes-tower.jpg",
   "size": [
-   321,
-   528
+   757,
+   674
   ],
   "soft": false
  },
@@ -5698,7 +5698,7 @@
  "republic": {
   "artist": "Jacques-Louis David",
   "credit": "http://www.artchive.com/artchive/D/david/brutus.jpg.html",
-  "cutout": "cutouts/republic.png",
+  "cutout": "cutouts/republic.webp",
   "date": "1789date QS:P571,+1789-00-00T00:00:00Z/9",
   "file": "File:David Brutus.jpg",
   "license": "Public domain",
@@ -5706,8 +5706,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:David_Brutus.jpg",
   "painting": "paintings/republic.jpg",
   "size": [
-   403,
-   477
+   401,
+   469
   ],
   "soft": false
  },
@@ -5786,7 +5786,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Matteo_Ricci_and_Xu_Guangqi_from_Athanasius_Kircher_(3756759)_(cropped).jpg",
   "painting": "paintings/ricci.jpg",
   "size": [
-   646,
+   645,
    760
   ],
   "soft": false
@@ -5810,7 +5810,7 @@
  "romulus": {
   "artist": "Peter Paul Rubens",
   "credit": "jQFP5Ycr2w9OUg at Google Cultural Institute maximum zoom level",
-  "cutout": "cutouts/romulus.png",
+  "cutout": "cutouts/romulus.webp",
   "date": "(1615 - 1616)",
   "file": "File:Peter Paul Rubens - Romulus and Remus - Google Art Project.jpg",
   "license": "Public domain",
@@ -5819,7 +5819,7 @@
   "painting": "paintings/romulus.jpg",
   "size": [
    760,
-   484
+   373
   ],
   "soft": false
  },
@@ -5850,7 +5850,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Archers_frieze_Darius_1st_Palace_Suse_Louvre_AOD_488_a.jpg",
   "painting": "paintings/royal-road.jpg",
   "size": [
-   608,
+   611,
    710
   ],
   "soft": false
@@ -5978,7 +5978,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Shah_Ismail_I._Inscribed_%22Ismael_Sophy_Rex_Pers%22._Painted_by_Cristofano_dell%27Altissimo,_dated_1552-1568.jpg",
   "painting": "paintings/safavids.jpg",
   "size": [
-   594,
+   604,
    760
   ],
   "soft": false
@@ -5994,7 +5994,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cristofano_dell%27Altissimo_Saladin,_Sultan_von_Aegypten.jpg",
   "painting": "paintings/saladin.jpg",
   "size": [
-   567,
+   581,
    760
   ],
   "soft": false
@@ -6226,7 +6226,7 @@
  "sermon": {
   "artist": "Carl Bloch",
   "credit": "https://freechristimages.com/bible-stories/sermon-on-the-mount.html and Carl Bloch, p. 313, ISBN 9788798746591",
-  "cutout": "cutouts/sermon.png",
+  "cutout": "cutouts/sermon.webp",
   "date": "1877",
   "file": "File:Bloch-SermonOnTheMount.jpg",
   "license": "Public domain",
@@ -6234,8 +6234,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bloch-SermonOnTheMount.jpg",
   "painting": "paintings/sermon.jpg",
   "size": [
-   656,
-   760
+   760,
+   730
   ],
   "soft": false
  },
@@ -6386,7 +6386,7 @@
  "sinaiticus": {
   "artist": "Unknown authorUnknown author",
   "credit": "Codex Sinaiticus (Gregory-Aland no. א or 01)",
-  "cutout": "cutouts/sinaiticus.png",
+  "cutout": "cutouts/sinaiticus.webp",
   "date": "This manuscript was written in the 4th century, but its history between then and its appearance in the British Library is unknown.",
   "file": "File:Codex Sinaiticus Matthew 6,4-32.JPG",
   "license": "Public domain",
@@ -6395,9 +6395,9 @@
   "painting": "paintings/sinaiticus.jpg",
   "size": [
    760,
-   746
+   700
   ],
-  "soft": false
+  "soft": true
  },
  "sinuhe": {
   "artist": "",
@@ -6434,7 +6434,7 @@
  "socrates": {
   "artist": "Jacques-Louis David",
   "credit": "https://www.metmuseum.org/collection/the-collection-online/search/436105",
-  "cutout": "cutouts/socrates.png",
+  "cutout": "cutouts/socrates.webp",
   "date": "1787date QS:P571,+1787-00-00T00:00:00Z/9",
   "file": "File:David - The Death of Socrates.jpg",
   "license": "Public domain",
@@ -6443,7 +6443,7 @@
   "painting": "paintings/socrates.jpg",
   "size": [
    760,
-   350
+   370
   ],
   "soft": false
  },
@@ -6506,10 +6506,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Song_Taizu,_0.jpg",
   "painting": "paintings/song.jpg",
   "size": [
-   517,
-   709
+   687,
+   760
   ],
-  "soft": false
+  "soft": true
  },
  "songs": {
   "artist": "",
@@ -6666,7 +6666,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bust_of_Sulla_(loan_from_Ny_Carlsberg_Glyptotek)_-_Glyptothek_-_Munich_-_Germany_2017.jpg",
   "painting": "paintings/sulla.jpg",
   "size": [
-   414,
+   413,
    760
   ],
   "soft": false
@@ -6770,7 +6770,7 @@
  "temple": {
   "artist": "James Tissot",
   "credit": "http://www.thejewishmuseum.org/onlinecollection/object_collection.php?objectid=26550&amp;artistlist=1&amp;an=James Jacques Joseph Tissot",
-  "cutout": "cutouts/temple.png",
+  "cutout": "cutouts/temple.webp",
   "date": "between circa 1896 and circa 1902date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1896-00-00T00:00:00Z/9,P1326,+1902-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Tissot Solomon Dedicates the Temple at Jerusalem.jpg",
   "license": "Public domain",
@@ -6778,8 +6778,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tissot_Solomon_Dedicates_the_Temple_at_Jerusalem.jpg",
   "painting": "paintings/temple.jpg",
   "size": [
-   111,
-   432
+   113,
+   433
   ],
   "soft": false
  },
@@ -6882,7 +6882,7 @@
  "thermopylae": {
   "artist": "Jacques-Louis David",
   "credit": "photo Shonagon 2025-03-15",
-  "cutout": "cutouts/thermopylae.png",
+  "cutout": "cutouts/thermopylae.webp",
   "date": "1814",
   "file": "File:Léonidas aux Thermopyles - Jacques-Louis David - Musée du Louvre Peintures INV 3690 ; L 3711.jpg",
   "license": "Public domain",
@@ -6891,9 +6891,9 @@
   "painting": "paintings/thermopylae.jpg",
   "size": [
    760,
-   442
+   573
   ],
-  "soft": false
+  "soft": true
  },
  "thespis": {
   "artist": "Carole Raddato from FRANKFURT, Germany (FollowingHadrian); derivative work: Speravir",
@@ -7026,7 +7026,7 @@
  "troy": {
   "artist": "Giovanni Domenico Tiepolo",
   "credit": "Web Gallery of Art: Image Info about artworkwga QS:P11807,\"t/tiepolo/giandome/1/trojan_ho\"",
-  "cutout": "cutouts/troy.png",
+  "cutout": "cutouts/troy.webp",
   "date": "circa 1760date QS:P571,+1760-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Giovanni Domenico Tiepolo - The Procession of the Trojan Horse in Troy - WGA22382.jpg",
   "license": "Public domain",
@@ -7034,8 +7034,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Tiepolo_-_The_Procession_of_the_Trojan_Horse_in_Troy_-_WGA22382.jpg",
   "painting": "paintings/troy.jpg",
   "size": [
-   534,
-   497
+   760,
+   444
   ],
   "soft": false
  },
@@ -7074,7 +7074,7 @@
  "tutankhamun": {
   "artist": "Dawid Wdowczyk",
   "credit": "Own work",
-  "cutout": "cutouts/tutankhamun.png",
+  "cutout": "cutouts/tutankhamun.webp",
   "date": "2025-12-12 06:42:58",
   "file": "File:Mask of Tutankhamun in 2025.jpg",
   "license": "CC BY 4.0",
@@ -7138,7 +7138,7 @@
  "union": {
   "artist": "Michael Dahl",
   "credit": "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof. This may be due to recognition of the \"sweat of the brow\" doctrine, allowing works to be eligible for protection through skil",
-  "cutout": "cutouts/union.png",
+  "cutout": "cutouts/union.webp",
   "date": "1705",
   "file": "File:Dahl, Michael - Queen Anne - NPG 6187.jpg",
   "license": "Public domain",
@@ -7146,7 +7146,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dahl,_Michael_-_Queen_Anne_-_NPG_6187.jpg",
   "painting": "paintings/union.jpg",
   "size": [
-   435,
+   551,
    760
   ],
   "soft": false
@@ -7178,7 +7178,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Queen%27s_Lyre_Ur_Royal_Cemetery.jpg",
   "painting": "paintings/ur-falls.jpg",
   "size": [
-   391,
+   386,
    760
   ],
   "soft": false
@@ -7355,14 +7355,14 @@
   "painting": "paintings/votes-women.jpg",
   "size": [
    760,
-   408
+   460
   ],
   "soft": false
  },
  "vulgate": {
   "artist": "Caravaggio",
   "credit": "Self-scanned",
-  "cutout": "cutouts/vulgate.png",
+  "cutout": "cutouts/vulgate.webp",
   "date": "between 1605 and 1606date QS:P571,+1605-00-00T00:00:00Z/8,P1319,+1605-00-00T00:00:00Z/9,P1326,+1606-00-00T00:00:00Z/9",
   "file": "File:Saint Jerome Writing-Caravaggio (1605-6).jpg",
   "license": "Public domain",
@@ -7370,8 +7370,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg",
   "painting": "paintings/vulgate.jpg",
   "size": [
-   612,
-   547
+   760,
+   483
   ],
   "soft": false
  },
@@ -7554,7 +7554,7 @@
  "worms": {
   "artist": "Anton von Werner",
   "credit": "https://www.staatsgalerie.de/en/g/collection/digital-collection/einzelansicht/sgs/werk/einzelansicht/0B0D3C944C3810077954978B36F59919.html",
-  "cutout": "cutouts/worms.png",
+  "cutout": "cutouts/worms.webp",
   "date": "1877date QS:P571,+1877-00-00T00:00:00Z/9",
   "file": "File:Luther at the Diet of Worms.jpg",
   "license": "Public domain",
@@ -7562,8 +7562,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Luther_at_the_Diet_of_Worms.jpg",
   "painting": "paintings/worms.jpg",
   "size": [
-   524,
-   332
+   760,
+   314
   ],
   "soft": false
  },
@@ -7626,7 +7626,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Xuanzang_w.jpg",
   "painting": "paintings/xuanzang.jpg",
   "size": [
-   349,
+   325,
    760
   ],
   "soft": false
@@ -7682,7 +7682,7 @@
  "yu": {
   "artist": "Ma Lin",
   "credit": "Digitized by NPM; image is directly from Shuge",
-  "cutout": "cutouts/yu.png",
+  "cutout": "cutouts/yu.webp",
   "date": "Active 1225 - 1264",
   "file": "File:King Yu of Xia.jpg",
   "license": "Public domain",
@@ -7690,7 +7690,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:King_Yu_of_Xia.jpg",
   "painting": "paintings/yu.jpg",
   "size": [
-   316,
+   385,
    760
   ],
   "soft": false
@@ -7762,7 +7762,7 @@
  "zhou": {
   "artist": "Unknown Chinese artist",
   "credit": "https://www.philamuseum.org/collection/object/42783",
-  "cutout": "cutouts/zhou.png",
+  "cutout": "cutouts/zhou.webp",
   "date": "19th - early 20th century",
   "file": "File:Portraits of Famous Men - King Wu of Zhou (cropped).jpg",
   "license": "Public domain",

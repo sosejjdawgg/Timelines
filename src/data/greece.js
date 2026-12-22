@@ -154,7 +154,7 @@ export const GREECE = [
     dateNote: 'Herodotus says 300 Spartans; several thousand other Greeks fought too.',
     refs: 'Herodotus VII.201\u2013233',
     summary: 'Leonidas and his Spartans hold the pass against Xerxes\u2019 army for three days. Weeks later the Greek fleet wins at Salamis.',
-    painting: { file: 'File:Léonidas aux Thermopyles - Jacques-Louis David - Musée du Louvre Peintures INV 3690 ; L 3711.jpg', search: ['Jacques-Louis David Leonidas at Thermopylae', 'Leonidas at Thermopylae David'], artist: 'Jacques-Louis David', title: 'Leonidas at Thermopylae', year: '1814' },
+    painting: { file: 'File:Léonidas aux Thermopyles - Jacques-Louis David - Musée du Louvre Peintures INV 3690 ; L 3711.jpg', search: ['Jacques-Louis David Leonidas at Thermopylae', 'Leonidas at Thermopylae David'], artist: 'Jacques-Louis David', title: 'Leonidas at Thermopylae', year: '1814', mode: 'soft' },
   },
   {
     id: 'salamis', year: -480, lane: 'greece', tier: 'major', category: 'war',
@@ -253,7 +253,7 @@ export const GREECE = [
     dateNote: 'The traditional date; the school lasted in some form until AD 529.',
     refs: 'Diogenes Laertius, Lives III.7',
     summary: 'Plato opens a school in a grove outside Athens. His pupil Aristotle studies there for twenty years, then tutors the young Alexander.',
-    painting: { file: 'File:"The School of Athens" by Raffaello Sanzio da Urbino.jpg', search: ['Raphael School of Athens', 'The School of Athens fresco'], artist: 'Raphael', title: 'The School of Athens', year: '1509\u201311' },
+    painting: { file: 'File:"The School of Athens" by Raffaello Sanzio da Urbino.jpg', search: ['Raphael School of Athens', 'The School of Athens fresco'], artist: 'Raphael', title: 'The School of Athens', year: '1509\u201311', mode: 'soft' },
   },
   {
     id: 'leuctra', year: -371, lane: 'greece', tier: 'minor', category: 'war',
@@ -334,7 +334,7 @@ export const GREECE = [
     dateNote: 'Told by Polybius, Livy and Plutarch. The mirrors that burned ships appear only in much later writers.',
     refs: 'Polybius VIII.3–7; Plutarch, Marcellus 14–19',
     summary: 'The greatest mathematician of the ancient world keeps Rome’s army out for two years with cranes and catapults. When the city falls a soldier kills him, bent over a diagram.',
-    painting: { file: 'File:Domenico-Fetti Archimedes 1620.jpg', search: 'Domenico Fetti Archimedes', artist: 'Domenico Fetti', title: 'Archimedes Thoughtful', year: '1620' },
+    painting: { file: 'File:Domenico-Fetti Archimedes 1620.jpg', search: 'Domenico Fetti Archimedes', artist: 'Domenico Fetti', title: 'Archimedes Thoughtful', year: '1620', mode: 'soft' },
   },
   {
     id: 'nike', year: -190, lane: 'greece', tier: 'minor', category: 'culture',
@@ -352,7 +352,7 @@ export const GREECE = [
     dateNote: 'The same year Rome destroyed Carthage.',
     refs: 'Pausanias VII.16; Polybius XXXIX',
     summary: 'The Roman consul Mummius sacks Corinth after the Achaean revolt. Greece becomes a Roman province, but its culture conquers Rome.',
-    painting: { search: ['Tony Robert-Fleury The Last Day of Corinth', 'Last Day of Corinth painting'], artist: 'Tony Robert-Fleury', title: 'The Last Day of Corinth', year: '1870' },
+    painting: { search: ['Tony Robert-Fleury The Last Day of Corinth', 'Last Day of Corinth painting'], artist: 'Tony Robert-Fleury', title: 'The Last Day of Corinth', year: '1870', mode: 'soft' },
   },
   {
     id: 'antikythera', year: -80, lane: 'greece', tier: 'minor', category: 'invention',
