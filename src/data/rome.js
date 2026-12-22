@@ -64,7 +64,7 @@ export const ROME = [
     dateNote: 'The bronze tablets are lost; the text is known from later quotations.',
     refs: 'Livy III.33–57',
     summary: 'Rome’s laws are written down and set up in the Forum where all can see them. Schoolboys in Cicero’s day still learn them by heart.',
-    painting: { search: ['Twelve Tables Roman law engraving', 'Roman citizens examining the Twelve Tables'], artist: 'Unknown engraver', title: 'The Twelve Tables', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:Twelve Tables Engraving.jpg', search: ['Twelve Tables Roman law engraving', 'Roman citizens examining the Twelve Tables'], artist: 'Unknown engraver', title: 'The Twelve Tables', year: '19th century', mode: 'soft' },
   },
   {
     id: 'gauls', year: -390, lane: 'rome', tier: 'major', category: 'war',

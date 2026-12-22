@@ -78,7 +78,7 @@ export const HRE = [
     dateNote: 'He entered Jerusalem in March 1229.',
     refs: '',
     summary: 'An emperor who writes about falcons and talks with Muslim scholars wins back Jerusalem by treaty, without a battle, while excommunicated by the Pope.',
-    painting: { search: 'Frederick II De arte venandi cum avibus falcon', artist: 'Unknown illuminator', title: 'Frederick II, De arte venandi cum avibus', year: 'c. 1260' },
+    painting: { file: 'File:Frederick II and eagle.jpg', search: 'Frederick II De arte venandi cum avibus falcon', artist: 'Unknown illuminator', title: 'Frederick II, De arte venandi cum avibus', year: 'c. 1260' },
   },
   {
     id: 'rudolf-habsburg', year: 1273, lane: 'rome', tier: 'minor', category: 'power',

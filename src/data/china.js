@@ -341,7 +341,7 @@ export const CHINA = [
     dateNote: 'It joined older canals, some a thousand years old.',
     refs: 'Suishu 3, 24',
     summary: 'The second Sui emperor has millions of workers join the Yellow River to the Yangzi. It feeds the capital for a thousand years, and helps to ruin his dynasty.',
-    painting: { search: ['Emperor Yang of Sui boat Grand Canal painting', 'Grand Canal China painting'], artist: 'Unknown painter', title: 'Emperor Yang of Sui on the Grand Canal', year: '18th century', mode: 'soft' },
+    painting: { file: 'File:Xu Yang - The Qianlong Emperor\'s Southern Inspection Tour, Scroll Six, Entering Suzhou along the Grand Canal - 1988.350a–d - Metropolitan Museum of Art.jpg', search: ['Emperor Yang of Sui boat Grand Canal painting', 'Grand Canal China painting'], artist: 'Xu Yang', title: 'The Qianlong Emperor Entering Suzhou along the Grand Canal', year: '1770', mode: 'soft' },
   },
   {
     id: 'tang', year: 641, lane: 'china', tier: 'major', category: 'power',

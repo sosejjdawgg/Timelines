@@ -749,7 +749,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Lives of both brothers survive in Old Slavonic.',
     refs: 'Life of Constantine; Life of Methodius',
     summary: 'Two brothers from Thessalonica go to teach the Slavs in their own language, and invent an alphabet to write it down. Their pupils create Cyrillic, named after Cyril.',
-    painting: { search: 'Jan Matejko Cyril and Methodius', artist: 'Jan Matejko', title: 'Saints Cyril and Methodius', year: '1885' },
+    painting: { file: 'File:Jan Matejko Cyryl Metody.jpg', search: 'Jan Matejko Cyril and Methodius', artist: 'Jan Matejko', title: 'Saints Cyril and Methodius', year: '1885' },
   },
   {
     id: 'rus', year: 988, lane: 'christianity', tier: 'minor', category: 'faith',

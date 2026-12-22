@@ -188,7 +188,7 @@ export const EGYPT = [
     dateNote: 'The fifth year of Merneptah. It is the earliest certain mention of Israel outside the Bible.',
     refs: 'Merneptah Stele, line 27',
     summary: 'Merneptah’s victory stone lists his conquests in Canaan. One line says: “Israel is laid waste, its seed is not.”',
-    painting: { search: 'Merneptah stele Cairo', artist: 'Egyptian scribes', title: 'The Merneptah Stele', year: 'c. 1208 BC' },
+    painting: { file: 'File:Kairo Museum Merenptah-Stele 01.jpg', search: 'Merneptah stele Cairo', artist: 'Egyptian scribes', title: 'The Merneptah Stele', year: 'c. 1208 BC' },
   },
   {
     id: 'sea-peoples', year: -1175, lane: 'egypt', tier: 'major', category: 'war',
@@ -242,7 +242,7 @@ export const EGYPT = [
     dateNote: 'Herodotus did not believe that they saw the sun on their right hand, which is what convinces many modern readers.',
     refs: 'Herodotus IV.42',
     summary: 'Pharaoh Necho II digs at a canal to the Red Sea and sends Phoenician sailors south. In their third year, says Herodotus, they come home through the Strait of Gibraltar.',
-    painting: { search: ['Phoenician ship sarcophagus relief Sidon', 'Phoenician ship relief'], artist: 'Phoenician sculptor', title: 'Phoenician ship relief', year: '2nd century AD', mode: 'soft' },
+    painting: { file: 'File:Sidon, Sarcophagus relief of a boat.jpg', search: ['Phoenician ship sarcophagus relief Sidon', 'Phoenician ship relief'], artist: 'Phoenician sculptor', title: 'Phoenician ship relief', year: '2nd century AD', mode: 'soft' },
   },
   {
     id: 'cambyses', year: -525, lane: 'egypt', tier: 'major', category: 'war',
@@ -395,7 +395,7 @@ export const EGYPT = [
     dateNote: 'The Cairo chronicler Ibn Iyas lived through it.',
     refs: 'Ibn Iyas, Bada’i al-zuhur',
     summary: 'Sultan Selim I brings cannon against Mamluk cavalry and takes Cairo. Egypt is ruled from Istanbul, at least in name, for four centuries.',
-    painting: { search: ['Selim I Egypt campaign miniature Ridaniya', 'Selim I portrait miniature'], artist: 'Unknown illuminator', title: 'Selim I in Egypt', year: '16th century', mode: 'soft' },
+    painting: { file: 'File:Selim I.jpg', search: ['Selim I Egypt campaign miniature Ridaniya', 'Selim I portrait miniature'], artist: 'Unknown artist', title: 'Sultan Selim I', year: '16th century', mode: 'soft' },
   },
   {
     id: 'napoleon-egypt', year: 1798, lane: 'egypt', tier: 'major', category: 'war',

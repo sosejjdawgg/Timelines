@@ -57,7 +57,7 @@ export const ENGLAND = [
     dateNote: 'Radiocarbon dated; chemistry in his teeth shows he grew up near the Alps.',
     refs: '',
     summary: 'A man raised in central Europe is buried near Stonehenge with archer’s gear, copper knives and some of the oldest gold found in Britain. Metal has arrived, and with it the Bell Beaker people.',
-    painting: { search: ['Bell Beaker pottery British Museum', 'Bell beaker vessel'], artist: 'Bell Beaker potters', title: 'Bell Beaker', year: 'c. 2300 BC' },
+    painting: { file: 'File:The Amesbury Archer.JPG', search: ['Bell Beaker pottery British Museum', 'Bell beaker vessel'], artist: 'Photograph, Salisbury Museum', title: 'The grave of the Amesbury Archer', year: 'c. 2300 BC' },
   },
   {
     id: 'uffington', year: -1000, lane: 'england', tier: 'minor', category: 'culture',
@@ -246,7 +246,7 @@ export const ENGLAND = [
     dateNote: 'Her campaigns are recorded in the Mercian Register, part of the Anglo-Saxon Chronicle.',
     refs: 'Anglo-Saxon Chronicle, Mercian Register',
     summary: 'Alfred’s daughter rules Mercia in her own right. She builds a chain of fortified towns and takes Derby and Leicester back from the Danes.',
-    painting: { search: ['Æthelflæd Cartulary of Abingdon Abbey', 'Aethelflaed'], artist: 'Unknown illuminator', title: 'Æthelflæd, from the Abingdon cartulary', year: 'c. 1220' },
+    painting: { file: 'File:Æðelflæd (British Library MS Cotton Claudius B VI, folio 14r).jpg', search: ['Æthelflæd Cartulary of Abingdon Abbey', 'Aethelflaed'], artist: 'Unknown illuminator', title: 'Æthelflæd, from the Abingdon cartulary', year: 'c. 1220' },
   },
   {
     id: 'athelstan', year: 927, lane: 'england', tier: 'major', category: 'power',

@@ -28,7 +28,7 @@ export const GREECE = [
     dateNote: 'Radiocarbon points to about 1600 BC; some archaeologists still prefer c. 1500.',
     refs: '',
     summary: 'A volcano tears the island of Santorini apart and buries the town of Akrotiri in ash. Its people had time to flee, and their wall paintings survive as bright as new.',
-    painting: { search: ['Akrotiri ship procession fresco', 'Akrotiri fresco boxers'], artist: 'Minoan painter', title: 'Ship procession fresco, Akrotiri', year: 'c. 1600 BC', mode: 'soft' },
+    painting: { file: 'File:Minoan fresco, showing a fleet and settlement Akrotiri.jpg', search: ['Akrotiri ship procession fresco', 'Akrotiri fresco boxers'], artist: 'Minoan painter', title: 'Ship procession fresco, Akrotiri', year: 'c. 1600 BC', mode: 'soft' },
   },
   {
     id: 'mycenae', year: -1550, lane: 'greece', tier: 'minor', category: 'power',
