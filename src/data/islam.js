@@ -335,7 +335,7 @@ export const ISLAM = [
     painting: { file: 'Abd al Rahman III.jpg', search: 'Baixeras Abd al-Rahman III', artist: 'Dionís Baixeras', title: 'Abd al-Rahman III receives an ambassador (detail)', year: '1885', mode: 'soft' },
   },
   {
-    id: 'qarmatians', year: 930, lane: 'islam', tier: 'major', category: 'disaster',
+    id: 'qarmatians', year: 930, lane: 'islam', tier: 'major', category: 'war',
     title: 'The Black Stone Is Stolen',
     date: 'January 930', dating: 'historical',
     dateNote: 'During the pilgrimage of the year 317. The stone came back in 951.',
@@ -443,7 +443,7 @@ export const ISLAM = [
     painting: { file: '"The Elephant Clock", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DP234075.jpg', search: ['Al-Jazari elephant clock', 'elephant clock Jazari manuscript Metropolitan'], artist: 'Farrukh ibn Abd al-Latif', title: 'The Elephant Clock, from al-Jazari’s book of machines', year: '1315', mode: 'soft' },
   },
   {
-    id: 'khwarazm', year: 1220, lane: 'islam', tier: 'major', category: 'disaster',
+    id: 'khwarazm', year: 1220, lane: 'islam', tier: 'major', category: 'war',
     title: 'The Mongols Empty the Cities of the East',
     date: '1219–1221', dating: 'historical',
     dateNote: 'Bukhara fell in February 1220, Merv and Nishapur in 1221.',
@@ -776,7 +776,7 @@ export const ISLAM = [
     painting: { file: 'File:General Gordon\'s Last Stand.jpg', search: 'General Gordon\'s Last Stand George William Joy', artist: 'George William Joy', title: 'General Gordon’s Last Stand', year: '1893', mode: 'soft' },
   },
   {
-    id: 'armenian', year: 1915, lane: 'islam', tier: 'major', category: 'disaster',
+    id: 'armenian', year: 1915, lane: 'islam', tier: 'major', category: 'war',
     title: 'The Armenian Genocide',
     date: '1915–1917', dating: 'historical',
     dateNote: 'Armenian leaders in Istanbul were arrested on 24 April 1915, now the day of remembrance.',
