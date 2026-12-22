@@ -126,13 +126,13 @@ export const PLAIN = {
 };
 
 export const LANE_PAGES = {
-  england: { title: 'History of England timeline', intro: 'From the drowning of Doggerland to the Battle of Britain, under each of the names the land has gone by.' },
+  england: { title: 'History of England timeline', intro: 'From the drowning of Doggerland to the coronation of Elizabeth II, under each of the names the land has gone by.' },
   christianity: { title: 'Bible and Christianity timeline', intro: 'From the stories of Genesis through the kings, the exile and the life of Jesus, to the councils, scribes and printers who handed the Bible on.' },
   rome: { title: 'Roman Empire timeline', intro: 'From Romulus and the Republic to the emperors, then on through Constantinople and the Holy Roman Empire to 1806.' },
-  egypt: { title: 'Ancient Egypt timeline', intro: 'From the first king of a united Egypt to the death of Cleopatra.' },
-  mesopotamia: { title: 'Mesopotamia and Persia timeline', intro: 'Sumer, Akkad, Assyria, Babylon and Persia, from the first writing to the Arab conquest.' },
-  china: { title: 'Chinese dynasties timeline', intro: 'From the creation myths and the painted pots of the Yellow River, through the dynasties, to the last emperor.' },
-  greece: { title: 'Ancient Greece timeline', intro: 'From the palace of Knossos to the Roman conquest, by way of Homer, Marathon, Socrates and Alexander.' },
+  egypt: { title: 'Ancient Egypt timeline', intro: 'From the first king of a united Egypt to the death of Cleopatra, then on through Saladin’s Cairo to the finding of Tutankhamun’s tomb.' },
+  mesopotamia: { title: 'Mesopotamia and Persia timeline', intro: 'Sumer, Akkad, Assyria, Babylon and Persia, from the first shrines and the first writing to the caliphs of Baghdad, the Mongols and the shahs.' },
+  china: { title: 'Chinese dynasties timeline', intro: 'From the creation myths and the painted pots of the Yellow River, through the dynasties, to the last emperor and the People’s Republic.' },
+  greece: { title: 'Ancient Greece timeline', intro: 'From the palace of Knossos to the closing of the schools of Athens, by way of Homer, Marathon, Socrates and Alexander.' },
 };
 
 // Guides follow a question across the lanes. Events are listed in the order they should be read.

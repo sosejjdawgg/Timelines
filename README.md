@@ -30,7 +30,7 @@ The build also writes plain HTML pages that search engines and students can read
 
 ## Painting cut-outs
 
-`.github/workflows/cutouts.yml` runs `scripts/cutouts/make_cutouts.py` whenever the event data changes. For each event it finds the painting on Wikimedia Commons, cuts out the subject with a background-removal model (BiRefNet via rembg), and commits `public/cutouts/<id>.png`, `public/paintings/<id>.jpg` and the credits in `public/cutouts/manifest.json`. Only public-domain or Creative Commons images are used.
+`.github/workflows/cutouts.yml` runs `scripts/cutouts/make_cutouts.py` whenever the event data changes. For each event it finds the painting on Wikimedia Commons, cuts out the subject with a background-removal model (BiRefNet via rembg), and commits `public/cutouts/<id>.webp`, `public/paintings/<id>.jpg` and the credits in `public/cutouts/manifest.json`. Only public-domain or Creative Commons images are used.
 
 - To redo a cut-out, add its id to `scripts/cutouts/redo.txt` and push.
 - Cut-outs are touched up automatically (`scripts/cutouts/touchup.py`): stray fragments are dropped, pin-holes filled and edges smoothed.

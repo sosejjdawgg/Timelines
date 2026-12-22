@@ -4,7 +4,8 @@
   "description": "A 3D timeline you pull yourself through: Christianity and England.",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/narratives/check.mjs",
+    "check": "node scripts/events/check.mjs --summary && node scripts/narratives/check.mjs",
+    "prebuild": "npm run check",
     "build": "vite build",
     "preview": "vite preview",
     "check:narratives": "node scripts/narratives/check.mjs --coverage"

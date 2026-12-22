@@ -4,7 +4,7 @@ For every event in the timeline:
   1. find the painting on Wikimedia Commons (exact file title, else a search),
   2. save the full painting to public/paintings/<id>.jpg for the detail view,
   3. cut the main subject out with a background-removal model (BiRefNet via rembg),
-  4. save it, trimmed, to public/cutouts/<id>.png,
+  4. save it, trimmed, to public/cutouts/<id>.webp (older ones are .png),
   5. record credit and licence in public/cutouts/manifest.json.
 
 Existing cut-outs are kept unless FORCE=1 or the id is listed in ONLY.
@@ -132,8 +132,10 @@ def main():
 
     for ev in events:
         eid = ev['id']
-        out = os.path.join(CUT_DIR, f'{eid}.png')
-        todo = FORCE or eid in ONLY or eid in REDO or not os.path.exists(out)
+        out = os.path.join(CUT_DIR, f'{eid}.webp')
+        old = os.path.join(CUT_DIR, f'{eid}.png')
+        done = os.path.exists(out) or os.path.exists(old)
+        todo = FORCE or eid in ONLY or eid in REDO or not done
         if ONLY and eid not in ONLY:
             todo = False
         if not todo:
@@ -188,7 +190,9 @@ def main():
             if bbox:
                 cut = cut.crop(bbox)
             cut.thumbnail((760, 760))
-            cut.save(out)
+            cut.save(out, quality=88, method=6)
+            if os.path.exists(old):
+                os.remove(old)
 
             manifest[eid] = {
                 'file': title, 'match': how,
@@ -198,7 +202,7 @@ def main():
                 'license': strip_html(meta.get('LicenseShortName', {}).get('value')),
                 'credit': strip_html(meta.get('Credit', {}).get('value'))[:300],
                 'painting': f'paintings/{eid}.jpg',
-                'cutout': f'cutouts/{eid}.png',
+                'cutout': f'cutouts/{eid}.webp',
                 'size': list(cut.size),
                 'soft': soft,  # no clean subject: the site shows the whole painting in a frame
             }
