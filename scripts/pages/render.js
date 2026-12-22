@@ -8,7 +8,8 @@ import { scanLinks } from '../../src/data/scans.js';
 import { PLAIN, LANE_PAGES, GUIDES } from '../../src/data/study.js';
 import { KINDS } from '../../src/detail.js';
 import { creditFor } from '../../src/credit.js';
-import { CATEGORIES, DATING } from '../../src/data/categories.js';
+import { CATEGORIES, DATING, DATING_MEANS } from '../../src/data/categories.js';
+import { sameTime, undated } from '../../src/sametime.js';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json', root)));
@@ -16,7 +17,6 @@ const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json',
 const byId = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 const plainName = (ev) => PLAIN[ev.id] || ev.title;
-const undated = (ev) => ev.dating === 'primeval';
 const inLane = (id) => EVENTS.filter((e) => e.lane === id);
 
 for (const g of GUIDES) for (const id of g.events) if (!byId[id]) throw new Error(`study guide ${g.id}: no event "${id}"`);
@@ -108,16 +108,6 @@ function sourceItem([key, loc, phrase]) {
   return `<li>${s.author ? `${esc(s.author)}, ` : ''}<cite>${esc(s.title)}</cite>, ${esc([s.publisher, s.year].filter(Boolean).join(', '))}${loc ? ` — ${esc(loc)}` : ''}${links.length ? `<span class="links">${links.join('')}</span>` : ''}</li>`;
 }
 
-// the closest dated scene in each other lane, as long as it is reasonably near in time
-function meanwhile(ev) {
-  if (undated(ev)) return [];
-  const reach = ev.year < -1000 ? 300 : ev.year < 1000 ? 100 : 60;
-  return LANES.filter((l) => l.id !== ev.lane)
-    .map((l) => inLane(l.id).filter((e) => !undated(e)).sort((a, b) => Math.abs(a.year - ev.year) - Math.abs(b.year - ev.year))[0])
-    .filter((e) => e && Math.abs(e.year - ev.year) <= reach)
-    .sort((a, b) => a.year - b.year);
-}
-
 function eventPage(ev, site, sizes) {
   const lane = laneById[ev.lane];
   const m = manifest[ev.id];
@@ -148,7 +138,7 @@ function eventPage(ev, site, sizes) {
 
   const lanemates = inLane(ev.lane);
   const at = lanemates.indexOf(ev);
-  const near = meanwhile(ev);
+  const near = sameTime(ev, EVENTS);
   const guides = GUIDES.filter((g) => g.events.includes(ev.id));
   const url = site + path;
 
@@ -194,12 +184,12 @@ ${m ? `<figure class="hero${s.h > s.w ? ' tall' : ''}">
 </figure>` : ''}
 <p class="lead">${esc(ev.summary)}${marks(claims.summary)}</p>
 <p><a class="go" href="${up}#event/${ev.id}">See it on the 3D timeline</a></p>
-${ev.dateNote ? `<section><h2>How we know the date</h2><p>${esc(ev.dateNote)}${marks(claims.dateNote)}</p></section>` : ''}
+${ev.dateNote ? `<section><h2>How we know the date</h2><p>${esc(ev.dateNote)}${marks(claims.dateNote)}</p><p class="aside">${esc(DATING_MEANS[ev.dating])}</p></section>` : ''}
+${near.length ? `<section><h2>What happened at the same time</h2><ul class="near">${near.map(({ ev: e, gap }) => `<li style="--lane:${laneById[e.lane].glow}"><a href="${up}events/${e.id}/">${manifest[e.id] ? `<img src="${up}thumbs/${e.id}.webp" width="${sizes[e.id].tw}" height="${sizes[e.id].th}" alt="" loading="lazy">` : '<span></span>'}<span><span class="where">${esc(gap)}</span><strong>${esc(e.title)}</strong><span class="when">${esc(laneById[e.lane].name)} <span>${esc(e.date)}</span></span></span></a></li>`).join('')}</ul></section>` : ''}
 ${ev.refs ? `<section><h2>Where to read about it</h2><p>${esc(ev.refs)}${marks(claims.refs)}</p></section>` : ''}
 ${narratives.length ? `<section class="accounts"><h2>Different accounts</h2>
 ${narratives.map((n) => `<h3>${esc(n.title)}</h3><p class="who">${esc(KINDS[n.kind] || n.kind)}, ${esc(n.tradition)}</p><p>${esc(n.text)}${marks(n.cites)}</p>`).join('\n')}</section>` : ''}
 ${cited.size ? `<section class="sources"><h2>Sources</h2><ol>${[...cited.values()].map((c, i) => sourceItem(c).replace('<li>', `<li id="source-${i + 1}">`)).join('\n')}</ol></section>` : ''}
-${near.length ? `<section><h2>Around the same time</h2><ul class="near">${near.map((e) => `<li><span class="when">${esc(e.date)}</span> <a href="${up}events/${e.id}/">${esc(e.title)}</a> <span class="where">${esc(laneById[e.lane].name)}</span></li>`).join('')}</ul></section>` : ''}
 ${guides.length ? `<section><h2>Study guides with this event</h2><ul>${guides.map((g) => `<li><a href="${up}study/${g.id}/">${esc(g.title)}</a></li>`).join('')}</ul></section>` : ''}
 <section class="citing"><h2>Cite this page</h2>
 <dl><dt>MLA</dt><dd>“${esc(ev.title)}.” <i>Timelines</i>, ${esc(url)}.</dd>
