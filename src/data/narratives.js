@@ -1,5 +1,6 @@
 // Accepted narratives and the counter-narratives around them, with a source
-// for every claim. Keyed by event id (see christianity.js / england.js).
+// for every claim. Keyed by event id. The seventeen events the board began with
+// are below; the rest are in narratives/, one file per lane.
 //
 // Each entry:
 //   claims      sources for the event's own text: { summary: [...], dateNote: [...] }
@@ -7,11 +8,13 @@
 //
 //   kind   'accepted'   – the mainstream teaching of the tradition the event belongs to
 //          'scholarship'– what historians, archaeologists or scientists conclude
-//          'tradition'  – how another living faith tells it (never labelled myth or heresy)
+//          'tradition'  – how another living faith, people or community tells it
+//                         (never labelled myth or heresy)
 //          'myth'       – an older or parallel myth from a neighbouring culture
 //          'legend'     – apocrypha, folklore, later embellishment, forgery
 //          'heresy'     – a reading that a church council or authority condemned
-//          'polemic'    – a hostile account from an opponent of the tradition
+//          'polemic'    – a rival account: the other side's version, or an opponent's or
+//                         a critic's verdict (shown as "Rival account")
 //
 //   cites  [[sourceKey, location, searchPhrase?], ...] – keys from sources.js. At least one per
 //          narrative and per claim; scripts/narratives/check.mjs enforces this.
@@ -22,7 +25,23 @@
 // two or three sentences. Never invent page numbers; give a chapter, verse,
 // tablet or section instead when unsure.
 
+import { ENGLAND_NARRATIVES } from './narratives/england.js';
+import { CHRISTIANITY_NARRATIVES } from './narratives/christianity.js';
+import { ROME_NARRATIVES } from './narratives/rome.js';
+import { EGYPT_NARRATIVES } from './narratives/egypt.js';
+import { MESOPOTAMIA_NARRATIVES } from './narratives/mesopotamia.js';
+import { GREECE_NARRATIVES } from './narratives/greece.js';
+import { CHINA_NARRATIVES } from './narratives/china.js';
+
 export const NARRATIVES = {
+  ...ENGLAND_NARRATIVES,
+  ...CHRISTIANITY_NARRATIVES,
+  ...ROME_NARRATIVES,
+  ...EGYPT_NARRATIVES,
+  ...MESOPOTAMIA_NARRATIVES,
+  ...GREECE_NARRATIVES,
+  ...CHINA_NARRATIVES,
+
   creation: {
     claims: {
       summary: [['kjv', 'Genesis 1:1\u20132:3']],

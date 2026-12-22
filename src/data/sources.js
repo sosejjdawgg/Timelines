@@ -1,5 +1,7 @@
 // Bibliography. Every claim in narratives.js points at one of these keys,
 // with a location (chapter, verse, page, section) where one applies.
+// Works first cited by the lane files in narratives/ are in sources/, one file
+// per lane. Any lane may cite any key, and a key may be defined only once.
 //
 //   kind   'primary'  – an ancient or original text (scripture, myth, chronicle)
 //          'scholarly'– modern scholarship, archaeology or science
@@ -7,7 +9,23 @@
 //
 // Keep entries in the style below: author, title, publisher/journal, year.
 
+import { ENGLAND_SOURCES } from './sources/england.js';
+import { CHRISTIANITY_SOURCES } from './sources/christianity.js';
+import { ROME_SOURCES } from './sources/rome.js';
+import { EGYPT_SOURCES } from './sources/egypt.js';
+import { MESOPOTAMIA_SOURCES } from './sources/mesopotamia.js';
+import { GREECE_SOURCES } from './sources/greece.js';
+import { CHINA_SOURCES } from './sources/china.js';
+
 export const SOURCES = {
+  ...ENGLAND_SOURCES,
+  ...CHRISTIANITY_SOURCES,
+  ...ROME_SOURCES,
+  ...EGYPT_SOURCES,
+  ...MESOPOTAMIA_SOURCES,
+  ...GREECE_SOURCES,
+  ...CHINA_SOURCES,
+
   // ── Scripture & ancient religious texts ───────────────────────────
   kjv: { kind: 'primary', title: 'The Holy Bible, Authorized (King James) Version', publisher: 'London: Robert Barker', year: '1611' },
   nrsv: { kind: 'primary', author: 'Michael D. Coogan (ed.)', title: 'The New Oxford Annotated Bible with the Apocrypha (NRSV), 4th edn', publisher: 'Oxford University Press', year: '2010' },

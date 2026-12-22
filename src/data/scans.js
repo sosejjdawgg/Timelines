@@ -84,6 +84,232 @@ export const SCANS = {
       { kind: 'text', label: 'Valla, the Donation treatise, trans. C. B. Coleman (1922), Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/70092' },
     ],
   },
+
+  // Free full texts on Project Gutenberg, in older translations
+  livy: {
+    links: [
+      { kind: 'text', label: 'Livy, Books 1–8, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/19725' },
+      { kind: 'text', label: 'Livy, Books 9–26, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/10907' },
+    ],
+  },
+  suetonius: {
+    links: [
+      { kind: 'text', label: 'Suetonius, Lives of the Twelve Caesars, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/6400' },
+    ],
+  },
+  plutarchLives: {
+    links: [
+      { kind: 'text', label: 'Plutarch’s Lives, revised by A. H. Clough, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/674' },
+    ],
+  },
+  polybius: {
+    links: [
+      { kind: 'text', label: 'Polybius, Histories, vol. 1, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/44125' },
+      { kind: 'text', label: 'Polybius, Histories, vol. 2, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/44126' },
+    ],
+  },
+  caesarGallic: {
+    links: [
+      { kind: 'text', label: 'Caesar’s Gallic and Civil Wars, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/10657' },
+    ],
+  },
+  caesarCivil: {
+    links: [
+      { kind: 'text', label: 'Caesar’s Gallic and Civil Wars, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/10657' },
+    ],
+  },
+  tacitusHist: {
+    links: [
+      { kind: 'text', label: 'Tacitus, The Histories, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/16927' },
+    ],
+  },
+  meditations: {
+    links: [
+      { kind: 'text', label: 'Marcus Aurelius, Meditations, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/2680' },
+    ],
+  },
+  aeneid: {
+    links: [
+      { kind: 'text', label: 'Virgil, The Aeneid, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/228' },
+    ],
+  },
+  sallust: {
+    links: [
+      { kind: 'text', label: 'Sallust, Catiline and Jugurtha, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/7990' },
+    ],
+  },
+  ciceroDuties: {
+    links: [
+      { kind: 'text', label: 'Cicero, De Officiis, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/47001' },
+    ],
+  },
+  procopiusWars: {
+    links: [
+      { kind: 'text', label: 'Procopius, Wars, Books 1–2, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/16764' },
+      { kind: 'text', label: 'Procopius, Wars, Books 3–4, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/16765' },
+    ],
+  },
+  villehardouin: {
+    links: [
+      { kind: 'text', label: 'Villehardouin and Joinville, Chronicles of the Crusades, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/6032' },
+    ],
+  },
+  macaulayLays: {
+    links: [
+      { kind: 'text', label: 'Macaulay, Lays of Ancient Rome, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/847' },
+    ],
+  },
+  cellini: {
+    links: [
+      { kind: 'text', label: 'Cellini, Autobiography, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/4028' },
+    ],
+  },
+  bede: {
+    links: [
+      { kind: 'text', label: 'Bede, Ecclesiastical History, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/38326' },
+    ],
+  },
+  asc: {
+    links: [
+      { kind: 'text', label: 'The Anglo-Saxon Chronicle, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/657' },
+    ],
+  },
+  gildas: {
+    links: [
+      { kind: 'text', label: 'J. A. Giles, Old English Chronicles, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/37848' },
+    ],
+  },
+  nennius: {
+    links: [
+      { kind: 'text', label: 'J. A. Giles, Old English Chronicles, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/37848' },
+    ],
+  },
+  asser: {
+    links: [
+      { kind: 'text', label: 'J. A. Giles, Old English Chronicles, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/37848' },
+    ],
+  },
+  geoffrey: {
+    links: [
+      { kind: 'text', label: 'J. A. Giles, Old English Chronicles, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/37848' },
+    ],
+  },
+  bradford: {
+    links: [
+      { kind: 'text', label: 'Bradford, History of Plymouth Plantation, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/24950' },
+    ],
+  },
+  pepys: {
+    links: [
+      { kind: 'text', label: 'The Diary of Samuel Pepys, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/4200' },
+    ],
+  },
+  defoePlague: {
+    links: [
+      { kind: 'text', label: 'Defoe, A Journal of the Plague Year, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/376' },
+    ],
+  },
+  vindication: {
+    links: [
+      { kind: 'text', label: 'Wollstonecraft, A Vindication of the Rights of Woman, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/3420' },
+    ],
+  },
+  seacole: {
+    links: [
+      { kind: 'text', label: 'Seacole, Wonderful Adventures, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/23031' },
+    ],
+  },
+  darwinOrigin: {
+    links: [
+      { kind: 'text', label: 'Darwin, On the Origin of Species, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/1228' },
+    ],
+  },
+  webster1789: {
+    links: [
+      { kind: 'text', label: 'Webster, Dissertations on the English Language, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/45738' },
+    ],
+  },
+  confessions: {
+    links: [
+      { kind: 'text', label: 'Augustine, Confessions, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/3296' },
+    ],
+  },
+  bunyanPP: {
+    links: [
+      { kind: 'text', label: 'Bunyan, The Pilgrim’s Progress, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/39452' },
+    ],
+  },
+  pascal: {
+    links: [
+      { kind: 'text', label: 'Pascal, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/73959' },
+    ],
+  },
+  josephusWar: {
+    links: [
+      { kind: 'text', label: 'Josephus, The Wars of the Jews, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/2850' },
+    ],
+  },
+  josephusLife: {
+    links: [
+      { kind: 'text', label: 'The Life of Flavius Josephus, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/2846' },
+    ],
+  },
+  thucydides: {
+    links: [
+      { kind: 'text', label: 'Thucydides, History of the Peloponnesian War, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/7142' },
+    ],
+  },
+  xenophon: {
+    links: [
+      { kind: 'text', label: 'Xenophon, Hellenica, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/1174' },
+    ],
+  },
+  diogenesL: {
+    links: [
+      { kind: 'text', label: 'Diogenes Laertius, Lives of the Philosophers, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/57342' },
+    ],
+  },
+  strabo: {
+    links: [
+      { kind: 'text', label: 'Strabo, Geography, vol. 1, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/44884' },
+    ],
+  },
+  constAth: {
+    links: [
+      { kind: 'text', label: 'Aristotle, The Athenian Constitution, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/26095' },
+    ],
+  },
+  aristotlePol: {
+    links: [
+      { kind: 'text', label: 'Aristotle, Politics, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/6762' },
+    ],
+  },
+  arrian: {
+    links: [
+      { kind: 'text', label: 'Arrian, Anabasis of Alexander, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/46976' },
+    ],
+  },
+  bellHafiz: {
+    links: [
+      { kind: 'text', label: 'Gertrude Bell, Poems from the Divan of Hafiz, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/74883' },
+    ],
+  },
+  fitzgerald: {
+    links: [
+      { kind: 'text', label: 'FitzGerald, Rubáiyát of Omar Khayyám, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/35260' },
+    ],
+  },
+  sawyer: {
+    links: [
+      { kind: 'text', label: 'Sun Tzu, The Art of War, translated by Lionel Giles, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/132' },
+    ],
+  },
+  marcoPolo: {
+    links: [
+      { kind: 'text', label: 'The Travels of Marco Polo, vol. 1, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/10636' },
+      { kind: 'text', label: 'The Travels of Marco Polo, vol. 2, Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/12410' },
+    ],
+  },
 };
 
 export function scanUrl(key, phrase) {
