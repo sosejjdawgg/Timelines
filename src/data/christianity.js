@@ -129,7 +129,7 @@ export const CHRISTIANITY = [
     dateNote: 'Tied to the date of the Exodus, which is debated (see below).',
     refs: 'Exodus 3',
     summary: 'Tending sheep near Mount Horeb, Moses sees a bush that burns but is not consumed. God reveals his name and sends Moses to bring Israel out of slavery in Egypt.',
-    painting: { file: 'File:Domenico Fetti - Moses before the Burning Bush - Google Art Project.jpg', search: 'Domenico Fetti Moses Burning Bush', artist: 'Domenico Fetti', title: 'Moses before the Burning Bush', year: 'c. 1613' },
+    painting: { file: 'File:Domenico Fetti - Moses before the Burning Bush - Google Art Project.jpg', search: 'Domenico Fetti Moses Burning Bush', artist: 'Domenico Fetti', title: 'Moses before the Burning Bush', year: 'c. 1613', mode: 'soft' },
   },
   {
     id: 'passover', year: -1447, lane: 'christianity', tier: 'major', category: 'faith',
@@ -174,7 +174,7 @@ export const CHRISTIANITY = [
     dateNote: 'Excavations at Jericho (Tell es-Sultan) have produced conflicting interpretations.',
     refs: 'Joshua 6',
     summary: 'Israel marches around Jericho for seven days. On the seventh, at the sound of the priests\u2019 trumpets and the people\u2019s shout, the walls fall.',
-    painting: { file: 'File:Tissot The Seven Trumpets of Jericho.jpg', search: 'Tissot Seven Trumpets of Jericho', artist: 'James Tissot', title: 'The Seven Trumpets of Jericho', year: 'c. 1896–1902' },
+    painting: { file: 'File:Tissot The Seven Trumpets of Jericho.jpg', search: 'Tissot Seven Trumpets of Jericho', artist: 'James Tissot', title: 'The Seven Trumpets of Jericho', year: 'c. 1896–1902', mode: 'soft' },
   },
 
   // ── The Kingdoms ──────────────────────────────────────────────────
@@ -275,7 +275,7 @@ export const CHRISTIANITY = [
     dateNote: 'Worked back from later kings whose dates are fixed by Assyrian records.',
     refs: '1 Kings 12',
     summary: 'Solomon’s son Rehoboam promises to rule more harshly than his father. Ten tribes break away as Israel, in the north; Judah keeps Jerusalem.',
-    painting: { file: 'File:Hans Holbein d. J. - The Arrogance of Rehoboam - WGA11598.jpg', search: ['Holbein Rehoboam', 'Jeroboam sacrificing to idols Fragonard'], artist: 'Hans Holbein the Younger', title: 'The Arrogance of Rehoboam', year: 'c. 1530' },
+    painting: { file: 'File:Hans Holbein d. J. - The Arrogance of Rehoboam - WGA11598.jpg', search: ['Holbein Rehoboam', 'Jeroboam sacrificing to idols Fragonard'], artist: 'Hans Holbein the Younger', title: 'The Arrogance of Rehoboam', year: 'c. 1530', mode: 'soft' },
   },
   {
     id: 'elijah', year: -850, lane: 'christianity', tier: 'major', category: 'faith',
@@ -358,7 +358,7 @@ export const CHRISTIANITY = [
     dateNote: 'Babylon fell to Cyrus of Persia in October 539 BC (Nabonidus Chronicle). Belshazzar is named in Babylonian texts.',
     refs: 'Daniel 5',
     summary: 'At King Belshazzar\u2019s feast a hand writes on the palace wall: MENE, MENE, TEKEL, UPHARSIN. That night Babylon falls.',
-    painting: { file: 'File:Rembrandt-Belsazar.jpg', search: 'Rembrandt Belshazzar\'s Feast', artist: 'Rembrandt', title: 'Belshazzar\u2019s Feast', year: 'c. 1635–38' },
+    painting: { file: 'File:Rembrandt-Belsazar.jpg', search: 'Rembrandt Belshazzar\'s Feast', artist: 'Rembrandt', title: 'Belshazzar\u2019s Feast', year: 'c. 1635–38', mode: 'soft' },
   },
   {
     id: 'daniel', year: -530, lane: 'christianity', tier: 'major', category: 'faith',
@@ -540,7 +540,7 @@ export const CHRISTIANITY = [
     dateNote: 'Passover in AD 30 or 33; both are argued from the calendar and Pilate\u2019s term of office.',
     refs: 'Mark 14; 1 Corinthians 11',
     summary: 'On the night he is betrayed Jesus shares bread and wine with his disciples: \u201cThis is my body\u2026 this is my blood of the new covenant.\u201d',
-    painting: { file: 'File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg', search: 'Leonardo da Vinci Last Supper', artist: 'Leonardo da Vinci', title: 'The Last Supper', year: '1495–98' , crop: [0.3, 0.15, 0.4, 0.62]},
+    painting: { file: 'File:The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg', search: 'Leonardo da Vinci Last Supper', artist: 'Leonardo da Vinci', title: 'The Last Supper', year: '1495–98'},
   },
   {
     id: 'gethsemane', year: 30.2, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -576,7 +576,7 @@ export const CHRISTIANITY = [
     dateNote: 'Fifty days after Passover.',
     refs: 'Acts 2',
     summary: 'The Holy Spirit comes upon the disciples like tongues of fire. Peter preaches to pilgrims from every nation, and about three thousand are baptised.',
-    painting: { file: 'File:Pentecostés (El Greco, 1597).jpg', search: 'El Greco Pentecost Prado', artist: 'El Greco', title: 'Pentecost', year: 'c. 1600' , crop: [0.0, 0.14, 1.0, 0.86]},
+    painting: { file: 'File:Pentecostés (El Greco, 1597).jpg', search: 'El Greco Pentecost Prado', artist: 'El Greco', title: 'Pentecost', year: 'c. 1600'},
   },
   {
     id: 'stephen', year: 32.5, lane: 'christianity', tier: 'minor', category: 'people',
@@ -659,7 +659,7 @@ export const CHRISTIANITY = [
     dateNote: 'Dated by its handwriting; kept for centuries at St Catherine\u2019s Monastery, Sinai.',
     refs: '',
     summary: 'One of the oldest complete New Testaments, hand-written in Greek on parchment. Around this time Athanasius of Alexandria (AD 367) lists the 27 books of the New Testament we know today.',
-    painting: { file: 'File:Codex Sinaiticus Matthew 6,4-32.JPG', search: 'Codex Sinaiticus page', artist: 'Unknown scribes', title: 'Codex Sinaiticus', year: 'c. 350' },
+    painting: { file: 'File:Codex Sinaiticus Matthew 6,4-32.JPG', search: 'Codex Sinaiticus page', artist: 'Unknown scribes', title: 'Codex Sinaiticus', year: 'c. 350', mode: 'soft' },
   },
   {
     id: 'thessalonica', year: 380, lane: 'christianity', tier: 'major', category: 'faith',
@@ -695,7 +695,7 @@ export const CHRISTIANITY = [
     dateNote: 'Described by Lactantius and Eusebius; the next year the Edict of Milan grants Christians freedom of worship.',
     refs: '',
     summary: 'Before battle outside Rome, Constantine sees a sign in the sky and has his soldiers mark the Chi-Rho on their shields. He wins, and becomes the first Christian emperor.',
-    painting: { file: 'File:Giulio Romano - The Battle of the Milvian Bridge.jpg', search: 'Battle of the Milvian Bridge Raphael Giulio Romano Vatican', artist: 'Giulio Romano (Raphael workshop)', title: 'The Battle of the Milvian Bridge', year: '1520–24' , crop: [0.3, 0.1, 0.42, 0.8]},
+    painting: { file: 'File:Giulio Romano - The Battle of the Milvian Bridge.jpg', search: 'Battle of the Milvian Bridge Raphael Giulio Romano Vatican', artist: 'Giulio Romano (Raphael workshop)', title: 'The Battle of the Milvian Bridge', year: '1520–24' , crop: [0.3, 0.1, 0.42, 0.8], mode: 'soft' },
   },
   {
     id: 'nicaea', year: 325, lane: 'christianity', tier: 'major', category: 'faith',
@@ -776,7 +776,7 @@ export const CHRISTIANITY = [
     dateNote: 'Pope Urban II\u2019s sermon at the Council of Clermont, recorded by several chroniclers.',
     refs: '',
     summary: 'Urban II urges the knights of Europe to march to the aid of Byzantium and to Jerusalem. The First Crusade takes Jerusalem in 1099.',
-    painting: { file: 'File:Artgate Fondazione Cariplo - Hayez Francesco, Papa Urbano II sulla piazza di Clermont predica la prima crociata.jpg', search: 'Francesco Hayez Pope Urban II Clermont', artist: 'Francesco Hayez', title: 'Pope Urban II in the Square of Clermont', year: '1835' },
+    painting: { file: 'File:Artgate Fondazione Cariplo - Hayez Francesco, Papa Urbano II sulla piazza di Clermont predica la prima crociata.jpg', search: 'Francesco Hayez Pope Urban II Clermont', artist: 'Francesco Hayez', title: 'Pope Urban II in the Square of Clermont', year: '1835', mode: 'soft' },
   },
   {
     id: 'jerusalem-1099', year: 1099, lane: 'christianity', tier: 'minor', category: 'war',
@@ -902,7 +902,7 @@ export const CHRISTIANITY = [
     dateNote: 'Translated by 47 scholars commissioned by James I.',
     refs: '',
     summary: 'The Authorized Version is published in London. Its language shapes English literature and is still read worldwide.',
-    painting: { file: 'File:King-James-Version-Bible-first-edition-title-page-1611.png', search: 'King James Version 1611 title page', artist: 'Cornelis Boel (engraving)', title: 'Title page of the 1611 King James Bible', year: '1611' },
+    painting: { file: 'File:King-James-Version-Bible-first-edition-title-page-1611.png', search: 'King James Version 1611 title page', artist: 'Cornelis Boel (engraving)', title: 'Title page of the 1611 King James Bible', year: '1611', mode: 'soft' },
   },
   {
     id: 'mayflower', year: 1620, lane: 'christianity', tier: 'minor', category: 'travel',

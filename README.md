@@ -41,6 +41,8 @@ The build also writes plain HTML pages that search engines and students can read
 
 `.github/workflows/cutouts.yml` runs `scripts/cutouts/make_cutouts.py` whenever the event data changes. For each event it finds the painting on Wikimedia Commons, cuts out the subject with a background-removal model (BiRefNet via rembg), and commits `public/cutouts/<id>.webp`, `public/paintings/<id>.jpg` and the credits in `public/cutouts/manifest.json`. Only public-domain or Creative Commons images are used.
 
-- To redo a cut-out, add its id to `scripts/cutouts/redo.txt` and push.
+- Cut-outs are corrected per event in `scripts/cutouts/recipes.json` (parts to add back or take out; the format is at the top of `segment.py`). `python scripts/cutouts/recut.py <id>` applies a change without downloading anything.
+- The `cutout-checker` agent (`.claude/agents/cutout-checker.md`) compares cut-outs with their paintings and repairs them. `python scripts/cutouts/check.py` lists the ones nobody has checked yet: new and changed cut-outs appear there by themselves.
+- To download a painting again and redo its cut-out, add its id to `scripts/cutouts/redo.txt` and push.
 - Cut-outs are touched up automatically (`scripts/cutouts/touchup.py`): stray fragments are dropped, pin-holes filled and edges smoothed.
 - A painting entry can set `crop: [x, y, w, h]` (fractions) to focus on one part, or `mode: 'soft'` for a feathered edge instead of a cut-out (good for landscapes and crowds).

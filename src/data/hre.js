@@ -15,7 +15,7 @@ export const HRE = [
     dateNote: 'Recorded in the Royal Frankish Annals and Einhard\u2019s Life of Charlemagne.',
     refs: 'Einhard, Vita Karoli Magni 28; Annales regni Francorum',
     summary: 'On Christmas Day in St Peter\u2019s, Pope Leo III crowns the king of the Franks emperor of the Romans, three centuries after the last emperor in the West.',
-    painting: { search: ['Friedrich Kaulbach Coronation of Charlemagne', 'Coronation of Charlemagne Raphael'], artist: '', title: 'The Coronation of Charlemagne', year: '' },
+    painting: { search: ['Friedrich Kaulbach Coronation of Charlemagne', 'Coronation of Charlemagne Raphael'], artist: '', title: 'The Coronation of Charlemagne', year: '', mode: 'soft' },
   },
   {
     id: 'verdun', year: 843, lane: 'rome', tier: 'minor', category: 'power',
@@ -51,7 +51,7 @@ export const HRE = [
     dateNote: 'The emperor’s half of the agreement survives in the Vatican archives.',
     refs: '',
     summary: 'Fifty years after the quarrel that led to Canossa, pope and emperor compromise over who chooses bishops. The Church elects them, and the emperor grants their lands.',
-    painting: { file: 'File:King -Holy Roman Emperor Henry IV - prays to abbot -Hugh of Cluny-, and pleads with Matilda -of Canossa-, from Vita Mathildis, c. 1115 (34295963116).jpg', search: 'Henry IV Hugh of Cluny Matilda of Tuscany Vita Mathildis', artist: 'Unknown illuminator', title: 'Henry IV, Hugh of Cluny and Matilda', year: 'c. 1115' },
+    painting: { file: 'File:King -Holy Roman Emperor Henry IV - prays to abbot -Hugh of Cluny-, and pleads with Matilda -of Canossa-, from Vita Mathildis, c. 1115 (34295963116).jpg', search: 'Henry IV Hugh of Cluny Matilda of Tuscany Vita Mathildis', artist: 'Unknown illuminator', title: 'Henry IV, Hugh of Cluny and Matilda', year: 'c. 1115', mode: 'soft' },
   },
   {
     id: 'legnano', year: 1176, lane: 'rome', tier: 'minor', category: 'war',

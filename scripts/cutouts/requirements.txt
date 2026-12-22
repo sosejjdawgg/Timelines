@@ -1,4 +1,5 @@
 rembg[cpu]>=2.0.60
 pillow
 requests
+numpy
 scipy

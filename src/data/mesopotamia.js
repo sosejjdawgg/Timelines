@@ -216,7 +216,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Recorded in the Babylonian Chronicle.',
     refs: 'Babylonian Chronicle; Jeremiah 46',
     summary: 'The crown prince Nebuchadnezzar destroys the Egyptian army on the Euphrates. Weeks later his father dies, and he is king of Babylon and of everything west of it.',
-    painting: { file: 'File:Processional Way, Babylon - Google Art Project.jpg', search: ['Lion Processional Way Babylon glazed brick', 'Ishtar Gate lion'], artist: 'Babylonian builders', title: 'Lion from the Processional Way', year: 'c. 575 BC' },
+    painting: { file: 'File:Processional Way, Babylon - Google Art Project.jpg', search: ['Lion Processional Way Babylon glazed brick', 'Ishtar Gate lion'], artist: 'Babylonian builders', title: 'Lion from the Processional Way', year: 'c. 575 BC', mode: 'soft' },
   },
   {
     id: 'babylon-gardens', year: -590, lane: 'mesopotamia', tier: 'major', category: 'building',
