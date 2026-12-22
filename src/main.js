@@ -71,6 +71,13 @@ try {
   if (saved) for (const id in saved) if (id in laneOn) laneOn[id] = !!saved[id];
   if (!LANES.some((l) => laneOn[l.id])) for (const id in laneOn) laneOn[id] = DEFAULT_LANES.includes(id);
 } catch { /* private mode */ }
+// Study pages link in with #event/<id> (opens that scene) or #lane/<id> (starts that lane at its
+// first scene). A lane switched on this way is not saved over the reader's own choice.
+const [linkKind, linkId] = location.hash.slice(1).split('/');
+const linked = linkKind === 'event' ? EVENTS.find((e) => e.id === linkId)
+  : linkKind === 'lane' ? EVENTS.find((e) => e.lane === linkId) : undefined;
+if (linked) laneOn[linked.lane] = true;
+window.addEventListener('hashchange', () => location.reload());
 const laneX = {}; // current x of each lane centre (before the phone squeeze)
 const laneXT = {}; // where it is heading
 const laneVis = {}; // 0..1 fade
@@ -711,6 +718,7 @@ async function loadArt() {
     const r = await fetch(`${BASE}cutouts/manifest.json`, { cache: 'no-cache' });
     if (r.ok) manifest = await r.json();
   } catch { /* no cut-outs yet */ }
+  if (linked && linkKind === 'event') detail.open(linked);
   // nearest scenes first, a few at a time
   const queue = items.filter((it) => manifest[it.ev.id]?.cutout);
   const next = () => {
@@ -1335,6 +1343,7 @@ const perf = { n: 0, t: 0 };
 let focusId = null; // the scene in view, for the Read panel
 let resumeId = null; // after the page is rebuilt, go back to this scene
 try { resumeId = sessionStorage.getItem('timelines.resume'); sessionStorage.removeItem('timelines.resume'); } catch { /* private mode */ }
+if (linked) resumeId = linked.id;
 let frames = 0;
 const hot = {}; // how lit each lane is, 0..1
 const barOf = {}; // each lane's coloured line on screen: { x, y } in CSS px
