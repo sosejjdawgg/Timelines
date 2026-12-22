@@ -109,7 +109,7 @@ export const GREECE = [
     dateNote: 'The eclipse is certain. Whether Thales could have foretold it is doubted.',
     refs: 'Herodotus I.74',
     summary: 'Thales of Miletus is said to have predicted the day the sky went dark in the middle of a battle. He asks what the world is made of, and does not answer with a god.',
-    painting: { search: ['Thales of Miletus illustration', 'Thales'], artist: 'Unknown engraver', title: 'Thales of Miletus', year: '19th century' },
+    painting: { file: 'File:Illustrerad Verldshistoria band I Ill 107.jpg', search: ['Thales of Miletus illustration', 'Thales'], artist: 'Ernst Wallis (ed.)', title: 'Thales of Miletus, Illustrerad Verldshistoria', year: '1875–79' },
   },
   {
     id: 'thespis', year: -534, lane: 'greece', tier: 'minor', category: 'culture',
@@ -118,7 +118,7 @@ export const GREECE = [
     dateNote: 'A date from the Parian Marble, an ancient chronicle whose figures are not always reliable.',
     refs: 'Marmor Parium',
     summary: 'At a festival of Dionysus in Athens, Thespis steps out of the chorus and speaks as someone else. Aeschylus, Sophocles and Euripides follow within a century.',
-    painting: { search: ['Mosaic theatre masks Capitoline', 'Theatre of Dionysus Athens'], artist: 'Greek mosaicist', title: 'Theatre masks mosaic', year: '2nd century', mode: 'soft' },
+    painting: { file: 'File:Mosaic depicting theatrical masks of Tragedy and Comedy (Thermae Decianae).jpg', search: ['Mosaic theatre masks Capitoline', 'Theatre of Dionysus Athens'], artist: 'Roman mosaicist', title: 'Masks of Tragedy and Comedy', year: '2nd century', mode: 'soft' },
   },
   {
     id: 'pythagoras', year: -530, lane: 'greece', tier: 'minor', category: 'invention',

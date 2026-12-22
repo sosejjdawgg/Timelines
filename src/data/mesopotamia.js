@@ -90,7 +90,7 @@ export const MESOPOTAMIA = [
     dateNote: 'By the middle chronology.',
     refs: 'Victory Stele of Naram-Sin',
     summary: 'Sargon’s grandson climbs a mountain over his fallen enemies, wearing the horned helmet of a god. Later poets say his pride brought down his city.',
-    painting: { search: 'Victory Stele of Naram-Sin Louvre', artist: 'Akkadian sculptor', title: 'Victory Stele of Naram-Sin', year: 'c. 2250 BC' },
+    painting: { file: 'File:Victory stele of Naram-Sin of Akkad-Sb 4-IMG 0556.jpg', search: 'Victory Stele of Naram-Sin Louvre', artist: 'Akkadian sculptor', title: 'Victory Stele of Naram-Sin', year: 'c. 2250 BC' },
   },
   {
     id: 'gudea', year: -2120, lane: 'mesopotamia', tier: 'minor', category: 'power',
@@ -378,7 +378,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The date astrologers chose for the first brick.',
     refs: 'Al-Ya‘qubi, Kitab al-Buldan; al-Tabari, History',
     summary: 'The caliph al-Mansur draws a circle in ashes beside the Tigris and builds his capital on it. Within fifty years it is perhaps the largest city in the world.',
-    painting: { search: ['Baghdad flood 1468 miniature', 'Round city of Baghdad'], artist: 'Unknown illuminator', title: 'Baghdad, Persian miniature', year: '15th century', mode: 'soft' },
+    painting: { file: 'File:Abdul Qadir al-Rassam - River Scene on the Banks of the Tigris - Google Art Project.jpg', search: ['Baghdad flood 1468 miniature', 'Round city of Baghdad'], artist: 'Abdul Qadir al-Rassam', title: 'River Scene on the Banks of the Tigris', year: '1920', mode: 'soft' },
   },
   {
     id: 'harun', year: 800, lane: 'mesopotamia', tier: 'minor', category: 'power',

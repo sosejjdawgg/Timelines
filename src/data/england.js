@@ -282,7 +282,7 @@ export const ENGLAND = [
     dateNote: 'Recorded in the Anglo-Saxon Chronicle. The tale of the waves is first told by Henry of Huntingdon a century later, to show the king’s humility.',
     refs: 'Anglo-Saxon Chronicle, 1016; Henry of Huntingdon, Historia Anglorum VI',
     summary: 'After a year of battles the Danish prince Cnut takes the whole kingdom. England becomes part of a North Sea empire with Denmark and Norway.',
-    painting: { search: ['Cnut Emma New Minster Liber Vitae Stowe 944', 'King Canute waves'], artist: 'Unknown illuminator', title: 'Cnut and Emma, New Minster Liber Vitae', year: '1031' },
+    painting: { search: ['Cnut Emma New Minster Liber Vitae Stowe 944', 'King Canute waves'], artist: 'Unknown illuminator', title: 'Cnut and Emma, New Minster Liber Vitae', year: '1031', mode: 'soft' },
   },
   {
     id: 'westminster-abbey', year: 1065, lane: 'england', tier: 'minor', category: 'building',
@@ -327,7 +327,7 @@ export const ENGLAND = [
     dateNote: 'Matilda held Stephen prisoner for much of 1141 but was driven from London before she could be crowned.',
     refs: 'Gesta Stephani; Anglo-Saxon Chronicle, 1137',
     summary: 'Henry I’s daughter Matilda and his nephew Stephen fight over the throne for eighteen years. Chroniclers write that men said openly that Christ and his saints slept.',
-    painting: { search: ['Empress Matilda Golden Book of St Albans', 'Empress Matilda miniature'], artist: 'Unknown illuminator', title: 'The Empress Matilda', year: '15th century' },
+    painting: { file: 'File:Empress Mathilda.png', search: ['Empress Matilda Golden Book of St Albans', 'Empress Matilda miniature'], artist: 'Unknown illuminator', title: 'The Empress Matilda', year: '15th century' },
   },
   {
     id: 'becket', year: 1170, lane: 'england', tier: 'major', category: 'faith',
@@ -390,7 +390,7 @@ export const ENGLAND = [
     dateNote: 'It came ashore in Dorset in the summer of 1348. Estimates of the dead range from about a third to over half the population.',
     refs: 'Henry Knighton, Chronicle',
     summary: 'Plague lands at Melcombe Regis and crosses the country within a year. So many die that fields go unworked, and the survivors can ask for better wages.',
-    painting: { search: ['Burying plague victims Tournai Gilles li Muisis', 'Black Death Tournai'], artist: 'Pierart dou Tielt', title: 'Burying Plague Victims at Tournai', year: 'c. 1353', mode: 'soft' },
+    painting: { file: 'File:Burying Plague Victims of Tournai.jpg', search: ['Burying plague victims Tournai Gilles li Muisis', 'Black Death Tournai'], artist: 'Pierart dou Tielt', title: 'Burying Plague Victims at Tournai', year: 'c. 1353', mode: 'soft' },
   },
   {
     id: 'peasants-revolt', year: 1381, lane: 'england', tier: 'major', category: 'people',
@@ -507,7 +507,7 @@ export const ENGLAND = [
     dateNote: 'She was raised from the Solent on 11 October 1982 and stands in Portsmouth.',
     refs: '',
     summary: 'As a French fleet threatens Portsmouth, Henry VIII’s warship heels over and sinks in front of the king. Hundreds drown.',
-    painting: { search: 'Anthony Roll Mary Rose', artist: 'Anthony Anthony', title: 'The Mary Rose, Anthony Roll', year: '1546' },
+    painting: { search: 'Anthony Roll Mary Rose', artist: 'Anthony Anthony', title: 'The Mary Rose, Anthony Roll', year: '1546', mode: 'soft' },
   },
   {
     id: 'jane-grey', year: 1554, lane: 'england', tier: 'minor', category: 'power',

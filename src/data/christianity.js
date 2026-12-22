@@ -320,7 +320,7 @@ export const CHRISTIANITY = [
     dateNote: 'The eighteenth year of his reign. Many scholars link the scroll with Deuteronomy.',
     refs: '2 Kings 22–23',
     summary: 'Workmen repairing the Temple find a scroll of the Law. King Josiah tears his robes when he hears it read, and clears the shrines of other gods from the land.',
-    painting: { search: ['Josiah hearing the reading of the law', 'King Josiah book of the law'], artist: 'Unknown engraver', title: 'King Josiah', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:Saphan Reading the Book of the Law to Josiah 1569 print by Maarten van Heemskerck, S.I 55716, Prints Department, Royal Library of Belgium.jpg', search: ['Josiah hearing the reading of the law', 'King Josiah book of the law'], artist: 'Maarten van Heemskerck', title: 'Shaphan Reading the Book of the Law to Josiah', year: '1569', mode: 'soft' },
   },
   {
     id: 'ezekiel', year: -593, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -731,7 +731,7 @@ export const CHRISTIANITY = [
     dateNote: 'The traditional date for the abbey; Gregory the Great wrote his Life about 593.',
     refs: 'Rule of Saint Benedict; Gregory the Great, Dialogues II',
     summary: 'Benedict of Nursia founds a monastery and writes a short, humane Rule of prayer and work. Most monks and nuns in the West will live by it.',
-    painting: { search: ['Fra Angelico Saint Benedict San Marco', 'Saint Benedict of Nursia painting'], artist: 'Fra Angelico', title: 'Saint Benedict', year: 'c. 1441' },
+    painting: { file: 'File:Fra Angelico 031.jpg', search: ['Fra Angelico Saint Benedict San Marco', 'Saint Benedict of Nursia painting'], artist: 'Fra Angelico', title: 'Saint Benedict', year: 'c. 1441' },
   },
   {
     id: 'kells', year: 800, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -974,6 +974,6 @@ export const CHRISTIANITY = [
     dateNote: 'Opened by John XXIII on 11 October 1962 and closed by Paul VI.',
     refs: 'Documents of Vatican II',
     summary: 'Over two thousand bishops meet in St Peter’s. Mass may now be said in everyday languages, and the Church speaks of other Christians, and of Jews, with new respect.',
-    painting: { search: ['Second Vatican Council Lothar Wolleh', 'Vatican II council St Peter\'s bishops'], artist: 'Lothar Wolleh', title: 'The Second Vatican Council', year: '1960s', mode: 'soft' },
+    painting: { file: 'File:Second Vatican Council by Lothar Wolleh 005.jpg', search: ['Second Vatican Council Lothar Wolleh', 'Vatican II council St Peter\'s bishops'], artist: 'Lothar Wolleh', title: 'The Second Vatican Council', year: '1960s', mode: 'soft' },
   },
 ];

@@ -377,7 +377,7 @@ export const CHINA = [
     dateNote: 'Both wrote poems about their friendship.',
     refs: 'Poems of Li Bai and Du Fu',
     summary: 'China’s two greatest poets walk and drink together for a few months and never forget it. One writes of wine and moonlight, the other of war and hungry children.',
-    painting: { search: ['Liang Kai Li Bai strolling', 'Li Bai painting'], artist: 'Liang Kai', title: 'Li Bai Strolling', year: '13th century' },
+    painting: { search: ['Liang Kai Li Bai strolling', 'Li Bai painting'], artist: 'Liang Kai', title: 'Li Bai Strolling', year: '13th century', mode: 'soft' },
   },
   {
     id: 'an-lushan', year: 755, lane: 'china', tier: 'major', category: 'war',
