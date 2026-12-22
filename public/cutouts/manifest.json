@@ -2134,7 +2134,7 @@
   "date": "",
   "file": "File:Minori - The mortally wounded Taira Tomomori with ahuge anchor.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Minori_-_The_mortally_wounded_Taira_Tomomori_with_ahuge_anchor.jpg",
   "painting": "paintings/dan-no-ura.jpg",
   "size": [
@@ -4134,7 +4134,7 @@
   "date": "2017-01-23 09:42:14",
   "file": "File:Dhauli Elephant Statue.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Dhauli_Elephant_Statue.jpg",
   "painting": "paintings/kalinga.jpg",
   "size": [

@@ -1,1 +1,4 @@
 # Event ids to remake on the next run, one per line.
+naseby
+trasimene
+myeongnyang

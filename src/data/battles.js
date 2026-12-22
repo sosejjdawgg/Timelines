@@ -154,7 +154,7 @@ export const BATTLES = [
     refs: 'Ashoka, Major Rock Edict 13',
     summary: 'The emperor Ashoka conquers Kalinga on India’s east coast. Then he does something rare: he has his remorse carved on rock, with the numbers of the dead and deported, and says that conquest by righteousness is better.',
     battle: { sides: ['Maurya Empire', 'Kalinga'], over: ['land', 'politics'], won: 'Maurya Empire' },
-    painting: { search: ['Dhauli elephant', 'Dhauli rock cut elephant', 'elephant Dhauli Ashokan'], artist: 'Mauryan sculptors', title: 'The rock-cut elephant above Ashoka’s edicts, Dhauli', year: '3rd century BC' },
+    painting: { file: 'File:Dhauli Elephant Statue.jpg', artist: 'Mauryan sculptors', title: 'The rock-cut elephant above Ashoka’s edicts, Dhauli', year: '3rd century BC', checked: true },
   },
   {
     id: 'trasimene', year: -217, lane: 'battles', tier: 'minor', category: 'war',
@@ -163,7 +163,7 @@ export const BATTLES = [
     refs: 'Polybius 3.82–85; Livy 22.4–7',
     summary: 'Hannibal hides his whole army in the hills above a lake road. As the consul Flaminius marches through the morning mist, the Carthaginians charge down and drive his legions into the water.',
     battle: { sides: ['Carthage and Gallic allies', 'Rome'], over: ['land', 'politics'], won: 'Carthage' },
-    painting: { search: ['Ducarius Flaminius Sylvestre', 'Ducar décapite Flaminius Trasimène', 'Flaminius death Trasimene painting'], artist: 'Joseph-Noël Sylvestre', title: 'Ducarius Beheads Flaminius at the Battle of Trasimene', year: '1882' },
+    painting: { file: 'File:Hannibal Slodtz Louvre MR2093.jpg', artist: 'Sébastien Slodtz', title: 'Hannibal', year: '1704', checked: true },
   },
   {
     id: 'gaixia', year: -202, lane: 'battles', tier: 'major', category: 'war',
@@ -299,7 +299,7 @@ export const BATTLES = [
     refs: 'The Tale of the Heike 11; Azuma Kagami',
     summary: 'As the tide turns in the narrow strait, so does the battle. The Taira see that all is lost, and the emperor Antoku’s grandmother takes the small boy in her arms and leaps into the sea. The Minamoto shoguns follow.',
     battle: { sides: ['Minamoto clan', 'Taira clan'], over: ['politics'], won: 'Minamoto clan' },
-    painting: { search: ['Dan-no-ura tataki no zu Kuniyoshi', 'Kuniyoshi Walters 95330', 'Kuniyoshi Akama no ura Genpei', 'Kuniyoshi Tomomori anchor Taira'], artist: 'Utagawa Kuniyoshi', title: 'The Battle of Dan-no-ura', year: '1840s', mode: 'soft' },
+    painting: { file: 'File:Minori - The mortally wounded Taira Tomomori with ahuge anchor.jpg', artist: 'Utagawa Kuniyoshi', title: 'The Dying Taira Tomomori with a Great Anchor', year: '1845–46', checked: true, mode: 'soft' },
   },
   {
     id: 'hattin', year: 1187, lane: 'battles', tier: 'major', category: 'war',
@@ -453,7 +453,7 @@ export const BATTLES = [
     refs: 'Yi Sun-sin, Nanjung ilgi',
     summary: 'Korea’s navy has been wiped out and Admiral Yi Sun-sin is left with thirteen ships. He meets a Japanese fleet many times larger where the tide races through a narrow strait, and turns it back.',
     battle: { sides: ['Joseon Korea', 'Japan under Toyotomi Hideyoshi'], over: ['land', 'politics'], won: 'Joseon Korea' },
-    painting: { search: ['Panokseon', 'Panokseon Joseon warship', 'Joseon warship drawing'], artist: 'Joseon court artists', title: 'A panokseon, the kind of warship Yi commanded', year: '18th–19th century' },
+    painting: { search: ['각선도본', '판옥선', 'Gakseon dobon', 'Joseon warship painting'], artist: 'Joseon court artists', title: 'A panokseon, the kind of warship Yi commanded', year: '18th–19th century' },
   },
   {
     id: 'sekigahara', year: 1600, lane: 'battles', tier: 'major', category: 'war',
@@ -471,7 +471,7 @@ export const BATTLES = [
     refs: 'Letters of Cromwell and Fairfax to Parliament, June 1645',
     summary: 'Parliament’s New Model Army destroys the main army of Charles I. His captured letters, which show him seeking help from Irish and foreign Catholics, are printed for everyone to read.',
     battle: { sides: ['Parliament', 'King Charles I'], over: ['politics', 'religion'], won: 'Parliament' },
-    painting: { file: 'File:King Charles I and Prince Rupert before the Battle of Naseby.jpg', artist: 'Unknown artist', title: 'Charles I and Prince Rupert before the Battle of Naseby', year: '19th century', checked: true },
+    painting: { file: 'File:King Charles I and Prince Rupert before the Battle of Naseby.jpg', artist: 'Unknown artist', title: 'Charles I and Prince Rupert before the Battle of Naseby', year: '19th century', mode: 'soft', checked: true },
   },
   {
     id: 'poltava', year: 1709, lane: 'battles', tier: 'major', category: 'war',
