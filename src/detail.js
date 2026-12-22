@@ -5,14 +5,7 @@ import { SOURCES } from './data/sources.js';
 import { sourceLine } from './cite.js';
 import { creditFor } from './credit.js';
 import { createViewer } from './viewer.js';
-import { CATEGORIES } from './data/categories.js';
-
-export const DATING = {
-  primeval: 'Undated story',
-  traditional: 'Traditional date',
-  approximate: 'Approximate',
-  historical: 'Historically attested',
-};
+import { CATEGORIES, DATING } from './data/categories.js';
 
 export const KINDS = {
   accepted: 'Accepted',

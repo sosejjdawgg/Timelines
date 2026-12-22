@@ -18,7 +18,7 @@ Scroll, drag, use the arrow keys or the bar at the bottom to move through time.
 ## Data
 
 - `src/data/<lane>.js`: the events of each lane (`hre.js` holds the later part of the Rome lane). Each has a `dating` field (`primeval`, `traditional`, `approximate` or `historical`) and a `dateNote` saying why.
-- `src/data/categories.js`: the kinds of event, and what makes one `major` or `minor`.
+- `src/data/categories.js`: the kinds of event, what makes one `major` or `minor`, and the wording of the **Filter** menu, which lights scenes by `category` and by `dating`.
 - `src/data/narratives.js` and `src/data/narratives/<lane>.js`: for each event, which sources its summary and date rest on, the accepted account, and the rival ones (other faiths, legends, heresies, rival parties, modern scholarship).
 - `src/data/sources.js` and `src/data/sources/<lane>.js`: the bibliography those cite. A key may appear only once across all the files. `src/data/scans.js` links some of them to page scans and free texts.
 - `src/data/timeline.js`: lanes, eras, and how years map to distance on the board. Busy centuries get more room, and the board stretches so that no two dates crowd each other.

@@ -7,11 +7,13 @@ import { KINDS } from './detail.js';
 import { isMinor } from './data/categories.js';
 import { sourceLine } from './cite.js';
 
-export function createStory({ events, lanes, base, getManifest, onOpen, getFocus = () => ({}) }) {
+export function createStory({ events, lanes, base, getManifest, onOpen, filter: only, getFocus = () => ({}) }) {
   const root = document.getElementById('story');
   const body = document.getElementById('storyBody');
   const chipsEl = document.getElementById('storyLanes');
   const btn = document.getElementById('storyBtn');
+  const byId = Object.fromEntries(events.map((e) => [e.id, e]));
+  const note = document.getElementById('storyFilter'); // says so when the board's filter is on
   const off = new Set();
   let minorOn = {}; // lanes whose minor events are switched off in Settings leave them out here too
   let built = false;
@@ -112,7 +114,9 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
   }
 
   function filter() {
-    body.querySelectorAll('.story-event').forEach((a) => { a.hidden = off.has(a.dataset.lane) || ('minor' in a.dataset && minorOn[a.dataset.lane] === false); });
+    note.hidden = !only.isOn();
+    note.firstElementChild.textContent = `Only ${only.names().join(', ')}.`;
+    body.querySelectorAll('.story-event').forEach((a) => { a.hidden = off.has(a.dataset.lane) || !only.matches(byId[a.dataset.id]) || ('minor' in a.dataset && minorOn[a.dataset.lane] === false); });
     // hide chapter headings with nothing showing under them
     body.querySelectorAll('.story-chapter').forEach((h) => {
       let n = h.nextElementSibling;
@@ -149,9 +153,10 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
     document.body.classList.remove('reading');
   }
 
+  note.querySelector('button').onclick = () => only.clear();
   btn.onclick = () => (root.hidden ? open() : close());
   document.getElementById('storyClose').onclick = close;
   window.addEventListener('keydown', (e) => { if (!root.hidden && e.key === 'Escape') close(); });
 
-  return { open, close, isOpen: () => !root.hidden };
+  return { open, close, isOpen: () => !root.hidden, refilter: () => { if (built) filter(); } };
 }

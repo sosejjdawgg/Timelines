@@ -19,6 +19,33 @@ export const CATEGORIES = {
   disaster: 'Plague, fire & disaster',
 };
 
+// a line on each, for the Filter menu
+export const CATEGORY_NOTES = {
+  power: 'kings, emperors, laws and dynasties',
+  war: 'battles, sieges and invasions',
+  faith: 'scripture, saints, councils and gods',
+  culture: 'books, painting, theatre and philosophy',
+  invention: 'discoveries, tools and medicine',
+  building: 'temples, palaces, walls and new towns',
+  people: 'daily life, revolts and remarkable lives',
+  travel: 'explorers, roads and trade',
+  disaster: 'what nature, sickness and fire undid',
+};
+
+// How firm an event's date is (its `dating`). This grades the date, not whether the story is true.
+export const DATING = {
+  primeval: 'Undated story',
+  traditional: 'Traditional date',
+  approximate: 'Approximate',
+  historical: 'Historically attested',
+};
+export const DATING_NOTES = {
+  primeval: 'myths and origins, before any dates',
+  traditional: 'handed down, and debated by historians',
+  approximate: 'the best estimate of when',
+  historical: 'fixed by records or inscriptions',
+};
+
 export const TIERS = ['major', 'minor'];
 
 export const isMinor = (ev) => ev.tier === 'minor';

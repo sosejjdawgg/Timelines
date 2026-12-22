@@ -6,9 +6,9 @@ import { NARRATIVES } from '../../src/data/narratives.js';
 import { SOURCES } from '../../src/data/sources.js';
 import { scanLinks } from '../../src/data/scans.js';
 import { PLAIN, LANE_PAGES, GUIDES } from '../../src/data/study.js';
-import { DATING, KINDS } from '../../src/detail.js';
+import { KINDS } from '../../src/detail.js';
 import { creditFor } from '../../src/credit.js';
-import { CATEGORIES } from '../../src/data/categories.js';
+import { CATEGORIES, DATING } from '../../src/data/categories.js';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json', root)));

@@ -7,6 +7,7 @@ import { isMinor } from './data/categories.js';
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
 import { createStory } from './story.js';
+import { createFilter } from './filter.js';
 import { createSky } from './sky.js';
 import { createCinema } from './cinema.js';
 import { uLin, LIN_DECL, LIN_OUT } from './linear.js';
@@ -87,6 +88,11 @@ try {
 } catch { /* private mode */ }
 if (linked && linkKind === 'event' && isMinor(linked)) minorOn[linked.lane] = true;
 const onBoard = (ev) => laneOn[ev.lane] && (minorOn[ev.lane] || !isMinor(ev));
+// A filter lights some of the scenes on the board and fades the rest back; `isLit` is what the
+// reader is being shown, and what the steps from scene to scene stop at.
+const filter = createFilter({ events: EVENTS, isShown: onBoard, onChange: () => applyFilter(), mustLight: linkKind === 'event' ? linked : null });
+const isLit = (ev) => onBoard(ev) && filter.matches(ev);
+const FADED = 0.13; // how much of a scene is left when the filter passes over it
 // Things that stand at a year on the board; moved whenever the years are laid out afresh.
 const placers = [];
 function atYear(place) { placers.push(place); place(); }
@@ -669,7 +675,7 @@ const items = [];
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, halo, clip, cap, glow, thread, trueZ: z, side: side[ev.lane], x, z, z0: z, zT: z, show: onBoard(ev) ? 1 : 0, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, halo, clip, cap, glow, thread, trueZ: z, side: side[ev.lane], x, z, z0: z, zT: z, show: onBoard(ev) ? 1 : 0, lit: filter.matches(ev) ? 1 : 0, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
@@ -902,7 +908,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 function stepToEvent(dir, lane) {
-  const ds = items.filter((it) => onBoard(it.ev) && (!lane || it.ev.lane === lane)).map((it) => -it.zT).sort((a, b) => a - b);
+  const ds = items.filter((it) => isLit(it.ev) && (!lane || it.ev.lane === lane)).map((it) => -it.zT).sort((a, b) => a - b);
   const at = target - nowOff + SPOT_AT; // the scene now in its moment
   const next = dir > 0 ? ds.find((d) => d > at + 1.5) : [...ds].reverse().find((d) => d < at - 1.5);
   if (next !== undefined) { target = clampP(next + nowOff - SPOT_AT); vel = 0; }
@@ -1218,12 +1224,61 @@ function applyLanes() {
     if (r !== undefined) it.dot.style.top = `${4 + r * step}px`;
   }
   for (const pl of pills) pl.el.hidden = !laneOn[pl.lane.id];
+  showFilter();
   try {
     localStorage.setItem(LANE_KEY, JSON.stringify(laneOn));
     localStorage.setItem(MINOR_KEY, JSON.stringify(minorOn));
   } catch { /* private mode */ }
 }
+// Mark what the filter lights: the scenes on the scrubber, and the lanes that have any.
+function showFilter() {
+  filter.refresh();
+  document.body.classList.toggle('filtering', filter.isOn());
+  const lanesLit = new Set();
+  for (const it of items) {
+    const lit = isLit(it.ev);
+    it.dot.classList.toggle('lit', lit);
+    if (lit) lanesLit.add(it.ev.lane);
+  }
+  for (const pl of pills) pl.el.classList.toggle('unlit', !lanesLit.has(pl.lane.id));
+}
+function applyFilter() {
+  showFilter();
+  story.refilter();
+}
 applyLanes();
+
+// Only one of the top bar's menus is open at a time.
+const MENUS = { filterBtn: 'filterMenu', studyBtn: 'studyMenu', settingsBtn: 'settings' };
+function closeOtherMenus(keep) {
+  for (const [btn, menu] of Object.entries(MENUS)) {
+    if (btn === keep) continue;
+    document.getElementById(menu).hidden = true;
+    document.getElementById(btn).setAttribute('aria-expanded', 'false');
+  }
+}
+// Filter: by theme, and by how sure the date is
+{
+  const btn = document.getElementById('filterBtn');
+  const menu = document.getElementById('filterMenu');
+  const open = (v) => {
+    menu.hidden = !v;
+    btn.setAttribute('aria-expanded', String(v));
+    if (v) {
+      closeOtherMenus('filterBtn');
+      menu.scrollTop = 0;
+      menu.querySelector('input').focus({ preventScroll: true });
+    }
+  };
+  btn.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
+  menu.addEventListener('pointerdown', (e) => e.stopPropagation());
+  window.addEventListener('pointerdown', (e) => { if (!menu.hidden && !btn.contains(e.target)) open(false); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+  document.getElementById('filterClear').onclick = () => { filter.clear(); menu.querySelector('input').focus({ preventScroll: true }); };
+  document.getElementById('nowFilterClear').onclick = () => filter.clear();
+  document.getElementById('nowFilterPrev').onclick = () => { stepToEvent(-1); dismissHint(); };
+  document.getElementById('nowFilterNext').onclick = () => { stepToEvent(1); dismissHint(); };
+}
 
 // Settings: switch lanes on and off
 {
@@ -1408,7 +1463,7 @@ applyLanes();
     panel.hidden = !v;
     if (v) sortRows();
     btn.setAttribute('aria-expanded', String(v));
-    if (v) { closeStudy(); (panel.querySelector('[role=tab][aria-selected=true]') || list.querySelector('input'))?.focus(); }
+    if (v) { closeOtherMenus('settingsBtn'); (panel.querySelector('[role=tab][aria-selected=true]') || list.querySelector('input'))?.focus(); }
   };
   btn.onclick = (e) => { e.stopPropagation(); open(panel.hidden); };
   // two tabs: Lanes and Sky
@@ -1492,10 +1547,6 @@ function offerLow() {
 }
 function hideOffer() { document.getElementById('perfOffer').hidden = true; }
 // Study: a small menu holding the story reader and the study pages
-function closeStudy() {
-  const m = document.getElementById('studyMenu');
-  if (!m.hidden) { m.hidden = true; document.getElementById('studyBtn').setAttribute('aria-expanded', 'false'); }
-}
 {
   const btn = document.getElementById('studyBtn');
   const menu = document.getElementById('studyMenu');
@@ -1503,8 +1554,7 @@ function closeStudy() {
     menu.hidden = !v;
     btn.setAttribute('aria-expanded', String(v));
     if (v) {
-      document.getElementById('settings').hidden = true;
-      document.getElementById('settingsBtn').setAttribute('aria-expanded', 'false');
+      closeOtherMenus('studyBtn');
       menu.querySelector('.menu-item')?.focus();
     }
   };
@@ -1549,20 +1599,21 @@ const detail = createDetail({
   lanes: laneById,
   base: BASE,
   getManifest: () => manifest,
-  isShown: onBoard,
+  isShown: isLit,
   onShow: (ev) => {
     const it = items.find((i) => i.ev === ev);
     if (it) { target = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; }
   },
 });
 
-createStory({
+const story = createStory({
   events: items.map((i) => i.ev),
   lanes: laneById,
   base: BASE,
   getManifest: () => manifest,
   onOpen: (ev) => detail.open(ev),
-  getFocus: () => ({ id: focusId, lanesOn: { ...laneOn }, minorOn: { ...minorOn } }),
+  filter,
+  getFocus: () => ({ id: litId, lanesOn: { ...laneOn }, minorOn: { ...minorOn } }),
 });
 
 // ── Loop ──────────────────────────────────────────────────────────
@@ -1578,6 +1629,7 @@ const absorb = {}; // how much each lane's line is swallowing a scene right now
 const lightPos = new THREE.Vector2(0.5, 0.6);
 const perf = { n: 0, t: 0, raw: 0, slow: 0, offered: false };
 let focusId = null; // the scene in view, for the Read panel
+let litId = null; // the nearest scene the filter lights, for the story
 let resumeId = null; // after the page is rebuilt, go back to this scene
 try { resumeId = sessionStorage.getItem('timelines.resume'); sessionStorage.removeItem('timelines.resume'); } catch { /* private mode */ }
 if (linked) resumeId = linked.id;
@@ -1631,7 +1683,10 @@ function frame() {
     laneX[l.id] += (laneXT[l.id] - laneX[l.id]) * ease;
     laneVis[l.id] += ((laneOn[l.id] ? 1 : 0) - laneVis[l.id]) * ease;
   }
-  for (const it of items) it.show += ((onBoard(it.ev) ? 1 : 0) - it.show) * ease;
+  for (const it of items) {
+    it.show += ((onBoard(it.ev) ? 1 : 0) - it.show) * ease;
+    it.lit += ((filter.matches(it.ev) ? 1 : 0) - it.lit) * ease;
+  }
   {
     const halfView = Math.max(1, depthAt(0, 0, -pn - SPOT_AT - 2)) * tanH;
     const outer = Math.max(1, HALF - laneW / 2); // centre of the outermost lane
@@ -1681,7 +1736,7 @@ function frame() {
   let best = null;
   let bestScore = 0.15;
   for (const it of items) {
-    if (!it.baseScale || it.show < 0.5) continue;
+    if (!it.baseScale || it.show < 0.5 || it.lit < 0.5) continue;
     const a = -pn - it.z;
     const score = Math.exp(-((a - SPOT_AT) ** 2) / 24) * (it === star ? 1.08 : 1); // a touch of loyalty, no flicker
     if (score > bestScore) { bestScore = score; best = it; }
@@ -1728,7 +1783,7 @@ function frame() {
     let next = null;
     let nextAhead = Infinity;
     for (const it of items) {
-      if (!onBoard(it.ev)) continue;
+      if (!isLit(it.ev)) continue;
       const a = -pn - it.z;
       if (a > -FALL * 0.6 && a < nextAhead) { nextAhead = a; next = it; }
     }
@@ -1755,7 +1810,7 @@ function frame() {
     const fall = THREE.MathUtils.smoothstep(passed, 0, FALL);
     const shrink = 1 - 0.35 * fall;
     const drop = 0;
-    const lv = Math.min(laneVis[it.ev.lane], it.show);
+    const lv = Math.min(laneVis[it.ev.lane], it.show) * THREE.MathUtils.lerp(FADED, 1, it.lit);
     // neighbours of the star step aside and dim a little
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, FALL, FALL + 0.6))
@@ -1853,7 +1908,7 @@ function frame() {
       it.halo.center.copy(it.sprite.center);
     }
     if (it.capAspect) {
-      it.capWant = vis * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(fall, 0.02, 0.3));
+      it.capWant = vis * it.lit * Math.exp(-((ahead - 5) ** 2) / 140) * (1 - THREE.MathUtils.smoothstep(fall, 0.02, 0.3));
       it.capAhead = ahead;
       it.cap.visible = it.capWant > 0.02 || it.cap.material.opacity > 0.02;
       if (it.cap.visible) {
@@ -1918,10 +1973,12 @@ function frame() {
   // focus point; as a scene arrives there, it settles on that scene's own date.
   let nx = null;
   let nxGap = Infinity;
+  let litGap = Infinity;
   for (const it of items) {
     if (!onBoard(it.ev)) continue;
     const gap = Math.abs(-pn - it.z - SPOT_AT);
     if (gap < nxGap) { nxGap = gap; nx = it; }
+    if (gap < litGap && filter.matches(it.ev)) { litGap = gap; litId = it.ev.id; }
   }
   if (nx) focusId = nx.ev.id;
   if (resumeId && ++frames > 3) {
