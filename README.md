@@ -32,7 +32,7 @@ Scroll, drag, use the arrow keys or the bar at the bottom to move through time.
 5. Add its accounts and sources under the same id in the narratives and sources files. `npm run check:narratives` lists the events that still have none.
 6. Push. The painting is fetched and cut out automatically (see below), and the event gets its own study page.
 
-- `src/data/routes.js`: the trade routes, drawn as ribbons of light on the floor that join lanes at the date something arrived (`src/routes.js`). They are not scenes and take no room from them. Each has its date, what is uncertain, and sources in `src/data/sources/routes.js`. A place with no lane of its own, such as India, comes in over the bank. They are switched on and off in Settings.
+- `src/data/routes.js`: the trade routes, drawn as lines from lane to lane at the date something arrived, with a ring at the start and a solid disc at the landing (`src/routes.js`). They are not scenes and take no room from them. Each has its date, what is uncertain, and sources in `src/data/sources/routes.js`. A place with no lane of its own, such as India, is marked just off the board's edge. They are switched on and off in Settings.
 
 ## Study pages and search
 
