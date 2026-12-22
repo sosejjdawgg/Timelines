@@ -31,7 +31,6 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
     art.dataset.lane = ev.lane;
     art.dataset.id = ev.id;
     if (isMinor(ev)) art.dataset.minor = '';
-    if (ev.battle) art.dataset.battle = '';
     art.style.setProperty('--glow', lane.glow);
 
     const head = el('header', 'story-head');
@@ -113,9 +112,7 @@ export function createStory({ events, lanes, base, getManifest, onOpen, getFocus
   }
 
   function filter() {
-    // a battle shows with its own lane or with Historic battles
-    const shows = (a, lane) => !off.has(lane) && !('minor' in a.dataset && minorOn[lane] === false);
-    body.querySelectorAll('.story-event').forEach((a) => { a.hidden = !shows(a, a.dataset.lane) && !('battle' in a.dataset && shows(a, 'battles')); });
+    body.querySelectorAll('.story-event').forEach((a) => { a.hidden = off.has(a.dataset.lane) || ('minor' in a.dataset && minorOn[a.dataset.lane] === false); });
     // hide chapter headings with nothing showing under them
     body.querySelectorAll('.story-chapter').forEach((h) => {
       let n = h.nextElementSibling;

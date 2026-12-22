@@ -6,7 +6,6 @@ import { MESOPOTAMIA, MESOPOTAMIA_NAMES } from './mesopotamia.js';
 import { GREECE, GREECE_NAMES } from './greece.js';
 import { HRE } from './hre.js';
 import { CHINA, CHINA_NAMES } from './china.js';
-import { BATTLES, BATTLE_ERAS, SHARED_BATTLES } from './battles.js';
 
 export { ENGLAND_NAMES, ROME_NAMES };
 
@@ -19,7 +18,6 @@ export const LANES = [
   { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#2e3f7a', glow: '#7f8fc9' },
   { id: 'china', abbr: 'ZH', name: 'China', color: '#5e8a73', glow: '#a9cdb6' },
   { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#6b7034', glow: '#adb26a' },
-  { id: 'battles', abbr: 'BA', name: 'Historic battles', short: 'Battles', color: '#5b6470', glow: '#b3bfcc' },
 ];
 
 // Chapters shown on the bottom scrubber.
@@ -40,11 +38,7 @@ export const CHAPTERS = [
   { year: 1517, name: 'Reformation' },
 ];
 
-export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE, ...CHINA, ...BATTLES].sort((a, b) => a.year - b.year)
-  .map((e) => (SHARED_BATTLES[e.id] ? { ...e, battle: SHARED_BATTLES[e.id] } : e));
-
-/** Is this event one of a lane's? A battle also belongs to Historic battles, whatever its own lane. */
-export const inLane = (ev, id) => ev.lane === id || (id === 'battles' && !!ev.battle);
+export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE, ...CHINA].sort((a, b) => a.year - b.year);
 
 // Time is not linear on the board: busy centuries get more room.
 // [year, distance along the board], before any scenes ask for more (see layoutAxis)
@@ -200,5 +194,4 @@ export const LANE_NAMES = {
   mesopotamia: MESOPOTAMIA_NAMES,
   greece: GREECE_NAMES,
   china: CHINA_NAMES,
-  battles: BATTLE_ERAS,
 };
