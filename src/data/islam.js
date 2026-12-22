@@ -26,7 +26,7 @@ export const ISLAM = [
     dateNote: 'Muslim tradition puts Muhammad’s birth in this year. Some historians think that the march it is named after came earlier, about 552.',
     refs: 'Qur’an 105; Ibn Ishaq, Life of Muhammad',
     summary: 'A Christian king from Yemen is said to march on Mecca with an elephant, and to be turned back at its gates. Mecca lives by trade and pilgrimage, and the Ka‘ba is a shrine of many gods. In this year, Muslims say, Muhammad is born.',
-    painting: { file: 'Mecca-1850.jpg', search: ['Kaaba Mecca d\'Ohsson engraving 1787', 'Mecca engraving 18th century Kaaba view'], artist: 'Unknown artist', title: 'View of Mecca', year: 'c. 1850', mode: 'soft' },
+    painting: { file: 'File:Mecca-1850.jpg', search: ['Kaaba Mecca d\'Ohsson engraving 1787', 'Mecca engraving 18th century Kaaba view'], artist: 'Unknown artist', title: 'View of Mecca', year: 'c. 1850', mode: 'soft' },
   },
   {
     id: 'hira', year: 610, lane: 'islam', tier: 'major', category: 'faith',
@@ -35,7 +35,7 @@ export const ISLAM = [
     dateNote: 'Muslims keep the Night of Power near the end of Ramadan. The year is worked out from the traditional age of forty.',
     refs: 'Qur’an 96:1–5; Ibn Ishaq',
     summary: 'In a cave above Mecca a merchant of about forty hears a voice say “Read!” Muslims believe that the angel Gabriel is giving Muhammad the word of the one God. His wife Khadija is the first to believe him.',
-    painting: { file: 'Qur\'an folio in Hijazi script (BnF, Arabe 334, f. 32r).jpg', search: ['Quran folio Hijazi script manuscript', 'Blue Quran folio Metropolitan'], artist: 'Unknown scribe', title: 'A page of an early Qur’an', year: '7th–9th century', mode: 'soft' },
+    painting: { file: 'File:Qur\'an folio in Hijazi script (BnF, Arabe 334, f. 32r).jpg', search: ['Quran folio Hijazi script manuscript', 'Blue Quran folio Metropolitan'], artist: 'Unknown scribe', title: 'A page of an early Qur’an', year: '7th–9th century', mode: 'soft' },
   },
   {
     id: 'hijra', year: 622, lane: 'islam', tier: 'major', category: 'faith',
@@ -44,7 +44,7 @@ export const ISLAM = [
     dateNote: 'The Muslim calendar counts from this year. A papyrus dated “year 22” (643) shows that the count was already in use.',
     refs: 'Ibn Ishaq; the Constitution of Medina',
     summary: 'Driven out by Mecca’s leading families, Muhammad and his followers settle in the oasis of Medina. There he is a ruler and judge as well as a prophet. A written agreement binds the Muslims, the clans and their Jewish allies together.',
-    painting: { file: 'Yahyâ ibn Mahmûd al-Wâsitî 005.jpg', search: ['Maqamat Hariri caravan Wasiti camels 1237', 'Yahya ibn Mahmud al-Wasiti pilgrims caravan'], artist: 'Yahya al-Wasiti', title: 'A pilgrim caravan, from the Maqamat of al-Hariri', year: '1237', mode: 'soft' },
+    painting: { file: 'File:Yahyâ ibn Mahmûd al-Wâsitî 005.jpg', search: ['Maqamat Hariri caravan Wasiti camels 1237', 'Yahya ibn Mahmud al-Wasiti pilgrims caravan'], artist: 'Yahya al-Wasiti', title: 'A pilgrim caravan, from the Maqamat of al-Hariri', year: '1237', mode: 'soft' },
   },
   {
     id: 'badr', year: 624, lane: 'islam', tier: 'minor', category: 'war',
@@ -53,7 +53,7 @@ export const ISLAM = [
     dateNote: 'The usual date is 17 Ramadan in the second year of the Hijra.',
     refs: 'Qur’an 3:123, 8; Ibn Ishaq',
     summary: 'About three hundred Muslims set out to raid a rich caravan and meet a Meccan army three times their size. They win. Seventy captives are taken and most are ransomed, but two who had mocked the Prophet are put to death.',
-    painting: { file: 'Ali with his sword Dhu\'l-Faqar at the Battle of Badr. Miniature from "Siyar-i nabi" (CBL T 419, f. 225b).jpg', search: 'Badr Saudi Arabia town', artist: 'Ottoman court workshop', title: 'Ali at the Battle of Badr, from the Siyer-i Nebi', year: '1594–95', mode: 'soft' },
+    painting: { file: 'File:Ali with his sword Dhu\'l-Faqar at the Battle of Badr. Miniature from "Siyar-i nabi" (CBL T 419, f. 225b).jpg', search: 'Ali Dhu\'l-Faqar Siyar-i nabi CBL T 419', artist: 'Ottoman court workshop', title: 'Ali at the Battle of Badr, from the Siyer-i Nebi', year: '1594–95', mode: 'soft' },
   },
   {
     id: 'qurayza', year: 627, lane: 'islam', tier: 'major', category: 'war',
@@ -62,7 +62,7 @@ export const ISLAM = [
     dateNote: 'The sources place it straight after the siege of Medina, in the fifth year of the Hijra.',
     refs: 'Ibn Ishaq; al-Waqidi; Qur’an 33:26–27',
     summary: 'After Mecca’s siege of Medina fails, the last large Jewish tribe in the oasis is accused of treating with the enemy and gives itself up. The men are beheaded beside trenches in the market. Early writers count between 400 and 900. The women and children are enslaved.',
-    painting: { file: 'Khalili Collection Hajj and Arts of Pilgrimage mss 0097 fol 9b-10a.jpg', search: ['Medina 1907 Hejaz photograph', 'Medina old city wall photograph'], artist: 'Unknown illuminator', title: 'Mecca and Medina, from a prayer book', year: '', mode: 'soft' },
+    painting: { file: 'File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59900.jpg', search: ['Medina 1907 Hejaz photograph', 'Medina old city wall photograph'], artist: 'Photograph', title: 'Medina, seen from outside its walls', year: '1916–1918', mode: 'soft' },
   },
   {
     id: 'khaybar', year: 628, lane: 'islam', tier: 'minor', category: 'war',
@@ -71,7 +71,7 @@ export const ISLAM = [
     dateNote: 'In the seventh year of the Hijra.',
     refs: 'Ibn Ishaq; al-Baladhuri',
     summary: 'The Muslims take the forts of the Jewish oasis of Khaybar. Its people keep their palm groves and hand over half of every harvest. Lawyers later treat the bargain as a model for taxing conquered peoples. About fifteen years later the caliph Umar drives the Jews out.',
-    painting: { file: 'Hazrat Ali slays Marhab.JPG', search: ['Khaybar fortress oasis Saudi Arabia', 'Khaibar oasis old town ruins'], artist: 'Unknown artist', title: 'Ali fights Marhab at Khaybar', year: '', mode: 'soft' },
+    painting: { file: 'File:Hazrat Ali slays Marhab.JPG', search: ['Khaybar fortress oasis Saudi Arabia', 'Khaibar oasis old town ruins'], artist: 'Unknown artist', title: 'Ali fights Marhab at Khaybar', year: '', mode: 'soft' },
   },
   {
     id: 'mecca-taken', year: 630, lane: 'islam', tier: 'major', category: 'war',
@@ -80,7 +80,7 @@ export const ISLAM = [
     dateNote: 'The usual date is 20 Ramadan in the eighth year of the Hijra.',
     refs: 'Ibn Ishaq; al-Tabari',
     summary: 'Muhammad comes home with ten thousand men, and Mecca gives in almost without a fight. He pardons most of his old enemies, though a few are killed. The idols around the Ka‘ba are smashed, and it becomes the centre of one God’s worship.',
-    painting: { file: 'Ottoman tile depicting Mecca ca 1630-1660-649x1080.png', search: ['Iznik tile Kaaba Mecca Louvre', 'Tile Great Mosque of Mecca Ottoman'], artist: 'Ottoman tile painters', title: 'The Ka‘ba at Mecca', year: '17th century', mode: 'soft' },
+    painting: { file: 'File:Ottoman tile depicting Mecca ca 1630-1660-649x1080.png', search: ['Iznik tile Kaaba Mecca Louvre', 'Tile Great Mosque of Mecca Ottoman'], artist: 'Ottoman tile painters', title: 'The Ka‘ba at Mecca', year: '17th century', mode: 'soft' },
   },
   {
     id: 'ridda', year: 632, lane: 'islam', tier: 'major', category: 'war',
@@ -89,7 +89,7 @@ export const ISLAM = [
     dateNote: '8 June 632 is the usual date of his death.',
     refs: 'al-Tabari, vols 9–10; Ibn Ishaq',
     summary: 'Muhammad dies in Medina, and his friend Abu Bakr is chosen to lead as caliph. Tribes across Arabia stop paying their tax or follow prophets of their own. His armies bring them back by war. At Yamama so many who know the Qur’an by heart are killed that it is ordered to be collected.',
-    painting: { file: 'Edited-Khalili Collection Hajj and Arts of Pilgrimage mss 0276 fol 16b-17a-illustration of Medina dated 1265 AH (1848-9 AD)ccbysa3.0.jpg', search: ['Dala\'il al-Khayrat Medina Prophet\'s mosque illustration', 'Dalail al-Khayrat manuscript Mecca and Medina'], artist: 'Unknown illuminator', title: 'The Prophet’s mosque at Medina, from a pilgrim’s prayer book', year: '1848–49', mode: 'soft' },
+    painting: { file: 'File:Edited-Khalili Collection Hajj and Arts of Pilgrimage mss 0276 fol 16b-17a-illustration of Medina dated 1265 AH (1848-9 AD)ccbysa3.0.jpg', search: ['Dala\'il al-Khayrat Medina Prophet\'s mosque illustration', 'Dalail al-Khayrat manuscript Mecca and Medina'], artist: 'Unknown illuminator', title: 'The Prophet’s mosque at Medina, from a pilgrim’s prayer book', year: '1848–49', mode: 'soft' },
   },
   {
     id: 'yarmuk', year: 636, lane: 'islam', tier: 'major', category: 'war',
@@ -98,7 +98,7 @@ export const ISLAM = [
     dateNote: 'A note scribbled in a Syriac gospel book of the time mentions a great battle at Gabitha in 636.',
     refs: 'al-Baladhuri; Syriac fragment on the Arab conquests',
     summary: 'Six days of fighting in the gorges of the Yarmuk destroy the emperor Heraclius’s army. Damascus, Antioch and all Syria pass to the Arabs, who had not been counted as a power ten years before. Many cities buy their safety with a tax.',
-    painting: { file: 'Hayton BNF886 9v.jpg', search: ['Battle of Yarmouk manuscript miniature', 'Bataille du Yarmouk Hayton BNF'], artist: 'Unknown illuminator', title: 'The Battle of Yarmuk', year: 'c. 1310–1325', mode: 'soft' },
+    painting: { file: 'File:Hayton BNF886 9v.jpg', search: ['Battle of Yarmouk manuscript miniature', 'Bataille du Yarmouk Hayton BNF'], artist: 'Unknown illuminator', title: 'The Battle of Yarmuk', year: 'c. 1310–1325', mode: 'soft' },
   },
   {
     id: 'umar-jerusalem', year: 638, lane: 'islam', tier: 'major', category: 'faith',
@@ -107,7 +107,7 @@ export const ISLAM = [
     dateNote: 'The sources differ by up to two years.',
     refs: 'al-Tabari, vol. 12; Theophanes',
     summary: 'The patriarch Sophronius surrenders the city to the caliph himself, who comes, it is said, in a patched camel-hair cloak. The Christians keep their churches and pay a tax. In time a “Pact of Umar” binds non-Muslims to dress apart, build no new churches and give way in the street.',
-    painting: { file: 'John Fulleylove (1845-1908) - Interior of the Mosque of Omar, Jerusalem - L.F1.1923.0.0 - Leicester Town Hall.jpg', search: ['Omar caliph entering Jerusalem engraving', 'Caliph Omar Jerusalem 19th century illustration', 'Mosque of Omar Jerusalem painting'], artist: 'John Fulleylove', title: 'Inside the Dome of the Rock (the “Mosque of Omar”), Jerusalem', year: '1902' },
+    painting: { file: 'File:John Fulleylove (1845-1908) - Interior of the Mosque of Omar, Jerusalem - L.F1.1923.0.0 - Leicester Town Hall.jpg', search: ['Omar caliph entering Jerusalem engraving', 'Caliph Omar Jerusalem 19th century illustration', 'Mosque of Omar Jerusalem painting'], artist: 'John Fulleylove', title: 'Inside the Dome of the Rock (the “Mosque of Omar”), Jerusalem', year: '1902' },
   },
   {
     id: 'quran-codex', year: 650, lane: 'islam', tier: 'major', category: 'faith',
@@ -116,7 +116,7 @@ export const ISLAM = [
     dateNote: 'Tradition gives the work to Uthman, about 650. Parchment leaves in Birmingham have been carbon-dated to 568–645.',
     refs: 'al-Bukhari, Virtues of the Qur’an; the Birmingham leaves',
     summary: 'Reciters in different towns are quarrelling over the right words. The caliph Uthman has one text of the Qur’an copied and sent to the great cities, and orders the others to be burned. Hundreds of millions still learn that text by heart.',
-    painting: { file: 'Birmingham Quran manuscript full.jpg', search: ['Birmingham Quran manuscript', 'Samarkand Kufic Quran Uthman'], artist: 'Unknown scribe', title: 'The Birmingham Qur’an leaves', year: 'c. 568–645', mode: 'soft' },
+    painting: { file: 'File:Birmingham Quran manuscript full.jpg', search: ['Birmingham Quran manuscript', 'Samarkand Kufic Quran Uthman'], artist: 'Unknown scribe', title: 'The Birmingham Qur’an leaves', year: 'c. 568–645', mode: 'soft' },
   },
   {
     id: 'siffin', year: 657, lane: 'islam', tier: 'major', category: 'war',
@@ -125,7 +125,7 @@ export const ISLAM = [
     dateNote: 'Uthman was killed in June 656. Siffin was fought in July 657, and Ali was murdered in January 661.',
     refs: 'al-Tabari, vols 15–17',
     summary: 'Rebels hack the caliph Uthman to death in his own house. Ali, the Prophet’s cousin, takes his place and has to fight the Prophet’s widow A’isha at Basra, then the governor of Syria at Siffin. Thousands die, and Ali falls to an assassin. The split between Sunni and Shia begins here.',
-    painting: { file: 'The Battle of Nehrevan (658 A.D.), between Ali and the Havaric (Kharijites). Ali, mounted on Duldul, is wielding his double-bladed sword, Zulfikar. From a manuscript of Maktel-i Ali Resul, Ottoman Turkey, late 16th or early 17th century.jpg', search: 'Battle of Nahrawan Ali Kharijites', artist: 'Ottoman illuminator', title: 'Ali fights the Kharijites at Nahrawan, the year after Siffin', year: 'c. 1600', mode: 'soft' },
+    painting: { file: 'File:British Library MS Oriental 7238, fol 10v Maktel-i Ali Resul The Battle of Nehrevan.jpg', search: 'Battle of Nahrawan Ali Kharijites', artist: 'Ottoman illuminator', title: 'Ali fights the Kharijites at Nahrawan, the year after Siffin', year: 'c. 1600', mode: 'soft' },
   },
   {
     id: 'karbala', year: 680, lane: 'islam', tier: 'major', category: 'war',
@@ -143,7 +143,7 @@ export const ISLAM = [
     dateNote: 'There were two sieges, in 683 and 692.',
     refs: 'al-Tabari, vols 19–21',
     summary: 'Ibn al-Zubayr rules as a rival caliph in Mecca. Twice an army of Muslims from Syria besieges the holy city with stone-throwing engines, and the Ka‘ba burns. The general al-Hajjaj takes it in 692 and hangs his enemy’s body on a gibbet.',
-    painting: { file: 'Edited Khalili Collection Hajj and Arts of Pilgrimage arc.pp 0211.04 The Kaaba photo by M Sadiq Bey ca. 1880-ccbysa3.0.jpg', search: ['Kaaba 1880s photograph Mecca Snouck Hurgronje', 'Mecca 1880 photograph Sadiq Bey Kaaba'], artist: 'Photograph', title: 'The Ka‘ba and the Great Mosque', year: '1880s', mode: 'soft' },
+    painting: { file: 'File:Edited Khalili Collection Hajj and Arts of Pilgrimage arc.pp 0211.04 The Kaaba photo by M Sadiq Bey ca. 1880-ccbysa3.0.jpg', search: ['Kaaba 1880s photograph Mecca Snouck Hurgronje', 'Mecca 1880 photograph Sadiq Bey Kaaba'], artist: 'Photograph', title: 'The Ka‘ba and the Great Mosque', year: '1880s', mode: 'soft' },
   },
   {
     id: 'dome-rock', year: 692, lane: 'islam', tier: 'major', category: 'building',
@@ -152,7 +152,7 @@ export const ISLAM = [
     dateNote: 'The mosaic inscription gives the year 72 of the Hijra. A later caliph put his own name over the builder’s.',
     refs: 'The founding inscription',
     summary: 'The caliph Abd al-Malik crowns the Temple Mount with a golden dome. It is the oldest Islamic monument still standing. Its mosaics speak to the Christians of the city: God is one, “do not say three”, and Jesus is his messenger.',
-    painting: { file: 'Gustav Bauernfeind - At the Dome of the Rock and the Fountain of Qayt Bay, Jerusalem (late 19thC) (Sotheby\'s) n11434-cwtmf-t1-02-a.jpg', search: ['Dome of the Rock Jerusalem painting 19th century', 'Dome of the Rock Jerusalem photochrom'], artist: 'Gustav Bauernfeind', title: 'At the Dome of the Rock and the Fountain of Qaytbay', year: 'late 19th century', mode: 'soft' },
+    painting: { file: 'File:Gustav Bauernfeind - At the Dome of the Rock and the Fountain of Qayt Bay, Jerusalem (late 19thC) (Sotheby\'s) n11434-cwtmf-t1-02-a.jpg', search: ['Dome of the Rock Jerusalem painting 19th century', 'Dome of the Rock Jerusalem photochrom'], artist: 'Gustav Bauernfeind', title: 'At the Dome of the Rock and the Fountain of Qaytbay', year: 'late 19th century', mode: 'soft' },
   },
   {
     id: 'kahina', year: 698, lane: 'islam', tier: 'major', category: 'war',
@@ -161,7 +161,7 @@ export const ISLAM = [
     dateNote: 'Carthage fell for good in 698. The dates of the Kahina’s war and death are uncertain by several years.',
     refs: 'Ibn Abd al-Hakam; Ibn Khaldun, History of the Berbers',
     summary: 'The Arabs take Carthage and leave it in ruins. In the mountains a woman they call al-Kahina, the seer, drives them back and leads the Berbers for some years before she is killed. Chroniclers say that captives were sent east by the tens of thousands.',
-    painting: { search: ['Dihya statue', 'Kahina statue', 'Dihya Kahina'], artist: 'Photograph', title: 'Statue of al-Kahina, Khenchela', year: '21st century' },
+    painting: { file: 'File:Statue of Dyhia in Khenchela (Algeria) (cropped).jpg', search: ['Dihya statue', 'Kahina statue', 'Dihya Kahina'], artist: 'Photograph', title: 'Statue of al-Kahina, Khenchela', year: '21st century' },
   },
   {
     id: 'tariq', year: 711, lane: 'islam', tier: 'major', category: 'war',
@@ -170,7 +170,7 @@ export const ISLAM = [
     dateNote: 'A Latin chronicle written in 754 is the nearest account.',
     refs: 'Chronicle of 754; Ibn Abd al-Hakam',
     summary: 'Tariq ibn Ziyad lands at the rock that still has his name, Jabal Tariq, or Gibraltar. King Roderic is killed and the Visigothic kingdom falls apart. The Latin chronicler of 754 writes of cities burned and men crucified, though many towns make terms.',
-    painting: { file: 'El rey Don Rodrigo arengando a sus tropas en la batalla de Guadalete (Museo del Prado).jpg', search: ['Batalla de Guadalete Bernardo Blanco', 'Battle of Guadalete painting', 'Tariq ibn Ziyad'], artist: 'Bernardo Blanco y Pérez', title: 'King Roderic speaks to his troops at the Battle of Guadalete', year: '1871', mode: 'soft' },
+    painting: { file: 'File:El rey Don Rodrigo arengando a sus tropas en la batalla de Guadalete (Museo del Prado).jpg', search: ['Batalla de Guadalete Bernardo Blanco', 'Battle of Guadalete painting', 'Tariq ibn Ziyad'], artist: 'Bernardo Blanco y Pérez', title: 'King Roderic speaks to his troops at the Battle of Guadalete', year: '1871', mode: 'soft' },
   },
   {
     id: 'sindh', year: 712, lane: 'islam', tier: 'major', category: 'war',
@@ -179,7 +179,7 @@ export const ISLAM = [
     dateNote: 'Al-Baladhuri, writing about 150 years later, gives the main dates.',
     refs: 'al-Baladhuri; the Chachnama',
     summary: 'Al-Hajjaj sends his young kinsman Muhammad ibn al-Qasim to the Indus. A great catapult breaks the temple at Debal, and his men kill there for three days. Towns that make terms keep their temples and pay a tax. Islam has reached India.',
-    painting: { file: 'Grand Mosque at Banbhore.jpg', search: ['Banbhore ruins Sindh', 'Bhambore archaeological site Debal'], artist: 'Photograph', title: 'The ruined mosque of Banbhore, thought to be Debal', year: '', mode: 'soft' },
+    painting: { file: 'File:Grand Mosque at Banbhore.jpg', search: ['Banbhore ruins Sindh', 'Bhambore archaeological site Debal'], artist: 'Photograph', title: 'The ruined mosque of Banbhore, thought to be Debal', year: '', mode: 'soft' },
   },
   {
     id: 'damascus-mosque', year: 715, lane: 'islam', tier: 'minor', category: 'building',
@@ -188,7 +188,7 @@ export const ISLAM = [
     dateNote: 'Built for the caliph al-Walid.',
     refs: 'al-Muqaddasi; Flood, The Great Mosque of Damascus',
     summary: 'Al-Walid pulls down the cathedral of Saint John and builds the first great mosque of an empire. Craftsmen cover its walls with gold mosaics of rivers, trees and palaces, and no living creature. A shrine inside is said to hold the Baptist’s head.',
-    painting: { file: 'The Great Umayyed Mosque of Damascus, Syria western portico, mosaic depicting a continuous landscape.jpg', search: ['Umayyad Mosque Damascus mosaic treasury', 'Umayyad Mosque mosaics Barada panel'], artist: 'Umayyad mosaicists', title: 'The Great Mosque of Damascus', year: 'built 706–715', mode: 'soft' },
+    painting: { file: 'File:The Great Umayyed Mosque of Damascus, Syria western portico, mosaic depicting a continuous landscape.jpg', search: ['Umayyad Mosque Damascus mosaic treasury', 'Umayyad Mosque mosaics Barada panel'], artist: 'Umayyad mosaicists', title: 'The Great Mosque of Damascus', year: 'built 706–715', mode: 'soft' },
   },
   {
     id: 'tours', year: 732, lane: 'islam', tier: 'major', category: 'war',
@@ -206,7 +206,7 @@ export const ISLAM = [
     dateNote: 'The Umayyads were beaten on the Great Zab in January 750.',
     refs: 'al-Tabari, vols 27–28; al-Ya‘qubi',
     summary: 'Black banners rise in Khurasan and sweep away the Umayyad house. Its princes are promised mercy, called to a dinner and clubbed to death. The hosts, it is said, spread carpets over the dying and go on eating. One young prince escapes to Spain.',
-    painting: { file: 'Balami - Tarikhnama - Abu\'l-\'Abbas al-Saffah is proclaimed the first \'Abbasid Caliph (cropped).jpg', search: ['al-Saffah proclaimed caliph Bal\'ami Tarikhnama', 'Abu Muslim miniature manuscript Abbasid'], artist: 'Unknown illuminator', title: 'Al-Saffah is hailed as caliph, from the Tarikhnama of Bal‘ami', year: '14th century', mode: 'soft' },
+    painting: { file: 'File:Balami - Tarikhnama - Abu\'l-\'Abbas al-Saffah is proclaimed the first \'Abbasid Caliph (cropped).jpg', search: ['al-Saffah proclaimed caliph Bal\'ami Tarikhnama', 'Abu Muslim miniature manuscript Abbasid'], artist: 'Unknown illuminator', title: 'Al-Saffah is hailed as caliph, from the Tarikhnama of Bal‘ami', year: '14th century', mode: 'soft' },
   },
   {
     id: 'talas', year: 751, lane: 'islam', tier: 'minor', category: 'invention',
@@ -215,7 +215,7 @@ export const ISLAM = [
     dateNote: 'The battle on the Talas is dated in Chinese and Arabic records. The story of the captured paper-makers was written down in the 11th century.',
     refs: 'al-Tha‘alibi, Book of Curious Facts; Bloom, Paper before Print',
     summary: 'An Abbasid army beats a Chinese one on the river Talas. Prisoners are said to have taught Samarkand to make paper. By about 800 there is a mill in Baghdad, and books become cheap enough for shopkeepers to own.',
-    painting: { file: 'Maqamat hariri.jpg', search: 'Maqamat Hariri library scholars', artist: 'Yahya al-Wasiti', title: 'Scholars in a library, from the Maqamat of al-Hariri', year: '1237', mode: 'soft' },
+    painting: { file: 'File:Maqamat hariri.jpg', search: 'Maqamat Hariri library scholars', artist: 'Yahya al-Wasiti', title: 'Scholars in a library, from the Maqamat of al-Hariri', year: '1237', mode: 'soft' },
   },
   {
     id: 'cordoba-mosque', year: 785, lane: 'islam', tier: 'major', category: 'building',
@@ -224,7 +224,7 @@ export const ISLAM = [
     dateNote: 'Enlarged three times, up to 987.',
     refs: 'Ibn Idhari, al-Bayan al-Mughrib',
     summary: 'Abd al-Rahman, the prince who got away, has made himself emir in Spain. He builds a mosque of borrowed Roman columns and red and white arches on the site of a church. His heirs widen it into a forest of 856 columns.',
-    painting: { file: 'Córdoba - Mezquita-Catedral - Interior - 01.jpg', search: ['Mosque Cathedral Córdoba interior columns arches', 'Edwin Lord Weeks Interior Mosque Cordova'], artist: 'Photograph', title: 'Inside the Great Mosque of Córdoba', year: 'begun 784', mode: 'soft' },
+    painting: { file: 'File:Córdoba - Mezquita-Catedral - Interior - 01.jpg', search: ['Mosque Cathedral Córdoba interior columns arches', 'Edwin Lord Weeks Interior Mosque Cordova'], artist: 'Photograph', title: 'Inside the Great Mosque of Córdoba', year: 'begun 784', mode: 'soft' },
   },
   {
     id: 'rabia', year: 801, lane: 'islam', tier: 'minor', category: 'faith',
@@ -233,7 +233,7 @@ export const ISLAM = [
     dateNote: 'All the stories about her were written down later. 801 is the usual date of her death.',
     refs: 'Attar, Memorial of the Saints',
     summary: 'A freed slave in Basra teaches that God should be loved for himself alone. She is said to run through the streets with fire and water, to burn up Paradise and put out Hell, so that nobody will worship from hope or fear.',
-    painting: { file: 'Saint Rabia of Basra and her attendant.jpg', search: ['Rabia of Basra Persian miniature', 'Rabia al-Adawiyya Basra'], artist: 'Unknown illuminator', title: 'Rabi‘a of Basra and her attendant', year: '' },
+    painting: { file: 'File:Saint Rabia of Basra and her attendant.jpg', search: ['Rabia of Basra Persian miniature', 'Rabia al-Adawiyya Basra'], artist: 'Unknown illuminator', title: 'Rabi‘a of Basra and her attendant', year: '' },
   },
   {
     id: 'amorium', year: 838, lane: 'islam', tier: 'minor', category: 'war',
@@ -242,7 +242,7 @@ export const ISLAM = [
     dateNote: 'The day the wall was breached is given as 12, 13 or 15 August.',
     refs: 'al-Tabari, vol. 33; Theophanes Continuatus',
     summary: 'The caliph al-Mu‘tasim marches on the home town of the Byzantine emperor’s family and takes it by treachery. Writers give 30,000 to 70,000 dead. On the march back thousands of prisoners are killed. Forty-two officers who will not convert are beheaded seven years later.',
-    painting: { file: 'Siege of Amorium.jpg', search: ['Skylitzes siege of Amorium', 'Madrid Skylitzes Arabs Amorion Theophilos'], artist: 'Unknown illuminator', title: 'The siege of Amorium, Madrid Skylitzes', year: '12th century', mode: 'soft' },
+    painting: { file: 'File:Siege of Amorium.jpg', search: ['Skylitzes siege of Amorium', 'Madrid Skylitzes Arabs Amorion Theophilos'], artist: 'Unknown illuminator', title: 'The siege of Amorium, Madrid Skylitzes', year: '12th century', mode: 'soft' },
   },
   {
     id: 'rome-846', year: 846, lane: 'islam', tier: 'minor', category: 'war',
@@ -251,7 +251,7 @@ export const ISLAM = [
     dateNote: 'Recorded in Frankish annals and the lives of the popes.',
     refs: 'Annals of Saint-Bertin; Liber Pontificalis',
     summary: 'Arab raiders land at Ostia, sail up the Tiber and strip the silver from the tombs of Peter and Paul, which stand outside Rome’s walls. The pope puts a wall round the Vatican. Three years later a storm wrecks a second fleet.',
-    painting: { file: 'Raphael - Battle of Ostia.jpg', search: ['Battle of Ostia Raphael fresco Vatican', 'Battaglia di Ostia Raffaello'], artist: 'Raphael’s workshop', title: 'The Battle of Ostia', year: '1514–1515', mode: 'soft' },
+    painting: { file: 'File:Raphael - Battle of Ostia.jpg', search: ['Battle of Ostia Raphael fresco Vatican', 'Battaglia di Ostia Raffaello'], artist: 'Raphael’s workshop', title: 'The Battle of Ostia', year: '1514–1515', mode: 'soft' },
   },
   {
     id: 'mutawakkil', year: 850, lane: 'islam', tier: 'major', category: 'people',
@@ -260,7 +260,7 @@ export const ISLAM = [
     dateNote: 'Al-Tabari copies out the decree of the year 235.',
     refs: 'al-Tabari, vol. 34',
     summary: 'Al-Mutawakkil, who raises the great spiral minaret at Samarra, orders Christians and Jews to wear yellow and to nail wooden devils to their doors. New churches are pulled down and their graves levelled. How strictly rules like these are kept changes from ruler to ruler.',
-    painting: { file: 'Gertrude Bell Archive (Album L 1909 - Iraq -L 068).jpg', search: ['Samarra Great Mosque minaret Malwiya', 'Malwiya minaret Samarra old photograph'], artist: 'Gertrude Bell', title: 'The spiral minaret at Samarra', year: '1909' },
+    painting: { file: 'File:Gertrude Bell Archive (Album L 1909 - Iraq -L 068).jpg', search: ['Samarra Great Mosque minaret Malwiya', 'Malwiya minaret Samarra old photograph'], artist: 'Gertrude Bell', title: 'The spiral minaret at Samarra', year: '1909' },
   },
   {
     id: 'cordoba-martyrs', year: 850, lane: 'islam', tier: 'minor', category: 'faith',
@@ -269,7 +269,7 @@ export const ISLAM = [
     dateNote: 'Eulogius wrote most of it down before he was beheaded himself in 859.',
     refs: 'Eulogius, Memorial of the Saints',
     summary: 'Forty-eight Christians are beheaded in Córdoba. Most have gone to the judge and insulted Muhammad on purpose, and some were born to Muslim fathers and count as apostates. Their own bishops meet to tell them to stop.',
-    painting: { file: 'EulogioCordovamart.JPG', search: ['San Eulogio de Córdoba painting martyrdom', 'Saint Eulogius of Cordoba'], artist: 'Unknown Andalusian painter', title: 'The martyrdom of Saint Eulogius of Córdoba', year: '17th century', mode: 'soft' },
+    painting: { file: 'File:EulogioCordovamart.JPG', search: ['San Eulogio de Córdoba painting martyrdom', 'Saint Eulogius of Cordoba'], artist: 'Unknown Andalusian painter', title: 'The martyrdom of Saint Eulogius of Córdoba', year: '17th century', mode: 'soft' },
   },
   {
     id: 'qarawiyyin', year: 859, lane: 'islam', tier: 'minor', category: 'building',
@@ -278,7 +278,7 @@ export const ISLAM = [
     dateNote: 'The story of Fatima al-Fihri is first told in the 14th century. A carved foundation text names a different builder and the year 877.',
     refs: 'Ibn Abi Zar, Rawd al-Qirtas',
     summary: 'A merchant’s daughter, Fatima al-Fihri, is said to spend her whole inheritance on a mosque for Fez. The school that grew up in al-Qarawiyyin is still teaching, and many call it the oldest university in the world.',
-    painting: { search: ['Al-Qarawiyyin courtyard sahn Saadian pavilion', 'Qarawiyyin mosque interior', 'Karaouiyine Fes'], artist: 'Photograph', title: 'Al-Qarawiyyin, Fez', year: '', mode: 'soft' },
+    painting: { file: 'File:Qarawiyyin sahn pavilion.jpg', search: ['Al-Qarawiyyin courtyard sahn Saadian pavilion', 'Qarawiyyin mosque interior', 'Karaouiyine Fes'], artist: 'Photograph', title: 'A fountain pavilion in the courtyard of al-Qarawiyyin, Fez', year: '', mode: 'soft' },
   },
   {
     id: 'zanj', year: 869, lane: 'islam', tier: 'major', category: 'people',
@@ -296,7 +296,7 @@ export const ISLAM = [
     dateNote: 'He died near Samarkand. The date his collection was finished is not known.',
     refs: 'al-Bukhari, Sahih; al-Khatib al-Baghdadi',
     summary: 'Thousands of sayings are told of Muhammad, many of them invented. Al-Bukhari travels for sixteen years, tests each chain of witnesses and keeps about 2,600 different ones. For Sunni Muslims his book stands next to the Qur’an.',
-    painting: { file: 'Khalili Collection Islamic Art mss 0311 fol 190b-191a.jpg', search: ['Sahih al-Bukhari manuscript folio', 'Al-Bukhari manuscript hadith'], artist: 'Unknown scribe', title: 'A manuscript of al-Bukhari’s Sahih', year: 'c. 1400', mode: 'soft' },
+    painting: { file: 'File:Khalili Collection Islamic Art mss 0311 fol 190b-191a.jpg', search: ['Sahih al-Bukhari manuscript folio', 'Al-Bukhari manuscript hadith'], artist: 'Unknown scribe', title: 'A manuscript of al-Bukhari’s Sahih', year: 'c. 1400', mode: 'soft' },
   },
   {
     id: 'razi', year: 910, lane: 'islam', tier: 'major', category: 'invention',
@@ -305,7 +305,7 @@ export const ISLAM = [
     dateNote: 'He died about 925.',
     refs: 'al-Razi, On Smallpox and Measles',
     summary: 'The head of Baghdad’s hospital writes down exactly how smallpox differs from measles. Al-Razi tests treatments by leaving some patients without them, treats the poor for nothing, and dares to list the mistakes of Galen.',
-    painting: { file: 'Abu Bakr Muhammad ibn Zakariyya al-Razi (known as Rhazes or Rasis, d.925), Kitab al-iklil fi\'l-tibb, a treatise on medicine and health, probably Iraq, Abbasid, dated 1219.jpg', search: ['Al-Razi Rhazes Gerard of Cremona Recueil des traités de médecine', 'Rhazes physician miniature'], artist: 'Unknown scribe', title: 'A medical book by al-Razi', year: '1219', mode: 'soft' },
+    painting: { file: 'File:Abu Bakr Muhammad ibn Zakariyya al-Razi (known as Rhazes or Rasis, d.925), Kitab al-iklil fi\'l-tibb, a treatise on medicine and health, probably Iraq, Abbasid, dated 1219.jpg', search: ['Al-Razi Rhazes Gerard of Cremona Recueil des traités de médecine', 'Rhazes physician miniature'], artist: 'Unknown scribe', title: 'A medical book by al-Razi', year: '1219', mode: 'soft' },
   },
   {
     id: 'hallaj', year: 922, lane: 'islam', tier: 'minor', category: 'faith',
@@ -314,7 +314,7 @@ export const ISLAM = [
     dateNote: '24 Dhu al-Qa‘da in the year 309.',
     refs: 'Massignon, The Passion of al-Hallaj',
     summary: 'The mystic al-Hallaj has preached in the streets that God lives in the heart. After years in prison he is flogged, mutilated, hung on a gibbet and beheaded before a crowd in Baghdad. His ashes are thrown in the Tigris.',
-    painting: { file: 'The execution of Husain ibn Mansur al-Hallaj outside the gates of Baghdad in 922, from the Tarjuma-i Thawaqib-i manaqib, by Darvish Mahmud Mesnevi Khan. Baghdad, circa 1590\'s.jpg', search: ['execution of Mansur al-Hallaj miniature', 'Mansur al-Hallaj'], artist: 'Darvish Mahmud', title: 'The execution of al-Hallaj outside Baghdad', year: 'c. 1590s', mode: 'soft' },
+    painting: { file: 'File:The execution of Husain ibn Mansur al-Hallaj outside the gates of Baghdad in 922, from the Tarjuma-i Thawaqib-i manaqib, by Darvish Mahmud Mesnevi Khan. Baghdad, circa 1590\'s.jpg', search: ['execution of Mansur al-Hallaj miniature', 'Mansur al-Hallaj'], artist: 'Darvish Mahmud', title: 'The execution of al-Hallaj outside Baghdad', year: 'c. 1590s', mode: 'soft' },
   },
   {
     id: 'ibn-fadlan', year: 922, lane: 'islam', tier: 'minor', category: 'travel',
@@ -332,7 +332,7 @@ export const ISLAM = [
     dateNote: 'He was proclaimed on Friday 16 January.',
     refs: 'Ibn Hayyan; John of Gorze',
     summary: 'Abd al-Rahman III takes the title of caliph against both Baghdad and the Fatimids. Córdoba has paved and lit streets and a great library. His palace-city of Madinat al-Zahra dazzles envoys, and stories of his cruelty are told even by his own court.',
-    painting: { file: 'Abd al Rahman III.jpg', search: 'Baixeras Abd al-Rahman III', artist: 'Dionís Baixeras', title: 'Abd al-Rahman III receives an ambassador (detail)', year: '1885', mode: 'soft' },
+    painting: { file: 'File:La civilització del califat de Còrdova en temps d\'Abd-al-Rahman III.jpg', search: 'Baixeras Abd al-Rahman III', artist: 'Dionís Baixeras', title: 'The civilisation of the caliphate of Córdoba under Abd al-Rahman III', year: '1885', mode: 'soft' },
   },
   {
     id: 'qarmatians', year: 930, lane: 'islam', tier: 'major', category: 'war',
@@ -341,7 +341,7 @@ export const ISLAM = [
     dateNote: 'During the pilgrimage of the year 317. The stone came back in 951.',
     refs: 'Ibn al-Jawzi; Miskawayh',
     summary: 'The Qarmatians, rebels from eastern Arabia who await the end of the age, ride into Mecca at the height of the pilgrimage. They cut down thousands, throw bodies into the well of Zamzam and tear the Black Stone out of the Ka‘ba. They keep it for more than twenty years.',
-    painting: { file: 'Black Stone front and side.PNG', search: 'Black Stone front and side drawing Muir', artist: 'After William Muir', title: 'The Black Stone, front and side', year: '1861', mode: 'soft' },
+    painting: { file: 'File:Black Stone front and side.PNG', search: 'Black Stone front and side drawing Muir', artist: 'After William Muir', title: 'The Black Stone, front and side', year: '1861', mode: 'soft' },
   },
   {
     id: 'hakim', year: 1009, lane: 'islam', tier: 'major', category: 'faith',
@@ -350,7 +350,7 @@ export const ISLAM = [
     dateNote: 'Most writers give 1009. The Christian chronicler Yahya of Antioch describes the demolition.',
     refs: 'Yahya of Antioch; William of Tyre',
     summary: 'The Fatimid caliph al-Hakim has the church over Christ’s tomb torn down to the rock. He makes Christians wear heavy crosses and Jews wooden calves, then lets those he has forced to convert go back to their faith. One night in 1021 he rides out and is never seen again.',
-    painting: { file: 'David Roberts - Church of the Holy Sepulchre, Jerusalem - 1927.103 - Cleveland Museum of Art.tif', search: ['Church of the Holy Sepulchre Jerusalem 19th century painting', 'Holy Sepulchre David Roberts lithograph'], artist: 'David Roberts', title: 'The Church of the Holy Sepulchre, Jerusalem', year: '1839' },
+    painting: { file: 'File:David Roberts - Church of the Holy Sepulchre, Jerusalem - 1927.103 - Cleveland Museum of Art.tif', search: ['Church of the Holy Sepulchre Jerusalem 19th century painting', 'Holy Sepulchre David Roberts lithograph'], artist: 'David Roberts', title: 'The Church of the Holy Sepulchre, Jerusalem', year: '1839' },
   },
   {
     id: 'haytham', year: 1021, lane: 'islam', tier: 'major', category: 'invention',
@@ -359,7 +359,7 @@ export const ISLAM = [
     dateNote: 'The dates come from what is known of his years in Cairo.',
     refs: 'Ibn al-Haytham, Book of Optics',
     summary: 'We see because light comes into the eye, and not because the eye sends out rays. Ibn al-Haytham proves it with dark rooms, lamps and pinholes, and tells his readers to doubt every authority, himself included. Kepler starts from his book.',
-    painting: { file: 'Hevelius Selenographia frontispiece.png', search: ['Hevelius Selenographia frontispiece Alhasen Galileo', 'Alhazen Opticae Thesaurus frontispiece 1572'], artist: 'Johannes Hevelius', title: 'Ibn al-Haytham (left) and Galileo, on the title page of the Selenographia', year: '1647', mode: 'soft' },
+    painting: { file: 'File:Hevelius Selenographia frontispiece.png', search: ['Hevelius Selenographia frontispiece Alhasen Galileo', 'Alhazen Opticae Thesaurus frontispiece 1572'], artist: 'Johannes Hevelius', title: 'Ibn al-Haytham (left) and Galileo, on the title page of the Selenographia', year: '1647', mode: 'soft' },
   },
   {
     id: 'somnath', year: 1026, lane: 'islam', tier: 'major', category: 'war',
@@ -368,7 +368,7 @@ export const ISLAM = [
     dateNote: 'The poet Farrukhi rode with the army.',
     refs: 'Gardizi; Farrukhi; Ibn al-Athir',
     summary: 'Mahmud leads the greatest of his Indian raids across the desert to the temple of Shiva at Somnath. The idol is broken and the treasure taken. Persian writers boast of 50,000 dead. At home he keeps poets and scholars, bought with the plunder.',
-    painting: { file: 'Somnath temple ruins (1869).jpg', search: ['Somnath temple ruins 1869 photograph', 'Somnath temple old ruins Sykes'], artist: 'D. H. Sykes', title: 'The ruins of the temple at Somnath', year: '1869', mode: 'soft' },
+    painting: { file: 'File:Somnath temple ruins (1869).jpg', search: ['Somnath temple ruins 1869 photograph', 'Somnath temple old ruins Sykes'], artist: 'D. H. Sykes', title: 'The ruins of the temple at Somnath', year: '1869', mode: 'soft' },
   },
   {
     id: 'biruni', year: 1030, lane: 'islam', tier: 'minor', category: 'invention',
@@ -377,7 +377,7 @@ export const ISLAM = [
     dateNote: 'His book on India was finished in the year Mahmud died.',
     refs: 'al-Biruni, India; Tahdid',
     summary: 'Taken from his home by Mahmud, al-Biruni learns Sanskrit and describes Hindu beliefs fairly, in their own words. He says that his master’s raids scattered the Hindus “like atoms of dust”. From one mountain he works out the size of the Earth.',
-    painting: { file: 'Lunar phases al-Biruni.jpg', search: ['Al-Biruni lunar eclipse phases diagram manuscript', 'Biruni Kitab al-Tafhim lunar'], artist: 'al-Biruni', title: 'The phases of the moon, from the Kitab al-Tafhim', year: '', mode: 'soft' },
+    painting: { file: 'File:Lunar phases al-Biruni.jpg', search: ['Al-Biruni lunar eclipse phases diagram manuscript', 'Biruni Kitab al-Tafhim lunar'], artist: 'al-Biruni', title: 'The phases of the moon, from the Kitab al-Tafhim', year: '', mode: 'soft' },
   },
   {
     id: 'granada-1066', year: 1066, lane: 'islam', tier: 'major', category: 'people',
@@ -386,7 +386,7 @@ export const ISLAM = [
     dateNote: '9 Tevet 4827. The death toll of 4,000 first appears in later Jewish writers.',
     refs: 'Abd Allah ibn Buluggin, al-Tibyan; Ibn Daud',
     summary: 'Joseph ibn Naghrela, a Jew, is chief minister to the Berber king of Granada. A poem tells Muslims that it is no sin to kill him. A crowd storms the palace, crucifies him and goes on to slaughter the city’s Jews. Later writers count thousands.',
-    painting: { file: 'David Roberts Alhambra and Albaicin.jpg', search: ['Granada Albaicín Alhambra 19th century painting', 'David Roberts Granada Alhambra from Albaicin'], artist: 'David Roberts', title: 'The Alhambra and the Albaicín, Granada', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:David Roberts Alhambra and Albaicin.jpg', search: ['Granada Albaicín Alhambra 19th century painting', 'David Roberts Granada Alhambra from Albaicin'], artist: 'David Roberts', title: 'The Alhambra and the Albaicín, Granada', year: '19th century', mode: 'soft' },
   },
   {
     id: 'nizam', year: 1092, lane: 'islam', tier: 'minor', category: 'power',
@@ -395,7 +395,7 @@ export const ISLAM = [
     dateNote: '10 Ramadan 485.',
     refs: 'Juvayni; Ibn al-Athir',
     summary: 'Nizam al-Mulk has run the Seljuk empire for thirty years and founded colleges from Baghdad to Nishapur. A young man dressed as a Sufi comes up with a petition and stabs him. The killers are sent from the rock of Alamut by the Nizari Ismailis, whom enemies call Assassins.',
-    painting: { file: 'Assassination of Nizam al-Mulk.jpg', search: ['Assassination of Nizam al-Mulk miniature', 'Nizam al-Mulk assassin Topkapi'], artist: 'Unknown illuminator', title: 'The assassination of Nizam al-Mulk', year: '14th century', mode: 'soft' },
+    painting: { file: 'File:Assassination of Nizam al-Mulk.jpg', search: ['Assassination of Nizam al-Mulk miniature', 'Nizam al-Mulk assassin Topkapi'], artist: 'Unknown illuminator', title: 'The assassination of Nizam al-Mulk', year: '14th century', mode: 'soft' },
   },
   {
     id: 'almohads', year: 1147, lane: 'islam', tier: 'minor', category: 'faith',
@@ -404,7 +404,7 @@ export const ISLAM = [
     dateNote: 'The year they took Marrakesh.',
     refs: 'Ibn Aqnin; Abraham ibn Daud, Sefer ha-Qabbalah',
     summary: 'A stern movement for the oneness of God comes down from the Atlas, takes Marrakesh and kills its rulers. Jews and Christians lose the protection that the law had given them. Many pretend to convert. A boy named Maimonides leaves Córdoba with his family.',
-    painting: { file: 'España, sus monumentos y artes, su naturaleza e historia (1884) (14780336692).jpg', search: ['Pendón de Las Navas de Tolosa Almohad banner', 'Las Navas de Tolosa pendon Huelgas'], artist: 'After an Almohad banner', title: 'The banner of Las Navas de Tolosa, in an engraving', year: '1884' },
+    painting: { file: 'File:España, sus monumentos y artes, su naturaleza e historia (1884) (14780336692).jpg', search: ['Pendón de Las Navas de Tolosa Almohad banner', 'Las Navas de Tolosa pendon Huelgas'], artist: 'After an Almohad banner', title: 'The banner of Las Navas de Tolosa, in an engraving', year: '1884' },
   },
   {
     id: 'idrisi', year: 1154, lane: 'islam', tier: 'minor', category: 'travel',
@@ -422,7 +422,7 @@ export const ISLAM = [
     dateNote: 'Delhi was taken in 1192–93. The raid on the Bihar monasteries is usually put about 1200.',
     refs: 'Minhaj-i-Siraj, Tabaqat-i Nasiri; Life of Dharmasvamin',
     summary: 'Muhammad of Ghur beats the Rajputs, and his Turkish slave-generals set up a sultanate at Delhi. Its first mosque is built from the stones of 27 temples. In Bihar a commander storms a monastery, taking it for a fort, and kills the shaven-headed monks inside.',
-    painting: { file: 'Temple 3 - Sariputta Stupa - Nalanda Mahavihara (10).jpg', search: ['Nalanda ruins mahavihara', 'Nalanda University ruins Bihar'], artist: 'Photograph', title: 'The ruins of the Buddhist monastery at Nalanda', year: '', mode: 'soft' },
+    painting: { file: 'File:Temple 3 - Sariputta Stupa - Nalanda Mahavihara (10).jpg', search: ['Nalanda ruins mahavihara', 'Nalanda University ruins Bihar'], artist: 'Photograph', title: 'The ruins of the Buddhist monastery at Nalanda', year: '', mode: 'soft' },
   },
   {
     id: 'averroes', year: 1195, lane: 'islam', tier: 'minor', category: 'culture',
@@ -440,7 +440,7 @@ export const ISLAM = [
     dateNote: 'The book is dated.',
     refs: 'al-Jazari, Book of Knowledge of Ingenious Mechanical Devices',
     summary: 'An engineer at a palace on the Tigris writes down how to build his fifty devices, from water-raising pumps with cranks to a band of robot musicians. Every half-hour his elephant clock sets a scribe turning, a bird whistling and a mahout beating a drum.',
-    painting: { file: '"The Elephant Clock", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DP234075.jpg', search: ['Al-Jazari elephant clock', 'elephant clock Jazari manuscript Metropolitan'], artist: 'Farrukh ibn Abd al-Latif', title: 'The Elephant Clock, from al-Jazari’s book of machines', year: '1315', mode: 'soft' },
+    painting: { file: 'File:"The Elephant Clock", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DP234075.jpg', search: ['Al-Jazari elephant clock', 'elephant clock Jazari manuscript Metropolitan'], artist: 'Farrukh ibn Abd al-Latif', title: 'The Elephant Clock, from al-Jazari’s book of machines', year: '1315', mode: 'soft' },
   },
   {
     id: 'khwarazm', year: 1220, lane: 'islam', tier: 'major', category: 'war',
@@ -449,7 +449,7 @@ export const ISLAM = [
     dateNote: 'Bukhara fell in February 1220, Merv and Nishapur in 1221.',
     refs: 'Juvayni, History of the World Conqueror; Ibn al-Athir',
     summary: 'The shah of Khwarazm kills Genghis Khan’s envoys, and the answer is the ruin of a world. Bukhara burns. At Merv each soldier is given hundreds of people to behead. Chroniclers write of a million dead in one city, more than can ever have lived there.',
-    painting: { file: 'Genghis Khan\'s sermon to the people of Bukhara.jpg', search: ['Genghis Khan Bukhara mosque miniature', 'Genghis Khan pulpit Bukhara Shahanshahnama'], artist: 'Unknown illuminator', title: 'Genghis Khan in the mosque at Bukhara', year: '1397–1398', mode: 'soft' },
+    painting: { file: 'File:Genghis Khan\'s sermon to the people of Bukhara.jpg', search: ['Genghis Khan Bukhara mosque miniature', 'Genghis Khan pulpit Bukhara Shahanshahnama'], artist: 'Unknown illuminator', title: 'Genghis Khan in the mosque at Bukhara', year: '1397–1398', mode: 'soft' },
   },
   {
     id: 'shajar', year: 1250, lane: 'islam', tier: 'major', category: 'power',
@@ -458,7 +458,7 @@ export const ISLAM = [
     dateNote: 'She reigned for about eighty days.',
     refs: 'Ibn Wasil; al-Maqrizi',
     summary: 'A slave who had married the sultan hides his death while King Louis of France marches on Cairo. The crusaders are beaten and Louis is taken. She is made sultan in her own name and strikes coins. Seven years later she has a new husband killed, and is beaten to death with wooden clogs.',
-    painting: { file: 'The story of the greatest nations, from the dawn of history to the twentieth century - a comprehensive history, founded upon the leading authorities, including a complete chronology of the world, and (14586839097).jpg', search: ['Louis IX captured Mansurah miniature Egypt crusade', 'Saint Louis prisonnier Egypte enluminure'], artist: 'After Gustave Doré', title: 'Louis IX a prisoner in Egypt', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:The story of the greatest nations, from the dawn of history to the twentieth century - a comprehensive history, founded upon the leading authorities, including a complete chronology of the world, and (14586839097).jpg', search: ['Louis IX captured Mansurah miniature Egypt crusade', 'Saint Louis prisonnier Egypte enluminure'], artist: 'After Gustave Doré', title: 'Louis IX a prisoner in Egypt', year: '19th century', mode: 'soft' },
   },
   {
     id: 'antioch-1268', year: 1268, lane: 'islam', tier: 'major', category: 'war',
@@ -467,7 +467,7 @@ export const ISLAM = [
     dateNote: 'The date is fixed by both sides.',
     refs: 'Ibn Abd al-Zahir, in Gabrieli; the Templar of Tyre',
     summary: 'The Mamluk sultan Baybars takes the great Christian city in four days and has the gates shut so that nobody can leave. Some 17,000 are killed and up to 100,000 sold, so many that a boy costs twelve dirhams. He writes to its absent prince to describe what he has missed.',
-    painting: { file: 'AntiochRamparts.jpg', search: ['Siege of Antioch 1268 Baybars miniature Hayton', 'Prise d\'Antioche par Baybars'], artist: 'Engraving', title: 'The ramparts of Antioch', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:AntiochRamparts.jpg', search: ['Siege of Antioch 1268 Baybars miniature Hayton', 'Prise d\'Antioche par Baybars'], artist: 'Engraving', title: 'The ramparts of Antioch', year: '19th century', mode: 'soft' },
   },
   {
     id: 'rumi', year: 1273, lane: 'islam', tier: 'major', category: 'culture',
@@ -476,7 +476,7 @@ export const ISLAM = [
     dateNote: 'His death is kept each year at Konya as his “wedding night”.',
     refs: 'Rumi, Masnavi; Aflaki',
     summary: 'A preacher of Konya meets a ragged wanderer named Shams and turns into a poet. Rumi’s verses on love and longing for God run to tens of thousands of lines. People of every faith walk behind his coffin, and his followers still turn in his memory.',
-    painting: { file: 'Meeting of Jalal al-Din Rumi and Molla Shams al-Din.jpg', search: 'Rumi Shams al-Din Tabrizi meeting miniature', artist: 'Unknown illuminator', title: 'Rumi meets Shams of Tabriz', year: 'c. 1600', mode: 'soft' },
+    painting: { file: 'File:Meeting of Jalal al-Din Rumi and Molla Shams al-Din.jpg', search: 'Rumi Shams meeting', artist: 'Unknown illuminator', title: 'Rumi meets Shams of Tabriz', year: 'c. 1600', mode: 'soft' },
   },
   {
     id: 'acre', year: 1291, lane: 'islam', tier: 'minor', category: 'war',
@@ -485,7 +485,7 @@ export const ISLAM = [
     dateNote: 'The last tower held out for ten more days.',
     refs: 'The Templar of Tyre; Abu al-Fida',
     summary: 'Al-Ashraf Khalil brings a hundred catapults against the last crusader capital. The rich escape by sea and crowds drown at the quays. Those who are left are killed or enslaved. The sultan answers for the Muslim prisoners that King Richard had slaughtered there a century before.',
-    painting: { file: 'The-hospitalier-marechal-matthieu-de-clermont-defending-the-walls-at-the-siege-of-acre-1291-dominique-papety.jpg', search: ['Siege of Acre 1291 Papety', 'Guillaume de Clermont défendant Ptolémaïs'], artist: 'Dominique Papety', title: 'Matthieu de Clermont defends the walls of Acre, 1291', year: 'c. 1840', mode: 'soft' },
+    painting: { file: 'File:The-hospitalier-marechal-matthieu-de-clermont-defending-the-walls-at-the-siege-of-acre-1291-dominique-papety.jpg', search: ['Siege of Acre 1291 Papety', 'Guillaume de Clermont défendant Ptolémaïs'], artist: 'Dominique Papety', title: 'Matthieu de Clermont defends the walls of Acre, 1291', year: 'c. 1840', mode: 'soft' },
   },
   {
     id: 'osman', year: 1299, lane: 'islam', tier: 'major', category: 'power',
@@ -494,7 +494,7 @@ export const ISLAM = [
     dateNote: '1299 is the traditional founding of the Ottoman state. Nothing written about Osman survives from his lifetime except coins and passing mentions.',
     refs: 'Aşıkpaşazade; Pachymeres',
     summary: 'Osman, chief of a small band of Turks on the edge of Byzantium, dreams that a tree grows from his body and shades the world. A line of 36 sultans comes from him, and their empire lasts six hundred years.',
-    painting: { file: 'Osman Gazi2.jpg', search: ['Osman I Ottoman sultan portrait', 'Osman Gazi portrait painting'], artist: 'Unknown artist', title: 'Osman I', year: '16th–19th century' },
+    painting: { file: 'File:Osman Gazi2.jpg', search: ['Osman I Ottoman sultan portrait', 'Osman Gazi portrait painting'], artist: 'Unknown artist', title: 'Osman I', year: '16th–19th century' },
   },
   {
     id: 'ibn-battuta', year: 1325, lane: 'islam', tier: 'major', category: 'travel',
@@ -503,7 +503,7 @@ export const ISLAM = [
     dateNote: 'He gives the day himself: 2 Rajab 725.',
     refs: 'Ibn Battuta, Rihla',
     summary: 'At twenty-one he leaves Tangier for Mecca, alone and in tears. He is away for twenty-four years, and sees Persia, India, China, East Africa and later Mali, some 73,000 miles in all. He is judge, guest, castaway and husband many times over, and he buys and sells slave girls along the way.',
-    painting: { file: 'Handmade oil painting reproduction of Ibn Battuta in Egypt, a painting by Hippolyte Leon Benett..jpg', search: ['Ibn Battuta Egypt Benett', 'Ibn Battuta Hippolyte Léon Benett'], artist: 'After Léon Benett', title: 'Ibn Battuta in Egypt', year: '1878' },
+    painting: { file: 'File:Handmade oil painting reproduction of Ibn Battuta in Egypt, a painting by Hippolyte Leon Benett..jpg', search: ['Ibn Battuta Egypt Benett', 'Ibn Battuta Hippolyte Léon Benett'], artist: 'After Léon Benett', title: 'Ibn Battuta in Egypt', year: '1878' },
   },
   {
     id: 'alhambra', year: 1370, lane: 'islam', tier: 'major', category: 'building',
@@ -512,7 +512,7 @@ export const ISLAM = [
     dateNote: 'Most of the palaces date from the reigns of Yusuf I and Muhammad V.',
     refs: 'Inscriptions of the Alhambra; Ibn al-Khatib',
     summary: 'The last Muslim kings in Spain pay tribute to Castile and build a palace of water, tile and carved plaster. Poems run round the walls and speak in the building’s own voice. “There is no victor but God,” they repeat.',
-    painting: { file: 'Sargent - Alhambra, Patio de los Leones (Court of the Lions), 1879, nr. 748.jpg', search: ['Court of the Lions Alhambra painting', 'Alhambra Court of the Lions David Roberts'], artist: 'John Singer Sargent', title: 'The Court of the Lions, Alhambra', year: '1879', mode: 'soft' },
+    painting: { file: 'File:Sargent - Alhambra, Patio de los Leones (Court of the Lions), 1879, nr. 748.jpg', search: ['Court of the Lions Alhambra painting', 'Alhambra Court of the Lions David Roberts'], artist: 'John Singer Sargent', title: 'The Court of the Lions, Alhambra', year: '1879', mode: 'soft' },
   },
   {
     id: 'ibn-khaldun', year: 1377, lane: 'islam', tier: 'major', category: 'culture',
@@ -521,7 +521,7 @@ export const ISLAM = [
     dateNote: 'He says that he finished the draft in five months.',
     refs: 'Ibn Khaldun, Muqaddimah',
     summary: 'In a castle in Algeria a tired politician writes an introduction to history. Tribes with strong fellow-feeling seize a rich city, grow soft and are swept away by the next. It is one of the first attempts at a science of society.',
-    painting: { file: 'Statue d\'Ibn Khaldoun - تمثال ابن خلدون - Statue of Ibn Khaldun.jpg', search: ['Ibn Khaldun statue Tunis', 'Ibn Khaldun Muqaddimah manuscript autograph'], artist: 'Abdelaziz Gorgi and Zoubeir Turki', title: 'Statue of Ibn Khaldun, Tunis', year: '1978' },
+    painting: { file: 'File:Statue d\'Ibn Khaldoun - تمثال ابن خلدون - Statue of Ibn Khaldun.jpg', search: ['Ibn Khaldun statue Tunis', 'Ibn Khaldun Muqaddimah manuscript autograph'], artist: 'Abdelaziz Gorgi and Zoubeir Turki', title: 'Statue of Ibn Khaldun, Tunis', year: '1978' },
   },
   {
     id: 'kosovo', year: 1389, lane: 'islam', tier: 'minor', category: 'war',
@@ -548,7 +548,7 @@ export const ISLAM = [
     dateNote: 'The battle was on 17 December.',
     refs: 'Yazdi, Zafarnama',
     summary: 'Timur says that Delhi’s Muslim sultans are too gentle with Hindus. Before the battle he orders the killing of his captives, 100,000 of them by his own side’s count. The city is sacked for days, towers are made of heads, and its craftsmen are marched to Samarkand.',
-    painting: { file: 'Timur defeats the sultan of Delhi.jpg', search: 'Timur sultan of Delhi Zafarnama', artist: 'Mughal court workshop', title: 'Timur defeats the sultan of Delhi', year: '1595–1600', mode: 'soft' },
+    painting: { file: 'File:Timur pursues the Indians, led by Sultan Mahmud-Khan Tughluq, back into Delhi, 17 December 1398. Zafarnama of Ibrahim Sultan, Timurid Shiraz, 1436. Folio 290v.jpg', search: 'Timur sultan of Delhi Zafarnama', artist: 'Unknown illuminator', title: 'Timur drives the sultan’s army back into Delhi, from a Zafarnama', year: '1436', mode: 'soft' },
   },
   {
     id: 'malacca', year: 1430, lane: 'islam', tier: 'major', category: 'faith',
@@ -557,7 +557,7 @@ export const ISLAM = [
     dateNote: 'Malacca’s rulers became Muslim in the first half of the 15th century; the chronicles and Chinese records do not agree on which king was first.',
     refs: 'Malay Annals; Ma Huan; Tomé Pires',
     summary: 'Merchants and Sufis, more than armies, carry Islam to the Malay world. The kings of Malacca convert and trade follows. In Java, legend says, nine saints win people over with puppets and song. More Muslims live in Indonesia today than in any Arab country.',
-    painting: { file: 'COLLECTIE TROPENMUSEUM De moskee van Demak TMnr 60005222.jpg', search: ['Masjid Agung Demak old photograph', 'Demak mosque Tropenmuseum', 'Mosque Java 19th century'], artist: 'Woodbury & Page', title: 'The Great Mosque of Demak, Java', year: 'c. 1870', mode: 'soft' },
+    painting: { file: 'File:COLLECTIE TROPENMUSEUM De moskee van Demak TMnr 60005222.jpg', search: ['Masjid Agung Demak old photograph', 'Demak mosque Tropenmuseum', 'Mosque Java 19th century'], artist: 'Woodbury & Page', title: 'The Great Mosque of Demak, Java', year: 'c. 1870', mode: 'soft' },
   },
   {
     id: 'mehmed', year: 1478, lane: 'islam', tier: 'minor', category: 'power',
@@ -566,7 +566,7 @@ export const ISLAM = [
     dateNote: 'The law book survives only in later copies.',
     refs: 'Kanunname of Mehmed II',
     summary: 'The conqueror of Constantinople collects Greek books, sits for an Italian painter and brings Greeks, Armenians and Jews to refill his capital. His law says that whichever son wins the throne may kill his brothers “for the order of the world”. In 1595 one sultan kills nineteen.',
-    painting: { file: 'File:Gentile Bellini 003.jpg', search: 'Gentile Bellini Sultan Mehmed II National Gallery', artist: 'Gentile Bellini', title: 'Sultan Mehmed II', year: '1480', mode: 'soft' },
+    painting: { file: 'File:Bellini, Gentile - Sultan Mehmet II.jpg', search: 'Gentile Bellini Sultan Mehmed II National Gallery', artist: 'Gentile Bellini', title: 'Sultan Mehmed II', year: '1480', mode: 'soft' },
   },
   {
     id: 'granada-1492', year: 1492, lane: 'islam', tier: 'major', category: 'war',
@@ -584,7 +584,7 @@ export const ISLAM = [
     dateNote: 'These are the reigns of Askia Muhammad and his heirs.',
     refs: 'Leo Africanus; al-Sa‘di, Tarikh al-Sudan',
     summary: 'Under the Songhay king Askia Muhammad, scholars crowd into Timbuktu. Leo Africanus says that books sell there at more profit than anything else. Gold, salt and slaves pay for it. In 1591 a Moroccan army carries off the scholars in chains.',
-    painting: { file: 'Timbuktu-manuscripts-astronomy-tables.jpg', search: ['Timbuktu manuscripts astronomy', 'Timbuktu manuscript', 'Sankore mosque Timbuktu 1905'], artist: 'Unknown scribe', title: 'A manuscript from Timbuktu', year: '', mode: 'soft' },
+    painting: { file: 'File:Timbuktu-manuscripts-astronomy-tables.jpg', search: ['Timbuktu manuscripts astronomy', 'Timbuktu manuscript', 'Sankore mosque Timbuktu 1905'], artist: 'Unknown scribe', title: 'A manuscript from Timbuktu', year: '', mode: 'soft' },
   },
   {
     id: 'chaldiran', year: 1514, lane: 'islam', tier: 'major', category: 'war',
@@ -593,7 +593,7 @@ export const ISLAM = [
     dateNote: 'Selim’s campaign journal gives the day.',
     refs: 'İdris-i Bidlisi; Hoca Sadeddin',
     summary: 'Selim the Grim marches against the Shi‘i shah of Persia. First he has the shah’s followers in Anatolia listed; Ottoman writers boast that 40,000 were killed or jailed. At Chaldiran his guns cut down the Safavid horsemen, who had thought firearms unmanly.',
-    painting: { file: 'The Islamic Republic 064 (8497546795).jpg', search: ['Battle of Chaldiran Chehel Sotoun fresco', 'Battle of Chaldiran painting'], artist: 'Unknown artist', title: 'The Battle of Chaldiran, Chehel Sotoun, Isfahan', year: '17th–18th century', mode: 'soft' },
+    painting: { file: 'File:The Islamic Republic 064 (8497546795).jpg', search: ['Battle of Chaldiran Chehel Sotoun fresco', 'Battle of Chaldiran painting'], artist: 'Unknown artist', title: 'The Battle of Chaldiran, Chehel Sotoun, Isfahan', year: '17th–18th century', mode: 'soft' },
   },
   {
     id: 'mohacs', year: 1526, lane: 'islam', tier: 'major', category: 'war',
@@ -602,7 +602,7 @@ export const ISLAM = [
     dateNote: 'Suleiman’s own campaign diary survives.',
     refs: 'Suleiman’s campaign diary; Brodarics',
     summary: 'Suleiman, called the Magnificent, destroys the army of Hungary in two hours. King Louis drowns in a stream. Two days later the diary notes, “Massacre of 2,000 prisoners. The rain falls in torrents.” Villages are burned and people led away in ropes.',
-    painting: { file: '1526-Sultan Suleiman with his solaks (cropped) during the Battle of Mohacs (double page)-Suleymanname.jpg', search: ['Battle of Mohács 1526 Süleymanname miniature', 'Battle of Mohacs painting Than Mór', 'Mohács 1526'], artist: 'Ottoman court workshop', title: 'Suleiman and his guards at Mohács, from the Süleymanname (detail)', year: '1558', mode: 'soft' },
+    painting: { file: 'File:1526-Sultan Suleiman with his solaks (cropped) during the Battle of Mohacs (double page)-Suleymanname.jpg', search: ['Battle of Mohács 1526 Süleymanname miniature', 'Battle of Mohacs painting Than Mór', 'Mohács 1526'], artist: 'Ottoman court workshop', title: 'Suleiman and his guards at Mohács, from the Süleymanname (detail)', year: '1558', mode: 'soft' },
   },
   {
     id: 'panipat', year: 1526, lane: 'islam', tier: 'major', category: 'war',
@@ -611,7 +611,7 @@ export const ISLAM = [
     dateNote: 'Babur gives the day and the hour in his memoirs.',
     refs: 'Babur, Baburnama',
     summary: 'A poet-prince descended from Timur and Genghis Khan beats the sultan of Delhi’s elephants with cannon and 12,000 men. Babur misses the melons of Kabul, plants gardens and founds the Mughal empire. He also records the towers he has made of his enemies’ skulls.',
-    painting: { file: 'Battle of Panipat (20 April 1526). Baburnama of 1598.jpg', search: ['Battle of Panipat 1526 Baburnama', 'Babur Panipat miniature'], artist: 'Mughal court painters', title: 'The Battle of Panipat, from the Baburnama', year: 'c. 1590', mode: 'soft' },
+    painting: { file: 'File:Battle of Panipat (20 April 1526). Baburnama of 1598.jpg', search: ['Battle of Panipat 1526 Baburnama', 'Babur Panipat miniature'], artist: 'Mughal court painters', title: 'The Battle of Panipat, from the Baburnama', year: 'c. 1590', mode: 'soft' },
   },
   {
     id: 'coffee', year: 1555, lane: 'islam', tier: 'minor', category: 'people',
@@ -620,7 +620,7 @@ export const ISLAM = [
     dateNote: 'The chronicler Peçevi gives 1554–55 for the first in Istanbul.',
     refs: 'İbrahim Peçevi, History; al-Jaziri',
     summary: 'Sufis in Yemen drink coffee to stay awake for prayer. Two Syrians open a coffee house in Istanbul, and soon men sit there all night over chess, poems and gossip about the sultan. Preachers call it worse than the tavern, and Murad IV has smokers and drinkers killed.',
-    painting: { file: 'Preziosi - Ottoman Coffee House 1862.jpg', search: ['Ottoman coffeehouse miniature Chester Beatty', 'Turkish coffee house Preziosi', 'Ottoman coffee house 16th century'], artist: 'Amadeo Preziosi', title: 'A Turkish coffee house, Istanbul', year: '1862', mode: 'soft' },
+    painting: { file: 'File:Preziosi - Ottoman Coffee House 1862.jpg', search: ['Ottoman coffeehouse miniature Chester Beatty', 'Turkish coffee house Preziosi', 'Ottoman coffee house 16th century'], artist: 'Amadeo Preziosi', title: 'A Turkish coffee house, Istanbul', year: '1862', mode: 'soft' },
   },
   {
     id: 'suleymaniye', year: 1557, lane: 'islam', tier: 'major', category: 'building',
@@ -629,7 +629,7 @@ export const ISLAM = [
     dateNote: 'The building accounts survive.',
     refs: 'Süleymaniye building accounts; Sinan, Tezkiretü’l-bünyan',
     summary: 'Sinan, taken from his Christian village as a boy, becomes the greatest architect of the Ottoman world. His mosque for Suleiman crowns Istanbul’s skyline, with schools, a hospital and a soup kitchen round it. Suleiman, known to his people as the Lawgiver, had his own son strangled in 1553.',
-    painting: { file: 'Süleymaniye Mosque (8393803091).jpg', search: 'Süleymaniye Mosque', artist: 'Photograph', title: 'The Süleymaniye Mosque, Istanbul', year: 'built 1550–1557', mode: 'soft' },
+    painting: { file: 'File:Süleymaniye Mosque (8393803091).jpg', search: 'Süleymaniye Mosque', artist: 'Photograph', title: 'The Süleymaniye Mosque, Istanbul', year: 'built 1550–1557', mode: 'soft' },
   },
   {
     id: 'chittor', year: 1568, lane: 'islam', tier: 'minor', category: 'war',
@@ -638,7 +638,7 @@ export const ISLAM = [
     dateNote: 'The siege began in October 1567.',
     refs: 'Abu’l-Fazl, Akbarnama; Akbar’s letter of victory',
     summary: 'The young emperor Akbar shoots the commander of the great Rajput fort. That night the women burn themselves to death rather than be taken. In the morning Akbar has some 30,000 people inside killed, most of them peasants, and proclaims a victory over infidels.',
-    painting: { file: '1567-A mine explodes during the siege of Chitor-left-Akbarnama-large.jpg', search: ['Akbarnama Chittor siege', 'Burning of the Rajput women Chitor Akbarnama', 'Siege of Chitor mine explosion Akbarnama'], artist: 'Mughal court workshop', title: 'A mine explodes at the siege of Chittor, from the Akbarnama', year: 'c. 1590', mode: 'soft' },
+    painting: { file: 'File:1567-A mine explodes during the siege of Chitor-left-Akbarnama-large.jpg', search: ['Akbarnama Chittor siege', 'Burning of the Rajput women Chitor Akbarnama', 'Siege of Chitor mine explosion Akbarnama'], artist: 'Mughal court workshop', title: 'A mine explodes at the siege of Chittor, from the Akbarnama', year: 'c. 1590', mode: 'soft' },
   },
   {
     id: 'famagusta', year: 1571, lane: 'islam', tier: 'major', category: 'war',
@@ -647,7 +647,7 @@ export const ISLAM = [
     dateNote: 'Bragadin was killed on 17 August; the battle was on 7 October.',
     refs: 'Nestore Martinengo; Selaniki',
     summary: 'The Ottomans promise the starving defenders of Famagusta a safe passage, then cut them down. Their commander Bragadin is skinned alive and his hide stuffed with straw. Seven weeks later a Christian fleet destroys the Ottoman navy at Lepanto, where some 40,000 die in an afternoon.',
-    painting: { file: 'H. Letter (active late 16th C) - The Battle of Lepanto, 7 October 1571 - BHC0261 - National Maritime Museum.jpg', search: ['Battle of Lepanto painting National Maritime Museum', 'Battle of Lepanto 1571 painting'], artist: 'H. Letter', title: 'The Battle of Lepanto', year: 'late 16th century', mode: 'soft' },
+    painting: { file: 'File:H. Letter (active late 16th C) - The Battle of Lepanto, 7 October 1571 - BHC0261 - National Maritime Museum.jpg', search: ['Battle of Lepanto painting National Maritime Museum', 'Battle of Lepanto 1571 painting'], artist: 'H. Letter', title: 'The Battle of Lepanto', year: 'late 16th century', mode: 'soft' },
   },
   {
     id: 'observatory', year: 1577, lane: 'islam', tier: 'minor', category: 'invention',
@@ -656,7 +656,7 @@ export const ISLAM = [
     dateNote: 'Finished in 1577 and pulled down on 22 January 1580.',
     refs: 'Ala al-Din al-Mansur, Shahinshahnama',
     summary: 'Taqi al-Din builds the sultan an observatory with some of the best instruments in the world, only a year after Tycho Brahe begins his. A comet comes, his forecast of victory is followed by plague, and the chief mufti has the place torn down.',
-    painting: { file: 'Taqi al din.jpg', search: ['Taqi al-Din observatory Istanbul miniature', 'Istanbul observatory 1577 astronomers Shahinshahnama'], artist: 'Unknown illuminator', title: 'Taqi al-Din and his astronomers, from the Shahinshahnama', year: '1581', mode: 'soft' },
+    painting: { file: 'File:Taqi al din.jpg', search: ['Taqi al-Din observatory Istanbul miniature', 'Istanbul observatory 1577 astronomers Shahinshahnama'], artist: 'Unknown illuminator', title: 'Taqi al-Din and his astronomers, from the Shahinshahnama', year: '1581', mode: 'soft' },
   },
   {
     id: 'akbar', year: 1579, lane: 'islam', tier: 'major', category: 'faith',
@@ -665,7 +665,7 @@ export const ISLAM = [
     dateNote: 'The House of Worship was begun in 1575. Jesuits came in 1580.',
     refs: 'Abu’l-Fazl; Bada’uni; Antonio Monserrate',
     summary: 'The conqueror of Chittor drops the tax on Hindus, marries Rajput princesses and sits up at night as Sunnis, Shia, Hindus, Jains, Zoroastrians and Jesuits argue before him. He wants “universal peace”. A horrified courtier keeps a secret history against him.',
-    painting: { file: 'Jesuits at Akbar\'s court.jpg', search: ['Akbar Jesuits Ibadat Khana Nar Singh', 'Akbar religious assembly Fatehpur Sikri Jesuits'], artist: 'Nar Singh', title: 'Akbar with Jesuits in the House of Worship', year: 'c. 1605', mode: 'soft' },
+    painting: { file: 'File:Jesuits at Akbar\'s court.jpg', search: ['Akbar Jesuits Ibadat Khana Nar Singh', 'Akbar religious assembly Fatehpur Sikri Jesuits'], artist: 'Nar Singh', title: 'Akbar with Jesuits in the House of Worship', year: 'c. 1605', mode: 'soft' },
   },
   {
     id: 'barbary', year: 1580, lane: 'islam', tier: 'major', category: 'people',
@@ -674,7 +674,7 @@ export const ISLAM = [
     dateNote: 'Raiding was at its height between about 1580 and 1680.',
     refs: 'Cervantes; Pierre Dan, History of Barbary',
     summary: 'From Algiers, Tunis and Tripoli, corsairs seize ships and empty villages from Sicily to Iceland. Robert Davis puts the Europeans enslaved at over a million; others think that too high. Cervantes is five years a captive. Knights of Malta enslave Muslims in the same way.',
-    painting: { file: 'Christelijke gevangenen worden op een plein te Algiers als slaaf verkocht, Jan Luyken, 1684.jpg', search: ['Christian slaves Algiers Barbary engraving 17th century', 'redemption captives Algiers Pierre Dan', 'slave market Algiers Luyken'], artist: 'Jan Luyken', title: 'Christian prisoners sold as slaves on a square in Algiers', year: '1684', mode: 'soft' },
+    painting: { file: 'File:Christelijke gevangenen worden op een plein te Algiers als slaaf verkocht, Jan Luyken, 1684.jpg', search: ['Christian slaves Algiers Barbary engraving 17th century', 'redemption captives Algiers Pierre Dan', 'slave market Algiers Luyken'], artist: 'Jan Luyken', title: 'Christian prisoners sold as slaves on a square in Algiers', year: '1684', mode: 'soft' },
   },
   {
     id: 'taj', year: 1632, lane: 'islam', tier: 'major', category: 'building',
@@ -683,7 +683,7 @@ export const ISLAM = [
     dateNote: 'Begun the year after Mumtaz Mahal died.',
     refs: 'Lahori, Padshahnama',
     summary: 'Mumtaz Mahal dies giving birth to her fourteenth child. Shah Jahan, broken by grief, builds her a tomb of white marble that seems to float on its river. Its flowers are cut from jade, lapis and carnelian. His own son later locks him up within sight of it.',
-    painting: { file: 'Edwin Lord Weeks - The Taj Mahal - Walters 37316.jpg', search: ['Taj Mahal painting Edwin Lord Weeks', 'Taj Mahal watercolour 19th century', 'Taj Mahal'], artist: 'Edwin Lord Weeks', title: 'The Taj Mahal', year: '1883', mode: 'soft' },
+    painting: { file: 'File:Edwin Lord Weeks - The Taj Mahal - Walters 37316.jpg', search: ['Taj Mahal painting Edwin Lord Weeks', 'Taj Mahal watercolour 19th century', 'Taj Mahal'], artist: 'Edwin Lord Weeks', title: 'The Taj Mahal', year: '1883', mode: 'soft' },
   },
   {
     id: 'aurangzeb', year: 1679, lane: 'islam', tier: 'major', category: 'faith',
@@ -692,7 +692,7 @@ export const ISLAM = [
     dateNote: 'The jizya had been dropped for about a hundred years.',
     refs: 'Saqi Musta‘id Khan, Maasir-i Alamgiri',
     summary: 'Aurangzeb has killed his brothers and jailed his father. He has temples at Benares and Mathura torn down and mosques put in their place, and the Sikh guru Tegh Bahadur beheaded in Delhi. Now he taxes Hindus for their faith. His wars in the south cost lives beyond counting.',
-    painting: { file: 'Aurangzeb.png', search: ['Aurangzeb portrait Mughal miniature', 'Aurangzeb emperor durbar hawk'], artist: 'Unknown Mughal painter', title: 'Aurangzeb', year: 'c. 1655', mode: 'soft' },
+    painting: { file: 'File:Aurangzeb.png', search: ['Aurangzeb portrait Mughal miniature', 'Aurangzeb emperor durbar hawk'], artist: 'Unknown Mughal painter', title: 'Aurangzeb', year: 'c. 1655', mode: 'soft' },
   },
   {
     id: 'tulip', year: 1720, lane: 'islam', tier: 'minor', category: 'culture',
@@ -701,7 +701,7 @@ export const ISLAM = [
     dateNote: 'The name “Tulip Era” was invented in the 20th century.',
     refs: 'Vehbi, Surname; Patrona Halil revolt accounts',
     summary: 'Peace makes the Ottoman court fall in love with gardens, fountains and tulips that cost more than a house. The painter Levni shows the sultan’s feasts, and the first Turkish press prints maps and histories. In 1730 a second-hand clothes seller leads a revolt that ends it.',
-    painting: { file: 'Levni 16 Young Woman, Sleeping Beauty.jpg', search: ['Levni miniature Ottoman woman dancer', 'Abdulcelil Levni', 'Levni Surname-i Vehbi'], artist: 'Levni', title: 'A sleeping young woman', year: 'early 18th century' },
+    painting: { file: 'File:Levni 16 Young Woman, Sleeping Beauty.jpg', search: ['Levni miniature Ottoman woman dancer', 'Abdulcelil Levni', 'Levni Surname-i Vehbi'], artist: 'Levni', title: 'A sleeping young woman', year: 'early 18th century' },
   },
   {
     id: 'karbala-1802', year: 1802, lane: 'islam', tier: 'major', category: 'faith',
@@ -710,7 +710,7 @@ export const ISLAM = [
     dateNote: 'European reports say 1801; most historians now prefer 1802.',
     refs: 'Ibn Bishr; Rousseau',
     summary: 'A preacher in the Arabian desert, Ibn Abd al-Wahhab, has joined with the house of Saud to cleanse Islam of saints and shrines. Their warriors ride into Karbala on a feast day, kill between 2,000 and 5,000 people and strip Husayn’s tomb. In 1806 they hold Medina and Mecca.',
-    painting: { file: 'Karbala 07402u.jpg', search: ['Karbala shrine Husayn old photograph', 'Kerbela 19th century engraving', 'Imam Husayn Shrine Karbala'], artist: 'Photograph', title: 'The shrine of Husayn at Karbala', year: '1932', mode: 'soft' },
+    painting: { file: 'File:Karbala 07402u.jpg', search: ['Karbala shrine Husayn old photograph', 'Kerbela 19th century engraving', 'Imam Husayn Shrine Karbala'], artist: 'Photograph', title: 'The shrine of Husayn at Karbala', year: '1932', mode: 'soft' },
   },
   {
     id: 'sokoto', year: 1804, lane: 'islam', tier: 'major', category: 'war',
@@ -719,7 +719,7 @@ export const ISLAM = [
     dateNote: 'The war began in February 1804.',
     refs: 'Muhammad Bello, Infaq al-Maysur; Usman dan Fodio',
     summary: 'A Fulani teacher says that the Hausa kings are Muslims only in name. His holy war makes one of the largest states in Africa, the Sokoto Caliphate. His daughter Nana Asma’u trains women teachers. By the end of the century a quarter or more of its people are slaves.',
-    painting: { file: 'Travels and discoveries in North and Central Africa. From the journal of an expedition undertaken under the auspices of H.B.M.\'s government, in the years 1849-1855 (1859) (14778733904).jpg', search: ['Sokoto Barth engraving 1853', 'Kano Heinrich Barth view 1850s', 'Hausa horsemen Sokoto durbar'], artist: 'After Heinrich Barth', title: 'A town in the Sokoto Caliphate, from Barth’s Travels', year: '1850s', mode: 'soft' },
+    painting: { file: 'File:Travels and discoveries in North and Central Africa. From the journal of an expedition undertaken under the auspices of H.B.M.\'s government, in the years 1849-1855 (1859) (14778733904).jpg', search: ['Sokoto Barth engraving 1853', 'Kano Heinrich Barth view 1850s', 'Hausa horsemen Sokoto durbar'], artist: 'After Heinrich Barth', title: 'A town in the Sokoto Caliphate, from Barth’s Travels', year: '1850s', mode: 'soft' },
   },
   {
     id: 'chios', year: 1822, lane: 'islam', tier: 'major', category: 'war',
@@ -737,7 +737,7 @@ export const ISLAM = [
     dateNote: 'Algiers was taken on 5 July 1830; Abd al-Qadir surrendered in December 1847.',
     refs: 'Pélissier’s report; Tocqueville',
     summary: 'France takes Algiers and then the whole country. Abd al-Qadir, a scholar in his twenties, unites the tribes and fights for fifteen years. French columns burn crops and villages, and in 1845 smoke hundreds of people to death in the caves of Dahra. Hundreds of thousands die of war, hunger and disease.',
-    painting: { file: 'ABD-EL-KADER, ca 1807-1883 (Justinian Nicolas Clary) - Nationalmuseum - 39509.tif', search: ['Abd el-Kader portrait painting', 'Abd el-Kader Ange Tissier', 'Horace Vernet Smala Abd el-Kader'], artist: 'Justinian Nicolas Clary', title: 'Abd al-Qadir', year: '19th century' },
+    painting: { file: 'File:ABD-EL-KADER, ca 1807-1883 (Justinian Nicolas Clary) - Nationalmuseum - 39509.tif', search: ['Abd el-Kader portrait painting', 'Abd el-Kader Ange Tissier', 'Horace Vernet Smala Abd el-Kader'], artist: 'Justinian Nicolas Clary', title: 'Abd al-Qadir', year: '19th century' },
   },
   {
     id: 'delhi-1857', year: 1857, lane: 'islam', tier: 'major', category: 'war',
@@ -746,7 +746,7 @@ export const ISLAM = [
     dateNote: 'Delhi fell between 14 and 21 September.',
     refs: 'Ghalib, Dastanbuy; Trial of Bahadur Shah',
     summary: 'Indian soldiers rise against the British and make an 82-year-old poet, Bahadur Shah Zafar, their emperor. British women and children are killed in his palace. When Delhi falls the British hang and shoot its men by the thousand and execute his sons. He dies in exile in Rangoon.',
-    painting: { file: '"Capture of the King of Delhi by Captain Hodson".jpg', search: ['Bahadur Shah Zafar capture Hodson 1857', 'Bahadur Shah II Zafar portrait'], artist: 'Unknown engraver', title: 'Captain Hodson captures the king of Delhi', year: '19th century' },
+    painting: { file: 'File:"Capture of the King of Delhi by Captain Hodson".jpg', search: ['Bahadur Shah Zafar capture Hodson 1857', 'Bahadur Shah II Zafar portrait'], artist: 'Unknown engraver', title: 'Captain Hodson captures the king of Delhi', year: '19th century' },
   },
   {
     id: 'damascus-1860', year: 1860, lane: 'islam', tier: 'minor', category: 'people',
@@ -755,7 +755,7 @@ export const ISLAM = [
     dateNote: 'Consuls and survivors wrote daily reports.',
     refs: 'Mishaqa; consular reports',
     summary: 'War between Druze and Maronites in Lebanon spreads to Damascus. A mob burns the Christian quarter and kills some thousands. Abd al-Qadir, living there in exile, sends his Algerians to bring Christians out and faces the crowd at his own door. The sultan’s envoy hangs or shoots the guilty.',
-    painting: { file: 'DamascusabdulKader.jpg', search: ['Abdelkader sauvant les chrétiens Damas Huysmans', 'Abd el-Kader Damascus 1860 Christians painting'], artist: 'Jan-Baptist Huysmans', title: 'Abd al-Qadir saving Christians in Damascus', year: '1861' },
+    painting: { file: 'File:DamascusabdulKader.jpg', search: ['Abdelkader sauvant les chrétiens Damas Huysmans', 'Abd el-Kader Damascus 1860 Christians painting'], artist: 'Jan-Baptist Huysmans', title: 'Abd al-Qadir saving Christians in Damascus', year: '1861' },
   },
   {
     id: 'zanzibar', year: 1873, lane: 'islam', tier: 'major', category: 'people',
@@ -764,7 +764,7 @@ export const ISLAM = [
     dateNote: 'The treaty was signed on 5 June and the market shut.',
     refs: 'The Treaty of 1873; Livingstone; Tippu Tip',
     summary: 'Under the sultans from Oman, up to 20,000 people a year are marched to the coast in chains and sold in Zanzibar, or kept to grow its cloves. British gunboats force Sultan Barghash to close the market. An Anglican cathedral goes up on the site. Slavery itself lasts until 1897.',
-    painting: { file: 'Tippu Tip (Muhammed el Murjebi also Hemed bin Mohammed).jpg', search: ['Zanzibar slave market engraving 1872', 'Slave market Zanzibar 19th century', 'Tippu Tip'], artist: 'Coutinho Brothers', title: 'Tippu Tip, ivory and slave trader of Zanzibar', year: 'c. 1890', mode: 'soft' },
+    painting: { file: 'File:Tippu Tip (Muhammed el Murjebi also Hemed bin Mohammed).jpg', search: ['Zanzibar slave market engraving 1872', 'Slave market Zanzibar 19th century', 'Tippu Tip'], artist: 'Coutinho Brothers', title: 'Tippu Tip, ivory and slave trader of Zanzibar', year: 'c. 1890', mode: 'soft' },
   },
   {
     id: 'mahdi', year: 1885, lane: 'islam', tier: 'major', category: 'war',
@@ -782,7 +782,7 @@ export const ISLAM = [
     dateNote: 'Armenian leaders in Istanbul were arrested on 24 April 1915, now the day of remembrance.',
     refs: 'Morgenthau; the Istanbul trials of 1919–20',
     summary: 'The Ottoman government, run by the Young Turks, orders its Armenians out of their homes. The men are shot. Women and children are marched into the Syrian desert to die, and many are raped, sold or made to convert. Around a million are killed. Assyrians and Greeks are killed as well.',
-    painting: { file: 'Armenians marched by Ottoman soldiers, 1915.png', search: ['Armenian deportation 1915 Kharput armed Ottoman soldiers photograph', 'Armenians marched Kharpert 1915', 'Armenian refugees 1915'], artist: 'Photograph', title: 'Armenians marched out of Kharpert under guard', year: '1915', mode: 'soft' },
+    painting: { file: 'File:Armenians marched by Ottoman soldiers, 1915.png', search: ['Armenian deportation 1915 Kharput armed Ottoman soldiers photograph', 'Armenians marched Kharpert 1915', 'Armenian refugees 1915'], artist: 'Photograph', title: 'Armenians marched out of Kharpert under guard', year: '1915', mode: 'soft' },
   },
   {
     id: 'caliphate-end', year: 1924, lane: 'islam', tier: 'major', category: 'power',
@@ -791,7 +791,7 @@ export const ISLAM = [
     dateNote: 'The vote was taken in the Grand National Assembly at Ankara.',
     refs: 'Law no. 431; The Speech of Mustafa Kemal',
     summary: 'Mustafa Kemal has driven out the invaders and made Turkey a republic. Now its assembly ends an office that had begun with Abu Bakr. The last caliph, Abdulmejid, a gentle painter, is put on a train that night with his family. Nobody agrees on a successor.',
-    painting: { file: 'Caliph Abdulmecid II of the Ottoman Empire.jpg', search: ['Abdulmejid II caliph portrait', 'Abdülmecid II last caliph 1923'], artist: 'Vandyk studio', title: 'The deposed caliph Abdulmejid II, in exile', year: '1931' },
+    painting: { file: 'File:Caliph Abdulmecid II of the Ottoman Empire.jpg', search: ['Abdulmejid II caliph portrait', 'Abdülmecid II last caliph 1923'], artist: 'Vandyk studio', title: 'The deposed caliph Abdulmejid II, in exile', year: '1931' },
   },
   {
     id: 'partition', year: 1947, lane: 'islam', tier: 'major', category: 'people',
@@ -800,7 +800,7 @@ export const ISLAM = [
     dateNote: 'Pakistan became independent on 14 August and India on 15 August. The border was published on the 17th.',
     refs: 'Jinnah, Lahore address; Mountbatten papers',
     summary: 'Pakistan is made as a home for India’s Muslims. As the British leave in a hurry, Hindus, Sikhs and Muslims turn on one another. Trains arrive full of the dead. Between 200,000 and two million are killed, about fourteen million flee, and tens of thousands of women are abducted.',
-    painting: { file: 'Partition of Punjab, India 1947.jpg', search: ['Partition of India 1947 refugees train', 'Partition 1947 refugee train Punjab', 'Partition of India refugees'], artist: 'Photograph', title: 'A refugee train in the Punjab', year: '1947', mode: 'soft' },
+    painting: { file: 'File:Partition of Punjab, India 1947.jpg', search: ['Partition of India 1947 refugees train', 'Partition 1947 refugee train Punjab', 'Partition of India refugees'], artist: 'Photograph', title: 'A refugee train in the Punjab', year: '1947', mode: 'soft' },
   },
   {
     id: 'iran-1979', year: 1979, lane: 'islam', tier: 'major', category: 'faith',
@@ -809,7 +809,7 @@ export const ISLAM = [
     dateNote: 'The shah left on 16 January, and Khomeini came back on 1 February.',
     refs: 'Khomeini, Islamic Government; Constitution of 1979',
     summary: 'Millions of Iranians, from communists to clerics, march against a shah with a secret police and American weapons. Ayatollah Khomeini comes home to set up rule by the clergy. The new state executes hundreds of its enemies in its first year and orders women to cover their hair.',
-    painting: { file: 'Imam Khomeini in Mehrabad.jpg', search: 'Khomeini Mehrabad 1979', artist: 'Photograph', title: 'Khomeini lands in Tehran', year: '1 February 1979', mode: 'soft' },
+    painting: { file: 'File:Imam Khomeini in Mehrabad.jpg', search: 'Khomeini Mehrabad 1979', artist: 'Photograph', title: 'Khomeini lands in Tehran', year: '1 February 1979', mode: 'soft' },
   },
   {
     id: 'isis', year: 2014, lane: 'islam', tier: 'major', category: 'war',
@@ -818,6 +818,6 @@ export const ISLAM = [
     dateNote: 'It was declared on 29 June 2014, the first day of Ramadan. Mosul was retaken in July 2017.',
     refs: 'UN, “They Came to Destroy” (2016); Letter to Baghdadi (2014)',
     summary: 'Islamic State seizes Mosul, and its leader calls himself caliph. His men shoot prisoners by the thousand, blow up shrines and film beheadings. They kill or kidnap some 10,000 Yazidis and sell the women as slaves. Muslim scholars across the world condemn them, and most who die fighting them are Muslims.',
-    painting: { file: 'Yazidi refugees.jpg', search: ['Great Mosque of al-Nuri Mosul ruins 2017', 'Mosul destruction 2017 old city', 'Yazidi refugees Sinjar 2014'], artist: 'DFID', title: 'Yazidi refugees who fled Sinjar', year: 'August 2014', mode: 'soft' },
+    painting: { file: 'File:Yazidi refugees.jpg', search: ['Great Mosque of al-Nuri Mosul ruins 2017', 'Mosul destruction 2017 old city', 'Yazidi refugees Sinjar 2014'], artist: 'DFID', title: 'Yazidi refugees who fled Sinjar', year: 'August 2014', mode: 'soft' },
   },
 ];
