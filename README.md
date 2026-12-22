@@ -2,7 +2,7 @@
 
 **Live site: https://sosejjdawgg.github.io/Timelines/**
 
-A 3D timeline you pull yourself through. Christianity runs down the centre, from Creation through the history of the Bible, with **England** (from Doggerland to the United Kingdom, under each of its names) and **Rome** (from Romulus through Byzantium and the Holy Roman Empire to 1806) either side. Three more lanes, **Egypt**, **Mesopotamia & Persia** and **Ancient Greece**, can be switched on from the **Lanes** menu; the busiest lanes sit nearest the centre and the quietest at the edges. The undated stories of Genesis 1–11 sit in their own "Before history" zone at the start, before dated history begins.
+A 3D timeline you pull yourself through. Christianity runs down the centre, from Creation through the history of the Bible, with **England** (from Doggerland to the United Kingdom, under each of its names) and **Rome** (from Romulus through Byzantium and the Holy Roman Empire to 1806) either side. Five more lanes, **Egypt**, **Mesopotamia & Persia**, **China**, **Ancient Greece** and **Islamic World & Caliphates**, can be switched on from the **Lanes** menu; the busiest lanes sit nearest the centre and the quietest at the edges. The undated stories of Genesis 1–11 sit in their own "Before history" zone at the start, before dated history begins.
 
 Every event is a cut-out from a public-domain painting, styled with a glow, a gilded edge and a reflection on the floor. Tap a scene to see the full painting, the story, how certain the date is, and the painting's credit and licence.
 

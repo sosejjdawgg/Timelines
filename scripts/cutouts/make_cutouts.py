@@ -198,6 +198,10 @@ def main():
                 size = next((w for w in (1920, 3840) if want <= w < ow), None)
                 url = url.replace('/1280px-', f'/{size}px-') if size else info['url']
             img = Image.open(io.BytesIO(get(url).content)).convert('RGB')
+            trim = ev['painting'].get('trim')  # optional [x, y, w, h]: the only part the site ever keeps
+            if trim:
+                W, H = img.size
+                img = img.crop((int(trim[0] * W), int(trim[1] * H), int((trim[0] + trim[2]) * W), int((trim[1] + trim[3]) * H)))
             src = img
             if crop:
                 W, H = img.size

@@ -6,10 +6,11 @@ import { MESOPOTAMIA, MESOPOTAMIA_NAMES } from './mesopotamia.js';
 import { GREECE, GREECE_NAMES } from './greece.js';
 import { HRE } from './hre.js';
 import { CHINA, CHINA_NAMES } from './china.js';
+import { ISLAM, ISLAM_NAMES } from './islam.js';
 
 export { ENGLAND_NAMES, ROME_NAMES };
 
-// Christianity sits in the centre; the rest are placed by how many scenes they have (see main.js). Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, celadon, olive.
+// Christianity sits in the centre; the rest are placed by how many scenes they have (see main.js). Colours are manuscript pigments: vermilion, gold leaf, Tyrian purple, malachite, lapis, celadon, olive, turquoise tile.
 export const LANES = [
   { id: 'england', abbr: 'EN', name: 'England', color: '#a8372b', glow: '#d9705a' },
   { id: 'christianity', abbr: 'CH', name: 'Christianity', color: '#b8913f', glow: '#e3c27a' },
@@ -18,6 +19,7 @@ export const LANES = [
   { id: 'mesopotamia', abbr: 'PE', name: 'Mesopotamia & Persia', short: 'Persia', color: '#2e3f7a', glow: '#7f8fc9' },
   { id: 'china', abbr: 'ZH', name: 'China', color: '#5e8a73', glow: '#a9cdb6' },
   { id: 'greece', abbr: 'GR', name: 'Ancient Greece', short: 'Greece', color: '#6b7034', glow: '#adb26a' },
+  { id: 'islam', abbr: 'IS', name: 'Islamic World & Caliphates', short: 'Islam', color: '#1f7d8a', glow: '#6cc9d2' },
 ];
 
 // Chapters shown on the bottom scrubber.
@@ -38,7 +40,7 @@ export const CHAPTERS = [
   { year: 1517, name: 'Reformation' },
 ];
 
-export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE, ...CHINA].sort((a, b) => a.year - b.year);
+export const EVENTS = [...CHRISTIANITY, ...ROME, ...ENGLAND, ...EGYPT, ...MESOPOTAMIA, ...GREECE, ...HRE, ...CHINA, ...ISLAM].sort((a, b) => a.year - b.year);
 
 // Time is not linear on the board: busy centuries get more room.
 // [year, distance along the board], before any scenes ask for more (see layoutAxis)
@@ -194,4 +196,5 @@ export const LANE_NAMES = {
   mesopotamia: MESOPOTAMIA_NAMES,
   greece: GREECE_NAMES,
   china: CHINA_NAMES,
+  islam: ISLAM_NAMES,
 };
