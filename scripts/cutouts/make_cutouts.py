@@ -4,6 +4,7 @@ For every event in the timeline:
   1. find the painting on Wikimedia Commons (exact file title, else a search),
   2. save the full painting to public/paintings/<id>.jpg for the detail view,
   3. cut the main subject out with a background-removal model (BiRefNet via rembg),
+     corrected by the event's entry in recipes.json, if it has one (see segment.py),
   4. save it, trimmed, to public/cutouts/<id>.webp (older ones are .png),
   5. record credit and licence in public/cutouts/manifest.json.
 
@@ -17,6 +18,7 @@ import requests
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from segment import recipes, subject_mask  # noqa: E402
 from touchup import touchup  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -31,7 +33,6 @@ REDO_FILE = os.path.join(ROOT, 'scripts', 'cutouts', 'redo.txt')
 REDO = set()
 if os.path.exists(REDO_FILE):
     REDO = {l.split('#')[0].strip() for l in open(REDO_FILE) if l.split('#')[0].strip()}
-MODEL = os.environ.get('MODEL', 'birefnet-general')
 SHARD, SHARDS = (int(n) for n in os.environ.get('SHARD', '0/1').split('/'))
 
 http = requests.Session()
@@ -130,9 +131,24 @@ def soft_cutout(img, seed):
     return out
 
 
-def coverage(rgba):
-    a = rgba.getchannel('A').point(lambda v: 255 if v > 128 else 0)
-    return sum(a.histogram()[255:]) / (rgba.width * rgba.height)
+def cut_out(src, eid, soft=False):
+    """The finished cut-out of a painting, and whether it is a soft-edged one with no clean subject."""
+    cut = None
+    if not soft:
+        recipe = recipes().get(eid, {})
+        mask = subject_mask(src, recipe)
+        cov = (mask > 128).mean()
+        if not recipe and (cov < 0.06 or cov > 0.93):
+            print(f'   subject coverage {cov:.2f}, using soft edge instead', flush=True)
+            soft = True
+        else:
+            cut = touchup(src, mask, **{k: recipe[k] for k in ('keep', 'holes') if k in recipe})
+    if soft:
+        cut = soft_cutout(src, eid)
+        bbox = cut.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
+        cut = cut.crop(bbox) if bbox else cut
+    cut.thumbnail((760, 760))
+    return cut, soft
 
 
 def main():
@@ -141,7 +157,6 @@ def main():
     os.makedirs(CUT_DIR, exist_ok=True)
     os.makedirs(PAINT_DIR, exist_ok=True)
 
-    session = None  # the model is only loaded if something needs cutting out
     made = {}
     missing = 0
 
@@ -194,25 +209,7 @@ def main():
             shown.save(os.path.join(PAINT_DIR, f'{eid}.jpg'), quality=86)
             src.thumbnail((1600, 1600))
 
-            soft = ev['painting'].get('mode') == 'soft'
-            if soft:
-                cut = soft_cutout(src, eid)
-            else:
-                if session is None:
-                    from rembg import new_session, remove
-                    session = new_session(MODEL)
-                cut = remove(src, session=session, post_process_mask=True)
-                cov = coverage(cut)
-                if cov < 0.06 or cov > 0.93:
-                    print(f'   subject coverage {cov:.2f}, using soft edge instead', flush=True)
-                    cut = soft_cutout(src, eid)
-                    soft = True
-                else:
-                    cut = touchup(cut)
-            bbox = cut.getchannel('A').point(lambda a: 255 if a > 24 else 0).getbbox()
-            if bbox:
-                cut = cut.crop(bbox)
-            cut.thumbnail((760, 760))
+            cut, soft = cut_out(src, eid, soft=ev['painting'].get('mode') == 'soft')
             cut.save(out, quality=88, method=6)
 
             made[eid] = {

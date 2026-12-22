@@ -255,7 +255,7 @@ export const ENGLAND = [
     dateNote: 'He took York in 927; his coins name him Rex Totius Britanniae.',
     refs: '',
     summary: 'Alfred\u2019s grandson \u00c6thelstan takes York from the Vikings and rules all the English. The Kingdom of England is born.',
-    painting: { file: 'File:Athelstan.jpg', search: 'Athelstan presenting book to Saint Cuthbert', artist: 'Unknown illuminator', title: '\u00c6thelstan Presenting a Book to St Cuthbert', year: 'c. 930' , crop: [0.22, 0.25, 0.58, 0.62]},
+    painting: { file: 'File:Athelstan.jpg', search: 'Athelstan presenting book to Saint Cuthbert', artist: 'Unknown illuminator', title: '\u00c6thelstan Presenting a Book to St Cuthbert', year: 'c. 930' , crop: [0.22, 0.25, 0.58, 0.62], mode: 'soft' },
   },
   {
     id: 'edgar', year: 973, lane: 'england', tier: 'minor', category: 'power',
@@ -300,7 +300,7 @@ export const ENGLAND = [
     dateNote: 'Battle of Hastings; William is crowned in Westminster Abbey on Christmas Day 1066.',
     refs: '',
     summary: 'William, Duke of Normandy, defeats King Harold at Hastings. Castles, French words and a new aristocracy follow; the Domesday Book records it all in 1086.',
-    painting: { file: 'File:Bayeux Tapestry scene57 Harold death.jpg', search: 'Bayeux Tapestry Harold death scene', artist: 'Unknown embroiderers', title: 'The Bayeux Tapestry', year: '1070s' , crop: [0.0, 0.18, 1.0, 0.64]},
+    painting: { file: 'File:Bayeux Tapestry scene57 Harold death.jpg', search: 'Bayeux Tapestry Harold death scene', artist: 'Unknown embroiderers', title: 'The Bayeux Tapestry', year: '1070s' , crop: [0.0, 0.18, 1.0, 0.64], mode: 'soft' },
   },
   {
     id: 'domesday', year: 1086, lane: 'england', tier: 'major', category: 'power',
@@ -327,7 +327,7 @@ export const ENGLAND = [
     dateNote: 'Matilda held Stephen prisoner for much of 1141 but was driven from London before she could be crowned.',
     refs: 'Gesta Stephani; Anglo-Saxon Chronicle, 1137',
     summary: 'Henry I’s daughter Matilda and his nephew Stephen fight over the throne for eighteen years. Chroniclers write that men said openly that Christ and his saints slept.',
-    painting: { file: 'File:Empress Mathilda.png', search: ['Empress Matilda Golden Book of St Albans', 'Empress Matilda miniature'], artist: 'Unknown illuminator', title: 'The Empress Matilda', year: '15th century' },
+    painting: { file: 'File:Empress Mathilda.png', search: ['Empress Matilda Golden Book of St Albans', 'Empress Matilda miniature'], artist: 'Unknown illuminator', title: 'The Empress Matilda', year: '15th century', mode: 'soft' },
   },
   {
     id: 'becket', year: 1170, lane: 'england', tier: 'major', category: 'faith',
@@ -552,7 +552,7 @@ export const ENGLAND = [
     dateNote: 'Philip II\u2019s fleet is scattered by English fireships and storms.',
     refs: '',
     summary: 'Elizabeth I\u2019s navy drives the Spanish Armada up the Channel. Storms wreck it around Scotland and Ireland.',
-    painting: { file: 'File:Loutherbourg-Spanish Armada.jpg', search: 'Loutherbourg Defeat of the Spanish Armada', artist: 'Philip James de Loutherbourg', title: 'Defeat of the Spanish Armada', year: '1796' , crop: [0.25, 0.1, 0.75, 0.62]},
+    painting: { file: 'File:Loutherbourg-Spanish Armada.jpg', search: 'Loutherbourg Defeat of the Spanish Armada', artist: 'Philip James de Loutherbourg', title: 'Defeat of the Spanish Armada', year: '1796' , crop: [0.25, 0.1, 0.75, 0.62], mode: 'soft' },
   },
   {
     id: 'shakespeare', year: 1599, lane: 'england', tier: 'major', category: 'culture',

@@ -278,7 +278,7 @@ export const EGYPT = [
     dateNote: 'Founded under Ptolemy I or II; its size and its end are both disputed.',
     refs: 'Letter of Aristeas; Strabo, Geography XVII.1.8',
     summary: 'The Ptolemies gather the books of the known world. Scholars here measure the earth and translate the Hebrew Bible into Greek.',
-    painting: { search: ['Von Corven Library of Alexandria', 'Great Library of Alexandria engraving'], artist: 'O. Von Corven', title: 'The Great Library of Alexandria', year: '19th century' },
+    painting: { search: ['Von Corven Library of Alexandria', 'Great Library of Alexandria engraving'], artist: 'O. Von Corven', title: 'The Great Library of Alexandria', year: '19th century', mode: 'soft' },
   },
   {
     id: 'pharos', year: -280, lane: 'egypt', tier: 'minor', category: 'building',
