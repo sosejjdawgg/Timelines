@@ -745,7 +745,7 @@ function applyArt(it, { canvas, halo, footY, figFrac, figAspect }) {
 }
 
 function paintCaption(it) {
-  const c = buildCaptionTexture(it.ev, laneById[it.lane]);
+  const { canvas: c, textW } = buildCaptionTexture(it.ev, laneById[it.lane]);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const old = it.cap.material.map;
@@ -754,6 +754,7 @@ function paintCaption(it) {
   old?.dispose();
   it.capAspect = c.width / c.height;
   it.capH = c.height;
+  it.capText = textW / c.width; // how much of the texture's width the words fill
 }
 // redraw everything a lane's colour is painted into
 function repaintLane(id) {
@@ -833,7 +834,7 @@ function letGo(it) {
     o.material.map = null;
     o.visible = false;
   }
-  it.art = it.artAsked = it.baseScale = it.capAspect = it.nbox = null;
+  it.art = it.tap = it.artAsked = it.baseScale = it.capAspect = it.nbox = null;
   it.hasHalo = false;
 }
 loadArt();
@@ -965,10 +966,71 @@ function dismissHint() {
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2(-9, -9);
 let pointerActive = false;
+const PICK_SOLID = 200; // alpha from which a texture counts as picture, not shadow or glow
+const TAP_SLOP = [10, 20]; // CSS px a tap may miss a picture by
+// Which parts of a scene's texture are really painted. Worked out on the first tap that needs it.
+function tapMask(it, canvas) {
+  if (it.tap?.canvas === canvas) return it.tap;
+  const w = 160;
+  const h = Math.max(1, Math.round((w * canvas.height) / canvas.width));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(canvas, 0, 0, w, h);
+  it.tap = { canvas, w, h, data: x.getImageData(0, 0, w, h).data };
+  return it.tap;
+}
+function onPicture(it, uv) {
+  if (!it.art) return true; // a placeholder seal is tappable all over
+  const m = tapMask(it, it.sprite.material.map.image);
+  const x = Math.min(m.w - 1, Math.floor(uv.x * m.w));
+  const y = Math.min(m.h - 1, Math.floor((1 - uv.y) * m.h));
+  return m.data[(y * m.w + x) * 4 + 3] >= PICK_SOLID;
+}
+const pickAt = new THREE.Vector2();
+const pickV = new THREE.Vector3();
+const byDrawn = (a, b) => b.it.sprite.renderOrder - a.it.sprite.renderOrder || a.depth - b.depth;
+/** The scenes under a point, the one drawn on top first. */
+function scenesAt(ndc) {
+  raycaster.setFromCamera(ndc, camera);
+  const yPx = ((ndc.y + 1) / 2) * renderer.domElement.height;
+  const hits = [];
+  for (const it of items) {
+    // the part of a scene below its lane's line, or beyond the horizon, isn't drawn
+    if (!it.sprite.visible || it.sprite.material.opacity <= 0.3 || yPx < it.clip.value) continue;
+    const [hit] = raycaster.intersectObject(it.sprite);
+    if (hit) hits.push({ it, uv: hit.uv, depth: pickV.copy(it.sprite.position).project(camera).z });
+  }
+  return hits.sort(byDrawn);
+}
+/** The scene whose title is under a point. Titles are drawn over every picture. */
+function titleAt(ndc) {
+  raycaster.setFromCamera(ndc, camera);
+  for (const it of items) {
+    if (!it.cap.visible || it.cap.material.opacity <= 0.35) continue;
+    const [hit] = raycaster.intersectObject(it.cap);
+    if (hit && Math.abs(hit.uv.x - 0.5) < it.capText / 2) return it;
+  }
+  return null;
+}
+// A tap opens what is seen under it: a title, else the topmost picture, looking through the empty
+// parts of the scenes in front. A near miss goes to the closest picture.
 function pick() {
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(items.filter((i) => i.sprite.visible && i.sprite.material.opacity > 0.3).map((i) => i.sprite));
-  return hits.length ? items.find((i) => i.sprite === hits[0].object) : null;
+  const title = titleAt(pointer);
+  if (title) return title;
+  const under = scenesAt(pointer);
+  const hit = under.find((h) => onPicture(h.it, h.uv));
+  if (hit) return hit.it;
+  for (const r of TAP_SLOP) {
+    for (let a = 0; a < 8; a++) {
+      const t = (a * Math.PI) / 4;
+      pickAt.set(pointer.x + (Math.cos(t) * r * 2) / innerWidth, pointer.y + (Math.sin(t) * r * 2) / innerHeight);
+      const near = scenesAt(pickAt).find((h) => onPicture(h.it, h.uv));
+      if (near) return near.it;
+    }
+  }
+  return under[0]?.it || null;
 }
 
 // ── HUD ───────────────────────────────────────────────────────────
