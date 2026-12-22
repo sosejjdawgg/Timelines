@@ -46,6 +46,14 @@ export const DATING_NOTES = {
   historical: 'fixed by records or inscriptions',
 };
 
+// the same grades as a sentence, for the event pages
+export const DATING_MEANS = {
+  primeval: 'This story cannot be placed in time.',
+  traditional: 'A later writer or a religious tradition supplied this date.',
+  approximate: 'The evidence gives a range, and this is the best estimate.',
+  historical: 'A record or a find fixes this date.',
+};
+
 export const TIERS = ['major', 'minor'];
 
 export const isMinor = (ev) => ev.tier === 'minor';

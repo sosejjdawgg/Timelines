@@ -48,8 +48,14 @@ sup a { padding: 4px 2px; color: var(--gold); text-decoration: none; }
 ul { padding-left: 1.2em; }
 li { margin-bottom: 8px; }
 .near { list-style: none; padding: 0; }
-.near .when { display: block; font-size: 14px; }
-.near .where { margin-left: 6px; }
+.near li { margin: 0; border-top: 1px solid var(--line); }
+.near a { display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: center; padding: 12px 0; text-decoration: none; }
+.near img { width: 112px; height: 84px; object-fit: cover; object-position: 50% 25%; }
+.near a > span > * { display: block; }
+.near .when > span { display: inline; }
+.near .where, .near .when { font-size: 14px; }
+.near strong { font: 600 22px/1.2 var(--serif); }
+.near a:hover strong { color: var(--gold); }
 .citing dl { margin: 0 0 14px; display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; font-size: 15px; }
 .citing dt { color: var(--muted); }
 .citing dd { margin: 0; overflow-wrap: anywhere; user-select: all; }

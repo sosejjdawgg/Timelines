@@ -15,6 +15,22 @@
   ],
   "soft": true
  },
+ "abd-rahman": {
+  "artist": "Dionisio Baixeras Verdaguer",
+  "credit": "Transferred from en.wikipedia to Commons. University of Barcelona Virtual Museum: Embedding web page: http://emp-web-06.zetcom.ch/eMuseumPlus?service=ExternalInterface&amp;module=collection&amp;objectId=880183&amp;viewType=detailView Image: http://emp-web-06.zetcom.ch/eMuseumPlus?service=DynamicAsse",
+  "cutout": "cutouts/abd-rahman.webp",
+  "date": "1885date QS:P571,+1885-00-00T00:00:00Z/9",
+  "file": "File:La civilització del califat de Còrdova en temps d'Abd-al-Rahman III.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:La_civilitzaci%C3%B3_del_califat_de_C%C3%B2rdova_en_temps_d%27Abd-al-Rahman_III.jpg",
+  "painting": "paintings/abd-rahman.jpg",
+  "size": [
+   760,
+   488
+  ],
+  "soft": true
+ },
  "abolition": {
   "artist": "Daderot",
   "credit": "Own work",
@@ -86,14 +102,14 @@
   "date": "circa 1840date QS:P571,+1840-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:The-hospitalier-marechal-matthieu-de-clermont-defending-the-walls-at-the-siege-of-acre-1291-dominique-papety.jpg",
   "license": "Public domain",
-  "match": "exact",
+  "match": "search",
   "page": "https://commons.wikimedia.org/wiki/File:The-hospitalier-marechal-matthieu-de-clermont-defending-the-walls-at-the-siege-of-acre-1291-dominique-papety.jpg",
   "painting": "paintings/acre.jpg",
   "size": [
-   233,
-   567
+   579,
+   757
   ],
-  "soft": false
+  "soft": true
  },
  "actium": {
   "artist": "Laureys a Castro",
@@ -832,20 +848,20 @@
   "soft": false
  },
  "aurangzeb": {
-  "artist": "Unknown Mughal painter",
+  "artist": "anonymous",
   "credit": "http://jameelcentre.ashmolean.org/collection/6980/9856/0/12448",
   "cutout": "cutouts/aurangzeb.webp",
   "date": "circa 1655date QS:P571,+1655-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Aurangzeb.png",
   "license": "Public domain",
-  "match": "exact",
+  "match": "search",
   "page": "https://commons.wikimedia.org/wiki/File:Aurangzeb.png",
   "painting": "paintings/aurangzeb.jpg",
   "size": [
-   567,
+   565,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "austerlitz": {
   "artist": "François Gérard",
@@ -2160,20 +2176,20 @@
   "soft": false
  },
  "cordoba-martyrs": {
-  "artist": "Unknown Andalusian painter",
+  "artist": "Anonymous, Andalusian",
   "credit": "http://www.bibliotecadiocesanacordoba.es/imagenes/fundacion/eulogio.JPG",
   "cutout": "cutouts/cordoba-martyrs.webp",
   "date": "17th centurydate QS:P,+1650-00-00T00:00:00Z/7",
   "file": "File:EulogioCordovamart.JPG",
   "license": "Public domain",
-  "match": "exact",
+  "match": "search",
   "page": "https://commons.wikimedia.org/wiki/File:EulogioCordovamart.JPG",
   "painting": "paintings/cordoba-martyrs.jpg",
   "size": [
    760,
-   672
+   626
   ],
-  "soft": false
+  "soft": true
  },
  "cordoba-mosque": {
   "artist": "Benjamin Smith",
@@ -2463,6 +2479,22 @@
   ],
   "soft": true
  },
+ "delhi-1398": {
+  "artist": "1435-26 artist",
+  "credit": "[1]",
+  "cutout": "cutouts/delhi-1398.webp",
+  "date": "1436-12-31",
+  "file": "File:Timur pursues the Indians, led by Sultan Mahmud-Khan Tughluq, back into Delhi, 17 December 1398. Zafarnama of Ibrahim Sultan, Timurid Shiraz, 1436. Folio 290v.jpg",
+  "license": "Public domain",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Timur_pursues_the_Indians,_led_by_Sultan_Mahmud-Khan_Tughluq,_back_into_Delhi,_17_December_1398._Zafarnama_of_Ibrahim_Sultan,_Timurid_Shiraz,_1436._Folio_290v.jpg",
+  "painting": "paintings/delhi-1398.jpg",
+  "size": [
+   492,
+   760
+  ],
+  "soft": true
+ },
  "delhi-1857": {
   "artist": "Unknown engraver",
   "credit": "A print from THE INDIAN EMPIRE by R. Montgomery MARTIN - Published in London and New York. c. 1860 http://www.asiafinest.com/forum/lofiversion/index.php/t119636.html",
@@ -2582,14 +2614,14 @@
   "date": "before 1900date QS:P,+1900-00-00T00:00:00Z/7,P1326,+1900-00-00T00:00:00Z/9",
   "file": "File:Gustav Bauernfeind - At the Dome of the Rock and the Fountain of Qayt Bay, Jerusalem (late 19thC) (Sotheby's) n11434-cwtmf-t1-02-a.jpg",
   "license": "Public domain",
-  "match": "exact",
+  "match": "search",
   "page": "https://commons.wikimedia.org/wiki/File:Gustav_Bauernfeind_-_At_the_Dome_of_the_Rock_and_the_Fountain_of_Qayt_Bay,_Jerusalem_(late_19thC)_(Sotheby%27s)_n11434-cwtmf-t1-02-a.jpg",
   "painting": "paintings/dome-rock.jpg",
   "size": [
-   525,
-   760
+   760,
+   622
   ],
-  "soft": false
+  "soft": true
  },
  "domesday": {
   "artist": "Andrews, William",
@@ -4192,20 +4224,20 @@
   "soft": true
  },
  "jazari": {
-  "artist": "Farrukh ibn Abd al-Latif",
+  "artist": "al-Jazari",
   "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
   "cutout": "cutouts/jazari.webp",
   "date": "dated A.H. 715/A.D. 1315",
   "file": "File:\"The Elephant Clock\", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DP234075.jpg",
   "license": "CC0",
-  "match": "exact",
+  "match": "search",
   "page": "https://commons.wikimedia.org/wiki/File:%22The_Elephant_Clock%22,_Folio_from_a_Book_of_the_Knowledge_of_Ingenious_Mechanical_Devices_by_al-Jazari_MET_DP234075.jpg",
   "painting": "paintings/jazari.jpg",
   "size": [
-   361,
+   548,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "jericho": {
   "artist": "James Tissot",
@@ -4478,6 +4510,22 @@
    636
   ],
   "soft": true
+ },
+ "kahina": {
+  "artist": "Mascula_mai_2009_081.jpg: Numide05 derivative work: Ghezaltar (talk)",
+  "credit": "Mascula_mai_2009_081.jpg",
+  "cutout": "cutouts/kahina.webp",
+  "date": "2010-04-25 11:27",
+  "file": "File:Statue of Dyhia in Khenchela (Algeria) (cropped).jpg",
+  "license": "CC BY-SA 1.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Dyhia_in_Khenchela_(Algeria)_(cropped).jpg",
+  "painting": "paintings/kahina.jpg",
+  "size": [
+   325,
+   760
+  ],
+  "soft": false
  },
  "kangxi": {
   "artist": "Court painters of the Qing dynasty",
@@ -5354,10 +5402,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bellini,_Gentile_-_Sultan_Mehmet_II.jpg",
   "painting": "paintings/mehmed.jpg",
   "size": [
-   482,
+   531,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "mentuhotep": {
   "artist": "Djehouty",
@@ -6432,17 +6480,17 @@
   "soft": false
  },
  "qarawiyyin": {
-  "artist": "RACHID BAYA",
-  "credit": "Own work",
+  "artist": "Ahmed.magdy",
+  "credit": "This file was derived from: Qarawiyyin courtyard and pavilion.jpg",
   "cutout": "cutouts/qarawiyyin.webp",
-  "date": "22 October 2025 (according to Exif data)",
-  "file": "File:The minaret of Al-Qarawiyyin Mosque in Fez.jpg",
+  "date": "2017-05-01 12:47:34",
+  "file": "File:Qarawiyyin sahn pavilion.jpg",
   "license": "CC BY-SA 4.0",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:The_minaret_of_Al-Qarawiyyin_Mosque_in_Fez.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Qarawiyyin_sahn_pavilion.jpg",
   "painting": "paintings/qarawiyyin.jpg",
   "size": [
-   588,
+   728,
    760
   ],
   "soft": true
@@ -6544,18 +6592,18 @@
   "soft": true
  },
  "qurayza": {
-  "artist": "Carle Vernet",
-  "credit": "https://pop.culture.gouv.fr/notice/joconde/50350015486",
+  "artist": "Mirza H A &amp; Sons, Delhi",
+  "credit": "http://media.iwm.org.uk/iwm/mediaLib//324/media-324224/large.jpg This photograph Q 59900 comes from the collections of the Imperial War Museums.",
   "cutout": "cutouts/qurayza.webp",
-  "date": "1808",
-  "file": "File:Bataille Rio-Sego en Castille remportée par le maréchal Bessières le 14 juillet 1808.jpg",
+  "date": "1907 (Pre-1914)",
+  "file": "File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59900.jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Bataille_Rio-Sego_en_Castille_remport%C3%A9e_par_le_mar%C3%A9chal_Bessi%C3%A8res_le_14_juillet_1808.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:T_E_Lawrence_and_the_Arab_Revolt_1916_-_1918_Q59900.jpg",
   "painting": "paintings/qurayza.jpg",
   "size": [
-   719,
-   323
+   760,
+   567
   ],
   "soft": true
  },
@@ -7360,17 +7408,17 @@
   "soft": true
  },
  "siffin": {
-  "artist": "Sotheby's",
-  "credit": "https://www.sothebys.com/en/auctions/ecatalogue/2012/arts-of-the-islamic-world-2012/lot.75.html",
+  "artist": "Unknown authorUnknown author",
+  "credit": "British Library MS Oriental 7238",
   "cutout": "cutouts/siffin.webp",
-  "date": "1516",
-  "file": "File:An Illustrated and Illuminated leaf from a Persian Manuscript, Persia, Safavid, dated 1516.jpg",
+  "date": "late 16th century or early 17th century",
+  "file": "File:British Library MS Oriental 7238, fol 10v Maktel-i Ali Resul The Battle of Nehrevan.jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:An_Illustrated_and_Illuminated_leaf_from_a_Persian_Manuscript,_Persia,_Safavid,_dated_1516.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:British_Library_MS_Oriental_7238,_fol_10v_Maktel-i_Ali_Resul_The_Battle_of_Nehrevan.jpg",
   "painting": "paintings/siffin.jpg",
   "size": [
-   520,
+   529,
    760
   ],
   "soft": true
@@ -7436,6 +7484,22 @@
   "size": [
    760,
    700
+  ],
+  "soft": true
+ },
+ "sindh": {
+  "artist": "Anwar Ahmed",
+  "credit": "https://web.archive.org/web/20161112231612/http://www.panoramio.com/photo/48407075",
+  "cutout": "cutouts/sindh.webp",
+  "date": "Taken on 19 February 2011",
+  "file": "File:Banbhore ruins - panoramio.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Banbhore_ruins_-_panoramio.jpg",
+  "painting": "paintings/sindh.jpg",
+  "size": [
+   760,
+   577
   ],
   "soft": true
  },
@@ -7727,6 +7791,22 @@
   ],
   "soft": true
  },
+ "suleymaniye": {
+  "artist": "Jakub Hałun",
+  "credit": "Own work",
+  "cutout": "cutouts/suleymaniye.webp",
+  "date": "2026-06-06 08:05:47",
+  "file": "File:Süleymaniye Mosque, Istanbul, 20260606 0805 1307.jpg",
+  "license": "CC BY 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque,_Istanbul,_20260606_0805_1307.jpg",
+  "painting": "paintings/suleymaniye.jpg",
+  "size": [
+   522,
+   760
+  ],
+  "soft": true
+ },
  "sulla": {
   "artist": "José Luiz",
   "credit": "Own work",
@@ -7840,18 +7920,18 @@
   "soft": false
  },
  "talas": {
-  "artist": "Abou Mohammad al-Qāsim ibn ʿAli ibn Mohammad ibn ʿAli al-Hariri al-Basri. Auteur du texte Qāsim ibn ʿAli ibn Mohammad ibn ʿAli al-Hariri al-Basri (Abou Mohammad) (al-). Auteur du texte",
-  "credit": "Bibliothèque nationale de France",
+  "artist": "Zereshk",
+  "credit": "Own work",
   "cutout": "cutouts/talas.webp",
-  "date": "1222date QS:P571,+1222-00-00T00:00:00Z/9",
-  "file": "File:Les Makamat de Hariri. - btv1b10888208f (175 of 231).jpg",
+  "date": "13th centurydate QS:P,+1250-00-00T00:00:00Z/7",
+  "file": "File:Maqamat hariri.jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Les_Makamat_de_Hariri._-_btv1b10888208f_(175_of_231).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg",
   "painting": "paintings/talas.jpg",
   "size": [
-   760,
-   511
+   741,
+   760
   ],
   "soft": true
  },
@@ -7878,14 +7958,14 @@
   "date": "1871date QS:P571,+1871-00-00T00:00:00Z/9",
   "file": "File:El rey Don Rodrigo arengando a sus tropas en la batalla de Guadalete (Museo del Prado).jpg",
   "license": "Public domain",
-  "match": "exact",
+  "match": "search",
   "page": "https://commons.wikimedia.org/wiki/File:El_rey_Don_Rodrigo_arengando_a_sus_tropas_en_la_batalla_de_Guadalete_(Museo_del_Prado).jpg",
   "painting": "paintings/tariq.jpg",
   "size": [
    760,
-   517
+   577
   ],
-  "soft": false
+  "soft": true
  },
  "temple": {
   "artist": "James Tissot",
@@ -8107,9 +8187,9 @@
   "painting": "paintings/tours.jpg",
   "size": [
    760,
-   683
+   652
   ],
-  "soft": false
+  "soft": true
  },
  "trafalgar": {
   "artist": "J. M. W. Turner",
