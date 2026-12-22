@@ -27,7 +27,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Archaeologists found eighteen temples built one on another. “First city” is what the Sumerians called it.',
     refs: 'Sumerian King List',
     summary: '“After kingship came down from heaven, it was in Eridu.” By the marshes of the south, a mud-brick shrine is rebuilt again and again until it is a temple.',
-    painting: { search: ['Ubaid pottery jar Louvre', 'Ubaid period pottery'], artist: 'Ubaid potters', title: 'Ubaid painted jar', year: 'c. 5300–4700 BC' },
+    painting: { file: 'File:Ubaid III pottery 5300 - 4700 BC. Louvre Museum AO 29616.jpg', search: ['Ubaid pottery jar Louvre', 'Ubaid period pottery'], artist: 'Ubaid potters', title: 'Ubaid painted jar', year: 'c. 5300–4700 BC' },
   },
   {
     id: 'uruk', year: -3200, lane: 'mesopotamia', tier: 'major', category: 'culture',
@@ -54,7 +54,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Dug by Leonard Woolley between 1922 and 1934.',
     refs: '',
     summary: 'Kings and queens are buried with harps, gold and lapis from as far as Afghanistan, and with dozens of servants who died with them.',
-    painting: { search: ['Standard of Ur War panel', 'Ram in a Thicket Ur'], artist: 'Sumerian artists', title: 'The Standard of Ur', year: 'c. 2550 BC', mode: 'soft' },
+    painting: { file: 'File:Standard of Ur - War.jpg', search: ['Standard of Ur War panel', 'Ram in a Thicket Ur'], artist: 'Sumerian artists', title: 'The Standard of Ur', year: 'c. 2550 BC', mode: 'soft' },
   },
   {
     id: 'vultures', year: -2450, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -63,7 +63,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Set up by Eannatum of Lagash.',
     refs: 'Stele of the Vultures',
     summary: 'Two cities fight over a field and its water. The victor carves his soldiers marching in close ranks behind a wall of shields, with vultures carrying off the dead.',
-    painting: { search: 'Stele of the Vultures Louvre', artist: 'Sumerian sculptors', title: 'The Stele of the Vultures', year: 'c. 2450 BC', mode: 'soft' },
+    painting: { file: 'File:Stele of the Vultures in the Louvre Museum (enhanced composite).jpg', search: 'Stele of the Vultures Louvre', artist: 'Sumerian sculptors', title: 'The Stele of the Vultures', year: 'c. 2450 BC', mode: 'soft' },
   },
   {
     id: 'sargon', year: -2334, lane: 'mesopotamia', tier: 'major', category: 'power',
@@ -81,7 +81,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Her image and name survive from her lifetime; the copies of her poems are later, and some scholars question whether she wrote them.',
     refs: 'The Exaltation of Inanna',
     summary: 'Sargon’s daughter is high priestess of the moon god at Ur. The hymns to Inanna that carry her name make her the first author in history we can name.',
-    painting: { search: 'Disk of Enheduanna Penn Museum', artist: 'Akkadian sculptor', title: 'Disk of Enheduanna', year: 'c. 2300 BC' },
+    painting: { file: 'File:Disk of Enheduanna.JPG', search: 'Disk of Enheduanna Penn Museum', artist: 'Akkadian sculptor', title: 'Disk of Enheduanna', year: 'c. 2300 BC' },
   },
   {
     id: 'naram-sin', year: -2250, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -99,7 +99,7 @@ export const MESOPOTAMIA = [
     dateNote: 'His dates float by a few decades.',
     refs: 'Gudea Cylinders',
     summary: 'A pious prince sees a temple in a dream and builds it. More than twenty statues in hard black stone show him sitting, hands folded in prayer.',
-    painting: { search: ['Statue of Gudea Metropolitan Museum', 'Gudea statue Louvre'], artist: 'Sumerian sculptor', title: 'Statue of Gudea', year: 'c. 2120 BC' },
+    painting: { file: 'File:Statue of Gudea - MET - 59.2.jpg', search: ['Statue of Gudea Metropolitan Museum', 'Gudea statue Louvre'], artist: 'Sumerian sculptor', title: 'Statue of Gudea', year: 'c. 2120 BC' },
   },
   {
     id: 'ur-nammu', year: -2100, lane: 'mesopotamia', tier: 'major', category: 'building',
@@ -108,7 +108,7 @@ export const MESOPOTAMIA = [
     dateNote: 'By the middle chronology.',
     refs: 'Laws of Ur-Nammu',
     summary: 'At Ur the king builds a stepped tower for the moon god that still stands. His laws, the oldest that survive, set fines for injuries where later codes take an eye.',
-    painting: { search: ['Ziggurat of Ur', 'Great Ziggurat of Ur'], artist: 'Photograph', title: 'The Ziggurat of Ur', year: 'c. 2100 BC', mode: 'soft' },
+    painting: { file: 'File:Ancient ziggurat at Ali Air Base Iraq 2005.jpg', search: ['Ziggurat of Ur', 'Great Ziggurat of Ur'], artist: 'Photograph', title: 'The Ziggurat of Ur', year: 'c. 2100 BC', mode: 'soft' },
   },
   {
     id: 'ur-falls', year: -2004, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -117,7 +117,7 @@ export const MESOPOTAMIA = [
     dateNote: 'By the middle chronology.',
     refs: 'Lament for the Destruction of Ur',
     summary: 'Harvests fail, Amorites press in, and Elamites sack Ur and carry off its king. A great lament, copied by schoolboys for centuries, mourns the city and its dead.',
-    painting: { search: ['Queen\'s Lyre Ur British Museum', 'Lyre of Ur bull head'], artist: 'Sumerian artists', title: 'Queen’s lyre of Ur', year: 'c. 2550 BC' },
+    painting: { file: 'File:Queen\'s Lyre Ur Royal Cemetery.jpg', search: ['Queen\'s Lyre Ur British Museum', 'Lyre of Ur bull head'], artist: 'Sumerian artists', title: 'Queen’s lyre of Ur', year: 'c. 2550 BC' },
   },
   {
     id: 'maths', year: -1800, lane: 'mesopotamia', tier: 'minor', category: 'invention',
@@ -126,7 +126,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The tablet Plimpton 322 is dated by its handwriting.',
     refs: '',
     summary: 'Student scribes work in base sixty, which is why an hour has sixty minutes. They know what we call Pythagoras’ theorem a thousand years before Pythagoras.',
-    painting: { search: 'Plimpton 322', artist: 'Babylonian scribe', title: 'Plimpton 322', year: 'c. 1800 BC', mode: 'soft' },
+    painting: { file: 'File:Plimpton 322.jpg', search: 'Plimpton 322', artist: 'Babylonian scribe', title: 'Plimpton 322', year: 'c. 1800 BC', mode: 'soft' },
   },
   {
     id: 'mari', year: -1760, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -135,7 +135,7 @@ export const MESOPOTAMIA = [
     dateNote: 'By the middle chronology. The archive holds more than 20,000 tablets.',
     refs: 'Mari letters',
     summary: 'Hammurabi turns on his old ally Zimri-Lim and destroys Mari. The fire bakes the palace’s clay letters hard, saving a king’s post: spies, omens, and a request for ice.',
-    painting: { search: ['Investiture of Zimri-Lim Mari Louvre', 'Statue of Ebih-Il'], artist: 'Mari painters', title: 'The Investiture of Zimri-Lim', year: 'c. 1770 BC', mode: 'soft' },
+    painting: { file: 'File:Investiture of Zimri-Lim Louvre AO19826 n01.jpg', search: ['Investiture of Zimri-Lim Mari Louvre', 'Statue of Ebih-Il'], artist: 'Mari painters', title: 'The Investiture of Zimri-Lim', year: 'c. 1770 BC', mode: 'soft' },
   },
   {
     id: 'hammurabi', year: -1754, lane: 'mesopotamia', tier: 'major', category: 'power',
@@ -153,7 +153,7 @@ export const MESOPOTAMIA = [
     dateNote: '1595 is the middle chronology; others give dates from 1651 to 1499.',
     refs: 'Edict of Telipinu',
     summary: 'King Mursili marches some two thousand kilometres from Anatolia, takes Babylon and goes home. Hammurabi’s dynasty ends, and Kassite kings move in for four centuries.',
-    painting: { search: ['Yazilikaya twelve gods relief', 'Hittite chariot relief'], artist: 'Hittite sculptors', title: 'Hittite gods, Yazılıkaya', year: '13th century BC', mode: 'soft' },
+    painting: { file: 'File:Relief orthostat showing a war chariot and a dying naked foe. From Sam\'al citadel. 9th century BC. Museum of the Ancient Orient, Istanbul.jpg', search: ['Yazilikaya twelve gods relief', 'Hittite chariot relief'], artist: 'Neo-Hittite sculptor', title: 'Relief of a war chariot, Sam’al', year: '9th century BC', mode: 'soft' },
   },
   {
     id: 'kudurru', year: -1180, lane: 'mesopotamia', tier: 'minor', category: 'power',
@@ -171,7 +171,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The Banquet Stele numbers the guests at 69,574.',
     refs: 'Banquet Stele of Ashurnasirpal II',
     summary: 'The Assyrian king opens a new capital with a feast of ten days. Winged bulls guard the doors, and the walls tell visitors what happens to rebels.',
-    painting: { search: ['Lamassu Nimrud Metropolitan Museum', 'Lamassu Assyrian winged bull'], artist: 'Assyrian sculptors', title: 'Winged human-headed lion from Nimrud', year: 'c. 880 BC' },
+    painting: { file: 'File:Ancient Assyria Lamassu (Winged Bull) from Nimrud, 9th C. BC.jpg', search: ['Lamassu Nimrud Metropolitan Museum', 'Lamassu Assyrian winged bull'], artist: 'Assyrian sculptors', title: 'Winged human-headed lion from Nimrud', year: 'c. 880 BC' },
   },
   {
     id: 'black-obelisk', year: -841, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -180,7 +180,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Named in the eighteenth year of Shalmaneser III. The kneeling man may be Jehu or his envoy.',
     refs: 'Black Obelisk of Shalmaneser III',
     summary: 'King Jehu of Israel, or his envoy, kisses the ground before Shalmaneser III. It is the only picture we may have of a king of ancient Israel.',
-    painting: { search: 'Black Obelisk of Shalmaneser III British Museum', artist: 'Assyrian sculptors', title: 'The Black Obelisk', year: 'c. 825 BC' },
+    painting: { file: 'File:The Black Obelisk of Shalmaneser III, 9th century BC, from Nimrud, Iraq. The British Museum.jpg', search: 'Black Obelisk of Shalmaneser III British Museum', artist: 'Assyrian sculptors', title: 'The Black Obelisk', year: 'c. 825 BC' },
   },
   {
     id: 'lachish', year: -701, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -189,7 +189,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Told on Assyrian prisms, on palace reliefs and in the Bible.',
     refs: '2 Kings 18–19; Taylor Prism',
     summary: 'Sennacherib takes Lachish and shuts Hezekiah in Jerusalem “like a bird in a cage”. The city is not taken; each side has its own story of why.',
-    painting: { search: ['Lachish relief British Museum siege', 'Lachish reliefs'], artist: 'Assyrian sculptors', title: 'The Siege of Lachish', year: 'c. 700 BC', mode: 'soft' },
+    painting: { file: 'File:Lachish Relief, British Museum 4.jpg', search: ['Lachish relief British Museum siege', 'Lachish reliefs'], artist: 'Assyrian sculptors', title: 'The Siege of Lachish', year: 'c. 700 BC', mode: 'soft' },
   },
   {
     id: 'ashurbanipal', year: -645, lane: 'mesopotamia', tier: 'major', category: 'culture',
@@ -198,7 +198,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Some 30,000 tablets and fragments are now in the British Museum.',
     refs: '',
     summary: 'A king who boasts that he can read gathers the learning of Mesopotamia at Nineveh, the Epic of Gilgamesh with it. His artists carve dying lions with terrible tenderness.',
-    painting: { search: 'Lion Hunt of Ashurbanipal British Museum', artist: 'Assyrian sculptors', title: 'The Lion Hunt of Ashurbanipal', year: 'c. 645–635 BC', mode: 'soft' },
+    painting: { file: 'File:Exhibition I am Ashurbanipal king of the world, king of Assyria, British Museum (45972455081).jpg', search: 'Lion Hunt of Ashurbanipal British Museum', artist: 'Assyrian sculptors', title: 'The Lion Hunt of Ashurbanipal', year: 'c. 645–635 BC', mode: 'soft' },
   },
   {
     id: 'nineveh', year: -612, lane: 'mesopotamia', tier: 'major', category: 'war',
@@ -216,7 +216,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Recorded in the Babylonian Chronicle.',
     refs: 'Babylonian Chronicle; Jeremiah 46',
     summary: 'The crown prince Nebuchadnezzar destroys the Egyptian army on the Euphrates. Weeks later his father dies, and he is king of Babylon and of everything west of it.',
-    painting: { search: ['Lion Processional Way Babylon glazed brick', 'Ishtar Gate lion'], artist: 'Babylonian builders', title: 'Lion from the Processional Way', year: 'c. 575 BC' },
+    painting: { file: 'File:Processional Way, Babylon - Google Art Project.jpg', search: ['Lion Processional Way Babylon glazed brick', 'Ishtar Gate lion'], artist: 'Babylonian builders', title: 'Lion from the Processional Way', year: 'c. 575 BC' },
   },
   {
     id: 'babylon-gardens', year: -590, lane: 'mesopotamia', tier: 'major', category: 'building',
@@ -243,7 +243,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Henry Rawlinson copied the text from the cliff between 1835 and 1847, which opened the way to reading cuneiform.',
     refs: 'Behistun Inscription',
     summary: 'Darius has the story of how he took the throne cut into a cliff in three languages, with the rebels roped in a line before him.',
-    painting: { search: 'Behistun inscription relief Darius', artist: 'Persian sculptors', title: 'The Behistun relief', year: 'c. 520 BC', mode: 'soft' },
+    painting: { file: 'File:Behistun relief Darius.jpg', search: 'Behistun inscription relief Darius', artist: 'Persian sculptors', title: 'The Behistun relief', year: 'c. 520 BC', mode: 'soft' },
   },
   {
     id: 'persepolis', year: -518, lane: 'mesopotamia', tier: 'major', category: 'building',
@@ -261,7 +261,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Described by Herodotus; tablets from Persepolis list travellers’ rations.',
     refs: 'Herodotus V.52–54; VIII.98',
     summary: 'Riders in relays carry the Great King’s letters from Sardis to Susa, some 2,700 kilometres, in about nine days. “Neither snow, nor rain, nor heat, nor night” stops them.',
-    painting: { search: 'Frieze of Archers Susa Louvre', artist: 'Persian builders', title: 'Frieze of Archers, Susa', year: 'c. 510 BC' },
+    painting: { file: 'File:Archers frieze Darius 1st Palace Suse Louvre AOD 488 a.jpg', search: 'Frieze of Archers Susa Louvre', artist: 'Persian builders', title: 'Frieze of Archers, Susa', year: 'c. 510 BC' },
   },
   {
     id: 'xerxes', year: -486, lane: 'mesopotamia', tier: 'minor', category: 'power',
@@ -270,7 +270,7 @@ export const MESOPOTAMIA = [
     dateNote: 'He was murdered in 465 BC.',
     refs: 'Herodotus VII; Daiva Inscription',
     summary: 'Darius’ son puts down revolts in Egypt and Babylon, then gathers a vast army against Greece. In the Bible he is Ahasuerus, the husband of Esther.',
-    painting: { search: ['Persepolis audience relief treasury Xerxes', 'Xerxes relief Persepolis'], artist: 'Persian sculptors', title: 'Audience relief, Persepolis', year: 'c. 490 BC', mode: 'soft' },
+    painting: { file: 'File:Persepolis - Royal audience low-relief.jpg', search: ['Persepolis audience relief treasury Xerxes', 'Xerxes relief Persepolis'], artist: 'Persian sculptors', title: 'Audience relief, Persepolis', year: 'c. 490 BC', mode: 'soft' },
   },
   {
     id: 'darius-family', year: -333, lane: 'mesopotamia', tier: 'major', category: 'war',
@@ -288,7 +288,7 @@ export const MESOPOTAMIA = [
     dateNote: 'A Babylonian astronomical diary records the day, 11 June.',
     refs: 'Arrian, Anabasis VII.24–30; Plutarch, Alexander 73–77',
     summary: 'Alexander is thirty-two, with an empire from Greece to India and no grown heir. Asked who should have it, he is said to have answered: “The strongest.”',
-    painting: { search: 'Piloty Death of Alexander the Great', artist: 'Karl von Piloty', title: 'The Death of Alexander the Great', year: '1886', mode: 'soft' },
+    painting: { file: 'File:The Death of Alexander the Great after the painting by Karl von Piloty (1886).jpg', search: 'Piloty Death of Alexander the Great', artist: 'Karl von Piloty', title: 'The Death of Alexander the Great', year: '1886', mode: 'soft' },
   },
   {
     id: 'seleucus', year: -305, lane: 'mesopotamia', tier: 'minor', category: 'power',
@@ -297,7 +297,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Told by Strabo and Appian.',
     refs: 'Strabo XV.2.9; Appian, Syrian Wars 55',
     summary: 'Alexander’s general Seleucus rules from Syria to the Indus. He gives his Indian lands to Chandragupta Maurya in exchange for five hundred war elephants.',
-    painting: { search: 'Seleucus I Nicator bust Naples', artist: 'Roman copy', title: 'Seleucus I Nicator', year: '1st century BC' },
+    painting: { file: 'File:Seleuco I Nicatore.JPG', search: 'Seleucus I Nicator bust Naples', artist: 'Roman copy', title: 'Seleucus I Nicator', year: '1st century BC' },
   },
   {
     id: 'parthians', year: -141, lane: 'mesopotamia', tier: 'major', category: 'war',
@@ -306,7 +306,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Dated by cuneiform tablets.',
     refs: '',
     summary: 'Mithridates I leads the Parthians down from Iran and takes the cities of the Tigris. For more than three centuries their horse archers are Rome’s equals in the east.',
-    painting: { search: ['Parthian nobleman statue Shami National Museum of Iran', 'Parthian horse archer'], artist: 'Parthian sculptor', title: 'Statue of a Parthian noble from Shami', year: '1st century BC' },
+    painting: { file: 'File:Arm less man edit 3 (cropped).jpg', search: ['Parthian nobleman statue Shami National Museum of Iran', 'Parthian horse archer'], artist: 'Parthian sculptor', title: 'Statue of a Parthian noble from Shami', year: '1st century BC' },
   },
   {
     id: 'carrhae', year: -53, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -315,7 +315,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Told in Plutarch’s Life of Crassus.',
     refs: 'Plutarch, Crassus 16–33',
     summary: 'Crassus, the richest man in Rome, marches into the desert after glory. Parthian archers, riding away and shooting backwards, destroy seven legions and take their eagles.',
-    painting: { search: ['Parthian horseman Palazzo Madama', 'Marcus Licinius Crassus bust Louvre'], artist: 'Unknown sculptor', title: 'Bust said to be Crassus', year: '1st century BC' },
+    painting: { file: 'File:Head of Marcus Licinius Crassus, middle of 1st century BC, from Italy, Moi, Auguste, Empereur de Rome exhibition, Grand Palais, Paris - 14649017884.jpg', search: ['Parthian horseman Palazzo Madama', 'Marcus Licinius Crassus bust Louvre'], artist: 'Unknown sculptor', title: 'Bust said to be Crassus', year: '1st century BC' },
   },
   {
     id: 'sasanians', year: 224, lane: 'mesopotamia', tier: 'major', category: 'power',
@@ -324,7 +324,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The usual date of the battle of Hormozdgan.',
     refs: '',
     summary: 'Ardashir of Persis kills the last great Parthian king and is crowned King of Kings. Zoroastrian Persia will fight Rome for four hundred years.',
-    painting: { search: 'Ardashir I investiture relief Naqsh-e Rostam', artist: 'Persian sculptors', title: 'The investiture of Ardashir I, Naqsh-e Rostam', year: 'c. 235', mode: 'soft' },
+    painting: { file: 'File:171206yd Naqsh-e Rostam Investiture d\'Ardashir Ier.jpg', search: 'Ardashir I investiture relief Naqsh-e Rostam', artist: 'Persian sculptors', title: 'The investiture of Ardashir I, Naqsh-e Rostam', year: 'c. 235', mode: 'soft' },
   },
   {
     id: 'mani', year: 240, lane: 'mesopotamia', tier: 'minor', category: 'faith',
@@ -333,7 +333,7 @@ export const MESOPOTAMIA = [
     dateNote: 'He is said to have received his call on 19 April 240.',
     refs: 'Cologne Mani Codex',
     summary: 'Mani teaches a faith of light and darkness that joins Zoroaster, Buddha and Jesus, and paints his own holy book. He dies in chains, but his followers reach Rome and China.',
-    painting: { search: ['Manichaean priests Khocho manuscript', 'Manichaean Electae Gaochang'], artist: 'Unknown painter', title: 'Manichaean priests, Qocho', year: '8th–9th century', mode: 'soft' },
+    painting: { file: 'File:ManichaeanElectaeKocho10thCentury.jpg', search: ['Manichaean priests Khocho manuscript', 'Manichaean Electae Gaochang'], artist: 'Unknown painter', title: 'Manichaean priests, Qocho', year: '8th–9th century', mode: 'soft' },
   },
   {
     id: 'valerian', year: 260, lane: 'mesopotamia', tier: 'major', category: 'war',
@@ -351,7 +351,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Known from Byzantine, Arabic and Persian writers.',
     refs: '',
     summary: 'Khosrow I reforms taxes, welcomes philosophers from Athens’ closed schools, and has Indian fables and the game of chess brought to his court. His palace arch at Ctesiphon still stands.',
-    painting: { search: ['Taq Kasra Ctesiphon 1864', 'Taq-i Kisra Ctesiphon'], artist: 'Photograph', title: 'The Arch of Ctesiphon', year: '6th century', mode: 'soft' },
+    painting: { file: 'File:Ctesiphon, Iraq, 1932.jpg', search: ['Taq Kasra Ctesiphon 1864', 'Taq-i Kisra Ctesiphon'], artist: 'Photograph', title: 'The Arch of Ctesiphon', year: '6th century', mode: 'soft' },
   },
   {
     id: 'jerusalem-614', year: 614, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -360,7 +360,7 @@ export const MESOPOTAMIA = [
     dateNote: 'A monk, Antiochus Strategos, described the siege.',
     refs: 'Antiochus Strategos, Capture of Jerusalem',
     summary: 'Khosrow II’s army takes Jerusalem and carries off the relic of the Cross. The emperor Heraclius fights his way deep into Persia to win it back, and both empires are left exhausted.',
-    painting: { search: 'Piero della Francesca Battle between Heraclius and Chosroes', artist: 'Piero della Francesca', title: 'The Battle of Heraclius and Khosrow', year: 'c. 1455–66', mode: 'soft' },
+    painting: { file: 'File:Piero della Francesca 021.jpg', search: 'Piero della Francesca Battle between Heraclius and Chosroes', artist: 'Piero della Francesca', title: 'The Battle of Heraclius and Khosrow', year: 'c. 1455–66', mode: 'soft' },
   },
   {
     id: 'qadisiyyah', year: 636, lane: 'mesopotamia', tier: 'major', category: 'war',
@@ -387,7 +387,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Frankish annals record his gift of an elephant to Charlemagne; the Thousand and One Nights made him a legend.',
     refs: 'Royal Frankish Annals, 801–802; al-Tabari, History',
     summary: 'The caliph of the Arabian Nights rules from North Africa to Central Asia. He sends Charlemagne an elephant named Abul-Abbas and a water clock.',
-    painting: { search: 'Köckert Harun al-Rashid Charlemagne', artist: 'Julius Köckert', title: 'Harun al-Rashid Receiving the Delegation of Charlemagne', year: '1864', mode: 'soft' },
+    painting: { file: 'File:Harun al-Rashid receives envoys from Charlemagne.jpg', search: 'Köckert Harun al-Rashid Charlemagne', artist: 'Julius Köckert', title: 'Harun al-Rashid Receiving the Delegation of Charlemagne', year: '1864', mode: 'soft' },
   },
   {
     id: 'house-wisdom', year: 830, lane: 'mesopotamia', tier: 'major', category: 'invention',
@@ -396,7 +396,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The palace library is certain. How far it was also an academy is debated.',
     refs: 'Ibn al-Nadim, Fihrist',
     summary: 'Under the caliph al-Ma’mun, scholars in Baghdad put Greek, Persian and Indian science into Arabic and go beyond it. Al-Khwarizmi gives us the words “algebra” and “algorithm”.',
-    painting: { search: 'Al-Wasiti library Maqamat al-Hariri 1237', artist: 'Yahya ibn Mahmud al-Wasiti', title: 'Scholars in a Library', year: '1237', mode: 'soft' },
+    painting: { file: 'File:Maqamat hariri.jpg', search: 'Al-Wasiti library Maqamat al-Hariri 1237', artist: 'Yahya ibn Mahmud al-Wasiti', title: 'Scholars in a Library', year: '1237', mode: 'soft' },
   },
   {
     id: 'shahnameh', year: 1010, lane: 'mesopotamia', tier: 'minor', category: 'culture',
@@ -405,7 +405,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Ferdowsi gives the date at the end of the poem.',
     refs: 'Ferdowsi, Shahnameh',
     summary: 'After some thirty years Ferdowsi finishes the Shahnameh, 50,000 couplets on the kings and heroes of Iran. It keeps the Persian language and its legends alive.',
-    painting: { search: 'Court of Gayumars Shahnameh of Shah Tahmasp', artist: 'Sultan Muhammad', title: 'The Court of Gayumars', year: 'c. 1522–25', mode: 'soft' },
+    painting: { file: 'File:The Court of Gayumars (Cropped).jpg', search: 'Court of Gayumars Shahnameh of Shah Tahmasp', artist: 'Sultan Muhammad', title: 'The Court of Gayumars', year: 'c. 1522–25', mode: 'soft' },
   },
   {
     id: 'avicenna', year: 1025, lane: 'mesopotamia', tier: 'minor', category: 'invention',
@@ -423,7 +423,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The day the new calendar began. Which of the famous verses are really his is uncertain.',
     refs: '',
     summary: 'Astronomers led by Omar Khayyam measure the year so well that their calendar is truer than the one we use today. He is remembered for quatrains on wine and time.',
-    painting: { search: ['Rubaiyat of Omar Khayyam Hanscom', 'Omar Khayyam illustration'], artist: 'Adelaide Hanscom', title: 'From the Rubaiyat of Omar Khayyam', year: '1905' },
+    painting: { file: 'File:The Rubáiyát of Omar Khayyám (1905) 011.jpg', search: ['Rubaiyat of Omar Khayyam Hanscom', 'Omar Khayyam illustration'], artist: 'Adelaide Hanscom', title: 'From the Rubaiyat of Omar Khayyam', year: '1905' },
   },
   {
     id: 'mongols-baghdad', year: 1258, lane: 'mesopotamia', tier: 'major', category: 'war',
@@ -441,7 +441,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The dates of his life are uncertain by a few years.',
     refs: 'Hafez, Divan',
     summary: 'Love, wine and God run together in the poems of Hafez. Iranians still open his book at random to ask what the future holds.',
-    painting: { search: ['Divan of Hafez Sultan Muhammad Worldly and Otherworldly Drunkenness', 'Hafez divan miniature'], artist: 'Unknown illuminator', title: 'A page from the Divan of Hafez', year: '16th century', mode: 'soft' },
+    painting: { file: 'File:Folio Divan Hafiz Met 1988.430.jpg', search: ['Divan of Hafez Sultan Muhammad Worldly and Otherworldly Drunkenness', 'Hafez divan miniature'], artist: 'Unknown illuminator', title: 'A page from the Divan of Hafez', year: '16th century', mode: 'soft' },
   },
   {
     id: 'timur', year: 1387, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -450,7 +450,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Persian chroniclers say 70,000 heads were stacked in towers.',
     refs: 'Hafiz-i Abru; Sharaf al-Din Yazdi, Zafarnama',
     summary: 'The conqueror Timur, called Tamerlane, breaks one city after another from Delhi to Damascus. He carries the craftsmen home to make Samarkand beautiful.',
-    painting: { search: ['Behzad Timur audience Zafarnama', 'Timur facial reconstruction'], artist: 'Kamal ud-Din Behzad', title: 'Timur Granting an Audience', year: '1467', mode: 'soft' },
+    painting: { file: 'File:Timur reconstruction01.jpg', search: ['Behzad Timur audience Zafarnama', 'Timur facial reconstruction'], artist: 'Mikhail Gerasimov', title: 'Timur, reconstructed from his skull', year: '1941', mode: 'soft' },
   },
   {
     id: 'safavids', year: 1501, lane: 'mesopotamia', tier: 'major', category: 'faith',
@@ -459,7 +459,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Shah Ismail I was crowned at Tabriz.',
     refs: '',
     summary: 'A fourteen-year-old leader takes Tabriz, calls himself shah, and makes Shi‘a Islam the faith of the state. It has been so in Iran ever since.',
-    painting: { search: ['Shah Ismail I portrait Uffizi', 'Shah Ismail I miniature battle'], artist: 'Unknown artist', title: 'Shah Ismail I', year: '16th century' },
+    painting: { file: 'File:Portrait of Shah Ismail I. Inscribed "Ismael Sophy Rex Pers". Painted by Cristofano dell\'Altissimo, dated 1552-1568.jpg', search: ['Shah Ismail I portrait Uffizi', 'Shah Ismail I miniature battle'], artist: 'Unknown artist', title: 'Shah Ismail I', year: '16th century' },
   },
   {
     id: 'isfahan', year: 1598, lane: 'mesopotamia', tier: 'minor', category: 'building',
@@ -468,7 +468,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The year the court moved there.',
     refs: '',
     summary: 'Shah Abbas moves his capital to Isfahan and lays out a huge square with blue-tiled mosques, a palace and a bazaar. “Isfahan is half the world,” people say.',
-    painting: { search: ['Eugène Flandin Isfahan mosque', 'Isfahan Pascal Coste Naqsh-e Jahan'], artist: 'Eugène Flandin', title: 'The Shah Mosque, Isfahan', year: '1840', mode: 'soft' },
+    painting: { file: 'File:Eugène Flandin; Isfahan during the Qajar Dynasty.jpg', search: ['Eugène Flandin Isfahan mosque', 'Isfahan Pascal Coste Naqsh-e Jahan'], artist: 'Eugène Flandin', title: 'Isfahan during the Qajar Dynasty', year: '19th century', mode: 'soft' },
   },
   {
     id: 'nader', year: 1739, lane: 'mesopotamia', tier: 'minor', category: 'war',
@@ -477,7 +477,7 @@ export const MESOPOTAMIA = [
     dateNote: 'He was murdered by his own officers in 1747.',
     refs: '',
     summary: 'A shepherd’s son who has made himself shah sacks Delhi. He comes home with the Peacock Throne and the Koh-i-Noor, and gives Iran three years without taxes.',
-    painting: { search: ['Nader Shah portrait Victoria and Albert', 'Nader Shah painting'], artist: 'Unknown artist', title: 'Nader Shah', year: 'c. 1740' },
+    painting: { file: 'File:Painting, portrait of Nader Shah seated on a carpet, oil on canvas, probably Tehran, 1780s or 1790s.jpg', search: ['Nader Shah portrait Victoria and Albert', 'Nader Shah painting'], artist: 'Unknown artist', title: 'Nader Shah', year: 'c. 1740' },
   },
   {
     id: 'iran-constitution', year: 1906, lane: 'mesopotamia', tier: 'major', category: 'power',
@@ -486,6 +486,6 @@ export const MESOPOTAMIA = [
     dateNote: 'The parliament first met in October; the shah signed the constitution on 30 December.',
     refs: '',
     summary: 'Merchants, clerics and reformers shut the bazaars and camp in the gardens of the British legation. The shah gives way, and Persia has an elected parliament.',
-    painting: { search: ['First Iranian Majlis 1906', 'Persian Constitutional Revolution 1906'], artist: 'Photograph', title: 'The first Majlis', year: '1906', mode: 'soft' },
+    painting: { file: 'File:Titelseite Majlis Jahrgang 1 Ausgabe 3.jpg', search: ['First Iranian Majlis 1906', 'Persian Constitutional Revolution 1906'], artist: 'Majlis', title: 'First page of the newspaper Majlis', year: '1906', mode: 'soft' },
   },
 ];

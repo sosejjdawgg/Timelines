@@ -37,7 +37,7 @@ export const GREECE = [
     dateNote: 'Dug up by Heinrich Schliemann in 1876; the masks are some three centuries older than any Trojan War.',
     refs: '',
     summary: 'Warrior lords are buried at Mycenae with swords, amber and masks of beaten gold. “I have gazed upon the face of Agamemnon,” Schliemann is supposed to have said.',
-    painting: { search: 'Mask of Agamemnon', artist: 'Mycenaean goldsmith', title: 'The Mask of Agamemnon', year: 'c. 1550 BC' },
+    painting: { file: 'File:Agamemnon mask NAMA Athens Greece.jpg', search: 'Mask of Agamemnon', artist: 'Mycenaean goldsmith', title: 'The Mask of Agamemnon', year: 'c. 1550 BC' },
   },
   {
     id: 'linear-b', year: -1400, lane: 'greece', tier: 'minor', category: 'culture',
@@ -46,7 +46,7 @@ export const GREECE = [
     dateNote: 'Michael Ventris, an architect, deciphered the script in 1952.',
     refs: '',
     summary: 'Palace clerks scratch lists of sheep, oil and chariots on clay in the script called Linear B. When fire takes the palaces it bakes the lists, and saves the oldest Greek we have.',
-    painting: { search: ['Linear B tablet Pylos', 'Linear B tablet'], artist: 'Mycenaean scribe', title: 'Linear B tablet', year: 'c. 1200 BC' },
+    painting: { file: 'File:Tabrina micénica.jpg', search: ['Linear B tablet Pylos', 'Linear B tablet'], artist: 'Mycenaean scribe', title: 'Linear B tablet', year: 'c. 1200 BC' },
   },
   {
     id: 'troy', year: -1184, lane: 'greece', tier: 'major', category: 'war',
@@ -64,7 +64,7 @@ export const GREECE = [
     dateNote: 'Drought, earthquakes, raids and revolt have all been blamed; it was probably several together.',
     refs: '',
     summary: 'Mycenae, Pylos and Tiryns burn, and the art of writing is forgotten in Greece for some four hundred years.',
-    painting: { search: ['Warrior Vase Mycenae', 'Lion Gate Mycenae'], artist: 'Mycenaean painter', title: 'The Warrior Vase', year: 'c. 1200 BC', mode: 'soft' },
+    painting: { file: 'File:Pottery soldiers 12 c BC, NAMA 1246 080859.jpg', search: ['Warrior Vase Mycenae', 'Lion Gate Mycenae'], artist: 'Mycenaean painter', title: 'The Warrior Vase', year: 'c. 1200 BC', mode: 'soft' },
   },
   {
     id: 'olympics', year: -776, lane: 'greece', tier: 'major', category: 'culture',
@@ -73,7 +73,7 @@ export const GREECE = [
     dateNote: 'The date comes from a list of winners drawn up by Hippias of Elis about 400 BC.',
     refs: 'Pausanias V.7–8',
     summary: 'A cook named Koroibos wins a footrace at Olympia. Every four years a truce lets Greeks from everywhere come to compete, and they count their years by the Games.',
-    painting: { search: ['Panathenaic amphora runners Euphiletos Painter', 'Discobolus'], artist: 'Attributed to the Euphiletos Painter', title: 'Panathenaic amphora with runners', year: 'c. 530 BC', mode: 'soft' },
+    painting: { file: 'File:Panathenaic amphora BM B137.jpg', search: ['Panathenaic amphora runners Euphiletos Painter', 'Discobolus'], artist: 'Attributed to the Euphiletos Painter', title: 'Panathenaic amphora with runners', year: 'c. 530 BC', mode: 'soft' },
   },
   {
     id: 'homer', year: -750, lane: 'greece', tier: 'major', category: 'culture',
@@ -91,7 +91,7 @@ export const GREECE = [
     dateNote: 'Only one poem is certainly complete; new pieces were published as lately as 2014.',
     refs: 'Sappho, fragments 1 and 31',
     summary: 'Sappho sings of love, jealousy and longing to the lyre. The ancients call her the tenth Muse.',
-    painting: { search: 'Alma-Tadema Sappho and Alcaeus', artist: 'Lawrence Alma-Tadema', title: 'Sappho and Alcaeus', year: '1881', mode: 'soft' },
+    painting: { file: 'File:Sir Lawrence Alma-Tadema, R.A., O.M. - Sappho and Alcaeus - Google Art Project.jpg', search: 'Alma-Tadema Sappho and Alcaeus', artist: 'Lawrence Alma-Tadema', title: 'Sappho and Alcaeus', year: '1881', mode: 'soft' },
   },
   {
     id: 'solon', year: -594, lane: 'greece', tier: 'major', category: 'power',
@@ -100,7 +100,7 @@ export const GREECE = [
     dateNote: 'The traditional year of his archonship; some of the laws may be later.',
     refs: 'Solon, fragments; Aristotle, Constitution of the Athenians 5–12',
     summary: 'With Athens near civil war, Solon cancels debts, frees citizens enslaved for owing money, and gives the poor a voice in the assembly. Then he leaves town for ten years.',
-    painting: { search: ['Merry-Joseph Blondel Solon', 'Solon bust Naples'], artist: 'Merry-Joseph Blondel', title: 'Solon', year: '1828' },
+    painting: { file: 'File:Merry Joseph Blondel-Solon.jpg', search: ['Merry-Joseph Blondel Solon', 'Solon bust Naples'], artist: 'Merry-Joseph Blondel', title: 'Solon', year: '1828' },
   },
   {
     id: 'thales', year: -585, lane: 'greece', tier: 'minor', category: 'invention',
@@ -127,7 +127,7 @@ export const GREECE = [
     dateNote: 'He wrote nothing, and most of what is told of him comes from centuries later.',
     refs: '',
     summary: 'At Croton in southern Italy, Pythagoras gathers followers who share their goods, avoid beans and believe that number rules everything, from music to the stars.',
-    painting: { search: 'Bronnikov Pythagoreans celebrate sunrise', artist: 'Fyodor Bronnikov', title: 'Pythagoreans Celebrate Sunrise', year: '1869', mode: 'soft' },
+    painting: { file: 'File:Bronnikov gimnpifagoreizev.jpg', search: 'Bronnikov Pythagoreans celebrate sunrise', artist: 'Fyodor Bronnikov', title: 'Pythagoreans Celebrate Sunrise', year: '1869', mode: 'soft' },
   },
   {
     id: 'cleisthenes', year: -508, lane: 'greece', tier: 'major', category: 'power',
@@ -136,7 +136,7 @@ export const GREECE = [
     dateNote: 'Told by Herodotus and Aristotle.',
     refs: 'Herodotus V.66–73; Aristotle, Constitution of the Athenians 20–22',
     summary: 'After the tyrants are thrown out, Cleisthenes mixes the citizens into ten new tribes and gives the assembly the last word. Women, foreigners and the enslaved have no vote.',
-    painting: { search: ['Ostraka Themistocles Agora', 'Ostrakon ostracism Athens'], artist: 'Athenian potters', title: 'Ostraka used to vote on exile', year: '5th century BC' },
+    painting: { file: 'File:Ostraka against Themistocles, 482 BC, Agora Museum Athens, 080635.jpg', search: ['Ostraka Themistocles Agora', 'Ostrakon ostracism Athens'], artist: 'Athenian potters', title: 'Ostraka used to vote on exile', year: '5th century BC' },
   },
   {
     id: 'marathon', year: -490, lane: 'greece', tier: 'major', category: 'war',
@@ -163,7 +163,7 @@ export const GREECE = [
     dateNote: 'A few weeks after Thermopylae. Aeschylus, who fought the Persians, put the battle on stage eight years later.',
     refs: 'Aeschylus, Persians; Herodotus VIII',
     summary: 'Themistocles tricks the Persian fleet into the narrow straits, where its numbers are no help. Xerxes watches from a throne on the shore as his ships go down.',
-    painting: { search: 'Kaulbach Battle of Salamis Seeschlacht', artist: 'Wilhelm von Kaulbach', title: 'The Battle of Salamis', year: '1868', mode: 'soft' },
+    painting: { file: 'File:Kaulbach, Wilhelm von - Die Seeschlacht bei Salamis - 1868.JPG', search: 'Kaulbach Battle of Salamis Seeschlacht', artist: 'Wilhelm von Kaulbach', title: 'The Battle of Salamis', year: '1868', mode: 'soft' },
   },
   {
     id: 'plataea', year: -479, lane: 'greece', tier: 'minor', category: 'war',
@@ -172,7 +172,7 @@ export const GREECE = [
     dateNote: 'The bronze column set up from the spoils still stands in Istanbul.',
     refs: 'Herodotus IX',
     summary: 'The largest army the Greek cities have ever put together destroys the Persian force left in Greece. The great invasion is over.',
-    painting: { search: 'Greek hoplite and Persian warrior kylix Triptolemos Painter', artist: 'Attic vase painter', title: 'Greek Hoplite and Persian Warrior', year: '5th century BC' },
+    painting: { file: 'File:Greek-Persian duel.jpg', search: 'Greek hoplite and Persian warrior kylix Triptolemos Painter', artist: 'Attic vase painter', title: 'Greek Hoplite and Persian Warrior', year: '5th century BC' },
   },
   {
     id: 'herodotus', year: -440, lane: 'greece', tier: 'minor', category: 'culture',
@@ -181,7 +181,7 @@ export const GREECE = [
     dateNote: 'His work was known in Athens by the 420s.',
     refs: 'Herodotus, Histories I.1',
     summary: 'Herodotus writes down his “enquiries” so that great deeds, Greek and foreign, shall not be forgotten. A generation later Thucydides sets a stricter standard.',
-    painting: { search: ['Herodotus Thucydides double herm Naples', 'Herodotus bust Agora'], artist: 'Roman copy', title: 'Double herm of Herodotus and Thucydides', year: '2nd century' },
+    painting: { file: 'File:Herodotus and Thucydides.jpg', search: ['Herodotus Thucydides double herm Naples', 'Herodotus bust Agora'], artist: 'Roman copy', title: 'Double herm of Herodotus and Thucydides', year: '2nd century' },
   },
   {
     id: 'parthenon', year: -438, lane: 'greece', tier: 'major', category: 'building',
@@ -190,7 +190,7 @@ export const GREECE = [
     dateNote: 'Building accounts carved on stone survive. Placed when the statue of Athena was dedicated, in 438 BC.',
     refs: 'Plutarch, Pericles 13',
     summary: 'On the Acropolis, Pericles builds a temple in white marble with hardly a straight line in it. Pheidias makes an Athena of gold and ivory to stand inside.',
-    painting: { search: 'Alma-Tadema Phidias showing the frieze of the Parthenon', artist: 'Lawrence Alma-Tadema', title: 'Phidias Showing the Frieze of the Parthenon to his Friends', year: '1868', mode: 'soft' },
+    painting: { file: 'File:1868 Lawrence Alma-Tadema - Phidias Showing the Frieze of the Parthenon to his Friends.jpg', search: 'Alma-Tadema Phidias showing the frieze of the Parthenon', artist: 'Lawrence Alma-Tadema', title: 'Phidias Showing the Frieze of the Parthenon to his Friends', year: '1868', mode: 'soft' },
   },
   {
     id: 'pericles', year: -431, lane: 'greece', tier: 'major', category: 'power',
@@ -208,7 +208,7 @@ export const GREECE = [
     dateNote: 'Thucydides caught it and lived. What the disease was is still unknown.',
     refs: 'Thucydides II.47–54',
     summary: 'In the second year of war with Sparta, with all Attica crowded inside the walls, sickness kills perhaps a quarter of the people, and Pericles with them.',
-    painting: { search: 'Michiel Sweerts Plague in an Ancient City', artist: 'Michiel Sweerts', title: 'Plague in an Ancient City', year: 'c. 1652', mode: 'soft' },
+    painting: { file: 'File:Plague in an Ancient City LACMA AC1997.10.1 (1 of 2).jpg', search: 'Michiel Sweerts Plague in an Ancient City', artist: 'Michiel Sweerts', title: 'Plague in an Ancient City', year: 'c. 1652', mode: 'soft' },
   },
   {
     id: 'syracuse', year: -413, lane: 'greece', tier: 'minor', category: 'war',
@@ -217,7 +217,7 @@ export const GREECE = [
     dateNote: 'Told by Thucydides.',
     refs: 'Thucydides VI–VII',
     summary: 'Athens sends its finest fleet to conquer Sicily. All of it is lost, and the prisoners are left to die in the stone quarries. “Few out of many returned home.”',
-    painting: { search: ['Destruction of the Athenian army at Syracuse', 'Sicilian Expedition Syracuse battle harbour'], artist: 'Unknown engraver', title: 'The Destruction of the Athenian Army in Sicily', year: '1900', mode: 'soft' },
+    painting: { file: 'File:Destruction of the Athenian army in Sicily.jpg', search: ['Destruction of the Athenian army at Syracuse', 'Sicilian Expedition Syracuse battle harbour'], artist: 'Unknown engraver', title: 'The Destruction of the Athenian Army in Sicily', year: '1900', mode: 'soft' },
   },
   {
     id: 'hippocrates', year: -410, lane: 'greece', tier: 'minor', category: 'invention',
@@ -226,7 +226,7 @@ export const GREECE = [
     dateNote: 'Some sixty works carry his name, written by many hands.',
     refs: 'Hippocratic Corpus, On the Sacred Disease',
     summary: 'Hippocrates and his followers look for the causes of illness in nature, not in angry gods. New doctors still take versions of the oath named after him.',
-    painting: { search: ['Hippocrates engraving Pontius Rubens 1638', 'Hippocrates bust'], artist: 'Peter Paul Rubens', title: 'Hippocrates', year: '1638' },
+    painting: { file: 'File:Hippocrates. Line engraving by P. Pontius, 1638, after P. P. Wellcome V0002773.jpg', search: ['Hippocrates engraving Pontius Rubens 1638', 'Hippocrates bust'], artist: 'Peter Paul Rubens', title: 'Hippocrates', year: '1638' },
   },
   {
     id: 'athens-falls', year: -404, lane: 'greece', tier: 'major', category: 'war',
@@ -235,7 +235,7 @@ export const GREECE = [
     dateNote: 'Told by Xenophon.',
     refs: 'Xenophon, Hellenica II.2',
     summary: 'Starved out after twenty-seven years of war, Athens pulls down its long walls to the sound of flutes. Thirty tyrants rule for a year before democracy returns.',
-    painting: { search: ['Lysander walls of Athens demolished', 'Spartan warrior bronze'], artist: 'Unknown engraver', title: 'Lysander Has the Walls of Athens Demolished', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:Lysander has the walls of Athens demolished.jpg', search: ['Lysander walls of Athens demolished', 'Spartan warrior bronze'], artist: 'Unknown engraver', title: 'Lysander Has the Walls of Athens Demolished', year: '19th century', mode: 'soft' },
   },
   {
     id: 'socrates', year: -399, lane: 'greece', tier: 'major', category: 'culture',
@@ -262,7 +262,7 @@ export const GREECE = [
     dateNote: 'Told by Xenophon and Plutarch.',
     refs: 'Xenophon, Hellenica VI.4; Plutarch, Pelopidas 23',
     summary: 'At Leuctra, Epaminondas masses his Thebans fifty deep on one wing and smashes the Spartan line. He then frees Messenia, whose people Sparta had held as serfs for centuries.',
-    painting: { search: ['Benjamin West Death of Epaminondas', 'Isaac Walraven Death of Epaminondas'], artist: 'Benjamin West', title: 'The Death of Epaminondas', year: '1773', mode: 'soft' },
+    painting: { file: 'File:Benjamin West (1738-1820) - The Death of Epaminondas - RCIN 407524 - Royal Collection.jpg', search: ['Benjamin West Death of Epaminondas', 'Isaac Walraven Death of Epaminondas'], artist: 'Benjamin West', title: 'The Death of Epaminondas', year: '1773', mode: 'soft' },
   },
   {
     id: 'chaeronea', year: -338, lane: 'greece', tier: 'major', category: 'war',
@@ -271,7 +271,7 @@ export const GREECE = [
     dateNote: 'Told by Diodorus. The tomb of the Theban Sacred Band is marked by a stone lion.',
     refs: 'Diodorus XVI.84–88; Plutarch, Alexander 9',
     summary: 'Philip II beats Athens and Thebes at Chaeronea, his eighteen-year-old son Alexander leading a charge. The free cities have a master.',
-    painting: { search: ['Philip II of Macedon medallion Tarsus', 'Lion of Chaeronea'], artist: 'Macedonian goldsmith', title: 'Medallion of Philip II', year: '2nd century' },
+    painting: { file: 'File:Lion of Chaeronea, September 2022 15.jpg', search: ['Philip II of Macedon medallion Tarsus', 'Lion of Chaeronea'], artist: 'Greek sculptor', title: 'The Lion of Chaeronea', year: '4th century BC' },
   },
   {
     id: 'diogenes', year: -336, lane: 'greece', tier: 'minor', category: 'people',
@@ -280,7 +280,7 @@ export const GREECE = [
     dateNote: 'A famous story, told by Plutarch and Diogenes Laertius; it may never have happened.',
     refs: 'Plutarch, Alexander 14',
     summary: 'The philosopher Diogenes owns nothing and lives in a jar. Asked by Alexander what he would like, he says: “Stand out of my sunlight.”',
-    painting: { search: 'Gérôme Diogenes Walters', artist: 'Jean-Léon Gérôme', title: 'Diogenes', year: '1860', mode: 'soft' },
+    painting: { file: 'File:Jean-Léon Gérôme - Diogenes - Walters 37131.jpg', search: 'Gérôme Diogenes Walters', artist: 'Jean-Léon Gérôme', title: 'Diogenes', year: '1860', mode: 'soft' },
   },
   {
     id: 'aristotle', year: -335, lane: 'greece', tier: 'minor', category: 'culture',
@@ -289,7 +289,7 @@ export const GREECE = [
     dateNote: 'He had been Alexander’s tutor from about 343 BC.',
     refs: 'Diogenes Laertius V',
     summary: 'Back in Athens, Aristotle opens a school and walks as he teaches. He writes on animals, stars, plays, politics and logic, and is read as the final word for two thousand years.',
-    painting: { search: 'Rembrandt Aristotle with a Bust of Homer', artist: 'Rembrandt', title: 'Aristotle with a Bust of Homer', year: '1653' },
+    painting: { file: 'File:Rembrandt - Aristotle with a Bust of Homer - WGA19232.jpg', search: 'Rembrandt Aristotle with a Bust of Homer', artist: 'Rembrandt', title: 'Aristotle with a Bust of Homer', year: '1653' },
   },
   {
     id: 'issus', year: -333, lane: 'greece', tier: 'major', category: 'war',
@@ -307,7 +307,7 @@ export const GREECE = [
     dateNote: 'Almost nothing is known of his life; he worked in Alexandria under Ptolemy I.',
     refs: 'Euclid, Elements',
     summary: 'In thirteen books Euclid builds all of geometry from a few plain statements. It is taught from for more than two thousand years.',
-    painting: { search: ['Justus van Gent Euclid Urbino', 'Oxyrhynchus papyrus Euclid'], artist: 'Justus van Gent', title: 'Euclid', year: 'c. 1474' },
+    painting: { file: 'File:Euklid2.jpg', search: ['Justus van Gent Euclid Urbino', 'Oxyrhynchus papyrus Euclid'], artist: 'Justus van Gent', title: 'Euclid', year: 'c. 1474' },
   },
   {
     id: 'colossus', year: -280, lane: 'greece', tier: 'minor', category: 'building',
@@ -316,7 +316,7 @@ export const GREECE = [
     dateNote: 'It fell in an earthquake about 226 BC. It cannot have stood astride the harbour.',
     refs: 'Pliny, Natural History XXXIV.41; Strabo XIV.2.5',
     summary: 'To thank the sun god for saving them from a siege, the Rhodians put up a bronze Helios some thirty metres high. It stands for only about fifty-four years.',
-    painting: { search: ['Colossus of Rhodes 1880 engraving', 'Colossus of Rhodes'], artist: 'Unknown engraver', title: 'The Colossus of Rhodes', year: '1880' },
+    painting: { file: 'File:Colosse de Rhodes (Barclay).jpg', search: ['Colossus of Rhodes 1880 engraving', 'Colossus of Rhodes'], artist: 'Unknown engraver', title: 'The Colossus of Rhodes', year: '1880' },
   },
   {
     id: 'aristarchus', year: -270, lane: 'greece', tier: 'minor', category: 'invention',
@@ -334,7 +334,7 @@ export const GREECE = [
     dateNote: 'Told by Polybius, Livy and Plutarch. The mirrors that burned ships appear only in much later writers.',
     refs: 'Polybius VIII.3–7; Plutarch, Marcellus 14–19',
     summary: 'The greatest mathematician of the ancient world keeps Rome’s army out for two years with cranes and catapults. When the city falls a soldier kills him, bent over a diagram.',
-    painting: { search: 'Domenico Fetti Archimedes', artist: 'Domenico Fetti', title: 'Archimedes Thoughtful', year: '1620' },
+    painting: { file: 'File:Domenico-Fetti Archimedes 1620.jpg', search: 'Domenico Fetti Archimedes', artist: 'Domenico Fetti', title: 'Archimedes Thoughtful', year: '1620' },
   },
   {
     id: 'nike', year: -190, lane: 'greece', tier: 'minor', category: 'culture',
@@ -343,7 +343,7 @@ export const GREECE = [
     dateNote: 'Found in pieces in 1863; the date is judged from style and lettering.',
     refs: '',
     summary: 'A goddess lands on the prow of a ship, her dress blown back by the sea wind. It was probably a gift for a victory at sea.',
-    painting: { search: 'Winged Victory of Samothrace Louvre', artist: 'Greek sculptor', title: 'The Winged Victory of Samothrace', year: 'c. 190 BC' },
+    painting: { file: 'File:Nike of Samothrace, Paris, Louvre.jpg', search: 'Winged Victory of Samothrace Louvre', artist: 'Greek sculptor', title: 'The Winged Victory of Samothrace', year: 'c. 190 BC' },
   },
   {
     id: 'corinth', year: -146, lane: 'greece', tier: 'major', category: 'war',
@@ -361,7 +361,7 @@ export const GREECE = [
     dateNote: 'Lost with a ship about 60 BC and found by sponge divers in 1901.',
     refs: '',
     summary: 'A box of bronze gears shows the Sun, Moon and planets and foretells eclipses at the turn of a handle. Nothing so complex is known again for more than a thousand years.',
-    painting: { search: 'Antikythera mechanism fragment A', artist: 'Photograph', title: 'The Antikythera Mechanism', year: '2nd–1st century BC' },
+    painting: { file: 'File:Antikythera Mechanism - National Archaeological Museum, Athens by Joy of Museum.jpg', search: 'Antikythera mechanism fragment A', artist: 'Photograph', title: 'The Antikythera Mechanism', year: '2nd–1st century BC' },
   },
   {
     id: 'last-olympics', year: 393, lane: 'greece', tier: 'minor', category: 'faith',
@@ -370,7 +370,7 @@ export const GREECE = [
     dateNote: 'The usual date, from Theodosius I’s ban on pagan worship; some evidence suggests the Games went on into the 5th century.',
     refs: 'Codex Theodosianus XVI.10',
     summary: 'After more than a thousand years, the festival of Zeus at Olympia fades away under Christian emperors. The Games come back in Athens in 1896.',
-    painting: { search: ['Olympia Greece temple of Zeus ruins', 'Temple of Hera Olympia'], artist: 'Photograph', title: 'The ruins of Olympia', year: '6th century BC', mode: 'soft' },
+    painting: { file: 'File:Olympia - Temple of Hera 3.jpg', search: ['Olympia Greece temple of Zeus ruins', 'Temple of Hera Olympia'], artist: 'Photograph', title: 'The Temple of Hera, Olympia', year: 'c. 590 BC', mode: 'soft' },
   },
   {
     id: 'academy-closes', year: 529, lane: 'greece', tier: 'major', category: 'culture',
@@ -379,6 +379,6 @@ export const GREECE = [
     dateNote: 'From the chronicle of John Malalas and the history of Agathias.',
     refs: 'Malalas, Chronicle XVIII; Agathias, Histories II.30',
     summary: 'Justinian forbids the teaching of philosophy in Athens. Seven of the last philosophers walk to Persia looking for a wiser king, and come home disappointed.',
-    painting: { search: 'Plato\'s Academy mosaic Pompeii Naples', artist: 'Unknown mosaicist', title: 'Plato’s Academy mosaic, Pompeii', year: '1st century BC', mode: 'soft' },
+    painting: { file: 'File:MANNapoli 124545 plato\'s academy mosaic.jpg', search: 'Plato\'s Academy mosaic Pompeii Naples', artist: 'Unknown mosaicist', title: 'Plato’s Academy mosaic, Pompeii', year: '1st century BC', mode: 'soft' },
   },
 ];

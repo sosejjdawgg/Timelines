@@ -28,7 +28,7 @@ export const ROME = [
     dateNote: 'Livy tells it more than seven hundred years later; it is legend, not record.',
     refs: 'Livy I.9–13',
     summary: 'Rome has men but few women, so Romulus’ men carry off their neighbours’ daughters. When the armies meet, the women step between their fathers and their husbands.',
-    painting: { search: 'Jacques-Louis David Intervention of the Sabine Women', artist: 'Jacques-Louis David', title: 'The Intervention of the Sabine Women', year: '1799', mode: 'soft' },
+    painting: { file: 'File:The Intervention of the Sabine Women - David (Louvre INV 3691).jpg', search: 'Jacques-Louis David Intervention of the Sabine Women', artist: 'Jacques-Louis David', title: 'The Intervention of the Sabine Women', year: '1799', mode: 'soft' },
   },
   {
     id: 'republic', year: -509, lane: 'rome', tier: 'major', category: 'power',
@@ -46,7 +46,7 @@ export const ROME = [
     dateNote: 'Even Livy says the story won more fame than belief.',
     refs: 'Livy II.10; Polybius VI.55',
     summary: 'As the Etruscan king Lars Porsenna marches on Rome, Horatius Cocles holds the wooden bridge alone while it is cut down behind him, then swims home.',
-    painting: { search: 'Charles Le Brun Horatius Cocles defending the bridge', artist: 'Charles Le Brun', title: 'Horatius Cocles Defending the Bridge', year: 'c. 1642–43', mode: 'soft' },
+    painting: { file: 'File:Le Brun, Charles - Horatius Cocles defending the Bridge - Google Art Project.jpg', search: 'Charles Le Brun Horatius Cocles defending the bridge', artist: 'Charles Le Brun', title: 'Horatius Cocles Defending the Bridge', year: 'c. 1642–43', mode: 'soft' },
   },
   {
     id: 'plebs', year: -494, lane: 'rome', tier: 'minor', category: 'people',
@@ -55,7 +55,7 @@ export const ROME = [
     dateNote: 'The traditional date; details of the early Republic are uncertain.',
     refs: 'Livy II.32–33',
     summary: 'Crushed by debt, Rome’s plebeians leave the city and refuse to fight. They win their own officials, the tribunes, who can say no to any magistrate.',
-    painting: { search: ['Secession of the plebs Mons Sacer Barloccini', 'Secessio plebis'], artist: 'Bartolomeo Barloccini', title: 'The Secession of the People to the Mons Sacer', year: '1849', mode: 'soft' },
+    painting: { file: 'File:Secessio plebis.JPG', search: ['Secession of the plebs Mons Sacer Barloccini', 'Secessio plebis'], artist: 'Bartolomeo Barloccini', title: 'The Secession of the People to the Mons Sacer', year: '1849', mode: 'soft' },
   },
   {
     id: 'twelve-tables', year: -450, lane: 'rome', tier: 'minor', category: 'power',
@@ -73,7 +73,7 @@ export const ROME = [
     dateNote: '390 is the Roman date; Greek writers point to 387 or 386 BC.',
     refs: 'Livy V.35–49; Polybius II.18',
     summary: 'Brennus and his Gauls burn the city and are paid gold to go. When the Romans protest at the false weights he throws his sword on the scales: “Woe to the conquered.”',
-    painting: { search: 'Paul Jamin Brennus and his share of the spoils', artist: 'Paul Jamin', title: 'Brennus and His Share of the Spoils', year: '1893', mode: 'soft' },
+    painting: { file: 'File:Paul Jamin - Le Brenn et sa part de butin 1893.jpg', search: 'Paul Jamin Brennus and his share of the spoils', artist: 'Paul Jamin', title: 'Brennus and His Share of the Spoils', year: '1893', mode: 'soft' },
   },
   {
     id: 'appian-way', year: -312, lane: 'rome', tier: 'minor', category: 'building',
@@ -82,7 +82,7 @@ export const ROME = [
     dateNote: 'Begun in the censorship of Appius Claudius Caecus.',
     refs: 'Livy IX.29',
     summary: 'Appius Claudius drives a paved road south from Rome and brings in the city’s first aqueduct. In time some 80,000 kilometres of great roads tie the empire together.',
-    painting: { search: ['Via Appia Antica painting', 'Via Appia Rome'], artist: 'Giovanni Battista Piranesi', title: 'The Appian Way', year: '1756', mode: 'soft' },
+    painting: { file: 'File:Hermann (David Salomon) Corrodi, Roman Aqueduct on the Appia Antica at Sunset.jpg', search: ['Via Appia Antica painting', 'Via Appia Rome'], artist: 'Hermann Corrodi', title: 'Roman Aqueduct on the Appia Antica at Sunset', year: '19th century', mode: 'soft' },
   },
   {
     id: 'pyrrhus', year: -280, lane: 'rome', tier: 'minor', category: 'war',
@@ -91,7 +91,7 @@ export const ROME = [
     dateNote: 'Told in Plutarch’s Life of Pyrrhus.',
     refs: 'Plutarch, Pyrrhus',
     summary: 'The Greek king Pyrrhus lands in Italy with war elephants and beats Rome twice, at such a cost that he says one more victory will ruin him. The Romans simply raise new legions.',
-    painting: { search: ['Pyrrhus of Epirus bust Naples', 'Pyrrhus elephants Heraclea'], artist: 'Roman copy', title: 'Bust of Pyrrhus', year: '1st century BC' },
+    painting: { file: 'File:Bust of Pyrrhus of Epirus from the Villa of the Papyri (Herculaneum).jpg', search: ['Pyrrhus of Epirus bust Naples', 'Pyrrhus elephants Heraclea'], artist: 'Roman copy', title: 'Bust of Pyrrhus', year: '1st century BC' },
   },
   {
     id: 'hannibal', year: -218, lane: 'rome', tier: 'major', category: 'war',
@@ -109,7 +109,7 @@ export const ROME = [
     dateNote: 'Polybius says about 70,000 Romans died and Livy about 48,000.',
     refs: 'Polybius III.107–118; Livy XXII.43–49',
     summary: 'Hannibal lets the Roman centre push him back, then closes his wings behind it. It is Rome’s worst day, and generals still study it, but the city will not make peace.',
-    painting: { search: 'Trumbull Death of Paulus Aemilius Battle of Cannae', artist: 'John Trumbull', title: 'The Death of Paulus Aemilius at the Battle of Cannae', year: '1773', mode: 'soft' },
+    painting: { file: 'File:John Trumbull - The Death of Paulus Aemilius at the Battle of Cannae - 1832.100 - Yale University Art Gallery.jpg', search: 'Trumbull Death of Paulus Aemilius Battle of Cannae', artist: 'John Trumbull', title: 'The Death of Paulus Aemilius at the Battle of Cannae', year: '1773', mode: 'soft' },
   },
   {
     id: 'zama', year: -202, lane: 'rome', tier: 'minor', category: 'war',
@@ -118,7 +118,7 @@ export const ROME = [
     dateNote: 'The place is uncertain, somewhere inland from Carthage.',
     refs: 'Polybius XV.9–16; Livy XXX.32–35',
     summary: 'Scipio takes the war to Africa, opens lanes in his ranks to let the elephants run through, and wins. Carthage gives up its fleet and its empire.',
-    painting: { search: ['Battle of Zama Cornelis Cort', 'Battle of Zama Scipio Hannibal painting'], artist: 'Attributed to Cornelis Cort', title: 'The Battle of Zama', year: '1567', mode: 'soft' },
+    painting: { file: 'File:Cornelis Cort - The Battle of Zama - 1990.563 - Art Institute of Chicago.jpg', search: ['Battle of Zama Cornelis Cort', 'Battle of Zama Scipio Hannibal painting'], artist: 'Attributed to Cornelis Cort', title: 'The Battle of Zama', year: '1567', mode: 'soft' },
   },
   {
     id: 'carthage-destroyed', year: -146, lane: 'rome', tier: 'major', category: 'war',
@@ -127,7 +127,7 @@ export const ROME = [
     dateNote: 'Polybius stood beside Scipio as the city burned. The tale of salt ploughed into the ground is modern.',
     refs: 'Appian, Punic Wars; Polybius XXXVIII',
     summary: '“Carthage must be destroyed,” Cato had said in every speech. After a three-year siege it is, and its last people are sold as slaves.',
-    painting: { search: 'Turner Decline of the Carthaginian Empire', artist: 'J. M. W. Turner', title: 'The Decline of the Carthaginian Empire', year: '1817', mode: 'soft' },
+    painting: { file: 'File:Joseph Mallord William Turner (1775-1851) - The Decline of the Carthaginian Empire ... - N00499 - National Gallery.jpg', search: 'Turner Decline of the Carthaginian Empire', artist: 'J. M. W. Turner', title: 'The Decline of the Carthaginian Empire', year: '1817', mode: 'soft' },
   },
   {
     id: 'gracchi', year: -133, lane: 'rome', tier: 'minor', category: 'power',
@@ -136,7 +136,7 @@ export const ROME = [
     dateNote: 'Told by Plutarch and Appian.',
     refs: 'Plutarch, Tiberius and Gaius Gracchus',
     summary: 'Tiberius Gracchus tries to share public land among the poor and is clubbed to death by senators. His brother Gaius dies the same way twelve years later. Politics turns to blood.',
-    painting: { search: ['Eugène Guillaume Gracchi', 'Cornelia mother of the Gracchi Kauffman'], artist: 'Eugène Guillaume', title: 'The Gracchi', year: '1853' },
+    painting: { file: 'File:Eugene Guillaume - the Gracchi (cropped).jpg', search: ['Eugène Guillaume Gracchi', 'Cornelia mother of the Gracchi Kauffman'], artist: 'Eugène Guillaume', title: 'The Gracchi', year: '1853' },
   },
   {
     id: 'sulla', year: -82, lane: 'rome', tier: 'minor', category: 'war',
@@ -145,7 +145,7 @@ export const ROME = [
     dateNote: 'He had already marched on Rome once, in 88 BC.',
     refs: 'Plutarch, Sulla; Appian, Civil Wars I',
     summary: 'Sulla wins a civil war against the party of Marius, posts lists of men anyone may kill, and rules as dictator. Then he gives up power and retires.',
-    painting: { search: 'Sulla bust Glyptothek Munich', artist: 'Roman sculptor', title: 'Bust said to be Sulla', year: '1st century BC' },
+    painting: { file: 'File:Bust of Sulla (loan from Ny Carlsberg Glyptotek) - Glyptothek - Munich - Germany 2017.jpg', search: 'Sulla bust Glyptothek Munich', artist: 'Roman sculptor', title: 'Bust said to be Sulla', year: '1st century BC' },
   },
   {
     id: 'spartacus', year: -73, lane: 'rome', tier: 'major', category: 'people',
@@ -154,7 +154,7 @@ export const ROME = [
     dateNote: 'Told by Plutarch and Appian; no word from the rebels themselves survives.',
     refs: 'Plutarch, Crassus 8–11; Appian, Civil Wars I.116–120',
     summary: 'About seventy gladiators break out of a school at Capua with kitchen knives, and an army of the enslaved gathers round them. Crassus crushes it and crucifies six thousand along the Appian Way.',
-    painting: { search: 'Denis Foyatier Spartacus Louvre', artist: 'Denis Foyatier', title: 'Spartacus', year: '1830' },
+    painting: { file: 'File:Spartacus, marble sculpture of Denis Foyatier (1830), Louvre Museum (8269334205).jpg', search: 'Denis Foyatier Spartacus Louvre', artist: 'Denis Foyatier', title: 'Spartacus', year: '1830' },
   },
   {
     id: 'catiline', year: -63, lane: 'rome', tier: 'minor', category: 'power',
@@ -163,7 +163,7 @@ export const ROME = [
     dateNote: 'Cicero published his own speeches; Sallust wrote a history of the plot.',
     refs: 'Cicero, In Catilinam; Sallust, Bellum Catilinae',
     summary: '“How long, Catiline, will you abuse our patience?” The consul Cicero exposes a plot to seize the state, and has its leaders executed without trial.',
-    painting: { search: 'Maccari Cicero denounces Catiline', artist: 'Cesare Maccari', title: 'Cicero Denounces Catiline', year: '1889', mode: 'soft' },
+    painting: { file: 'File:Cicero Denounces Catiline in the Roman Senate by Cesare Maccari.png', search: 'Maccari Cicero denounces Catiline', artist: 'Cesare Maccari', title: 'Cicero Denounces Catiline', year: '1889', mode: 'soft' },
   },
   {
     id: 'alesia', year: -52, lane: 'rome', tier: 'minor', category: 'war',
@@ -172,7 +172,7 @@ export const ROME = [
     dateNote: 'Caesar’s own account; siege works have been dug up at Alise-Sainte-Reine.',
     refs: 'Caesar, Gallic War VII.68–89',
     summary: 'Vercingetorix unites the tribes of Gaul against Rome. Caesar walls him in at Alesia, builds a second wall against his rescuers, and wins.',
-    painting: { search: 'Lionel Royer Vercingetorix throws down his arms', artist: 'Lionel Royer', title: 'Vercingetorix Throws Down His Arms at the Feet of Julius Caesar', year: '1899', mode: 'soft' },
+    painting: { file: 'File:Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg', search: 'Lionel Royer Vercingetorix throws down his arms', artist: 'Lionel Royer', title: 'Vercingetorix Throws Down His Arms at the Feet of Julius Caesar', year: '1899', mode: 'soft' },
   },
   {
     id: 'rubicon', year: -49, lane: 'rome', tier: 'major', category: 'war',
@@ -181,7 +181,7 @@ export const ROME = [
     dateNote: 'Suetonius gives the words about the die, Plutarch says he spoke them in Greek. Caesar’s own book does not mention the river.',
     refs: 'Suetonius, Divus Julius 31–32; Plutarch, Caesar 32',
     summary: 'A general may not bring his army into Italy. Caesar halts at a little river, says “The die is cast”, and crosses into civil war.',
-    painting: { search: ['Caesar crossing the Rubicon Fouquet', 'Caesar crossing the Rubicon'], artist: 'Unknown illuminator', title: 'Caesar Crossing the Rubicon, by Jean Fouquet', year: 'c. 1470', mode: 'soft' },
+    painting: { file: 'File:Jean Fouquet - Caesar Crossing the Rubicon - WGA08034.jpg', search: ['Caesar crossing the Rubicon Fouquet', 'Caesar crossing the Rubicon'], artist: 'Unknown illuminator', title: 'Caesar Crossing the Rubicon, by Jean Fouquet', year: 'c. 1470', mode: 'soft' },
   },
   {
     id: 'ides', year: -44, lane: 'rome', tier: 'major', category: 'power',
@@ -199,7 +199,7 @@ export const ROME = [
     dateNote: 'Told by Plutarch and Cassius Dio.',
     refs: 'Plutarch, Antony 61–68; Cassius Dio L',
     summary: 'Octavian’s fleet meets that of Antony and Cleopatra off western Greece. The lovers break out and flee to Egypt, and one man is left master of the Roman world.',
-    painting: { search: 'Castro Battle of Actium 1672', artist: 'Lorenzo A. Castro', title: 'The Battle of Actium', year: '1672', mode: 'soft' },
+    painting: { file: 'File:Castro Battle of Actium.jpg', search: 'Castro Battle of Actium 1672', artist: 'Lorenzo A. Castro', title: 'The Battle of Actium', year: '1672', mode: 'soft' },
   },
   {
     id: 'augustus', year: -27, lane: 'rome', tier: 'major', category: 'power',
@@ -217,7 +217,7 @@ export const ROME = [
     dateNote: 'Unfinished at Virgil’s death in 19 BC; he had asked for it to be burned.',
     refs: 'Virgil, Aeneid',
     summary: 'Virgil gives Rome an epic to match Homer’s: Aeneas, a refugee from Troy, carries his father from the burning city and founds a people.',
-    painting: { search: 'Taillasson Virgil reading the Aeneid to Augustus and Octavia', artist: 'Jean-Joseph Taillasson', title: 'Virgil Reading the Aeneid to Augustus and Octavia', year: '1787', mode: 'soft' },
+    painting: { file: 'File:VirgilAeneidVI.jpg', search: 'Taillasson Virgil reading the Aeneid to Augustus and Octavia', artist: 'Jean-Joseph Taillasson', title: 'Virgil Reading the Aeneid to Augustus and Octavia', year: '1787', mode: 'soft' },
   },
   {
     id: 'teutoburg', year: 9, lane: 'rome', tier: 'major', category: 'war',
@@ -226,7 +226,7 @@ export const ROME = [
     dateNote: 'The battlefield is generally placed at Kalkriese in Lower Saxony.',
     refs: 'Tacitus, Annals I.60–62; Cassius Dio LVI.18–24',
     summary: 'Arminius, a German chief trained by Rome, leads three legions into an ambush. “Varus, give me back my legions!” cries Augustus, and the Rhine becomes the frontier.',
-    painting: { search: 'Otto Albert Koch Varusschlacht 1909', artist: 'Otto Albert Koch', title: 'The Battle of the Teutoburg Forest', year: '1909', mode: 'soft' },
+    painting: { file: 'File:Otto Albert Koch Varusschlacht 1909.jpg', search: 'Otto Albert Koch Varusschlacht 1909', artist: 'Otto Albert Koch', title: 'The Battle of the Teutoburg Forest', year: '1909', mode: 'soft' },
   },
   {
     id: 'caligula', year: 41, lane: 'rome', tier: 'minor', category: 'power',
@@ -235,7 +235,7 @@ export const ROME = [
     dateNote: 'Told by Josephus, Suetonius and Cassius Dio. All were hostile to Caligula.',
     refs: 'Suetonius, Caligula 56–58; Claudius 10',
     summary: 'The young emperor who frightened Rome is stabbed by his own guards. They find his uncle Claudius hiding behind a curtain and make him emperor.',
-    painting: { search: 'Alma-Tadema A Roman Emperor AD 41', artist: 'Lawrence Alma-Tadema', title: 'A Roman Emperor AD 41', year: '1871', mode: 'soft' },
+    painting: { file: 'File:Sir Lawrence Alma-Tadema, RA, OM - A Roman Emperor (Claudius) - Walters 37165.jpg', search: 'Alma-Tadema A Roman Emperor AD 41', artist: 'Lawrence Alma-Tadema', title: 'A Roman Emperor AD 41', year: '1871', mode: 'soft' },
   },
   {
     id: 'fire-rome', year: 64, lane: 'rome', tier: 'major', category: 'disaster',
@@ -253,7 +253,7 @@ export const ROME = [
     dateNote: 'Tacitus lived through it.',
     refs: 'Tacitus, Histories I–III',
     summary: 'Nero is dead with no heir. Galba, Otho and Vitellius each take the throne and lose it, until Vespasian marches in from the east and stays.',
-    painting: { search: ['Vespasian bust Pushkin', 'Vespasian portrait head'], artist: 'Roman sculptor', title: 'Portrait of Vespasian', year: '1st century' },
+    painting: { file: 'File:Vespasianus03 pushkin.jpg', search: ['Vespasian bust Pushkin', 'Vespasian portrait head'], artist: 'Roman sculptor', title: 'Portrait of Vespasian', year: '1st century' },
   },
   {
     id: 'pompeii', year: 79, lane: 'rome', tier: 'major', category: 'disaster',
@@ -289,7 +289,7 @@ export const ROME = [
     dateNote: 'Stamped bricks date it to the end of Trajan’s reign and the start of Hadrian’s. The inscription names Agrippa, who built the first one.',
     refs: '',
     summary: 'Hadrian’s temple to all the gods is covered by a dome of concrete 43 metres across with a hole open to the sky. It is still the largest of its kind that is not reinforced.',
-    painting: { search: 'Panini Interior of the Pantheon Rome', artist: 'Giovanni Paolo Panini', title: 'Interior of the Pantheon, Rome', year: 'c. 1734', mode: 'soft' },
+    painting: { file: 'File:Giovanni Paolo Panini - Interior of the Pantheon, Rome - Google Art Project.jpg', search: 'Panini Interior of the Pantheon Rome', artist: 'Giovanni Paolo Panini', title: 'Interior of the Pantheon, Rome', year: 'c. 1734', mode: 'soft' },
   },
   {
     id: 'antonine-plague', year: 165, lane: 'rome', tier: 'minor', category: 'disaster',
@@ -298,7 +298,7 @@ export const ROME = [
     dateNote: 'The physician Galen described the symptoms. Many historians think it was smallpox.',
     refs: 'Galen; Cassius Dio LXXIII.14',
     summary: 'Soldiers coming back from the east bring a sickness that kills millions across the empire. Some armies and towns never recover.',
-    painting: { search: 'Jules-Élie Delaunay Plague in Rome', artist: 'Jules-Élie Delaunay', title: 'Plague in Rome', year: '1869', mode: 'soft' },
+    painting: { file: 'File:Jules Elie Delaunay - The Plague in Rome - 72.128 - Minneapolis Institute of Arts.jpg', search: 'Jules-Élie Delaunay Plague in Rome', artist: 'Jules-Élie Delaunay', title: 'Plague in Rome', year: '1869', mode: 'soft' },
   },
   {
     id: 'marcus-aurelius', year: 175, lane: 'rome', tier: 'minor', category: 'culture',
@@ -307,7 +307,7 @@ export const ROME = [
     dateNote: 'He wrote in Greek, partly in camp on the Danube.',
     refs: 'Marcus Aurelius, Meditations',
     summary: 'Between wars on the Danube, the emperor writes notes to himself on how to be good. Never meant for readers, the Meditations have rarely been out of print.',
-    painting: { search: ['Equestrian statue Marcus Aurelius Capitoline', 'Marcus Aurelius bust'], artist: 'Roman sculptor', title: 'Equestrian Statue of Marcus Aurelius', year: 'c. 175' },
+    painting: { file: 'File:Marcus Aurelius Capitoline Hill September 2015-1.jpg', search: ['Equestrian statue Marcus Aurelius Capitoline', 'Marcus Aurelius bust'], artist: 'Roman sculptor', title: 'Equestrian Statue of Marcus Aurelius', year: 'c. 175' },
   },
   {
     id: 'citizenship', year: 212, lane: 'rome', tier: 'minor', category: 'power',
@@ -316,7 +316,7 @@ export const ROME = [
     dateNote: 'A damaged papyrus in Giessen is thought to preserve the text. Dio says the motive was tax.',
     refs: 'Cassius Dio LXXVIII.9',
     summary: 'The emperor Caracalla makes nearly every free person in the empire a citizen. A farmer in Syria is now as Roman as a senator.',
-    painting: { search: ['Caracalla bust Naples', 'Caracalla portrait'], artist: 'Roman sculptor', title: 'Portrait of Caracalla', year: 'c. 212–17' },
+    painting: { file: 'File:Caracalla MAN Napoli Inv6033 n06.jpg', search: ['Caracalla bust Naples', 'Caracalla portrait'], artist: 'Roman sculptor', title: 'Portrait of Caracalla', year: 'c. 212–17' },
   },
   {
     id: 'zenobia', year: 272, lane: 'rome', tier: 'minor', category: 'war',
@@ -325,7 +325,7 @@ export const ROME = [
     dateNote: 'Coins and inscriptions back up the outline; the Historia Augusta adds much that is invented.',
     refs: 'Zosimus I.50–59',
     summary: 'With Rome in crisis, the queen of a desert city takes Syria and Egypt. Aurelian defeats her and rebuilds the empire, and rings Rome with walls that still stand.',
-    painting: { search: 'Schmalz Queen Zenobia\'s last look upon Palmyra', artist: 'Herbert Gustave Schmalz', title: 'Queen Zenobia’s Last Look Upon Palmyra', year: '1888', mode: 'soft' },
+    painting: { file: 'File:Herbert Schmalz-Zenobia.jpg', search: 'Schmalz Queen Zenobia\'s last look upon Palmyra', artist: 'Herbert Gustave Schmalz', title: 'Queen Zenobia’s Last Look Upon Palmyra', year: '1888', mode: 'soft' },
   },
   {
     id: 'diocletian', year: 284, lane: 'rome', tier: 'major', category: 'power',
@@ -334,7 +334,7 @@ export const ROME = [
     dateNote: 'Acclaimed on 20 November 284. The four-man rule dates from 293.',
     refs: 'Lactantius, On the Deaths of the Persecutors 7',
     summary: 'After fifty years in which some twenty-five emperors came and went, Diocletian shares power among four rulers. Then he does what no emperor had done: he retires, to grow cabbages.',
-    painting: { search: 'Portrait of the Four Tetrarchs Venice', artist: 'Roman sculptor', title: 'The Tetrarchs', year: 'c. 300' },
+    painting: { file: 'File:(Venice) Statue of the four tetrarchs St. Mark\'s Basilica.jpg', search: 'Portrait of the Four Tetrarchs Venice', artist: 'Roman sculptor', title: 'The Tetrarchs', year: 'c. 300' },
   },
   {
     id: 'constantinople', year: 330, lane: 'rome', tier: 'major', category: 'power',
@@ -352,7 +352,7 @@ export const ROME = [
     dateNote: 'His own letters and Ammianus’ history survive.',
     refs: 'Ammianus Marcellinus XXII–XXV',
     summary: 'Raised a Christian, Julian turns back to the old gods and tries to turn the empire with him. He is killed in Persia after twenty months.',
-    painting: { search: ['Edward Armitage Julian the Apostate', 'Julian the Apostate statue'], artist: 'Edward Armitage', title: 'Julian the Apostate Presiding at a Conference of Sectarians', year: '1875', mode: 'soft' },
+    painting: { file: 'File:Edward Armitage - Julian the Apostate presiding at a conference of sectarian - 1875.jpg', search: ['Edward Armitage Julian the Apostate', 'Julian the Apostate statue'], artist: 'Edward Armitage', title: 'Julian the Apostate Presiding at a Conference of Sectarians', year: '1875', mode: 'soft' },
   },
   {
     id: 'adrianople', year: 378, lane: 'rome', tier: 'minor', category: 'war',
@@ -361,7 +361,7 @@ export const ROME = [
     dateNote: 'The last great scene in Ammianus’ history.',
     refs: 'Ammianus Marcellinus XXXI',
     summary: 'Goths fleeing the Huns are let across the Danube, then starved and cheated. They rebel, and destroy a Roman army and the emperor Valens with it.',
-    painting: { search: 'Ludovisi Battle sarcophagus', artist: 'Roman sculptors', title: 'Ludovisi Battle Sarcophagus', year: 'c. 250', mode: 'soft' },
+    painting: { file: 'File:10 2023 - Palazzo Altemps, Roma, Lazio, 00186, Italia - Sarcofago Grande Ludovisi (Grande Ludovisi sarcophagus) - Arte Romana - Photo Paolo Villa FO232047 ombre gimp bis.jpg', search: 'Ludovisi Battle sarcophagus', artist: 'Roman sculptors', title: 'Ludovisi Battle Sarcophagus', year: 'c. 250', mode: 'soft' },
   },
   {
     id: 'empire-divided', year: 395, lane: 'rome', tier: 'major', category: 'power',
@@ -370,7 +370,7 @@ export const ROME = [
     dateNote: 'The date of Theodosius’ death. Contemporaries still thought of it as one empire.',
     refs: '',
     summary: 'Theodosius I dies and leaves the East to one young son and the West to the other. No one man will ever rule the whole again.',
-    painting: { search: 'Jean-Paul Laurens Emperor Honorius', artist: 'Jean-Paul Laurens', title: 'The Byzantine Emperor Honorius', year: '1880' },
+    painting: { file: 'File:Jean-Paul Laurens - The Byzantine Emperor Honorius - 1880.jpg', search: 'Jean-Paul Laurens Emperor Honorius', artist: 'Jean-Paul Laurens', title: 'The Byzantine Emperor Honorius', year: '1880' },
   },
   {
     id: 'sack-rome', year: 410, lane: 'rome', tier: 'major', category: 'war',
@@ -388,7 +388,7 @@ export const ROME = [
     dateNote: 'Priscus, a Roman envoy, had dined with him. Prosper gives the credit to Pope Leo.',
     refs: 'Priscus, fragments; Prosper, Chronicle',
     summary: 'Checked in Gaul at the Catalaunian Plains, the Hun king strikes into Italy. Pope Leo I rides out to meet him and he turns back, perhaps because of hunger and plague.',
-    painting: { search: 'Raphael Meeting of Leo the Great and Attila', artist: 'Raphael', title: 'The Meeting of Leo I and Attila', year: '1514', mode: 'soft' },
+    painting: { file: 'File:Raphael - The Meeting of Leo the Great and Attila.jpg', search: 'Raphael Meeting of Leo the Great and Attila', artist: 'Raphael', title: 'The Meeting of Leo I and Attila', year: '1514', mode: 'soft' },
   },
   {
     id: 'vandals', year: 455, lane: 'rome', tier: 'minor', category: 'war',
@@ -397,7 +397,7 @@ export const ROME = [
     dateNote: 'Prosper of Aquitaine and Procopius describe it.',
     refs: 'Prosper, Chronicle; Procopius, Wars III.5',
     summary: 'King Gaiseric sails from Carthage and strips Rome for fourteen days, down to the treasures Titus had taken from Jerusalem. His people’s name becomes a word for wreckers.',
-    painting: { search: 'Bryullov Genseric Invasion of Rome', artist: 'Karl Bryullov', title: 'Genseric’s Invasion of Rome', year: '1833–36', mode: 'soft' },
+    painting: { file: 'File:Genseric sacking rome 456.jpg', search: 'Bryullov Genseric Invasion of Rome', artist: 'Karl Bryullov', title: 'Genseric’s Invasion of Rome', year: '1833–36', mode: 'soft' },
   },
   {
     id: 'fall-west', year: 476, lane: 'rome', tier: 'major', category: 'power',
@@ -415,7 +415,7 @@ export const ROME = [
     dateNote: 'Letters written for him by Cassiodorus survive.',
     refs: 'Cassiodorus, Variae',
     summary: 'The Ostrogoth Theodoric murders his rival Odoacer at dinner, then gives Italy thirty years of peace. At Ravenna his mosaics still glitter.',
-    painting: { search: 'Sant\'Apollinare Nuovo Palace of Theodoric mosaic', artist: 'Unknown mosaicists', title: 'Mosaic of the Palace of Theodoric', year: 'c. 500', mode: 'soft' },
+    painting: { file: 'File:Mosaic of Theodoric\'s Palace, Basilica of Sant\'Apollinare Nuovo, Ravenna, Italy (6124834801).jpg', search: 'Sant\'Apollinare Nuovo Palace of Theodoric mosaic', artist: 'Unknown mosaicists', title: 'Mosaic of the Palace of Theodoric', year: 'c. 500', mode: 'soft' },
   },
   {
     id: 'hagia-sophia', year: 537, lane: 'rome', tier: 'major', category: 'building',
@@ -424,7 +424,7 @@ export const ROME = [
     dateNote: 'Built in under six years after the Nika riots. The first dome fell in 558 and was rebuilt higher.',
     refs: 'Procopius, Buildings I.1',
     summary: 'A dome seems to hang from heaven on a chain, writes Procopius. In the same years Justinian’s lawyers gather a thousand years of Roman law into one code.',
-    painting: { search: ['Justinian mosaic San Vitale Ravenna', 'Hagia Sophia interior Fossati'], artist: 'Unknown mosaicists', title: 'Justinian and His Court, San Vitale', year: 'c. 547', mode: 'soft' },
+    painting: { file: 'File:Justinian mosaic, San Vitale, consecrated 547, Ravenna, Italy.jpg', search: ['Justinian mosaic San Vitale Ravenna', 'Hagia Sophia interior Fossati'], artist: 'Unknown mosaicists', title: 'Justinian and His Court, San Vitale', year: 'c. 547', mode: 'soft' },
   },
   {
     id: 'justinian-plague', year: 542, lane: 'rome', tier: 'minor', category: 'disaster',
@@ -433,7 +433,7 @@ export const ROME = [
     dateNote: 'DNA from graves of the time confirms it was bubonic plague. How many died is much debated.',
     refs: 'Procopius, Wars II.22–23',
     summary: 'Plague comes from Egypt to Constantinople and kills thousands a day by Procopius’ count. The emperor himself falls ill and recovers.',
-    painting: { search: 'Lieferinxe Saint Sebastian interceding for the plague stricken', artist: 'Josse Lieferinxe', title: 'Saint Sebastian Interceding for the Plague Stricken', year: '1497–99', mode: 'soft' },
+    painting: { file: 'File:Josse Lieferinxe - Saint Sebastian Interceding for the Plague Stricken - Walters 371995.jpg', search: 'Lieferinxe Saint Sebastian interceding for the plague stricken', artist: 'Josse Lieferinxe', title: 'Saint Sebastian Interceding for the Plague Stricken', year: '1497–99', mode: 'soft' },
   },
   {
     id: 'greek-fire', year: 717, lane: 'rome', tier: 'minor', category: 'war',
@@ -442,7 +442,7 @@ export const ROME = [
     dateNote: 'The recipe was a state secret and is lost.',
     refs: 'Theophanes, Chronicle',
     summary: 'An Arab army and fleet besiege the city for a year. Ships spraying liquid fire that burns on water help drive them off, and Byzantium lives another seven centuries.',
-    painting: { search: 'Greek fire Madrid Skylitzes', artist: 'Unknown illuminator', title: 'Greek Fire, Madrid Skylitzes', year: '12th century', mode: 'soft' },
+    painting: { file: 'File:MadridSkylitzesFol34v.jpg', search: 'Greek fire Madrid Skylitzes', artist: 'Unknown illuminator', title: 'Greek Fire, Madrid Skylitzes', year: '12th century', mode: 'soft' },
   },
   {
     id: 'basil', year: 1014, lane: 'rome', tier: 'minor', category: 'war',
@@ -451,7 +451,7 @@ export const ROME = [
     dateNote: 'The blinding of the prisoners is told by Skylitzes, writing later in the century.',
     refs: 'John Skylitzes, Synopsis of Histories',
     summary: 'Basil II destroys a Bulgarian army at Kleidion. He is said to have blinded thousands of prisoners, leaving one man in a hundred with one eye to lead the others home.',
-    painting: { search: ['Basil II psalter Marciana', 'Basil II Bulgar slayer'], artist: 'Unknown illuminator', title: 'Basil II, Psalter of Basil II', year: 'c. 1000' },
+    painting: { file: 'File:Basilios II.jpg', search: ['Basil II psalter Marciana', 'Basil II Bulgar slayer'], artist: 'Unknown illuminator', title: 'Basil II, Psalter of Basil II', year: 'c. 1000' },
   },
   {
     id: 'manzikert', year: 1071, lane: 'rome', tier: 'minor', category: 'war',
@@ -469,7 +469,7 @@ export const ROME = [
     dateNote: 'Described by Villehardouin, who took part, and Niketas Choniates, who fled.',
     refs: 'Villehardouin; Niketas Choniates, Historia',
     summary: 'A crusade in debt to Venice never reaches the Holy Land. It storms the greatest Christian city in the world and loots it for three days; its bronze horses go to St Mark’s.',
-    painting: { search: 'Delacroix Entry of the Crusaders in Constantinople', artist: 'Eugène Delacroix', title: 'Entry of the Crusaders into Constantinople', year: '1840', mode: 'soft' },
+    painting: { file: 'File:Eugène Delacroix - Prise de Constantinople par les croisés (12 avril 1204).jpg', search: 'Delacroix Entry of the Crusaders in Constantinople', artist: 'Eugène Delacroix', title: 'Entry of the Crusaders into Constantinople', year: '1840', mode: 'soft' },
   },
   {
     id: 'fall-constantinople', year: 1453, lane: 'rome', tier: 'major', category: 'war',

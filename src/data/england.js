@@ -30,7 +30,7 @@ export const ENGLAND = [
     dateNote: 'Radiocarbon dates put the first farms in south-east England shortly before 4000 BC; ancient DNA shows most of the farmers descended from newcomers from the Continent.',
     refs: '',
     summary: 'Settlers cross the Channel with wheat, cattle, sheep and pottery. Within a few centuries people are clearing woods and building long barrows for their dead.',
-    painting: { search: ['West Kennet Long Barrow entrance', 'West Kennet Long Barrow'], artist: 'Photograph', title: 'West Kennet Long Barrow', year: 'c. 3650 BC', mode: 'soft' },
+    painting: { file: 'File:West Kennet long barrow entrance - geograph.org.uk - 1877235.jpg', search: ['West Kennet Long Barrow entrance', 'West Kennet Long Barrow'], artist: 'Photograph', title: 'West Kennet Long Barrow', year: 'c. 3650 BC', mode: 'soft' },
   },
   {
     id: 'avebury', year: -2600, lane: 'england', tier: 'minor', category: 'building',
@@ -39,7 +39,7 @@ export const ENGLAND = [
     dateNote: 'Built in stages over centuries; the outer stones are usually dated to the middle of the 3rd millennium BC.',
     refs: '',
     summary: 'Neolithic people dig a vast ditch and bank and raise the largest stone circle in the world, big enough to hold a later village.',
-    painting: { search: ['Avebury stone circle Wiltshire stones', 'Avebury henge'], artist: 'Photograph', title: 'The Avebury stones', year: 'c. 2600 BC', mode: 'soft' },
+    painting: { file: 'File:Avebury henge.jpg', search: ['Avebury stone circle Wiltshire stones', 'Avebury henge'], artist: 'Photograph', title: 'The Avebury stones', year: 'c. 2600 BC', mode: 'soft' },
   },
   {
     id: 'stonehenge', year: -2500, lane: 'england', tier: 'major', category: 'building',
@@ -66,7 +66,7 @@ export const ENGLAND = [
     dateNote: 'Dated by when its buried layers last saw sunlight; the exact century is uncertain.',
     refs: '',
     summary: 'On the Berkshire Downs people cut a galloping horse 110 metres long into the chalk. It has been scoured clean by each generation since.',
-    painting: { search: ['Uffington White Horse aerial', 'Uffington White Horse'], artist: 'Photograph', title: 'The Uffington White Horse', year: 'Bronze Age', mode: 'soft' },
+    painting: { file: 'File:Uffington-White-Horse-sat.jpg', search: ['Uffington White Horse aerial', 'Uffington White Horse'], artist: 'Photograph', title: 'The Uffington White Horse', year: 'Bronze Age', mode: 'soft' },
   },
   {
     id: 'must-farm', year: -850, lane: 'england', tier: 'minor', category: 'people',
@@ -75,7 +75,7 @@ export const ENGLAND = [
     dateNote: 'Tree rings and radiocarbon show the houses had stood for less than a year.',
     refs: '',
     summary: 'Roundhouses on stilts above a Fenland river burn and drop into the water with everything inside: bowls of food, fine textiles, glass beads and tools. It is a Bronze Age home stopped in a single day.',
-    painting: { file: 'File:Late Bronze Age, Axe Hoard (FindID 412514).jpg', search: ['Bronze Age sword British Museum', 'Late Bronze Age swords'], artist: 'Portable Antiquities Scheme', title: 'A hoard of Late Bronze Age axes', year: 'c. 1000–800 BC' },
+    painting: { search: ['Flag Fen roundhouse', 'Bronze Age roundhouse reconstruction'], artist: 'Photograph', title: 'Reconstructed Bronze Age roundhouse, Flag Fen', year: 'c. 1000 BC', mode: 'soft' },
   },
   {
     id: 'pytheas', year: -325, lane: 'england', tier: 'major', category: 'culture',
@@ -120,7 +120,7 @@ export const ENGLAND = [
     dateNote: 'The great temple and baths were built in the decades after the conquest.',
     refs: '',
     summary: 'At Aquae Sulis the Romans build baths round a hot spring sacred to the goddess Sulis, whom they match with Minerva. Visitors throw in curses scratched on lead.',
-    painting: { search: ['Sulis Minerva head Bath', 'Gilt bronze head of Sulis Minerva'], artist: 'Romano-British sculptor', title: 'Head of Sulis Minerva', year: '1st century' },
+    painting: { file: 'File:Sulis Minerva head Bath.jpg', search: ['Sulis Minerva head Bath', 'Gilt bronze head of Sulis Minerva'], artist: 'Romano-British sculptor', title: 'Head of Sulis Minerva', year: '1st century' },
   },
   {
     id: 'hadrian', year: 122, lane: 'england', tier: 'major', category: 'building',
@@ -138,7 +138,7 @@ export const ENGLAND = [
     dateNote: 'Known from Roman panegyrics, Eutropius and his own large coinage.',
     refs: 'Eutropius, Breviarium IX.21–22',
     summary: 'A Roman fleet commander facing execution declares himself emperor of Britain and northern Gaul. He rules for seven years before his finance minister murders him.',
-    painting: { search: ['Carausius coin', 'Carausius'], artist: 'Roman mint', title: 'Coin of Carausius', year: 'c. 290' },
+    painting: { file: 'File:Carausius coin before and after cleaning.jpg', search: ['Carausius coin', 'Carausius'], artist: 'Roman mint', title: 'Coin of Carausius', year: 'c. 290' },
   },
   {
     id: 'end-roman-britain', year: 410, lane: 'england', tier: 'major', category: 'power',
@@ -147,7 +147,7 @@ export const ENGLAND = [
     dateNote: 'Zosimus says Honorius wrote to the cities telling them to defend themselves. Some scholars think he meant a place in Italy, but Roman rule in Britain ended about then.',
     refs: 'Zosimus, New History VI.5–10',
     summary: 'With the legions gone to fight on the Continent, the Britons are told to see to their own defence. Coins stop arriving, towns empty, and nearly four centuries of Roman rule are over.',
-    painting: { search: ['Hoxne Hoard empress pepper pot', 'Hoxne Hoard'], artist: 'Roman silversmith', title: 'Pepper pot from the Hoxne Hoard', year: 'c. 400' },
+    painting: { file: 'File:At the British Museum 2024 208.jpg', search: ['Hoxne Hoard empress pepper pot', 'Hoxne Hoard'], artist: 'Roman silversmith', title: 'Pepper pot from the Hoxne Hoard', year: 'c. 400' },
   },
   {
     id: 'saxons', year: 449, lane: 'england', tier: 'major', category: 'war',
@@ -165,7 +165,7 @@ export const ENGLAND = [
     dateNote: 'Gildas, writing in the 6th century, records the battle of Badon but never names Arthur, who first appears in the 9th-century Historia Brittonum. Most historians doubt he can be shown to have lived.',
     refs: 'Gildas, De Excidio 26; Historia Brittonum 56',
     summary: 'The Britons win a great victory over the Saxons at Mount Badon. Later storytellers give the credit to a warrior called Arthur, and in time he gains a sword, a table and Camelot.',
-    painting: { search: 'Charles Ernest Butler King Arthur', artist: 'Charles Ernest Butler', title: 'King Arthur', year: '1903' },
+    painting: { file: 'File:Charles Ernest Butler - King Arthur.jpg', search: 'Charles Ernest Butler King Arthur', artist: 'Charles Ernest Butler', title: 'King Arthur', year: '1903' },
   },
   {
     id: 'augustine', year: 597, lane: 'england', tier: 'major', category: 'faith',
@@ -183,7 +183,7 @@ export const ENGLAND = [
     dateNote: 'Dated by the Frankish coins in the grave. The king is often thought to be Rædwald of East Anglia, but no name was found.',
     refs: '',
     summary: 'An East Anglian king is laid in a ship under a mound with a helmet, a sword, Byzantine silver and garnet-set gold. It is found untouched in 1939.',
-    painting: { search: ['Sutton Hoo helmet British Museum', 'Sutton Hoo helmet'], artist: 'Anglo-Saxon smiths', title: 'The Sutton Hoo helmet', year: 'c. 600–625' },
+    painting: { file: 'File:Sutton Hoo helmet 2016.png', search: ['Sutton Hoo helmet British Museum', 'Sutton Hoo helmet'], artist: 'Anglo-Saxon smiths', title: 'The Sutton Hoo helmet', year: 'c. 600–625' },
   },
   {
     id: 'whitby', year: 664, lane: 'england', tier: 'minor', category: 'faith',
@@ -192,7 +192,7 @@ export const ENGLAND = [
     dateNote: 'Described by Bede, and in the Life of Wilfrid.',
     refs: 'Bede, Ecclesiastical History III.25',
     summary: 'At Abbess Hild’s monastery, King Oswiu of Northumbria hears Irish and Roman clergy argue over the date of Easter. He chooses Rome, and the English church turns towards the Continent.',
-    painting: { search: ['Whitby Abbey ruins painting', 'Whitby Abbey'], artist: 'Photograph', title: 'Whitby Abbey', year: '13th century ruins', mode: 'soft' },
+    painting: { file: 'File:Alfred Morgan (1836-1924) - Part of the Ruins of Whitby Abbey - 56-1869 - Victoria and Albert Museum.jpg', search: ['Whitby Abbey ruins painting', 'Whitby Abbey'], artist: 'Photograph', title: 'Whitby Abbey', year: '13th century ruins', mode: 'soft' },
   },
   {
     id: 'bede', year: 731, lane: 'england', tier: 'minor', category: 'culture',
@@ -201,7 +201,7 @@ export const ENGLAND = [
     dateNote: 'Bede himself gives the year in his closing chapter.',
     refs: 'Bede, Ecclesiastical History V.23–24',
     summary: 'A monk at Jarrow finishes the Ecclesiastical History of the English People. It gives the many kingdoms one shared story, and makes counting years from the birth of Christ common.',
-    painting: { search: ['James Doyle Penrose The Last Chapter Bede', 'Venerable Bede manuscript'], artist: 'James Doyle Penrose', title: 'The Last Chapter', year: '1902' },
+    painting: { file: 'File:James Doyle Penrose - The last chapter (Bonhams 2010).jpg', search: ['James Doyle Penrose The Last Chapter Bede', 'Venerable Bede manuscript'], artist: 'James Doyle Penrose', title: 'The Last Chapter', year: '1902' },
   },
   {
     id: 'offa', year: 785, lane: 'england', tier: 'minor', category: 'building',
@@ -210,7 +210,7 @@ export const ENGLAND = [
     dateNote: 'Asser says Offa built it “from sea to sea”; excavation suggests some stretches may be older.',
     refs: 'Asser, Life of Alfred 14',
     summary: 'Offa, king of Mercia, is the most powerful ruler in Britain. He mints fine silver pennies, writes to Charlemagne as an equal, and marks his Welsh border with a great bank and ditch.',
-    painting: { search: ['Offa penny coin', 'Offa of Mercia coin'], artist: 'Mercian mint', title: 'Penny of King Offa', year: 'c. 790' },
+    painting: { file: 'File:Offa, King of Mercia, silver penny; (obverse).png', search: ['Offa penny coin', 'Offa of Mercia coin'], artist: 'Mercian mint', title: 'Penny of King Offa', year: 'c. 790' },
   },
   {
     id: 'lindisfarne', year: 793, lane: 'england', tier: 'major', category: 'war',
@@ -264,7 +264,7 @@ export const ENGLAND = [
     dateNote: 'Recorded in the Anglo-Saxon Chronicle.',
     refs: 'Anglo-Saxon Chronicle, 973',
     summary: 'Archbishop Dunstan crowns and anoints King Edgar at Bath. The order of service he uses is still the root of the English coronation.',
-    painting: { search: 'King Edgar New Minster Charter 966', artist: 'Unknown illuminator', title: 'King Edgar, New Minster Charter', year: '966' },
+    painting: { file: 'File:Edgar New Minster Charter 966.jpg', search: 'King Edgar New Minster Charter 966', artist: 'Unknown illuminator', title: 'King Edgar, New Minster Charter', year: '966' },
   },
   {
     id: 'maldon', year: 991, lane: 'england', tier: 'minor', category: 'war',
@@ -273,7 +273,7 @@ export const ENGLAND = [
     dateNote: 'Recorded in the Anglo-Saxon Chronicle and in an Old English poem whose beginning and end are lost.',
     refs: 'The Battle of Maldon; Anglo-Saxon Chronicle, 991',
     summary: 'Ealdorman Byrhtnoth lets a Viking army cross the causeway to fight on equal ground, and dies for it. Æthelred’s government starts paying the raiders to leave: the Danegeld.',
-    painting: { search: ['Yttergärde runestone U 344', 'Danegeld runestone'], artist: 'Unknown rune carver', title: 'Viking runestone recording payment of Danegeld', year: '11th century' },
+    painting: { file: 'File:U 344, Orkesta.JPG', search: ['Yttergärde runestone U 344', 'Danegeld runestone'], artist: 'Unknown rune carver', title: 'Viking runestone recording payment of Danegeld', year: '11th century' },
   },
   {
     id: 'cnut', year: 1016, lane: 'england', tier: 'major', category: 'power',
@@ -282,7 +282,7 @@ export const ENGLAND = [
     dateNote: 'Recorded in the Anglo-Saxon Chronicle. The tale of the waves is first told by Henry of Huntingdon a century later, to show the king’s humility.',
     refs: 'Anglo-Saxon Chronicle, 1016; Henry of Huntingdon, Historia Anglorum VI',
     summary: 'After a year of battles the Danish prince Cnut takes the whole kingdom. England becomes part of a North Sea empire with Denmark and Norway.',
-    painting: { search: ['Cnut Emma New Minster Liber Vitae Stowe 944', 'King Canute waves'], artist: 'Unknown illuminator', title: 'Cnut and Emma, New Minster Liber Vitae', year: '1031', mode: 'soft' },
+    painting: { file: 'File:Blmsstowe944fol6r.jpg', search: ['Cnut Emma New Minster Liber Vitae Stowe 944', 'King Canute waves'], artist: 'Unknown illuminator', title: 'Cnut and Emma, New Minster Liber Vitae', year: '1031', mode: 'soft' },
   },
   {
     id: 'westminster-abbey', year: 1065, lane: 'england', tier: 'minor', category: 'building',
@@ -291,7 +291,7 @@ export const ENGLAND = [
     dateNote: 'Edward was too ill to attend and died about a week later. The present church was begun by Henry III in 1245.',
     refs: 'Anglo-Saxon Chronicle, 1065; Vita Ædwardi Regis',
     summary: 'Edward the Confessor’s great new church is finished beside the Thames. Within a year two kings, Harold and William, have come to the throne there.',
-    painting: { search: ['Bayeux Tapestry Edward funeral Westminster Abbey scene 26', 'Bayeux Tapestry Westminster Abbey'], artist: 'Unknown embroiderers', title: 'Edward the Confessor’s funeral, Bayeux Tapestry', year: '1070s', mode: 'soft' },
+    painting: { file: 'File:BayeuxTapestryScene26.jpg', search: ['Bayeux Tapestry Edward funeral Westminster Abbey scene 26', 'Bayeux Tapestry Westminster Abbey'], artist: 'Unknown embroiderers', title: 'Edward the Confessor’s funeral, Bayeux Tapestry', year: '1070s', mode: 'soft' },
   },
   {
     id: 'hastings', year: 1066, lane: 'england', tier: 'major', category: 'war',
@@ -309,7 +309,7 @@ export const ENGLAND = [
     dateNote: 'Ordered at Christmas 1085; the manuscripts survive in the National Archives.',
     refs: 'Anglo-Saxon Chronicle, 1085',
     summary: 'William sends men to every shire to ask who holds the land, what it is worth and what it owes. “Not one ox or cow or pig” is left out, one chronicler complains.',
-    painting: { search: ['Domesday Book', 'Domesday book page 1086'], artist: 'Royal scribes', title: 'Domesday Book', year: '1086' },
+    painting: { file: 'File:Domesday-book-1804x972.jpg', search: ['Domesday Book', 'Domesday book page 1086'], artist: 'Royal scribes', title: 'Domesday Book', year: '1086' },
   },
   {
     id: 'white-ship', year: 1120, lane: 'england', tier: 'minor', category: 'disaster',
@@ -318,7 +318,7 @@ export const ENGLAND = [
     dateNote: 'Described by Orderic Vitalis and William of Malmesbury.',
     refs: 'Orderic Vitalis, Ecclesiastical History XII.26',
     summary: 'A ship full of young nobles strikes a rock off Normandy. Henry I’s only legitimate son drowns, and the crown is left without a clear heir.',
-    painting: { search: ['White Ship sinking 1120 Cotton Claudius D II', 'White Ship William Adelin manuscript'], artist: 'Unknown illuminator', title: 'The White Ship', year: 'early 14th century', mode: 'soft' },
+    painting: { file: 'File:WhiteShipSinking.jpg', search: ['White Ship sinking 1120 Cotton Claudius D II', 'White Ship William Adelin manuscript'], artist: 'Unknown illuminator', title: 'The White Ship', year: 'early 14th century', mode: 'soft' },
   },
   {
     id: 'anarchy', year: 1141, lane: 'england', tier: 'minor', category: 'war',
@@ -336,7 +336,7 @@ export const ENGLAND = [
     dateNote: 'Five people who were there, or in the building, wrote accounts, among them Edward Grim, who was wounded.',
     refs: 'Edward Grim, Vita S. Thomae',
     summary: 'Four knights of Henry II cut down Archbishop Thomas Becket in Canterbury Cathedral. He is made a saint within three years, and pilgrims come for the next three and a half centuries.',
-    painting: { search: ['Murder of Thomas Becket psalter Harley 5102', 'Thomas Becket murder manuscript'], artist: 'Unknown illuminator', title: 'The Murder of Thomas Becket', year: 'c. 1200' },
+    painting: { file: 'File:Thomas Becket Murder.JPG', search: ['Murder of Thomas Becket psalter Harley 5102', 'Thomas Becket murder manuscript'], artist: 'Unknown illuminator', title: 'The Murder of Thomas Becket', year: 'c. 1200' },
   },
   {
     id: 'magna-carta', year: 1215, lane: 'england', tier: 'major', category: 'power',
@@ -354,7 +354,7 @@ export const ENGLAND = [
     dateNote: 'The writs of summons survive. Montfort was killed at Evesham that August.',
     refs: '',
     summary: 'Having captured Henry III, the rebel earl Simon de Montfort calls a parliament with two men from chosen towns as well as knights from the shires. Commoners from the boroughs sit for the first time.',
-    painting: { search: ['Simon de Montfort Earl of Leicester Chartres drawing', 'Simon de Montfort 6th Earl of Leicester'], artist: 'Unknown glazier', title: 'Simon de Montfort, Chartres Cathedral window', year: 'c. 1250' },
+    painting: { file: 'File:Simon Leicester (Earl).jpg', search: ['Simon de Montfort Earl of Leicester Chartres drawing', 'Simon de Montfort 6th Earl of Leicester'], artist: 'Unknown glazier', title: 'Simon de Montfort, Chartres Cathedral window', year: 'c. 1250' },
   },
   {
     id: 'edward-wales', year: 1283, lane: 'england', tier: 'minor', category: 'war',
@@ -363,7 +363,7 @@ export const ENGLAND = [
     dateNote: 'Llywelyn ap Gruffudd was killed in December 1282; the Statute of Rhuddlan followed in 1284.',
     refs: '',
     summary: 'Edward I defeats the last native Prince of Wales and rings the north with castles at Conwy, Harlech, Caernarfon and Beaumaris.',
-    painting: { search: ['Turner Caernarvon Castle', 'Caernarfon Castle painting'], artist: 'J. M. W. Turner', title: 'Caernarvon Castle', year: 'c. 1799', mode: 'soft' },
+    painting: { file: 'File:Joseph Mallord William Turner (1775-1851) - Caernarvon Castle - N01867 - National Gallery.jpg', search: ['Turner Caernarvon Castle', 'Caernarfon Castle painting'], artist: 'J. M. W. Turner', title: 'Caernarvon Castle', year: 'c. 1799', mode: 'soft' },
   },
   {
     id: 'bannockburn', year: 1314, lane: 'england', tier: 'minor', category: 'war',
@@ -372,7 +372,7 @@ export const ENGLAND = [
     dateNote: 'Described in John Barbour’s The Brus and by English chroniclers.',
     refs: 'Barbour, The Brus XI–XIII',
     summary: 'Robert the Bruce’s Scots rout the larger army of Edward II near Stirling. England recognises Scottish independence in 1328.',
-    painting: { search: ['Battle of Bannockburn Scotichronicon', 'Battle of Bannockburn'], artist: 'Unknown illuminator', title: 'The Battle of Bannockburn, Scotichronicon', year: '1440s', mode: 'soft' },
+    painting: { file: 'File:Battle of Bannockburn.jpg', search: ['Battle of Bannockburn Scotichronicon', 'Battle of Bannockburn'], artist: 'Unknown illuminator', title: 'The Battle of Bannockburn, Scotichronicon', year: '1440s', mode: 'soft' },
   },
   {
     id: 'crecy', year: 1346, lane: 'england', tier: 'minor', category: 'war',
@@ -381,7 +381,7 @@ export const ENGLAND = [
     dateNote: 'Described by Jean Le Bel, Froissart and others.',
     refs: 'Froissart, Chronicles I',
     summary: 'Early in the Hundred Years’ War, Edward III’s longbowmen break charge after charge of French knights. The sixteen-year-old Black Prince fights in the front line.',
-    painting: { search: 'Battle of Crécy Froissart', artist: 'Unknown illuminator', title: 'The Battle of Crécy, Froissart’s Chronicles', year: '15th century', mode: 'soft' },
+    painting: { file: 'File:Battle of crecy froissart.jpg', search: 'Battle of Crécy Froissart', artist: 'Unknown illuminator', title: 'The Battle of Crécy, Froissart’s Chronicles', year: '15th century', mode: 'soft' },
   },
   {
     id: 'black-death', year: 1348, lane: 'england', tier: 'major', category: 'disaster',
@@ -399,7 +399,7 @@ export const ENGLAND = [
     dateNote: 'Described by several chroniclers, including the Anonimalle Chronicle.',
     refs: 'Anonimalle Chronicle; Froissart, Chronicles II',
     summary: 'Angered by a poll tax, rebels from Kent and Essex enter London and kill the archbishop. The fourteen-year-old Richard II meets them at Smithfield, where Wat Tyler is struck down.',
-    painting: { search: ['Richard II meets rebels Peasants Revolt Froissart', 'Wat Tyler death Froissart'], artist: 'Unknown illuminator', title: 'Richard II Meets the Rebels, Froissart’s Chronicles', year: 'c. 1460–80', mode: 'soft' },
+    painting: { file: 'File:Peasants\'-Revolt-Death-of-Wat-Tyler-Froissart-Chroniques.png', search: ['Richard II meets rebels Peasants Revolt Froissart', 'Wat Tyler death Froissart'], artist: 'Unknown illuminator', title: 'Richard II Meets the Rebels, Froissart’s Chronicles', year: 'c. 1460–80', mode: 'soft' },
   },
   {
     id: 'chaucer', year: 1387, lane: 'england', tier: 'minor', category: 'culture',
@@ -408,7 +408,7 @@ export const ENGLAND = [
     dateNote: 'Left unfinished at Chaucer’s death in 1400.',
     refs: '',
     summary: 'Geoffrey Chaucer sends a knight, a miller, a much-married wife and two dozen others to Canterbury, telling stories on the way. He writes in English, not French or Latin.',
-    painting: { search: 'Geoffrey Chaucer Ellesmere manuscript', artist: 'Unknown illuminator', title: 'Chaucer, Ellesmere manuscript', year: 'c. 1400–10' },
+    painting: { file: 'File:Geoffrey Chaucer, Tale of Melibee, Ellesmere Chaucer, mssEL 26 C 9, folio 153v.jpg', search: 'Geoffrey Chaucer Ellesmere manuscript', artist: 'Unknown illuminator', title: 'Chaucer, Ellesmere manuscript', year: 'c. 1400–10' },
   },
   {
     id: 'agincourt', year: 1415, lane: 'england', tier: 'major', category: 'war',
@@ -426,7 +426,7 @@ export const ENGLAND = [
     dateNote: 'Open fighting began at St Albans on 22 May 1455. The name became common only in the 19th century.',
     refs: '',
     summary: 'The houses of Lancaster and York fight for the crown of the weak Henry VI. At Towton in 1461 more men may have died than in any other battle on English soil.',
-    painting: { search: 'Henry Payne Choosing the Red and White Roses Temple Garden', artist: 'Henry Payne', title: 'Choosing the Red and White Roses', year: 'c. 1908', mode: 'soft' },
+    painting: { file: 'File:Choosing the Red and White Roses.jpg', search: 'Henry Payne Choosing the Red and White Roses Temple Garden', artist: 'Henry Payne', title: 'Choosing the Red and White Roses', year: 'c. 1908', mode: 'soft' },
   },
   {
     id: 'caxton', year: 1476, lane: 'england', tier: 'minor', category: 'invention',
@@ -435,7 +435,7 @@ export const ENGLAND = [
     dateNote: 'An indulgence he printed at Westminster is dated December 1476.',
     refs: '',
     summary: 'William Caxton sets up England’s first printing press by Westminster Abbey. He prints Chaucer and Malory, and helps to settle how English is spelled.',
-    painting: { search: ['Caxton showing the first specimen of his printing Edward IV', 'William Caxton printing Maclise'], artist: 'Daniel Maclise', title: 'Caxton Showing Edward IV his Printing Press', year: '1851', mode: 'soft' },
+    painting: { file: 'File:Caxton Showing the First Specimen of His Printing to King Edward IV at the Almonry, Westminster.jpg', search: ['Caxton showing the first specimen of his printing Edward IV', 'William Caxton printing Maclise'], artist: 'Daniel Maclise', title: 'Caxton Showing Edward IV his Printing Press', year: '1851', mode: 'soft' },
   },
   {
     id: 'princes-tower', year: 1483, lane: 'england', tier: 'minor', category: 'power',
@@ -444,7 +444,7 @@ export const ENGLAND = [
     dateNote: 'The boys were last seen in the summer of 1483. Who killed them, or whether they were killed at all, has never been proved.',
     refs: 'Dominic Mancini, De occupatione regni Anglie',
     summary: 'Twelve-year-old Edward V and his brother are lodged in the Tower of London by their uncle, who takes the throne as Richard III. They are never seen again.',
-    painting: { search: ['Paul Delaroche Children of Edward', 'Millais Princes in the Tower'], artist: 'Paul Delaroche', title: 'The Children of Edward', year: '1830' },
+    painting: { file: 'File:DelarocheKingEdward.jpg', search: ['Paul Delaroche Children of Edward', 'Millais Princes in the Tower'], artist: 'Paul Delaroche', title: 'The Children of Edward', year: '1830' },
   },
   {
     id: 'bosworth', year: 1485, lane: 'england', tier: 'major', category: 'war',
@@ -453,7 +453,7 @@ export const ENGLAND = [
     dateNote: 'Richard’s skeleton was found under a Leicester car park in 2012 and identified by DNA.',
     refs: 'Polydore Vergil, Anglica Historia XXV',
     summary: 'Richard III charges at his rival and is cut down, the last English king to die in battle. Henry Tudor becomes Henry VII and marries Elizabeth of York.',
-    painting: { search: ['King Richard III portrait National Portrait Gallery', 'Richard III portrait'], artist: 'Unknown artist', title: 'King Richard III', year: 'late 16th century' },
+    painting: { file: 'File:King Richard III from NPG.jpg', search: ['King Richard III portrait National Portrait Gallery', 'Richard III portrait'], artist: 'Unknown artist', title: 'King Richard III', year: 'late 16th century' },
   },
   {
     id: 'cabot', year: 1497, lane: 'england', tier: 'minor', category: 'travel',
@@ -471,7 +471,7 @@ export const ENGLAND = [
     dateNote: 'Edward Hall’s chronicle describes it in detail.',
     refs: 'Edward Hall, Chronicle',
     summary: 'Henry VIII and Francis I of France meet near Calais to swear friendship, with jousts, a temporary palace and wine running from fountains. They are at war again within two years.',
-    painting: { search: 'Field of the Cloth of Gold Royal Collection painting', artist: 'Unknown artist', title: 'The Field of the Cloth of Gold', year: 'c. 1545', mode: 'soft' },
+    painting: { file: 'File:The Field of the Cloth of Gold.jpg', search: 'Field of the Cloth of Gold Royal Collection painting', artist: 'Unknown artist', title: 'The Field of the Cloth of Gold', year: 'c. 1545', mode: 'soft' },
   },
   {
     id: 'tudors', year: 1534, lane: 'england', tier: 'major', category: 'power',
@@ -489,7 +489,7 @@ export const ENGLAND = [
     dateNote: 'Letters of the Tower’s constable and foreign ambassadors describe her last days. Most historians think the charges were false.',
     refs: '',
     summary: 'Henry’s second wife, and the mother of Elizabeth, is accused of adultery and treason and executed with a sword at the Tower. Henry marries Jane Seymour eleven days later.',
-    painting: { search: ['Anne Boleyn portrait National Portrait Gallery', 'Anne Boleyn Hever portrait'], artist: 'Unknown artist', title: 'Anne Boleyn', year: 'late 16th century' },
+    painting: { file: 'File:Kopie naar Hans Holbein de Jonge (1497of98-1543) - Anne Bullen (Anne Boleyn) - Hever Castle 8-05-2017 11-48-55.jpg', search: ['Anne Boleyn portrait National Portrait Gallery', 'Anne Boleyn Hever portrait'], artist: 'After Hans Holbein the Younger', title: 'Anne Boleyn, after Hans Holbein', year: '16th century' },
   },
   {
     id: 'dissolution', year: 1539, lane: 'england', tier: 'major', category: 'faith',
@@ -498,7 +498,7 @@ export const ENGLAND = [
     dateNote: 'Acts of 1536 and 1539; Waltham Abbey was the last to surrender, in March 1540.',
     refs: '',
     summary: 'Henry VIII and Thomas Cromwell close about 800 religious houses and sell their land. Libraries are scattered and great abbeys are left as ruins.',
-    painting: { search: ['Turner Tintern Abbey crossing chancel', 'Tintern Abbey Turner'], artist: 'J. M. W. Turner', title: 'Tintern Abbey', year: '1794', mode: 'soft' },
+    painting: { file: 'File:Turner Tintern1.jpg', search: ['Turner Tintern Abbey crossing chancel', 'Tintern Abbey Turner'], artist: 'J. M. W. Turner', title: 'Tintern Abbey', year: '1794', mode: 'soft' },
   },
   {
     id: 'mary-rose', year: 1545, lane: 'england', tier: 'minor', category: 'disaster',
@@ -507,7 +507,7 @@ export const ENGLAND = [
     dateNote: 'She was raised from the Solent on 11 October 1982 and stands in Portsmouth.',
     refs: '',
     summary: 'As a French fleet threatens Portsmouth, Henry VIII’s warship heels over and sinks in front of the king. Hundreds drown.',
-    painting: { search: 'Anthony Roll Mary Rose', artist: 'Anthony Anthony', title: 'The Mary Rose, Anthony Roll', year: '1546', mode: 'soft' },
+    painting: { file: 'File:AnthonyRoll-2 Mary Rose.jpg', search: 'Anthony Roll Mary Rose', artist: 'Anthony Anthony', title: 'The Mary Rose, Anthony Roll', year: '1546', mode: 'soft' },
   },
   {
     id: 'jane-grey', year: 1554, lane: 'england', tier: 'minor', category: 'power',
@@ -516,7 +516,7 @@ export const ENGLAND = [
     dateNote: 'Proclaimed on 10 July 1553 and set aside for Mary on 19 July.',
     refs: '',
     summary: 'Named heir by the dying Edward VI to keep a Protestant on the throne, Jane reigns for nine days. She is executed the next winter, still in her teens.',
-    painting: { search: 'Delaroche Execution of Lady Jane Grey', artist: 'Paul Delaroche', title: 'The Execution of Lady Jane Grey', year: '1833', mode: 'soft' },
+    painting: { file: 'File:PAUL DELAROCHE - Ejecución de Lady Jane Grey (National Gallery de Londres, 1834).jpg', search: 'Delaroche Execution of Lady Jane Grey', artist: 'Paul Delaroche', title: 'The Execution of Lady Jane Grey', year: '1833', mode: 'soft' },
   },
   {
     id: 'elizabeth', year: 1559, lane: 'england', tier: 'major', category: 'power',
@@ -525,7 +525,7 @@ export const ENGLAND = [
     dateNote: 'She came to the throne on 17 November 1558 and reigned until 1603.',
     refs: '',
     summary: 'Anne Boleyn’s daughter becomes queen at twenty-five after years in danger. She restores a Protestant church, never marries, and gives her name to an age.',
-    painting: { search: ['Elizabeth I in coronation robes', 'Elizabeth I Coronation portrait'], artist: 'Unknown artist', title: 'The Coronation Portrait', year: 'c. 1600' },
+    painting: { file: 'File:Elizabeth I in coronation robes.jpg', search: ['Elizabeth I in coronation robes', 'Elizabeth I Coronation portrait'], artist: 'Unknown artist', title: 'The Coronation Portrait', year: 'c. 1600' },
   },
   {
     id: 'drake', year: 1580, lane: 'england', tier: 'minor', category: 'travel',
@@ -534,7 +534,7 @@ export const ENGLAND = [
     dateNote: 'He returned to Plymouth on 26 September 1580 and was knighted the next April.',
     refs: 'Francis Fletcher, The World Encompassed',
     summary: 'Francis Drake brings the Golden Hind home loaded with Spanish treasure, the first English captain to circle the globe. He had also taken part in some of England’s earliest slaving voyages.',
-    painting: { search: ['Francis Drake Gheeraerts portrait', 'Sir Francis Drake portrait'], artist: 'Marcus Gheeraerts the Younger', title: 'Sir Francis Drake', year: '1591' },
+    painting: { file: 'File:Gheeraerts Francis Drake 1591.jpg', search: ['Francis Drake Gheeraerts portrait', 'Sir Francis Drake portrait'], artist: 'Marcus Gheeraerts the Younger', title: 'Sir Francis Drake', year: '1591' },
   },
   {
     id: 'mary-scots', year: 1587, lane: 'england', tier: 'minor', category: 'power',
@@ -543,7 +543,7 @@ export const ENGLAND = [
     dateNote: 'Several eyewitness accounts of the execution survive.',
     refs: '',
     summary: 'After nineteen years as Elizabeth’s prisoner, Mary is convicted of the Babington plot and beheaded at Fotheringhay. Her son James will inherit both crowns.',
-    painting: { search: ['Mary Queen of Scots portrait Hilliard', 'Mary Queen of Scots in captivity portrait'], artist: 'After Nicholas Hilliard', title: 'Mary, Queen of Scots', year: 'c. 1578' },
+    painting: { file: 'File:Mary Queen of Scots in captivity.jpg', search: ['Mary Queen of Scots portrait Hilliard', 'Mary Queen of Scots in captivity portrait'], artist: 'After Nicholas Hilliard', title: 'Mary, Queen of Scots', year: 'c. 1578' },
   },
   {
     id: 'armada', year: 1588, lane: 'england', tier: 'major', category: 'war',
@@ -561,7 +561,7 @@ export const ENGLAND = [
     dateNote: 'A Swiss visitor, Thomas Platter, saw Julius Caesar on the Bankside in September 1599.',
     refs: 'Thomas Platter, Travels in England',
     summary: 'Shakespeare’s company opens its own playhouse on the south bank of the Thames. Hamlet, Othello, King Lear and Macbeth follow in the next seven years.',
-    painting: { search: 'Chandos portrait Shakespeare', artist: 'Associated with John Taylor', title: 'William Shakespeare (the Chandos portrait)', year: 'c. 1610' },
+    painting: { file: 'File:Shakespeare.jpg', search: 'Chandos portrait Shakespeare', artist: 'Associated with John Taylor', title: 'William Shakespeare (the Chandos portrait)', year: 'c. 1610' },
   },
   {
     id: 'union-crowns', year: 1603, lane: 'england', tier: 'minor', category: 'power',
@@ -570,7 +570,7 @@ export const ENGLAND = [
     dateNote: 'The two kingdoms kept separate parliaments until 1707.',
     refs: '',
     summary: 'Elizabeth dies childless and James VI of Scotland becomes James I of England as well. He calls himself King of Great Britain.',
-    painting: { search: ['John de Critz James I portrait', 'James VI and I portrait'], artist: 'John de Critz', title: 'James VI and I', year: 'c. 1605' },
+    painting: { file: 'File:Paul van Somer (c. 1576-1621) - James VI ^ I (1566-1625) - RCIN 404446 - Royal Collection.jpg', search: ['John de Critz James I portrait', 'James VI and I portrait'], artist: 'John de Critz', title: 'James VI and I', year: 'c. 1605' },
   },
   {
     id: 'gunpowder', year: 1605, lane: 'england', tier: 'major', category: 'power',
@@ -579,7 +579,7 @@ export const ENGLAND = [
     dateNote: 'Fawkes’s signed confessions survive in the National Archives.',
     refs: '',
     summary: 'Guy Fawkes is found under the House of Lords with thirty-six barrels of gunpowder. The Catholic plotters meant to kill the king and Parliament; bonfires still mark their failure.',
-    painting: { search: ['Gunpowder Plot conspirators engraving Crispijn de Passe', 'Guy Fawkes'], artist: 'Crispijn de Passe the Elder', title: 'The Gunpowder Plot Conspirators', year: '1605', mode: 'soft' },
+    painting: { file: 'File:Gunpowder Plot conspirators.jpg', search: ['Gunpowder Plot conspirators engraving Crispijn de Passe', 'Guy Fawkes'], artist: 'Crispijn de Passe the Elder', title: 'The Gunpowder Plot Conspirators', year: '1605', mode: 'soft' },
   },
   {
     id: 'civil-war', year: 1649, lane: 'england', tier: 'major', category: 'power',
@@ -597,7 +597,7 @@ export const ENGLAND = [
     dateNote: 'Samuel Pepys sailed with the fleet that fetched the king home.',
     refs: 'Pepys, Diary, May 1660',
     summary: 'Two years after Cromwell’s death, Charles II rides into London on his thirtieth birthday. Theatres reopen, and women act on the public stage.',
-    painting: { search: 'John Michael Wright Charles II coronation portrait', artist: 'John Michael Wright', title: 'Charles II', year: 'c. 1671–76' },
+    painting: { file: 'File:Charles II by John Michael Wright modified.jpg', search: 'John Michael Wright Charles II coronation portrait', artist: 'John Michael Wright', title: 'Charles II', year: 'c. 1671–76' },
   },
   {
     id: 'great-plague', year: 1665, lane: 'england', tier: 'minor', category: 'disaster',
@@ -606,7 +606,7 @@ export const ENGLAND = [
     dateNote: 'The bills of mortality counted 68,596 plague deaths; the true number was probably nearer 100,000.',
     refs: 'Pepys, Diary, 1665',
     summary: 'London’s last great outbreak kills about a fifth of the city. Houses are shut up with a red cross on the door, and the court flees.',
-    painting: { search: ['Great Plague of London 1665 scenes broadside', 'Great Plague London 1665'], artist: 'Unknown engraver', title: 'Scenes of the Great Plague', year: '1665–66', mode: 'soft' },
+    painting: { file: 'File:Plague in London, 1665 Wellcome M0010582.jpg', search: ['Great Plague of London 1665 scenes broadside', 'Great Plague London 1665'], artist: 'Unknown engraver', title: 'Plague in London, 1665', year: '1665', mode: 'soft' },
   },
   {
     id: 'great-fire', year: 1666, lane: 'england', tier: 'major', category: 'disaster',
@@ -624,7 +624,7 @@ export const ENGLAND = [
     dateNote: 'The date of Halley’s letter telling Newton the printing was finished.',
     refs: '',
     summary: 'Isaac Newton shows that one law of gravity governs both a falling body on Earth and the moon in its orbit. Edmond Halley pays for the printing.',
-    painting: { search: 'Godfrey Kneller Isaac Newton 1689', artist: 'Godfrey Kneller', title: 'Isaac Newton', year: '1689' },
+    painting: { file: 'File:Portrait of Sir Isaac Newton, 1689.jpg', search: 'Godfrey Kneller Isaac Newton 1689', artist: 'Godfrey Kneller', title: 'Isaac Newton', year: '1689' },
   },
   {
     id: 'glorious-revolution', year: 1688, lane: 'england', tier: 'major', category: 'power',
@@ -633,7 +633,7 @@ export const ENGLAND = [
     dateNote: 'The Bill of Rights followed in December 1689.',
     refs: '',
     summary: 'Invited by leading Protestants, William of Orange lands at Torbay and James II flees. William and Mary accept a Bill of Rights that puts Parliament’s laws above the Crown.',
-    painting: { search: ['Jan Wyck William III landing Brixham Torbay', 'William of Orange landing Torbay'], artist: 'Jan Wyck', title: 'William III Landing at Brixham', year: '1688' },
+    painting: { file: 'File:Jan Wyck (1645-1700) - William III Landing at Brixham, Torbay, 5 November 1688 - BHC3095 - Royal Museums Greenwich.jpg', search: ['Jan Wyck William III landing Brixham Torbay', 'William of Orange landing Torbay'], artist: 'Jan Wyck', title: 'William III Landing at Brixham', year: '1688' },
   },
   {
     id: 'bank-england', year: 1694, lane: 'england', tier: 'minor', category: 'power',
@@ -642,7 +642,7 @@ export const ENGLAND = [
     dateNote: 'The date of its royal charter.',
     refs: '',
     summary: 'To pay for war with France, merchants lend the government £1.2 million and are given a charter to run a bank. A lasting national debt, and modern finance, begin.',
-    painting: { search: ['Sealing of the Bank of England Charter Lindsay', 'Bank of England charter 1694'], artist: 'Lady Jane Lindsay', title: 'The Sealing of the Bank of England Charter', year: '1905', mode: 'soft' },
+    painting: { file: 'File:Bank of England Charter sealing 1694.jpg', search: ['Sealing of the Bank of England Charter Lindsay', 'Bank of England charter 1694'], artist: 'Lady Jane Lindsay', title: 'The Sealing of the Bank of England Charter', year: '1905', mode: 'soft' },
   },
   {
     id: 'blenheim', year: 1704, lane: 'england', tier: 'minor', category: 'war',
@@ -651,7 +651,7 @@ export const ENGLAND = [
     dateNote: '2 August by the old calendar England still used.',
     refs: '',
     summary: 'The Duke of Marlborough and Prince Eugene destroy a French army on the Danube, and Louis XIV’s hold on Europe is broken. A grateful Parliament pays for Blenheim Palace.',
-    painting: { search: ['Marlborough signing despatch Blenheim Robert Alexander Hillingford', 'Battle of Blenheim painting'], artist: 'Unknown weavers', title: 'The Duke of Marlborough at Blenheim', year: '18th century', mode: 'soft' },
+    painting: { file: 'File:Duke-of-Marlborough-signing-Despatch-Blenheim-Bavaria-1704.jpg', search: ['Marlborough signing despatch Blenheim Robert Alexander Hillingford', 'Battle of Blenheim painting'], artist: 'Unknown weavers', title: 'The Duke of Marlborough at Blenheim', year: '18th century', mode: 'soft' },
   },
   {
     id: 'union', year: 1707, lane: 'england', tier: 'major', category: 'power',
@@ -669,7 +669,7 @@ export const ENGLAND = [
     dateNote: 'Shares rose from about £128 in January to near £1,000 in the summer, then collapsed.',
     refs: '',
     summary: 'Investors pour money into a company that promises trade with South America, including the trade in enslaved people. The crash ruins thousands, and Robert Walpole rises by clearing up.',
-    painting: { search: 'Edward Matthew Ward South Sea Bubble', artist: 'Edward Matthew Ward', title: 'The South Sea Bubble', year: '1847', mode: 'soft' },
+    painting: { file: 'File:Edward Matthew Ward (1816-1879) - The South Sea Bubble, a Scene in \'Change Alley in 1720 - N00432 - National Gallery.jpg', search: 'Edward Matthew Ward South Sea Bubble', artist: 'Edward Matthew Ward', title: 'The South Sea Bubble', year: '1847', mode: 'soft' },
   },
   {
     id: 'culloden', year: 1746, lane: 'england', tier: 'minor', category: 'war',
@@ -678,7 +678,7 @@ export const ENGLAND = [
     dateNote: 'The last pitched battle fought in Britain.',
     refs: '',
     summary: 'The Duke of Cumberland’s army crushes Bonnie Prince Charlie’s Jacobites in under an hour. The Highlands are punished for years afterwards.',
-    painting: { search: 'David Morier Incident in the Rebellion of 1745 Culloden', artist: 'David Morier', title: 'An Incident in the Rebellion of 1745', year: 'c. 1750', mode: 'soft' },
+    painting: { file: 'File:David Morier - Schlacht bei Culloden 1746.jpg', search: 'David Morier Incident in the Rebellion of 1745 Culloden', artist: 'David Morier', title: 'An Incident in the Rebellion of 1745', year: 'c. 1750', mode: 'soft' },
   },
   {
     id: 'johnson', year: 1755, lane: 'england', tier: 'minor', category: 'culture',
@@ -687,7 +687,7 @@ export const ENGLAND = [
     dateNote: 'It took about nine years.',
     refs: '',
     summary: 'Samuel Johnson defines some 42,000 words with quotations and jokes. A lexicographer, he writes, is “a harmless drudge”.',
-    painting: { search: 'Joshua Reynolds Samuel Johnson portrait', artist: 'Joshua Reynolds', title: 'Samuel Johnson', year: 'c. 1772' },
+    painting: { file: 'File:Portrait of Samuel Johnson ("Blinking Sam").jpg', search: 'Joshua Reynolds Samuel Johnson portrait', artist: 'Joshua Reynolds', title: 'Samuel Johnson', year: 'c. 1772' },
   },
   {
     id: 'cook', year: 1770, lane: 'england', tier: 'minor', category: 'travel',
@@ -696,7 +696,7 @@ export const ENGLAND = [
     dateNote: 'Recorded in the journals of Cook and Joseph Banks. Aboriginal Australians had lived there for more than 50,000 years.',
     refs: 'Cook, Endeavour Journal, 1770',
     summary: 'On HMS Endeavour James Cook charts New Zealand and lands at Botany Bay, then claims the east coast for Britain without its people’s consent.',
-    painting: { search: 'Nathaniel Dance Captain James Cook portrait', artist: 'Nathaniel Dance-Holland', title: 'Captain James Cook', year: '1776' },
+    painting: { file: 'File:Captain James Cook, 1728-79 RMG BHC2628.tiff', search: 'Nathaniel Dance Captain James Cook portrait', artist: 'Nathaniel Dance-Holland', title: 'Captain James Cook', year: '1776' },
   },
   {
     id: 'ironbridge', year: 1779, lane: 'england', tier: 'major', category: 'invention',
@@ -705,7 +705,7 @@ export const ENGLAND = [
     dateNote: 'A long change, not an event. The Iron Bridge, placed here, was put up in 1779 and opened in 1781.',
     refs: '',
     summary: 'Coal, iron, cotton and steam change how people work. At Coalbrookdale the world’s first major iron bridge spans the Severn, and at night the furnaces light the sky.',
-    painting: { search: 'Loutherbourg Coalbrookdale by Night', artist: 'Philip James de Loutherbourg', title: 'Coalbrookdale by Night', year: '1801', mode: 'soft' },
+    painting: { file: 'File:Philipp Jakob Loutherbourg d. J. 002.jpg', search: 'Loutherbourg Coalbrookdale by Night', artist: 'Philip James de Loutherbourg', title: 'Coalbrookdale by Night', year: '1801', mode: 'soft' },
   },
   {
     id: 'america-lost', year: 1781, lane: 'england', tier: 'major', category: 'war',
@@ -714,7 +714,7 @@ export const ENGLAND = [
     dateNote: 'Cornwallis surrendered at Yorktown on 19 October 1781; peace was signed in Paris in 1783.',
     refs: '',
     summary: 'Thirteen colonies refuse to be taxed by a parliament they do not sit in. With French help they defeat George III’s armies and become the United States.',
-    painting: { search: 'Trumbull Surrender of Lord Cornwallis', artist: 'John Trumbull', title: 'Surrender of Lord Cornwallis', year: '1820', mode: 'soft' },
+    painting: { file: 'File:Surrender of Lord Cornwallis.jpg', search: 'Trumbull Surrender of Lord Cornwallis', artist: 'John Trumbull', title: 'Surrender of Lord Cornwallis', year: '1820', mode: 'soft' },
   },
   {
     id: 'wollstonecraft', year: 1792, lane: 'england', tier: 'minor', category: 'culture',
@@ -723,7 +723,7 @@ export const ENGLAND = [
     dateNote: 'Published in London by Joseph Johnson.',
     refs: '',
     summary: 'Mary Wollstonecraft argues that women only seem less able than men because they are denied an education. The book becomes a founding text of feminism.',
-    painting: { search: 'John Opie Mary Wollstonecraft', artist: 'John Opie', title: 'Mary Wollstonecraft', year: 'c. 1797' },
+    painting: { file: 'File:Mary Wollstonecraft by John Opie (c. 1797).jpg', search: 'John Opie Mary Wollstonecraft', artist: 'John Opie', title: 'Mary Wollstonecraft', year: 'c. 1797' },
   },
   {
     id: 'trafalgar', year: 1805, lane: 'england', tier: 'major', category: 'war',
@@ -741,7 +741,7 @@ export const ENGLAND = [
     dateNote: 'The 1807 Act ended the trade. Slavery itself was abolished in most of the empire by an Act of 1833, and it was the owners who were compensated.',
     refs: '',
     summary: 'British ships had carried some three million Africans across the Atlantic. After twenty years of campaigning by Olaudah Equiano, Thomas Clarkson, William Wilberforce and many others, Parliament ends the trade.',
-    painting: { search: ['Olaudah Equiano 1789 frontispiece', 'Am I not a man and a brother medallion Wedgwood'], artist: 'Daniel Orme after William Denton', title: 'Olaudah Equiano', year: '1789' },
+    painting: { file: 'File:Am I not a Man and a Brother, medallion modelled by William H. Hackwood, Wedgwood, Etruria, England, c. 1786, tinted stoneware - Brooklyn Museum - DSC09289.JPG', search: ['Olaudah Equiano 1789 frontispiece', 'Am I not a man and a brother medallion Wedgwood'], artist: 'William Hackwood for Wedgwood', title: '“Am I Not a Man and a Brother?”', year: '1787' },
   },
   {
     id: 'waterloo', year: 1815, lane: 'england', tier: 'major', category: 'war',
@@ -750,7 +750,7 @@ export const ENGLAND = [
     dateNote: 'Wellington called it “the nearest-run thing you ever saw in your life”.',
     refs: '',
     summary: 'Wellington’s British, Dutch and German troops hold a ridge in Belgium until Blücher’s Prussians arrive. Napoleon is finished, and Europe has decades without a general war.',
-    painting: { search: ['William Sadler Battle of Waterloo', 'Lady Butler Scotland Forever'], artist: 'William Sadler', title: 'The Battle of Waterloo', year: '1815', mode: 'soft' },
+    painting: { file: 'File:Battle of Waterloo 1815.PNG', search: ['William Sadler Battle of Waterloo', 'Lady Butler Scotland Forever'], artist: 'William Sadler', title: 'The Battle of Waterloo', year: '1815', mode: 'soft' },
   },
   {
     id: 'peterloo', year: 1819, lane: 'england', tier: 'minor', category: 'people',
@@ -768,7 +768,7 @@ export const ENGLAND = [
     dateNote: 'The Stockton and Darlington line had carried passengers from 1825. On the opening day the politician William Huskisson was fatally injured by the Rocket.',
     refs: '',
     summary: 'The Liverpool and Manchester Railway is the first to run trains between cities by steam power and timetable. Within twenty years rails cross the country.',
-    painting: { search: 'Turner Rain Steam and Speed Great Western Railway', artist: 'J. M. W. Turner', title: 'Rain, Steam and Speed', year: '1844', mode: 'soft' },
+    painting: { file: 'File:Turner - Rain, Steam and Speed - National Gallery file.jpg', search: 'Turner Rain Steam and Speed Great Western Railway', artist: 'J. M. W. Turner', title: 'Rain, Steam and Speed', year: '1844', mode: 'soft' },
   },
   {
     id: 'victoria', year: 1838, lane: 'england', tier: 'major', category: 'power',
@@ -786,7 +786,7 @@ export const ENGLAND = [
     dateNote: 'About six million visits were counted.',
     refs: '',
     summary: 'Prince Albert and Henry Cole fill a giant glasshouse in Hyde Park, the Crystal Palace, with machines and treasures from around the world. Its profits help found the South Kensington museums.',
-    painting: { search: ['Selous Opening of the Great Exhibition', 'Crystal Palace Great Exhibition 1851'], artist: 'Henry Courtney Selous', title: 'The Opening of the Great Exhibition', year: '1851–52', mode: 'soft' },
+    painting: { file: 'File:The Opening of the Great Exhibition by Queen Victoria on 1 May 1851.jpg', search: ['Selous Opening of the Great Exhibition', 'Crystal Palace Great Exhibition 1851'], artist: 'Henry Courtney Selous', title: 'The Opening of the Great Exhibition', year: '1851–52', mode: 'soft' },
   },
   {
     id: 'nightingale', year: 1854, lane: 'england', tier: 'minor', category: 'people',
@@ -795,7 +795,7 @@ export const ENGLAND = [
     dateNote: 'Death rates fell mostly after the drains were repaired in 1855; her later statistics showed why.',
     refs: '',
     summary: 'In the Crimean War, Nightingale takes charge of nursing in the British army hospital at Scutari. She turns what she saw into charts that reform hospitals, while Mary Seacole cares for soldiers near the front.',
-    painting: { search: ['Jerry Barrett Florence Nightingale Mission of Mercy Scutari', 'Florence Nightingale'], artist: 'Jerry Barrett', title: 'The Mission of Mercy', year: '1857', mode: 'soft' },
+    painting: { file: 'File:Nightingale receiving the Wounded at Scutari by Jerry Barrett.jpg', search: ['Jerry Barrett Florence Nightingale Mission of Mercy Scutari', 'Florence Nightingale'], artist: 'Jerry Barrett', title: 'The Mission of Mercy', year: '1857', mode: 'soft' },
   },
   {
     id: 'darwin', year: 1859, lane: 'england', tier: 'major', category: 'invention',
@@ -804,7 +804,7 @@ export const ENGLAND = [
     dateNote: 'Alfred Russel Wallace had reached the same idea on his own; their papers were read together in 1858.',
     refs: '',
     summary: 'Charles Darwin sets out how species change by natural selection. The first printing sells out to booksellers at once.',
-    painting: { search: 'John Collier Charles Darwin portrait', artist: 'John Collier', title: 'Charles Darwin', year: '1883' },
+    painting: { file: 'File:Charles Robert Darwin by John Collier.jpg', search: 'John Collier Charles Darwin portrait', artist: 'John Collier', title: 'Charles Darwin', year: '1883' },
   },
   {
     id: 'somme', year: 1916, lane: 'england', tier: 'major', category: 'war',
@@ -813,7 +813,7 @@ export const ENGLAND = [
     dateNote: 'Placed at the Battle of the Somme. On its first day, 1 July 1916, the British army had 57,470 casualties, 19,240 of them dead.',
     refs: '',
     summary: 'Britain and its empire fight Germany for four years, much of it from trenches. Nearly three-quarters of a million men from the United Kingdom are killed.',
-    painting: { search: ['John Singer Sargent Gassed', 'Paul Nash Menin Road'], artist: 'John Singer Sargent', title: 'Gassed', year: '1919', mode: 'soft' },
+    painting: { file: 'File:Sargent, John Singer (RA) - Gassed - Google Art Project.jpg', search: ['John Singer Sargent Gassed', 'Paul Nash Menin Road'], artist: 'John Singer Sargent', title: 'Gassed', year: '1919', mode: 'soft' },
   },
   {
     id: 'votes-women', year: 1918, lane: 'england', tier: 'major', category: 'people',
@@ -822,7 +822,7 @@ export const ENGLAND = [
     dateNote: 'At first for women over thirty who met a property test. Equal terms came in 1928.',
     refs: '',
     summary: 'After decades of petitions, marches, prison and force-feeding, some 8.4 million women gain the vote. The same Act gives it to nearly all men over twenty-one.',
-    painting: { search: ['Suffragette poster Votes for Women Hilda Dallas', 'Emmeline Pankhurst arrested'], artist: 'Hilda Dallas', title: 'Votes for Women poster', year: '1909' },
+    painting: { file: 'File:Suffragettes Radcliffe Spong Dallas Marsh.jpg', search: ['Suffragette poster Votes for Women Hilda Dallas', 'Emmeline Pankhurst arrested'], artist: 'Photograph', title: 'Suffragettes Radcliffe, Spong, Dallas and Marsh', year: '1908' },
   },
   {
     id: 'battle-britain', year: 1940, lane: 'england', tier: 'major', category: 'war',
@@ -840,7 +840,7 @@ export const ENGLAND = [
     dateNote: 'Around 156,000 Allied troops landed on the first day.',
     refs: '',
     summary: 'Sailing from the ports of southern England, British, American, Canadian and other Allied forces land in Normandy. Paris is freed in August, and Germany surrenders in May 1945.',
-    painting: { search: 'Into the Jaws of Death 23-0455M', artist: 'Robert F. Sargent, US Coast Guard', title: 'Into the Jaws of Death', year: '1944', mode: 'soft' },
+    painting: { file: 'File:Into the Jaws of Death 23-0455M edit.jpg', search: 'Into the Jaws of Death 23-0455M', artist: 'Robert F. Sargent, US Coast Guard', title: 'Into the Jaws of Death', year: '1944', mode: 'soft' },
   },
   {
     id: 'nhs', year: 1948, lane: 'england', tier: 'minor', category: 'people',
@@ -849,7 +849,7 @@ export const ENGLAND = [
     dateNote: 'Created by an Act of 1946 steered by Aneurin Bevan.',
     refs: '',
     summary: 'After the war, Clement Attlee’s government makes hospitals, doctors and dentists free to all at the point of use, paid for by taxation.',
-    painting: { search: ['Aneurin Bevan 1943', 'Aneurin Bevan'], artist: 'Photograph', title: 'Aneurin Bevan', year: '1940s' },
+    painting: { file: 'File:Aneurin Bevan and his wife Jenny Lee in Corwen (1466782).jpg', search: ['Aneurin Bevan 1943', 'Aneurin Bevan'], artist: 'Geoff Charles', title: 'Aneurin Bevan and Jennie Lee at Corwen', year: '1952' },
   },
   {
     id: 'elizabeth-ii', year: 1953, lane: 'england', tier: 'major', category: 'power',
@@ -858,6 +858,6 @@ export const ENGLAND = [
     dateNote: 'She became queen on 6 February 1952 and died on 8 September 2022.',
     refs: '',
     summary: 'Some twenty million people in Britain watch the coronation on television. Elizabeth reigns for seventy years, longer than any British monarch before her, while most of the empire becomes independent.',
-    painting: { search: ['Queen Elizabeth II 1953 coronation portrait', 'Queen Elizabeth II 1959'], artist: 'Photograph', title: 'Queen Elizabeth II', year: '1950s' },
+    painting: { file: 'File:Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg', search: ['Queen Elizabeth II 1953 coronation portrait', 'Queen Elizabeth II 1959'], artist: 'Photograph', title: 'Queen Elizabeth II', year: '1950s' },
   },
 ];

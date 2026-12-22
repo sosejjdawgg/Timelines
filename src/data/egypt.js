@@ -35,7 +35,7 @@ export const EGYPT = [
     dateNote: 'Reign of Djoser. Dates this early are uncertain by up to a century.',
     refs: '',
     summary: 'For King Djoser the architect Imhotep piles six stone platforms one on another at Saqqara. It is the first great building in cut stone; Imhotep is later worshipped as a god.',
-    painting: { search: 'Step Pyramid of Djoser Saqqara', artist: 'Photograph', title: 'The Step Pyramid of Djoser', year: 'c. 2650 BC', mode: 'soft' },
+    painting: { file: 'File:Saqqara BW 5.jpg', search: 'Step Pyramid of Djoser Saqqara', artist: 'Photograph', title: 'The Step Pyramid of Djoser', year: 'c. 2650 BC', mode: 'soft' },
   },
   {
     id: 'pyramids', year: -2560, lane: 'egypt', tier: 'major', category: 'building',
@@ -53,7 +53,7 @@ export const EGYPT = [
     dateNote: 'Most Egyptologists link it to Khafre, whose causeway runs beside it; no inscription of the time names its builder.',
     refs: '',
     summary: 'At Giza a lion with a king’s face is carved from the living rock, 73 metres long. Sand buries it to the neck again and again.',
-    painting: { search: 'Gérôme Bonaparte Before the Sphinx', artist: 'Jean-Léon Gérôme', title: 'Bonaparte Before the Sphinx', year: '1886', mode: 'soft' },
+    painting: { file: 'File:Jean-Léon Gérôme - Bonaparte Before the Sphinx.jpg', search: 'Gérôme Bonaparte Before the Sphinx', artist: 'Jean-Léon Gérôme', title: 'Bonaparte Before the Sphinx', year: '1886', mode: 'soft' },
   },
   {
     id: 'pyramid-texts', year: -2350, lane: 'egypt', tier: 'minor', category: 'faith',
@@ -62,7 +62,7 @@ export const EGYPT = [
     dateNote: 'First found in the pyramid of Unas, last king of the Fifth Dynasty.',
     refs: 'Pyramid Texts of Unas',
     summary: 'Spells to lift the king to the stars are carved in the burial chamber of Unas. They are among the oldest religious writings in the world.',
-    painting: { search: 'Pyramid texts Unas burial chamber', artist: 'Photograph', title: 'Pyramid Texts in the pyramid of Unas', year: 'c. 2350 BC', mode: 'soft' },
+    painting: { file: 'File:Burial chamber in Unas\' pyramid.jpg', search: 'Pyramid texts Unas burial chamber', artist: 'Photograph', title: 'Pyramid Texts in the pyramid of Unas', year: 'c. 2350 BC', mode: 'soft' },
   },
   {
     id: 'mentuhotep', year: -2040, lane: 'egypt', tier: 'major', category: 'power',
@@ -71,7 +71,7 @@ export const EGYPT = [
     dateNote: 'He reigned c. 2061–2010 BC by the UCLA chronology.',
     refs: '',
     summary: 'After more than a century of rival kings, a prince of Thebes conquers the north. The Middle Kingdom begins, a golden age of Egyptian writing.',
-    painting: { search: ['Mentuhotep II statue Cairo museum', 'Mentuhotep II'], artist: 'Egyptian sculptor', title: 'Seated statue of Mentuhotep II', year: 'c. 2030 BC' },
+    painting: { file: 'File:Ägyptisches Museum Kairo 2019-11-09 Mentuhotep II 02.jpg', search: ['Mentuhotep II statue Cairo museum', 'Mentuhotep II'], artist: 'Egyptian sculptor', title: 'Seated statue of Mentuhotep II', year: 'c. 2030 BC' },
   },
   {
     id: 'sinuhe', year: -1900, lane: 'egypt', tier: 'minor', category: 'culture',
@@ -80,7 +80,7 @@ export const EGYPT = [
     dateNote: 'The oldest copies are from c. 1800 BC. Whether Sinuhe ever lived is unknown.',
     refs: 'The Tale of Sinuhe',
     summary: 'A courtier panics when the king is murdered and flees to Syria. He grows rich and old there, and longs only to be buried at home. Egyptians copied the tale for centuries.',
-    painting: { search: ['Meketre model boat Metropolitan Museum', 'Meketre model'], artist: 'Egyptian woodcarvers', title: 'Model boat from the tomb of Meketre', year: 'c. 1980 BC' },
+    painting: { file: 'File:Model Cattle stable from the tomb of Meketre MET DT234927.jpg', search: ['Meketre model boat Metropolitan Museum', 'Meketre model'], artist: 'Egyptian model-maker', title: 'Model cattle stable from the tomb of Meketre', year: 'c. 1980 BC' },
   },
   {
     id: 'hyksos', year: -1640, lane: 'egypt', tier: 'minor', category: 'power',
@@ -89,7 +89,7 @@ export const EGYPT = [
     dateNote: 'Digs at their capital Avaris show settlers from the Levant had lived there for generations, more than a sudden invasion.',
     refs: 'Manetho, in Josephus, Against Apion I',
     summary: 'Kings of foreign descent rule the north from Avaris. They bring the horse and the war chariot, which Egypt will soon use against them.',
-    painting: { search: ['Beni Hasan Khnumhotep II Asiatics procession', 'Beni Hassan Aamu'], artist: 'Egyptian painter', title: 'Asiatic visitors, tomb of Khnumhotep II at Beni Hasan', year: 'c. 1890 BC', mode: 'soft' },
+    painting: { file: 'File:Procession of the Aamu, Tomb of Khnumhotep II (composite).jpg', search: ['Beni Hasan Khnumhotep II Asiatics procession', 'Beni Hassan Aamu'], artist: 'Egyptian painter', title: 'Asiatic visitors, tomb of Khnumhotep II at Beni Hasan', year: 'c. 1890 BC', mode: 'soft' },
   },
   {
     id: 'ahmose', year: -1530, lane: 'egypt', tier: 'major', category: 'war',
@@ -98,7 +98,7 @@ export const EGYPT = [
     dateNote: 'A soldier, Ahmose son of Ebana, had the campaign carved in his tomb.',
     refs: 'Inscription of Ahmose son of Ebana',
     summary: 'King Ahmose of Thebes takes Avaris, chases the Hyksos into Canaan, and founds the New Kingdom. For the next four centuries Egypt is an empire.',
-    painting: { search: ['Ahmose I axe Ahhotep', 'Ahmose I'], artist: 'Egyptian smiths', title: 'Ceremonial axe of Ahmose I', year: 'c. 1530 BC' },
+    painting: { file: 'File:Ceremonial axe of Ahmose I. Luxor Museum.jpg', search: ['Ahmose I axe Ahhotep', 'Ahmose I'], artist: 'Egyptian smiths', title: 'Ceremonial axe of Ahmose I', year: 'c. 1530 BC' },
   },
   {
     id: 'hatshepsut', year: -1479, lane: 'egypt', tier: 'major', category: 'power',
@@ -116,7 +116,7 @@ export const EGYPT = [
     dateNote: 'The first battle recorded in any detail, on the walls of Karnak. Some chronologies place it in 1479 or 1469 BC.',
     refs: 'Annals of Thutmose III, Karnak',
     summary: 'Thutmose III takes the narrow pass his generals warn him against, surprises the kings of Canaan, and besieges Megiddo for seven months. He makes Egypt an empire from Nubia to the Euphrates.',
-    painting: { search: 'Thutmose III statue Luxor Museum', artist: 'Egyptian sculptor', title: 'Thutmose III', year: 'c. 1450 BC' },
+    painting: { file: 'File:Luxor Museum Statue Thutmosis III. 07.jpg', search: 'Thutmose III statue Luxor Museum', artist: 'Egyptian sculptor', title: 'Thutmose III', year: 'c. 1450 BC' },
   },
   {
     id: 'amenhotep-iii', year: -1370, lane: 'egypt', tier: 'minor', category: 'power',
@@ -125,7 +125,7 @@ export const EGYPT = [
     dateNote: 'Regnal dates from the UCLA chronology.',
     refs: '',
     summary: 'Egypt is at its richest. Amenhotep and Queen Tiye build Luxor temple and set up two giant statues, later called the Colossi of Memnon, which Greek tourists hear singing at dawn.',
-    painting: { search: ['David Roberts Colossi of Memnon Thebes', 'Colossi of Memnon'], artist: 'David Roberts', title: 'The Colossi of Memnon', year: '1840s', mode: 'soft' },
+    painting: { file: 'File:Illustration by David Roberts, digitally enhanced by rawpixel-com 9.jpg', search: ['David Roberts Colossi of Memnon Thebes', 'Colossi of Memnon'], artist: 'David Roberts', title: 'The Colossi of Memnon', year: '1840s', mode: 'soft' },
   },
   {
     id: 'akhenaten', year: -1350, lane: 'egypt', tier: 'major', category: 'faith',
@@ -143,7 +143,7 @@ export const EGYPT = [
     dateNote: 'Found in the sculptor Thutmose’s workshop at Amarna in 1912. Egypt has asked for it back.',
     refs: '',
     summary: 'Akhenaten’s queen is shown beside him as an equal, even striking down enemies. Her painted bust becomes one of the best-known faces in the world.',
-    painting: { search: 'Nefertiti bust Neues Museum', artist: 'Thutmose', title: 'Bust of Nefertiti', year: 'c. 1345 BC' },
+    painting: { file: 'File:Nofretete Neues Museum.jpg', search: 'Nefertiti bust Neues Museum', artist: 'Thutmose', title: 'Bust of Nefertiti', year: 'c. 1345 BC' },
   },
   {
     id: 'tutankhamun', year: -1323, lane: 'egypt', tier: 'major', category: 'power',
@@ -170,7 +170,7 @@ export const EGYPT = [
     dateNote: 'Dated by the twenty-first year of Ramesses II. Copies survive from both sides, in Egyptian and Akkadian.',
     refs: 'Treaty of Ramesses II and Hattusili III',
     summary: 'Sixteen years after they fought at Kadesh, Egypt and the Hittites promise peace, help against enemies, and the return of runaways. A copy hangs at the United Nations.',
-    painting: { search: 'Treaty of Kadesh tablet Istanbul Archaeology Museum', artist: 'Hittite scribes', title: 'The Treaty of Kadesh', year: 'c. 1259 BC', mode: 'soft' },
+    painting: { file: 'File:1. Part of the clay tablet of Kadesh Treaty, written in Akkadian. 1269 BCE. From Boğazköy, Turkey. Clay tablet. Museum of the Ancient Orient, Istanbul, Turkey.jpg', search: 'Treaty of Kadesh tablet Istanbul Archaeology Museum', artist: 'Hittite scribes', title: 'The Treaty of Kadesh', year: 'c. 1259 BC', mode: 'soft' },
   },
   {
     id: 'book-dead', year: -1250, lane: 'egypt', tier: 'minor', category: 'faith',
@@ -179,7 +179,7 @@ export const EGYPT = [
     dateNote: 'The papyrus of the scribe Ani, the finest known copy, dates from about this time; the spells grew up from c. 1550 BC.',
     refs: 'Papyrus of Ani, spell 125',
     summary: 'Rolls of spells guide the dead past monsters to the hall where the heart is weighed against a feather. The honest go on to the Field of Reeds.',
-    painting: { search: ['Papyrus of Ani weighing of the heart', 'Book of the Dead Hunefer weighing'], artist: 'Egyptian painter', title: 'The Weighing of the Heart, Papyrus of Ani', year: 'c. 1250 BC', mode: 'soft' },
+    painting: { file: 'File:The Heart of Ani Being Weighed in the Balance. (1902) - TIMEA.jpg', search: ['Papyrus of Ani weighing of the heart', 'Book of the Dead Hunefer weighing'], artist: 'After the Papyrus of Ani', title: 'The Heart of Ani Being Weighed in the Balance', year: '1902', mode: 'soft' },
   },
   {
     id: 'merneptah', year: -1208, lane: 'egypt', tier: 'minor', category: 'war',
@@ -197,7 +197,7 @@ export const EGYPT = [
     dateNote: 'The eighth year of Ramesses III. Who they were and why they came is still debated.',
     refs: 'Medinet Habu inscriptions',
     summary: 'All around the eastern Mediterranean, cities burn and kingdoms fall. Ramesses III stops the raiders in the mouths of the Nile and carves the battle on his temple.',
-    painting: { search: ['Medinet Habu Sea Peoples relief naval battle', 'Sea Peoples Medinet Habu'], artist: 'Egyptian sculptors', title: 'Sea battle relief, Medinet Habu', year: 'c. 1175 BC', mode: 'soft' },
+    painting: { file: 'File:Theban region, Medinet Habu, 19th century pictures, 1870-1896, photo 48 of 51 - Archivio fotografico Museo Egizio, Turin INV10 009.jpg', search: ['Medinet Habu Sea Peoples relief naval battle', 'Sea Peoples Medinet Habu'], artist: 'Antonio Beato', title: 'The reliefs of Medinet Habu', year: '1870–96', mode: 'soft' },
   },
   {
     id: 'tomb-robbers', year: -1110, lane: 'egypt', tier: 'minor', category: 'people',
@@ -206,7 +206,7 @@ export const EGYPT = [
     dateNote: 'Papyri of the reign of Ramesses IX record the confessions.',
     refs: 'Papyrus Leopold II–Amherst',
     summary: 'As the state weakens and workers go unpaid, gangs tunnel into royal tombs at Thebes. One stonemason tells the court how he stripped the gold from a king’s mummy and burned the coffins.',
-    painting: { search: 'Tomb of Sennedjem Deir el-Medina painting', artist: 'Egyptian painter', title: 'Workers, tomb of Sennedjem', year: 'c. 1250 BC', mode: 'soft' },
+    painting: { file: 'File:Theban region, Deir el-Medina, TT1, tomb of Sennedjem, 1905-1914, photo 6 of 9 - Archivio fotografico Museo Egizio, Turin C00079.jpg', search: 'Tomb of Sennedjem Deir el-Medina painting', artist: 'Photograph', title: 'Tomb of Sennedjem, Deir el-Medina', year: '1905–14', mode: 'soft' },
   },
   {
     id: 'shoshenq', year: -925, lane: 'egypt', tier: 'minor', category: 'war',
@@ -215,7 +215,7 @@ export const EGYPT = [
     dateNote: 'Usually identified with the Bible’s Shishak, though the towns listed at Karnak do not include Jerusalem.',
     refs: '1 Kings 14:25–26; Bubastite Portal, Karnak',
     summary: 'A pharaoh of Libyan descent leads an army through Israel and Judah and carves the names of the towns he took at Karnak.',
-    painting: { search: ['Bubastite Portal Karnak Shoshenq', 'Shoshenq I'], artist: 'Egyptian sculptors', title: 'The Bubastite Portal, Karnak', year: 'c. 925 BC', mode: 'soft' },
+    painting: { file: 'File:Shoshenq I by Rosellini.jpg', search: ['Bubastite Portal Karnak Shoshenq', 'Shoshenq I'], artist: 'Ippolito Rosellini', title: 'Shoshenq I', year: '1832', mode: 'soft' },
   },
   {
     id: 'piye', year: -728, lane: 'egypt', tier: 'major', category: 'war',
@@ -224,7 +224,7 @@ export const EGYPT = [
     dateNote: 'Told on Piye’s victory stela from Gebel Barkal.',
     refs: 'Victory Stela of Piye',
     summary: 'Piye of Kush sails down the Nile and takes the submission of Egypt’s quarrelling princes, scolding one of them for starving his horses. His family rules both lands for about seventy years.',
-    painting: { search: ['Sphinx of Taharqo British Museum', 'Taharqa statue'], artist: 'Kushite sculptor', title: 'Sphinx of Taharqo', year: 'c. 680 BC' },
+    painting: { file: 'File:Sphinx of Taharqo.jpg', search: ['Sphinx of Taharqo British Museum', 'Taharqa statue'], artist: 'Kushite sculptor', title: 'Sphinx of Taharqo', year: 'c. 680 BC' },
   },
   {
     id: 'thebes-sacked', year: -663, lane: 'egypt', tier: 'minor', category: 'war',
@@ -233,7 +233,7 @@ export const EGYPT = [
     dateNote: 'Recorded in the annals of Ashurbanipal and remembered in Nahum 3:8.',
     refs: 'Annals of Ashurbanipal; Nahum 3:8–10',
     summary: 'Assyrian troops march the length of Egypt and strip the richest city on the Nile, taking two great obelisks. The Nubian kings never come back.',
-    painting: { search: ['David Roberts Karnak', 'David Roberts Thebes Luxor'], artist: 'David Roberts', title: 'Ruins of Karnak', year: '1838', mode: 'soft' },
+    painting: { file: 'File:David Roberts - The Great Temple of Amon Karnak, The Hypostyle Hall - Google Art Project.jpg', search: ['David Roberts Karnak', 'David Roberts Thebes Luxor'], artist: 'David Roberts', title: 'The Great Temple of Amun, Karnak: the Hypostyle Hall', year: '1838', mode: 'soft' },
   },
   {
     id: 'necho', year: -600, lane: 'egypt', tier: 'minor', category: 'travel',
@@ -251,7 +251,7 @@ export const EGYPT = [
     dateNote: 'Herodotus paints Cambyses as mad; Egyptian inscriptions show him acting as a proper pharaoh.',
     refs: 'Herodotus III.1–38; Statue of Udjahorresnet',
     summary: 'Cambyses, son of Cyrus, defeats the last king of the Twenty-sixth Dynasty at Pelusium. Egypt becomes a Persian province.',
-    painting: { search: ['Adrien Guignet Cambyse et Psamménite', 'Cambyses Pelusium'], artist: 'Adrien Guignet', title: 'Cambyses and Psammetichus', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:Cambyse et Psamménite - Adrien Guignet - Musée du Louvre Peintures INV 5255 ; LP 4743.jpg', search: ['Adrien Guignet Cambyse et Psamménite', 'Cambyses Pelusium'], artist: 'Adrien Guignet', title: 'Cambyses and Psammetichus', year: '19th century', mode: 'soft' },
   },
   {
     id: 'herodotus-egypt', year: -450, lane: 'egypt', tier: 'minor', category: 'travel',
@@ -260,7 +260,7 @@ export const EGYPT = [
     dateNote: 'Some scholars doubt he saw all he claims.',
     refs: 'Herodotus, Histories II',
     summary: 'A Greek traveller asks the priests about everything: mummies, crocodiles, cats and why the Nile floods. Egypt, he repeats, is “the gift of the river”.',
-    painting: { search: ['Herodotus bust Metropolitan Museum', 'Herodotus bust'], artist: 'Roman copy', title: 'Bust of Herodotus', year: '2nd century' },
+    painting: { file: 'File:Marble bust of Herodotos MET DT11742 (cropped).jpg', search: ['Herodotus bust Metropolitan Museum', 'Herodotus bust'], artist: 'Roman copy', title: 'Bust of Herodotus', year: '2nd century' },
   },
   {
     id: 'alexandria', year: -331, lane: 'egypt', tier: 'major', category: 'building',
@@ -287,7 +287,7 @@ export const EGYPT = [
     dateNote: 'Finished under Ptolemy II. Earthquakes had ruined it by the 14th century, and divers have found its blocks.',
     refs: 'Strabo XVII.1.6',
     summary: 'On the island of Pharos rises a tower around a hundred metres tall, with a fire burning at the top. It is counted among the Seven Wonders.',
-    painting: { search: ['Lighthouse of Alexandria Thiersch', 'Pharos of Alexandria'], artist: 'Hermann Thiersch', title: 'The Pharos of Alexandria', year: '1909' },
+    painting: { file: 'File:Lighthouse - Thiersch.png', search: ['Lighthouse of Alexandria Thiersch', 'Pharos of Alexandria'], artist: 'Hermann Thiersch', title: 'The Pharos of Alexandria', year: '1909' },
   },
   {
     id: 'rosetta', year: -196, lane: 'egypt', tier: 'major', category: 'culture',
@@ -323,7 +323,7 @@ export const EGYPT = [
     dateNote: 'Dated by hairstyles, jewellery and archaeology.',
     refs: '',
     summary: 'In Roman Egypt people are mummified with a painted portrait over the face. Nearly a thousand survive, looking straight at us.',
-    painting: { search: ['Fayum mummy portrait Pushkin Museum', 'Fayum mummy portrait'], artist: 'Unknown painter', title: 'Mummy portrait from the Fayum', year: '2nd century' },
+    painting: { file: 'File:Fayum egyptian funerary portrait 1627 NAMAthens.jpg', search: ['Fayum mummy portrait Pushkin Museum', 'Fayum mummy portrait'], artist: 'Unknown painter', title: 'Mummy portrait from the Fayum', year: '2nd century' },
   },
   {
     id: 'last-hieroglyph', year: 394, lane: 'egypt', tier: 'minor', category: 'culture',
@@ -332,7 +332,7 @@ export const EGYPT = [
     dateNote: 'The inscription is dated, in the temple of Isis at Philae.',
     refs: '',
     summary: 'A priest at Philae carves a short prayer. It is the last known use of a script more than three thousand years old, and soon nobody can read it.',
-    painting: { search: ['David Roberts Philae temple', 'Philae temple painting'], artist: 'David Roberts', title: 'The Temple of Philae', year: '1838', mode: 'soft' },
+    painting: { file: 'File:David Roberts Temple Island Philae.jpg', search: ['David Roberts Philae temple', 'Philae temple painting'], artist: 'David Roberts', title: 'The Temple of Philae', year: '1838', mode: 'soft' },
   },
   {
     id: 'hypatia', year: 415, lane: 'egypt', tier: 'minor', category: 'people',
@@ -341,7 +341,7 @@ export const EGYPT = [
     dateNote: 'Socrates of Constantinople, a Christian writer, condemned it within a generation.',
     refs: 'Socrates Scholasticus, Church History VII.15',
     summary: 'Hypatia teaches mathematics and philosophy in Alexandria. Caught in a quarrel between the governor and the bishop, she is dragged from her carriage and killed by a Christian mob.',
-    painting: { search: 'Charles William Mitchell Hypatia', artist: 'Charles William Mitchell', title: 'Hypatia', year: '1885' },
+    painting: { file: 'File:Hypatia (Charles Mitchell).jpg', search: 'Charles William Mitchell Hypatia', artist: 'Charles William Mitchell', title: 'Hypatia', year: '1885' },
   },
   {
     id: 'arab-egypt', year: 641, lane: 'egypt', tier: 'major', category: 'war',
@@ -350,7 +350,7 @@ export const EGYPT = [
     dateNote: 'John of Nikiu, an Egyptian bishop, gives the nearest account. The story that the Arabs burned the Library is first told centuries later.',
     refs: 'John of Nikiu, Chronicle',
     summary: 'Amr ibn al-As takes the fortress of Babylon and then Alexandria. He founds Fustat, the seed of Cairo, and over the centuries Egypt becomes Arabic-speaking and mostly Muslim.',
-    painting: { search: ['Mosque of Amr ibn al-As Cairo Gérôme', 'Mosque of Amr Cairo'], artist: 'Photograph', title: 'The Mosque of Amr ibn al-As', year: 'founded 642', mode: 'soft' },
+    painting: { file: 'File:Jean-Léon Gérôme - Prayers in the Mosque (1892) (Sotheby\'s).jpg', search: ['Mosque of Amr ibn al-As Cairo Gérôme', 'Mosque of Amr Cairo'], artist: 'Jean-Léon Gérôme', title: 'Prayers in the Mosque', year: '1892', mode: 'soft' },
   },
   {
     id: 'cairo', year: 969, lane: 'egypt', tier: 'major', category: 'building',
@@ -359,7 +359,7 @@ export const EGYPT = [
     dateNote: 'Al-Azhar held its first prayers in 972.',
     refs: '',
     summary: 'The Fatimid caliphs come from Tunisia and lay out a new royal city, al-Qahira. Its mosque of al-Azhar grows into one of the oldest universities in the world.',
-    painting: { search: ['David Roberts Cairo Bab Zuweila', 'David Roberts Cairo mosque'], artist: 'David Roberts', title: 'Bab Zuweila, Cairo', year: '1840s', mode: 'soft' },
+    painting: { file: 'File:David Roberts - Interior of the Mosque of Metwalis, Cairo - NG 2829 - National Galleries of Scotland.jpg', search: ['David Roberts Cairo Bab Zuweila', 'David Roberts Cairo mosque'], artist: 'David Roberts', title: 'Interior of the Mosque of the Metwalis, Cairo', year: '19th century', mode: 'soft' },
   },
   {
     id: 'saladin', year: 1187, lane: 'egypt', tier: 'major', category: 'war',
@@ -368,7 +368,7 @@ export const EGYPT = [
     dateNote: 'Jerusalem surrendered to him on 2 October 1187.',
     refs: 'Baha ad-Din, Life of Saladin',
     summary: 'Saladin ends the Fatimid line, unites Egypt and Syria, and wins Jerusalem back from the Crusaders. He lets its people buy their freedom, and his enemies admire him.',
-    painting: { search: ['Cristofano dell\'Altissimo Saladin', 'Saladin Doré'], artist: 'Cristofano dell’Altissimo', title: 'Saladin', year: 'before 1568' },
+    painting: { file: 'File:Cristofano dell\'Altissimo Saladin, Sultan von Aegypten.jpg', search: ['Cristofano dell\'Altissimo Saladin', 'Saladin Doré'], artist: 'Cristofano dell’Altissimo', title: 'Saladin', year: 'before 1568' },
   },
   {
     id: 'ain-jalut', year: 1260, lane: 'egypt', tier: 'minor', category: 'war',
@@ -386,7 +386,7 @@ export const EGYPT = [
     dateNote: 'Al-Umari collected the stories in Cairo a few years later.',
     refs: 'Al-Umari, Masalik al-absar',
     summary: 'On his way to Mecca, the king of Mali spends and gives away so much gold in Cairo that its price stays low for years.',
-    painting: { search: 'Mansa Musa Catalan Atlas', artist: 'Attributed to Abraham Cresques', title: 'Mansa Musa, Catalan Atlas', year: '1375' },
+    painting: { file: 'File:Catalan Atlas BNF Sheet 6 Mansa Musa (cropped).jpg', search: 'Mansa Musa Catalan Atlas', artist: 'Attributed to Abraham Cresques', title: 'Mansa Musa, Catalan Atlas', year: '1375' },
   },
   {
     id: 'ottoman-egypt', year: 1517, lane: 'egypt', tier: 'minor', category: 'war',
@@ -404,7 +404,7 @@ export const EGYPT = [
     dateNote: 'The Battle of the Pyramids was fought on 21 July 1798; Nelson sank the French fleet ten days later.',
     refs: 'Al-Jabarti, Chronicle of the French Occupation',
     summary: 'A French army lands with 160 scholars and artists. The army fails, but the scholars’ Description of Egypt starts a craze, and their soldiers find the Rosetta Stone.',
-    painting: { search: ['Lejeune Battle of the Pyramids', 'Gros Battle of the Pyramids'], artist: 'Louis-François Lejeune', title: 'The Battle of the Pyramids', year: '1808', mode: 'soft' },
+    painting: { file: 'File:Battle of the Pyramids (by Louis-François Lejeune).jpg', search: ['Lejeune Battle of the Pyramids', 'Gros Battle of the Pyramids'], artist: 'Louis-François Lejeune', title: 'The Battle of the Pyramids', year: '1808', mode: 'soft' },
   },
   {
     id: 'champollion', year: 1822, lane: 'egypt', tier: 'major', category: 'culture',
@@ -413,7 +413,7 @@ export const EGYPT = [
     dateNote: 'The date his letter was read in Paris. Thomas Young had made the first steps.',
     refs: 'Champollion, Lettre à M. Dacier',
     summary: 'Using the Rosetta Stone and his knowledge of Coptic, Jean-François Champollion works out how hieroglyphs spell sounds. After fourteen centuries Egypt can speak again.',
-    painting: { search: 'Léon Cogniet Champollion', artist: 'Léon Cogniet', title: 'Jean-François Champollion', year: '1831' },
+    painting: { file: 'File:Jean-François Champollion, by Léon Cogniet.jpg', search: 'Léon Cogniet Champollion', artist: 'Léon Cogniet', title: 'Jean-François Champollion', year: '1831' },
   },
   {
     id: 'suez', year: 1869, lane: 'egypt', tier: 'minor', category: 'building',

@@ -6,7 +6,7 @@
   "date": "2013-10-30 13:59:41",
   "file": "File:Am I not a Man and a Brother, medallion modelled by William H. Hackwood, Wedgwood, Etruria, England, c. 1786, tinted stoneware - Brooklyn Museum - DSC09289.JPG",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Am_I_not_a_Man_and_a_Brother,_medallion_modelled_by_William_H._Hackwood,_Wedgwood,_Etruria,_England,_c._1786,_tinted_stoneware_-_Brooklyn_Museum_-_DSC09289.JPG",
   "painting": "paintings/abolition.jpg",
   "size": [
@@ -54,7 +54,7 @@
   "date": "1st century CE. 2015-07-29 13:01:41 for photograph",
   "file": "File:MANNapoli 124545 plato's academy mosaic.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:MANNapoli_124545_plato%27s_academy_mosaic.jpg",
   "painting": "paintings/academy-closes.jpg",
   "size": [
@@ -70,7 +70,7 @@
   "date": "1672date QS:P571,+1672-00-00T00:00:00Z/9",
   "file": "File:Castro Battle of Actium.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Castro_Battle_of_Actium.jpg",
   "painting": "paintings/actium.jpg",
   "size": [
@@ -102,7 +102,7 @@
   "date": "5 October 2023, 15:24:22",
   "file": "File:10 2023 - Palazzo Altemps, Roma, Lazio, 00186, Italia - Sarcofago Grande Ludovisi (Grande Ludovisi sarcophagus) - Arte Romana - Photo Paolo Villa FO232047 ombre gimp bis.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:10_2023_-_Palazzo_Altemps,_Roma,_Lazio,_00186,_Italia_-_Sarcofago_Grande_Ludovisi_(Grande_Ludovisi_sarcophagus)_-_Arte_Romana_-_Photo_Paolo_Villa_FO232047_ombre_gimp_bis.jpg",
   "painting": "paintings/adrianople.jpg",
   "size": [
@@ -150,7 +150,7 @@
   "date": "2017-03-08 12:02:20",
   "file": "File:Ceremonial axe of Ahmose I. Luxor Museum.jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ceremonial_axe_of_Ahmose_I._Luxor_Museum.jpg",
   "painting": "paintings/ahmose.jpg",
   "size": [
@@ -198,7 +198,7 @@
   "date": "1899date QS:P571,+1899-00-00T00:00:00Z/9",
   "file": "File:Lionel Royer - Vercingetorix Throwing down His Weapons at the feet of Julius Caesar.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg",
   "painting": "paintings/alesia.jpg",
   "size": [
@@ -214,7 +214,7 @@
   "date": "",
   "file": "File:The Death of Alexander the Great after the painting by Karl von Piloty (1886).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Death_of_Alexander_the_Great_after_the_painting_by_Karl_von_Piloty_(1886).jpg",
   "painting": "paintings/alexander-dies.jpg",
   "size": [
@@ -262,7 +262,7 @@
   "date": "2017-11-17 11:08:59",
   "file": "File:Illustration by David Roberts, digitally enhanced by rawpixel-com 9.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Illustration_by_David_Roberts,_digitally_enhanced_by_rawpixel-com_9.jpg",
   "painting": "paintings/amenhotep-iii.jpg",
   "size": [
@@ -278,7 +278,7 @@
   "date": "1820, placed 1826",
   "file": "File:Surrender of Lord Cornwallis.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Surrender_of_Lord_Cornwallis.jpg",
   "painting": "paintings/america-lost.jpg",
   "size": [
@@ -310,7 +310,7 @@
   "date": "12th centurydate QS:P,+1150-00-00T00:00:00Z/7",
   "file": "File:Li Zhao Dao Tang Ming Huang to Shu.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Li_Zhao_Dao_Tang_Ming_Huang_to_Shu.jpg",
   "painting": "paintings/an-lushan.jpg",
   "size": [
@@ -342,7 +342,7 @@
   "date": "",
   "file": "File:Kopie naar Hans Holbein de Jonge (1497of98-1543) - Anne Bullen (Anne Boleyn) - Hever Castle 8-05-2017 11-48-55.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Kopie_naar_Hans_Holbein_de_Jonge_(1497of98-1543)_-_Anne_Bullen_(Anne_Boleyn)_-_Hever_Castle_8-05-2017_11-48-55.jpg",
   "painting": "paintings/anne-boleyn.jpg",
   "size": [
@@ -358,7 +358,7 @@
   "date": "",
   "file": "File:Annunciation (Leonardo).jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Annunciation_(Leonardo).jpg",
   "painting": "paintings/annunciation.jpg",
   "size": [
@@ -374,7 +374,7 @@
   "date": "2018-08-30",
   "file": "File:Antikythera Mechanism - National Archaeological Museum, Athens by Joy of Museum.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Mechanism_-_National_Archaeological_Museum,_Athens_by_Joy_of_Museum.jpg",
   "painting": "paintings/antikythera.jpg",
   "size": [
@@ -390,7 +390,7 @@
   "date": "1869date QS:P571,+1869-00-00T00:00:00Z/9",
   "file": "File:Jules Elie Delaunay - The Plague in Rome - 72.128 - Minneapolis Institute of Arts.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jules_Elie_Delaunay_-_The_Plague_in_Rome_-_72.128_-_Minneapolis_Institute_of_Arts.jpg",
   "painting": "paintings/antonine-plague.jpg",
   "size": [
@@ -406,7 +406,7 @@
   "date": "By 1905",
   "file": "File:Hermann (David Salomon) Corrodi, Roman Aqueduct on the Appia Antica at Sunset.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hermann_(David_Salomon)_Corrodi,_Roman_Aqueduct_on_the_Appia_Antica_at_Sunset.jpg",
   "painting": "paintings/appian-way.jpg",
   "size": [
@@ -422,7 +422,7 @@
   "date": "1476",
   "file": "File:St-thomas-aquinas.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
   "painting": "paintings/aquinas.jpg",
   "size": [
@@ -438,7 +438,7 @@
   "date": "1892",
   "file": "File:Jean-Léon Gérôme - Prayers in the Mosque (1892) (Sotheby's).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Prayers_in_the_Mosque_(1892)_(Sotheby%27s).jpg",
   "painting": "paintings/arab-egypt.jpg",
   "size": [
@@ -454,7 +454,7 @@
   "date": "circa 1620date QS:P571,+1620-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Domenico-Fetti Archimedes 1620.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
   "painting": "paintings/archimedes.jpg",
   "size": [
@@ -486,7 +486,7 @@
   "date": "1653date QS:P571,+1653-00-00T00:00:00Z/9",
   "file": "File:Rembrandt - Aristotle with a Bust of Homer - WGA19232.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg",
   "painting": "paintings/aristotle.jpg",
   "size": [
@@ -518,7 +518,7 @@
   "date": "1903",
   "file": "File:Charles Ernest Butler - King Arthur.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Charles_Ernest_Butler_-_King_Arthur.jpg",
   "painting": "paintings/arthur.jpg",
   "size": [
@@ -534,7 +534,7 @@
   "date": "2018-11-18 12:49",
   "file": "File:Exhibition I am Ashurbanipal king of the world, king of Assyria, British Museum (45972455081).jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Exhibition_I_am_Ashurbanipal_king_of_the_world,_king_of_Assyria,_British_Museum_(45972455081).jpg",
   "painting": "paintings/ashurbanipal.jpg",
   "size": [
@@ -550,7 +550,7 @@
   "date": "2016-08-01 17:54:25",
   "file": "File:Ancient Assyria Lamassu (Winged Bull) from Nimrud, 9th C. BC.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ancient_Assyria_Lamassu_(Winged_Bull)_from_Nimrud,_9th_C._BC.jpg",
   "painting": "paintings/ashurnasirpal.jpg",
   "size": [
@@ -598,7 +598,7 @@
   "date": "1881-01-01",
   "file": "File:Lysander has the walls of Athens demolished.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lysander_has_the_walls_of_Athens_demolished.jpg",
   "painting": "paintings/athens-falls.jpg",
   "size": [
@@ -614,7 +614,7 @@
   "date": "between circa 1652 and circa 1654date QS:P571,+1652-00-00T00:00:00Z/8,P1319,+1652-00-00T00:00:00Z/9,P1326,+1654-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Plague in an Ancient City LACMA AC1997.10.1 (1 of 2).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Plague_in_an_Ancient_City_LACMA_AC1997.10.1_(1_of_2).jpg",
   "painting": "paintings/athens-plague.jpg",
   "size": [
@@ -630,7 +630,7 @@
   "date": "1514date QS:P571,+1514-00-00T00:00:00Z/9",
   "file": "File:Raphael - The Meeting of Leo the Great and Attila.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Meeting_of_Leo_the_Great_and_Attila.jpg",
   "painting": "paintings/attila.jpg",
   "size": [
@@ -646,7 +646,7 @@
   "date": "1920",
   "file": "File:A history of mediæval and modern Europe for secondary schools (1920) (14577762929).jpg",
   "license": "No restrictions",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:A_history_of_medi%C3%A6val_and_modern_Europe_for_secondary_schools_(1920)_(14577762929).jpg",
   "painting": "paintings/augsburg.jpg",
   "size": [
@@ -678,7 +678,7 @@
   "date": "between circa 1645 and circa 1650date QS:P571,+1650-00-00T00:00:00Z/7,P1319,+1645-00-00T00:00:00Z/9,P1326,+1650-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Saint Augustine by Philippe de Champaigne.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
   "painting": "paintings/augustine-hippo.jpg",
   "size": [
@@ -710,7 +710,7 @@
   "date": "1810date QS:P571,+1810-00-00T00:00:00Z/9",
   "file": "File:La bataille d'Austerlitz. 2 decembre 1805 (François Gérard).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:La_bataille_d%27Austerlitz._2_decembre_1805_(Fran%C3%A7ois_G%C3%A9rard).jpg",
   "painting": "paintings/austerlitz.jpg",
   "size": [
@@ -726,7 +726,7 @@
   "date": "2017-08-06 12:44:00",
   "file": "File:Avebury henge.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Avebury_henge.jpg",
   "painting": "paintings/avebury.jpg",
   "size": [
@@ -758,7 +758,7 @@
   "date": "1910sdate QS:P,+1910-00-00T00:00:00Z/8 (date of picture)",
   "file": "File:William Joseph Seymour.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:William_Joseph_Seymour.jpg",
   "painting": "paintings/azusa.jpg",
   "size": [
@@ -838,7 +838,7 @@
   "date": "1905",
   "file": "File:Bank of England Charter sealing 1694.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Bank_of_England_Charter_sealing_1694.jpg",
   "painting": "paintings/bank-england.jpg",
   "size": [
@@ -854,7 +854,7 @@
   "date": "1440sdate QS:P,+1440-00-00T00:00:00Z/8",
   "file": "File:Battle of Bannockburn.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Bannockburn.jpg",
   "painting": "paintings/bannockburn.jpg",
   "size": [
@@ -902,7 +902,7 @@
   "date": "11th centurydate QS:P,+1050-00-00T00:00:00Z/7",
   "file": "File:Basilios II.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Basilios_II.jpg",
   "painting": "paintings/basil.jpg",
   "size": [
@@ -918,7 +918,7 @@
   "date": "2007-10-31",
   "file": "File:Sulis Minerva head Bath.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sulis_Minerva_head_Bath.jpg",
   "painting": "paintings/bath.jpg",
   "size": [
@@ -934,7 +934,7 @@
   "date": "1654date QS:P571,+1654-00-00T00:00:00Z/9",
   "file": "File:Rembrandt - Bathsheba at Her Bath - WGA19090.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Bathsheba_at_Her_Bath_-_WGA19090.jpg",
   "painting": "paintings/bathsheba.jpg",
   "size": [
@@ -966,7 +966,7 @@
   "date": "circa 1200date QS:P,+1200-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Thomas Becket Murder.JPG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Thomas_Becket_Murder.JPG",
   "painting": "paintings/becket.jpg",
   "size": [
@@ -982,7 +982,7 @@
   "date": "Unknown date",
   "file": "File:James Doyle Penrose - The last chapter (Bonhams 2010).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:James_Doyle_Penrose_-_The_last_chapter_(Bonhams_2010).jpg",
   "painting": "paintings/bede.jpg",
   "size": [
@@ -998,7 +998,7 @@
   "date": "2019-01-20 07:54:43",
   "file": "File:Behistun relief Darius.jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Behistun_relief_Darius.jpg",
   "painting": "paintings/behistun.jpg",
   "size": [
@@ -1062,7 +1062,7 @@
   "date": "2014-01-29 13:31:34",
   "file": "File:The Black Obelisk of Shalmaneser III, 9th century BC, from Nimrud, Iraq. The British Museum.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Black_Obelisk_of_Shalmaneser_III,_9th_century_BC,_from_Nimrud,_Iraq._The_British_Museum.jpg",
   "painting": "paintings/black-obelisk.jpg",
   "size": [
@@ -1078,7 +1078,7 @@
   "date": "late 19th centurydate QS:P571,+1850-00-00T00:00:00Z/7",
   "file": "File:Duke-of-Marlborough-signing-Despatch-Blenheim-Bavaria-1704.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Duke-of-Marlborough-signing-Despatch-Blenheim-Bavaria-1704.jpg",
   "painting": "paintings/blenheim.jpg",
   "size": [
@@ -1094,7 +1094,7 @@
   "date": "1902",
   "file": "File:The Heart of Ani Being Weighed in the Balance. (1902) - TIMEA.jpg",
   "license": "CC BY-SA 2.5",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Heart_of_Ani_Being_Weighed_in_the_Balance._(1902)_-_TIMEA.jpg",
   "painting": "paintings/book-dead.jpg",
   "size": [
@@ -1110,7 +1110,7 @@
   "date": "late 16th centurydate QS:P571,+1550-00-00T00:00:00Z/7 [1]",
   "file": "File:King Richard III from NPG.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:King_Richard_III_from_NPG.jpg",
   "painting": "paintings/bosworth.jpg",
   "size": [
@@ -1142,7 +1142,7 @@
   "date": "1900",
   "file": "File:German and Indian troops, Boxer Rebellion, China, 1900.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:German_and_Indian_troops,_Boxer_Rebellion,_China,_1900.jpg",
   "painting": "paintings/boxers.jpg",
   "size": [
@@ -1158,7 +1158,7 @@
   "date": "1854/1855",
   "file": "File:William Holman Hunt - The Finding of the Saviour in the Temple - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:William_Holman_Hunt_-_The_Finding_of_the_Saviour_in_the_Temple_-_Google_Art_Project.jpg",
   "painting": "paintings/boy-temple.jpg",
   "size": [
@@ -1190,7 +1190,7 @@
   "date": "2014-03-23 10:28:46",
   "file": "File:Pottery soldiers 12 c BC, NAMA 1246 080859.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Pottery_soldiers_12_c_BC,_NAMA_1246_080859.jpg",
   "painting": "paintings/bronze-collapse.jpg",
   "size": [
@@ -1206,7 +1206,7 @@
   "date": "8th centurydate QS:P,+750-00-00T00:00:00Z/7",
   "file": "File:HanWudiBuddhas.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:HanWudiBuddhas.jpg",
   "painting": "paintings/buddhism-china.jpg",
   "size": [
@@ -1222,7 +1222,7 @@
   "date": "1684",
   "file": "File:John Bunyan by Thomas Sadler 1684.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:John_Bunyan_by_Thomas_Sadler_1684.jpg",
   "painting": "paintings/bunyan.jpg",
   "size": [
@@ -1302,7 +1302,7 @@
   "date": "between circa 1838 and circa 1839date QS:P,+1838-00-00T00:00:00Z/8,P1319,+1838-00-00T00:00:00Z/9,P1326,+1839-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:David Roberts - Interior of the Mosque of Metwalis, Cairo - NG 2829 - National Galleries of Scotland.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_Interior_of_the_Mosque_of_Metwalis,_Cairo_-_NG_2829_-_National_Galleries_of_Scotland.jpg",
   "painting": "paintings/cairo.jpg",
   "size": [
@@ -1318,7 +1318,7 @@
   "date": "1871date QS:P571,+1871-00-00T00:00:00Z/9",
   "file": "File:Sir Lawrence Alma-Tadema, RA, OM - A Roman Emperor (Claudius) - Walters 37165.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sir_Lawrence_Alma-Tadema,_RA,_OM_-_A_Roman_Emperor_(Claudius)_-_Walters_37165.jpg",
   "painting": "paintings/caligula.jpg",
   "size": [
@@ -1334,7 +1334,7 @@
   "date": "between 1563 and 1600date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1563-00-00T00:00:00Z/9,P1326,+1600-00-00T00:00:00Z/9",
   "file": "File:John Calvin Titian B.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:John_Calvin_Titian_B.jpg",
   "painting": "paintings/calvin.jpg",
   "size": [
@@ -1350,7 +1350,7 @@
   "date": "1842",
   "file": "File:Cambyse et Psamménite - Adrien Guignet - Musée du Louvre Peintures INV 5255 ; LP 4743.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Cambyse_et_Psamm%C3%A9nite_-_Adrien_Guignet_-_Mus%C3%A9e_du_Louvre_Peintures_INV_5255_;_LP_4743.jpg",
   "painting": "paintings/cambyses.jpg",
   "size": [
@@ -1366,7 +1366,7 @@
   "date": "between 6 June 1562 and 6 October 1563date QS:P,+1562-00-00T00:00:00Z/8,P1319,+1562-06-06T00:00:00Z/11,P1326,+1563-10-06T00:00:00Z/11",
   "file": "File:Les Noces de Cana - Paolo Veronese - Musée du Louvre Peintures INV 142 ; MR 384.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_;_MR_384.jpg",
   "painting": "paintings/cana.jpg",
   "size": [
@@ -1382,7 +1382,7 @@
   "date": "1773",
   "file": "File:John Trumbull - The Death of Paulus Aemilius at the Battle of Cannae - 1832.100 - Yale University Art Gallery.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:John_Trumbull_-_The_Death_of_Paulus_Aemilius_at_the_Battle_of_Cannae_-_1832.100_-_Yale_University_Art_Gallery.jpg",
   "painting": "paintings/cannae.jpg",
   "size": [
@@ -1414,7 +1414,7 @@
   "date": "2010-07-08 09:38",
   "file": "File:Carausius coin before and after cleaning.jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Carausius_coin_before_and_after_cleaning.jpg",
   "painting": "paintings/carausius.jpg",
   "size": [
@@ -1430,7 +1430,7 @@
   "date": "(604 BCE - 562 BCE)",
   "file": "File:Processional Way, Babylon - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Processional_Way,_Babylon_-_Google_Art_Project.jpg",
   "painting": "paintings/carchemish.jpg",
   "size": [
@@ -1446,7 +1446,7 @@
   "date": "1834 :1761",
   "file": "File:William Carey.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:William_Carey.jpg",
   "painting": "paintings/carey.jpg",
   "size": [
@@ -1462,7 +1462,7 @@
   "date": "2014-07-12 11:26:12",
   "file": "File:Head of Marcus Licinius Crassus, middle of 1st century BC, from Italy, Moi, Auguste, Empereur de Rome exhibition, Grand Palais, Paris - 14649017884.jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Head_of_Marcus_Licinius_Crassus,_middle_of_1st_century_BC,_from_Italy,_Moi,_Auguste,_Empereur_de_Rome_exhibition,_Grand_Palais,_Paris_-_14649017884.jpg",
   "painting": "paintings/carrhae.jpg",
   "size": [
@@ -1478,7 +1478,7 @@
   "date": "1817",
   "file": "File:Joseph Mallord William Turner (1775-1851) - The Decline of the Carthaginian Empire ... - N00499 - National Gallery.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_(1775-1851)_-_The_Decline_of_the_Carthaginian_Empire_..._-_N00499_-_National_Gallery.jpg",
   "painting": "paintings/carthage-destroyed.jpg",
   "size": [
@@ -1494,7 +1494,7 @@
   "date": "1889date QS:P571,+1889-00-00T00:00:00Z/9",
   "file": "File:Cicero Denounces Catiline in the Roman Senate by Cesare Maccari.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari.png",
   "painting": "paintings/catiline.jpg",
   "size": [
@@ -1510,7 +1510,7 @@
   "date": "1851",
   "file": "File:Caxton Showing the First Specimen of His Printing to King Edward IV at the Almonry, Westminster.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Caxton_Showing_the_First_Specimen_of_His_Printing_to_King_Edward_IV_at_the_Almonry,_Westminster.jpg",
   "painting": "paintings/caxton.jpg",
   "size": [
@@ -1526,7 +1526,7 @@
   "date": "2022-09-14 17:44:57",
   "file": "File:Lion of Chaeronea, September 2022 15.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lion_of_Chaeronea,_September_2022_15.jpg",
   "painting": "paintings/chaeronea.jpg",
   "size": [
@@ -1542,7 +1542,7 @@
   "date": "1876date QS:P571,+1876-00-00T00:00:00Z/9",
   "file": "File:Fourth ecumenical council of chalcedon - 1876.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Fourth_ecumenical_council_of_chalcedon_-_1876.jpg",
   "painting": "paintings/chalcedon.jpg",
   "size": [
@@ -1558,7 +1558,7 @@
   "date": "1831",
   "file": "File:Jean-François Champollion, by Léon Cogniet.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Champollion,_by_L%C3%A9on_Cogniet.jpg",
   "painting": "paintings/champollion.jpg",
   "size": [
@@ -1622,7 +1622,7 @@
   "date": "1400-1410 A.D.",
   "file": "File:Geoffrey Chaucer, Tale of Melibee, Ellesmere Chaucer, mssEL 26 C 9, folio 153v.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Geoffrey_Chaucer,_Tale_of_Melibee,_Ellesmere_Chaucer,_mssEL_26_C_9,_folio_153v.jpg",
   "painting": "paintings/chaucer.jpg",
   "size": [
@@ -1638,7 +1638,7 @@
   "date": "212 AD",
   "file": "File:Caracalla MAN Napoli Inv6033 n06.jpg",
   "license": "CC BY 2.5",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Caracalla_MAN_Napoli_Inv6033_n06.jpg",
   "painting": "paintings/citizenship.jpg",
   "size": [
@@ -1670,7 +1670,7 @@
   "date": "2008-07-08 12:00:15",
   "file": "File:Ostraka against Themistocles, 482 BC, Agora Museum Athens, 080635.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ostraka_against_Themistocles,_482_BC,_Agora_Museum_Athens,_080635.jpg",
   "painting": "paintings/cleisthenes.jpg",
   "size": [
@@ -1718,7 +1718,7 @@
   "date": "1545",
   "file": "File:The Field of the Cloth of Gold.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Field_of_the_Cloth_of_Gold.jpg",
   "painting": "paintings/cloth-gold.jpg",
   "size": [
@@ -1734,7 +1734,7 @@
   "date": "circa 1031date QS:P,+1031-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Blmsstowe944fol6r.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Blmsstowe944fol6r.jpg",
   "painting": "paintings/cnut.jpg",
   "size": [
@@ -1766,7 +1766,7 @@
   "date": "1880",
   "file": "File:Colosse de Rhodes (Barclay).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Colosse_de_Rhodes_(Barclay).jpg",
   "painting": "paintings/colossus.jpg",
   "size": [
@@ -1782,7 +1782,7 @@
   "date": "2017-04-29 14:50",
   "file": "File:King -Holy Roman Emperor Henry IV - prays to abbot -Hugh of Cluny-, and pleads with Matilda -of Canossa-, from Vita Mathildis, c. 1115 (34295963116).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:King_-Holy_Roman_Emperor_Henry_IV_-_prays_to_abbot_-Hugh_of_Cluny-,_and_pleads_with_Matilda_-of_Canossa-,_from_Vita_Mathildis,_c._1115_(34295963116).jpg",
   "painting": "paintings/concordat.jpg",
   "size": [
@@ -1846,7 +1846,7 @@
   "date": "1776date QS:P571,+1776-00-00T00:00:00Z/9",
   "file": "File:Captain James Cook, 1728-79 RMG BHC2628.tiff",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Captain_James_Cook,_1728-79_RMG_BHC2628.tiff",
   "painting": "paintings/cook.jpg",
   "size": [
@@ -1894,7 +1894,7 @@
   "date": "15th centurydate QS:P571,+1450-00-00T00:00:00Z/7",
   "file": "File:Battle of crecy froissart.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_crecy_froissart.jpg",
   "painting": "paintings/crecy.jpg",
   "size": [
@@ -1942,7 +1942,7 @@
   "date": "1746",
   "file": "File:David Morier - Schlacht bei Culloden 1746.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:David_Morier_-_Schlacht_bei_Culloden_1746.jpg",
   "painting": "paintings/culloden.jpg",
   "size": [
@@ -1990,7 +1990,7 @@
   "date": "Taken on 6 June 1944",
   "file": "File:Into the Jaws of Death 23-0455M edit.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
   "painting": "paintings/d-day.jpg",
   "size": [
@@ -2038,7 +2038,7 @@
   "date": "1883 copy of 1881 original",
   "file": "File:Charles Robert Darwin by John Collier.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Charles_Robert_Darwin_by_John_Collier.jpg",
   "painting": "paintings/darwin.jpg",
   "size": [
@@ -2086,7 +2086,7 @@
   "date": "1620",
   "file": "File:Jael and Sisera by Artemisia Gentileschi.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jael_and_Sisera_by_Artemisia_Gentileschi.jpg",
   "painting": "paintings/deborah.jpg",
   "size": [
@@ -2134,7 +2134,7 @@
   "date": "2024-05-06",
   "file": "File:(Venice) Statue of the four tetrarchs St. Mark's Basilica.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:(Venice)_Statue_of_the_four_tetrarchs_St._Mark%27s_Basilica.jpg",
   "painting": "paintings/diocletian.jpg",
   "size": [
@@ -2150,7 +2150,7 @@
   "date": "between 1863 and 1883date QS:P571,+1850-00-00T00:00:00Z/7,P1319,+1863-00-00T00:00:00Z/9,P1326,+1883-00-00T00:00:00Z/9",
   "file": "File:Jean-Léon Gérôme - The Christian Martyrs' Last Prayer - Walters 37113.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
   "painting": "paintings/diocletian-persecution.jpg",
   "size": [
@@ -2166,7 +2166,7 @@
   "date": "1860date QS:P571,+1860-00-00T00:00:00Z/9",
   "file": "File:Jean-Léon Gérôme - Diogenes - Walters 37131.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Diogenes_-_Walters_37131.jpg",
   "painting": "paintings/diogenes.jpg",
   "size": [
@@ -2182,7 +2182,7 @@
   "date": "1794date QS:P571,+1794-00-00T00:00:00Z/9",
   "file": "File:Turner Tintern1.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Turner_Tintern1.jpg",
   "painting": "paintings/dissolution.jpg",
   "size": [
@@ -2198,7 +2198,7 @@
   "date": "(1900)",
   "file": "File:Domesday-book-1804x972.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Domesday-book-1804x972.jpg",
   "painting": "paintings/domesday.jpg",
   "size": [
@@ -2214,7 +2214,7 @@
   "date": "1591date QS:P571,+1591-00-00T00:00:00Z/9",
   "file": "File:Gheeraerts Francis Drake 1591.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Gheeraerts_Francis_Drake_1591.jpg",
   "painting": "paintings/drake.jpg",
   "size": [
@@ -2230,7 +2230,7 @@
   "date": "2020-05-22 11:15",
   "file": "File:Dujiang Weir.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir.jpg",
   "painting": "paintings/dujiangyan.jpg",
   "size": [
@@ -2246,7 +2246,7 @@
   "date": "1500",
   "file": "File:Dürer Alte Pinakothek.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BCrer_Alte_Pinakothek.jpg",
   "painting": "paintings/durer.jpg",
   "size": [
@@ -2262,7 +2262,7 @@
   "date": "",
   "file": "File:Edgar New Minster Charter 966.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edgar_New_Minster_Charter_966.jpg",
   "painting": "paintings/edgar.jpg",
   "size": [
@@ -2278,7 +2278,7 @@
   "date": "1798",
   "file": "File:Joseph Mallord William Turner (1775-1851) - Caernarvon Castle - N01867 - National Gallery.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_(1775-1851)_-_Caernarvon_Castle_-_N01867_-_National_Gallery.jpg",
   "painting": "paintings/edward-wales.jpg",
   "size": [
@@ -2310,7 +2310,7 @@
   "date": "between 1600 and 1610date QS:P571,+1650-00-00T00:00:00Z/7,P1319,+1600-00-00T00:00:00Z/9,P1326,+1610-00-00T00:00:00Z/9 copy of a lost original of c. 1559",
   "file": "File:Elizabeth I in coronation robes.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Elizabeth_I_in_coronation_robes.jpg",
   "painting": "paintings/elizabeth.jpg",
   "size": [
@@ -2326,7 +2326,7 @@
   "date": "December 1958date QS:P571,+1958-12-00T00:00:00Z/10",
   "file": "File:Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg",
   "painting": "paintings/elizabeth-ii.jpg",
   "size": [
@@ -2342,7 +2342,7 @@
   "date": "1880date QS:P571,+1880-00-00T00:00:00Z/9",
   "file": "File:Jean-Paul Laurens - The Byzantine Emperor Honorius - 1880.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean-Paul_Laurens_-_The_Byzantine_Emperor_Honorius_-_1880.jpg",
   "painting": "paintings/empire-divided.jpg",
   "size": [
@@ -2358,7 +2358,7 @@
   "date": "2024-04-01",
   "file": "File:At the British Museum 2024 208.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:At_the_British_Museum_2024_208.jpg",
   "painting": "paintings/end-roman-britain.jpg",
   "size": [
@@ -2374,7 +2374,7 @@
   "date": "2015-10-22 12:20:27",
   "file": "File:Disk of Enheduanna.JPG",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Disk_of_Enheduanna.JPG",
   "painting": "paintings/enheduanna.jpg",
   "size": [
@@ -2390,7 +2390,7 @@
   "date": "2019-04-19",
   "file": "File:Ubaid III pottery 5300 - 4700 BC. Louvre Museum AO 29616.jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ubaid_III_pottery_5300_-_4700_BC._Louvre_Museum_AO_29616.jpg",
   "painting": "paintings/eridu.jpg",
   "size": [
@@ -2406,7 +2406,7 @@
   "date": "2025-10-26 14:33:08",
   "file": "File:20251026 Bronze Jue from Erlitou.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:20251026_Bronze_Jue_from_Erlitou.jpg",
   "painting": "paintings/erlitou.jpg",
   "size": [
@@ -2422,7 +2422,7 @@
   "date": "circa 1625date QS:P571,+1625-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Hendrick ter Brugghen - Esau Selling His Birthright - WGA22163.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_Esau_Selling_His_Birthright_-_WGA22163.jpg",
   "painting": "paintings/esau.jpg",
   "size": [
@@ -2438,7 +2438,7 @@
   "date": "1878",
   "file": "File:Edwin Long - Queen Esther - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edwin_Long_-_Queen_Esther_-_Google_Art_Project.jpg",
   "painting": "paintings/esther.jpg",
   "size": [
@@ -2454,7 +2454,7 @@
   "date": "circa 1474date QS:P,+1474-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Euklid2.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Euklid2.jpg",
   "painting": "paintings/euclid.jpg",
   "size": [
@@ -2486,7 +2486,7 @@
   "date": "1518",
   "file": "File:Raphael - Ezekiel's Vision.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_Ezekiel%27s_Vision.jpg",
   "painting": "paintings/ezekiel.jpg",
   "size": [
@@ -2550,7 +2550,7 @@
   "date": "2007-07-22",
   "file": "File:West Kennet long barrow entrance - geograph.org.uk - 1877235.jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:West_Kennet_long_barrow_entrance_-_geograph.org.uk_-_1877235.jpg",
   "painting": "paintings/farmers-britain.jpg",
   "size": [
@@ -2566,7 +2566,7 @@
   "date": "2015-10-28 13:45:27",
   "file": "File:Fayum egyptian funerary portrait 1627 NAMAthens.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Fayum_egyptian_funerary_portrait_1627_NAMAthens.jpg",
   "painting": "paintings/fayum.jpg",
   "size": [
@@ -2582,7 +2582,7 @@
   "date": "",
   "file": "File:Tintoretto - Moltiplicazione dei pani e dei pesci, Collezione S. Moss.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Tintoretto_-_Moltiplicazione_dei_pani_e_dei_pesci,_Collezione_S._Moss.jpg",
   "painting": "paintings/feeding.jpg",
   "size": [
@@ -2662,7 +2662,7 @@
   "date": "2007-11",
   "file": "File:Vespasianus03 pushkin.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Vespasianus03_pushkin.jpg",
   "painting": "paintings/four-emperors.jpg",
   "size": [
@@ -2678,7 +2678,7 @@
   "date": "1840date QS:P571,+1840-00-00T00:00:00Z/9",
   "file": "File:Eugène Delacroix - Prise de Constantinople par les croisés (12 avril 1204).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Prise_de_Constantinople_par_les_crois%C3%A9s_(12_avril_1204).jpg",
   "painting": "paintings/fourth-crusade.jpg",
   "size": [
@@ -2694,7 +2694,7 @@
   "date": "2019-05-15",
   "file": "File:Nicolas Lokhoff. Copy of the picture. Saint Francis of Assisi Preaching to the Birds by Giotto di Bondone.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Lokhoff._Copy_of_the_picture._Saint_Francis_of_Assisi_Preaching_to_the_Birds_by_Giotto_di_Bondone.jpg",
   "painting": "paintings/francis.jpg",
   "size": [
@@ -2726,7 +2726,7 @@
   "date": "2026-04-08 16:28:05",
   "file": "File:20260408 Bronze Owl-Shaped Zun with Inscriptions of Fu Hao, Henan Museum 01.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao,_Henan_Museum_01.jpg",
   "painting": "paintings/fu-hao.jpg",
   "size": [
@@ -2742,7 +2742,7 @@
   "date": "1857date QS:P571,+1857-00-00T00:00:00Z/9",
   "file": "File:Galileo facing the Roman Inquisition.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Galileo_facing_the_Roman_Inquisition.jpg",
   "painting": "paintings/galileo.jpg",
   "size": [
@@ -2758,7 +2758,7 @@
   "date": "1893date QS:P571,+1893-00-00T00:00:00Z/9",
   "file": "File:Paul Jamin - Le Brenn et sa part de butin 1893.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Paul_Jamin_-_Le_Brenn_et_sa_part_de_butin_1893.jpg",
   "painting": "paintings/gauls.jpg",
   "size": [
@@ -2774,7 +2774,7 @@
   "date": "14th centurydate QS:P571,+1350-00-00T00:00:00Z/7",
   "file": "File:YuanEmperorAlbumGenghisPortrait.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg",
   "painting": "paintings/genghis.jpg",
   "size": [
@@ -2790,7 +2790,7 @@
   "date": "1602",
   "file": "File:The Taking of Christ-Caravaggio (c.1602).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Taking_of_Christ-Caravaggio_(c.1602).jpg",
   "painting": "paintings/gethsemane.jpg",
   "size": [
@@ -2806,7 +2806,7 @@
   "date": "circa 1625date QS:P571,+1625-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Poussin La Victoire de Gédéon contre les Madianite.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Poussin_La_Victoire_de_G%C3%A9d%C3%A9on_contre_les_Madianite.jpg",
   "painting": "paintings/gideon.jpg",
   "size": [
@@ -2838,7 +2838,7 @@
   "date": "1688",
   "file": "File:Jan Wyck (1645-1700) - William III Landing at Brixham, Torbay, 5 November 1688 - BHC3095 - Royal Museums Greenwich.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jan_Wyck_(1645-1700)_-_William_III_Landing_at_Brixham,_Torbay,_5_November_1688_-_BHC3095_-_Royal_Museums_Greenwich.jpg",
   "painting": "paintings/glorious-revolution.jpg",
   "size": [
@@ -2870,7 +2870,7 @@
   "date": "1633",
   "file": "File:Nicolas poussin, adorazione del vitello d'oro, 1633-34FXD.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Nicolas_poussin,_adorazione_del_vitello_d%27oro,_1633-34FXD.jpg",
   "painting": "paintings/golden-calf.jpg",
   "size": [
@@ -2886,7 +2886,7 @@
   "date": "",
   "file": "File:Eugene Guillaume - the Gracchi (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Eugene_Guillaume_-_the_Gracchi_(cropped).jpg",
   "painting": "paintings/gracchi.jpg",
   "size": [
@@ -2934,7 +2934,7 @@
   "date": "between 1851 and 1852date QS:P,+1851-00-00T00:00:00Z/8,P1319,+1851-00-00T00:00:00Z/9,P1326,+1852-00-00T00:00:00Z/9",
   "file": "File:The Opening of the Great Exhibition by Queen Victoria on 1 May 1851.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Opening_of_the_Great_Exhibition_by_Queen_Victoria_on_1_May_1851.jpg",
   "painting": "paintings/great-exhibition.jpg",
   "size": [
@@ -2966,7 +2966,7 @@
   "date": "",
   "file": "File:Plague in London, 1665 Wellcome M0010582.jpg",
   "license": "CC BY 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Plague_in_London,_1665_Wellcome_M0010582.jpg",
   "painting": "paintings/great-plague.jpg",
   "size": [
@@ -2982,7 +2982,7 @@
   "date": "2011-04-15 13:26",
   "file": "File:The Great Wall of China, by Herbert Ponting.jpg",
   "license": "No restrictions",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China,_by_Herbert_Ponting.jpg",
   "painting": "paintings/great-wall.jpg",
   "size": [
@@ -2998,7 +2998,7 @@
   "date": "11th-13th centuries",
   "file": "File:MadridSkylitzesFol34v.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:MadridSkylitzesFol34v.jpg",
   "painting": "paintings/greek-fire.jpg",
   "size": [
@@ -3014,7 +3014,7 @@
   "date": "2012-07-18",
   "file": "File:Statue of Gudea - MET - 59.2.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Gudea_-_MET_-_59.2.jpg",
   "painting": "paintings/gudea.jpg",
   "size": [
@@ -3030,7 +3030,7 @@
   "date": "2005-07-17 13:25",
   "file": "File:Gunpowder Plot conspirators.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Gunpowder_Plot_conspirators.jpg",
   "painting": "paintings/gunpowder.jpg",
   "size": [
@@ -3046,7 +3046,7 @@
   "date": "2007-08-11",
   "file": "File:Chinese Gunpowder Formula.JPG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Chinese_Gunpowder_Formula.JPG",
   "painting": "paintings/gunpowder-china.jpg",
   "size": [
@@ -3094,7 +3094,7 @@
   "date": "from 1531 until 1533date QS:P571,+1531-00-00T00:00:00Z/8,P580,+1531-00-00T00:00:00Z/9,P582,+1533-00-00T00:00:00Z/9",
   "file": "File:Folio Divan Hafiz Met 1988.430.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Folio_Divan_Hafiz_Met_1988.430.jpg",
   "painting": "paintings/hafez.jpg",
   "size": [
@@ -3110,7 +3110,7 @@
   "date": "2022-05-03",
   "file": "File:Justinian mosaic, San Vitale, consecrated 547, Ravenna, Italy.jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Justinian_mosaic,_San_Vitale,_consecrated_547,_Ravenna,_Italy.jpg",
   "painting": "paintings/hagia-sophia.jpg",
   "size": [
@@ -3174,7 +3174,7 @@
   "date": "1864date QS:P571,+1864-00-00T00:00:00Z/9",
   "file": "File:Harun al-Rashid receives envoys from Charlemagne.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Harun_al-Rashid_receives_envoys_from_Charlemagne.jpg",
   "painting": "paintings/harun.jpg",
   "size": [
@@ -3222,7 +3222,7 @@
   "date": "between 1886 and 1894date QS:P571,+1850-00-00T00:00:00Z/7,P1319,+1886-00-00T00:00:00Z/9,P1326,+1894-00-00T00:00:00Z/9",
   "file": "File:Brooklyn Museum - Reconstruction of Jerusalem and the Temple of Herod (Réconstitution de Jérusalem et du temple d'Hérode) - James Tissot.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Reconstruction_of_Jerusalem_and_the_Temple_of_Herod_(R%C3%A9constitution_de_J%C3%A9rusalem_et_du_temple_d%27H%C3%A9rode)_-_James_Tissot.jpg",
   "painting": "paintings/herod-temple.jpg",
   "size": [
@@ -3238,7 +3238,7 @@
   "date": "2023-09-28 15:12:30",
   "file": "File:Herodotus and Thucydides.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Herodotus_and_Thucydides.jpg",
   "painting": "paintings/herodotus.jpg",
   "size": [
@@ -3254,7 +3254,7 @@
   "date": "2nd century A.D.",
   "file": "File:Marble bust of Herodotos MET DT11742 (cropped).jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742_(cropped).jpg",
   "painting": "paintings/herodotus-egypt.jpg",
   "size": [
@@ -3270,7 +3270,7 @@
   "date": "1638date QS:P571,+1638-00-00T00:00:00Z/9",
   "file": "File:Hippocrates. Line engraving by P. Pontius, 1638, after P. P. Wellcome V0002773.jpg",
   "license": "CC BY 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hippocrates._Line_engraving_by_P._Pontius,_1638,_after_P._P._Wellcome_V0002773.jpg",
   "painting": "paintings/hippocrates.jpg",
   "size": [
@@ -3286,7 +3286,7 @@
   "date": "2018-04-24 13:18:51",
   "file": "File:Relief orthostat showing a war chariot and a dying naked foe. From Sam'al citadel. 9th century BC. Museum of the Ancient Orient, Istanbul.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Relief_orthostat_showing_a_war_chariot_and_a_dying_naked_foe._From_Sam%27al_citadel._9th_century_BC._Museum_of_the_Ancient_Orient,_Istanbul.jpg",
   "painting": "paintings/hittites.jpg",
   "size": [
@@ -3318,7 +3318,7 @@
   "date": "c.1642/43",
   "file": "File:Le Brun, Charles - Horatius Cocles defending the Bridge - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Le_Brun,_Charles_-_Horatius_Cocles_defending_the_Bridge_-_Google_Art_Project.jpg",
   "painting": "paintings/horatius.jpg",
   "size": [
@@ -3334,7 +3334,7 @@
   "date": "13th centurydate QS:P,+1250-00-00T00:00:00Z/7",
   "file": "File:Maqamat hariri.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg",
   "painting": "paintings/house-wisdom.jpg",
   "size": [
@@ -3366,7 +3366,7 @@
   "date": "1883date QS:P571,+1883-00-00T00:00:00Z/9",
   "file": "File:Vaclav Brozik - Hus.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Vaclav_Brozik_-_Hus.jpg",
   "painting": "paintings/hus.jpg",
   "size": [
@@ -3382,7 +3382,7 @@
   "date": "2020-06-29",
   "file": "File:Procession of the Aamu, Tomb of Khnumhotep II (composite).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Procession_of_the_Aamu,_Tomb_of_Khnumhotep_II_(composite).jpg",
   "painting": "paintings/hyksos.jpg",
   "size": [
@@ -3398,7 +3398,7 @@
   "date": "1885date QS:P571,+1885-00-00T00:00:00Z/9",
   "file": "File:Hypatia (Charles Mitchell).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hypatia_(Charles_Mitchell).jpg",
   "painting": "paintings/hypatia.jpg",
   "size": [
@@ -3430,7 +3430,7 @@
   "date": "1906-11-14",
   "file": "File:Titelseite Majlis Jahrgang 1 Ausgabe 3.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Titelseite_Majlis_Jahrgang_1_Ausgabe_3.jpg",
   "painting": "paintings/iran-constitution.jpg",
   "size": [
@@ -3446,7 +3446,7 @@
   "date": "1801",
   "file": "File:Philipp Jakob Loutherbourg d. J. 002.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Philipp_Jakob_Loutherbourg_d._J._002.jpg",
   "painting": "paintings/ironbridge.jpg",
   "size": [
@@ -3478,7 +3478,7 @@
   "date": "1511-1512",
   "file": "File:Raffael - The Prophet Isaiah - 1511-1512.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Raffael_-_The_Prophet_Isaiah_-_1511-1512.jpg",
   "painting": "paintings/isaiah.jpg",
   "size": [
@@ -3494,7 +3494,7 @@
   "date": "19th century",
   "file": "File:Eugène Flandin; Isfahan during the Qajar Dynasty.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Flandin;_Isfahan_during_the_Qajar_Dynasty.jpg",
   "painting": "paintings/isfahan.jpg",
   "size": [
@@ -3558,7 +3558,7 @@
   "date": "1833",
   "file": "File:PAUL DELAROCHE - Ejecución de Lady Jane Grey (National Gallery de Londres, 1834).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:PAUL_DELAROCHE_-_Ejecuci%C3%B3n_de_Lady_Jane_Grey_(National_Gallery_de_Londres,_1834).jpg",
   "painting": "paintings/jane-grey.jpg",
   "size": [
@@ -3590,7 +3590,7 @@
   "date": "1847",
   "file": "File:Taking of Jerusalem by the Crusaders, 15th July 1099.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Taking_of_Jerusalem_by_the_Crusaders,_15th_July_1099.jpg",
   "painting": "paintings/jerusalem-1099.jpg",
   "size": [
@@ -3606,7 +3606,7 @@
   "date": "1452-1466",
   "file": "File:Piero della Francesca 021.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_021.jpg",
   "painting": "paintings/jerusalem-614.jpg",
   "size": [
@@ -3622,7 +3622,7 @@
   "date": "from 1590 until 1600date QS:P571,+1500-00-00T00:00:00Z/6,P580,+1590-00-00T00:00:00Z/9,P582,+1600-00-00T00:00:00Z/9",
   "file": "File:El Greco - Saint Peter and Saint Paul - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Saint_Peter_and_Saint_Paul_-_Google_Art_Project.jpg",
   "painting": "paintings/jerusalem-council.jpg",
   "size": [
@@ -3654,7 +3654,7 @@
   "date": "",
   "file": "File:St Ignatius of Loyola (1491-1556) Founder of the Jesuits.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:St_Ignatius_of_Loyola_(1491-1556)_Founder_of_the_Jesuits.jpg",
   "painting": "paintings/jesuits.jpg",
   "size": [
@@ -3670,7 +3670,7 @@
   "date": "2007-01-11 02:34",
   "file": "File:Neolithic bone flute.jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Neolithic_bone_flute.jpg",
   "painting": "paintings/jiahu.jpg",
   "size": [
@@ -3686,7 +3686,7 @@
   "date": "2010-05-01 10:36:11",
   "file": "File:Emperor Huizong (1101-1125) Painting of Auspicious Cranes, Copy.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Emperor_Huizong_(1101-1125)_Painting_of_Auspicious_Cranes,_Copy.jpg",
   "painting": "paintings/jingkang.jpg",
   "size": [
@@ -3702,7 +3702,7 @@
   "date": "1865",
   "file": "File:John Everett Millais - Joan of Arc.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Joan_of_Arc.jpg",
   "painting": "paintings/joan.jpg",
   "size": [
@@ -3718,7 +3718,7 @@
   "date": "1775date QS:P571,+1775-00-00T00:00:00Z/9",
   "file": "File:Portrait of Samuel Johnson (\"Blinking Sam\").jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Samuel_Johnson_(%22Blinking_Sam%22).jpg",
   "painting": "paintings/johnson.jpg",
   "size": [
@@ -3734,7 +3734,7 @@
   "date": "1621date QS:P571,+1621-00-00T00:00:00Z/9",
   "file": "File:Pieter Lastman - Jonah and the Whale - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Pieter_Lastman_-_Jonah_and_the_Whale_-_Google_Art_Project.jpg",
   "painting": "paintings/jonah.jpg",
   "size": [
@@ -3782,7 +3782,7 @@
   "date": "1875date QS:P571,+1875-00-00T00:00:00Z/9",
   "file": "File:Edward Armitage - Julian the Apostate presiding at a conference of sectarian - 1875.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edward_Armitage_-_Julian_the_Apostate_presiding_at_a_conference_of_sectarian_-_1875.jpg",
   "painting": "paintings/julian.jpg",
   "size": [
@@ -3798,7 +3798,7 @@
   "date": "between 1497 and 1499date QS:P571,+1497-00-00T00:00:00Z/8,P1319,+1497-00-00T00:00:00Z/9,P1326,+1499-00-00T00:00:00Z/9 (Renaissanceera QS:P2348,Q4692)",
   "file": "File:Josse Lieferinxe - Saint Sebastian Interceding for the Plague Stricken - Walters 371995.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Josse_Lieferinxe_-_Saint_Sebastian_Interceding_for_the_Plague_Stricken_-_Walters_371995.jpg",
   "painting": "paintings/justinian-plague.jpg",
   "size": [
@@ -3814,7 +3814,7 @@
   "date": "2018-04-24 13:14:08",
   "file": "File:1. Part of the clay tablet of Kadesh Treaty, written in Akkadian. 1269 BCE. From Boğazköy, Turkey. Clay tablet. Museum of the Ancient Orient, Istanbul, Turkey.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:1._Part_of_the_clay_tablet_of_Kadesh_Treaty,_written_in_Akkadian._1269_BCE._From_Bo%C4%9Fazk%C3%B6y,_Turkey._Clay_tablet._Museum_of_the_Ancient_Orient,_Istanbul,_Turkey.jpg",
   "painting": "paintings/kadesh-treaty.jpg",
   "size": [
@@ -3846,7 +3846,7 @@
   "date": "",
   "file": "File:KellsFol034rChiRhoMonogram.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:KellsFol034rChiRhoMonogram.jpg",
   "painting": "paintings/kells.jpg",
   "size": [
@@ -3862,7 +3862,7 @@
   "date": "1905",
   "file": "File:The Rubáiyát of Omar Khayyám (1905) 011.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_(1905)_011.jpg",
   "painting": "paintings/khayyam.jpg",
   "size": [
@@ -3878,7 +3878,7 @@
   "date": "between 26 September 1932 and 12 October 1932date QS:P,+1932-00-00T00:00:00Z/9,P1319,+1932-09-26T00:00:00Z/11,P1326,+1932-10-12T00:00:00Z/11",
   "file": "File:Ctesiphon, Iraq, 1932.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ctesiphon,_Iraq,_1932.jpg",
   "painting": "paintings/khosrow.jpg",
   "size": [
@@ -3894,7 +3894,7 @@
   "date": "circa 1530date QS:P571,+1530-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Hans Holbein d. J. - The Arrogance of Rehoboam - WGA11598.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_d._J._-_The_Arrogance_of_Rehoboam_-_WGA11598.jpg",
   "painting": "paintings/kingdom-divides.jpg",
   "size": [
@@ -3942,7 +3942,7 @@
   "date": "mid 17th centurydate QS:P571,+1650-00-00T00:00:00Z/7,P4241,Q40719748",
   "file": "File:鄭成功畫像.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:%E9%84%AD%E6%88%90%E5%8A%9F%E7%95%AB%E5%83%8F.jpg",
   "painting": "paintings/koxinga.jpg",
   "size": [
@@ -3990,7 +3990,7 @@
   "date": "2010-09-12",
   "file": "File:Lachish Relief, British Museum 4.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_4.jpg",
   "painting": "paintings/lachish.jpg",
   "size": [
@@ -4054,7 +4054,7 @@
   "date": "1838date QS:P571,+1838-00-00T00:00:00Z/9",
   "file": "File:David Roberts Temple Island Philae.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_Temple_Island_Philae.jpg",
   "painting": "paintings/last-hieroglyph.jpg",
   "size": [
@@ -4070,7 +4070,7 @@
   "date": "2007-07-28",
   "file": "File:Olympia - Temple of Hera 3.jpg",
   "license": "CC BY-SA 2.5",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Olympia_-_Temple_of_Hera_3.jpg",
   "painting": "paintings/last-olympics.jpg",
   "size": [
@@ -4102,7 +4102,7 @@
   "date": "1609date QS:P571,+1609-00-00T00:00:00Z/9",
   "file": "File:Michelangelo Caravaggio 006.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_006.jpg",
   "painting": "paintings/lazarus.jpg",
   "size": [
@@ -4118,7 +4118,7 @@
   "date": "1870date QS:P571,+1870-00-00T00:00:00Z/9",
   "file": "File:The battle of Legnano (1870), by Amos Cassioli.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_battle_of_Legnano_(1870),_by_Amos_Cassioli.jpg",
   "painting": "paintings/legnano.jpg",
   "size": [
@@ -4134,7 +4134,7 @@
   "date": "1773",
   "file": "File:Benjamin West (1738-1820) - The Death of Epaminondas - RCIN 407524 - Royal Collection.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Benjamin_West_(1738-1820)_-_The_Death_of_Epaminondas_-_RCIN_407524_-_Royal_Collection.jpg",
   "painting": "paintings/leuctra.jpg",
   "size": [
@@ -4150,7 +4150,7 @@
   "date": "13th centurydate QS:P,+1250-00-00T00:00:00Z/7",
   "file": "File:Liang Kai - Li Bai Strolling.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Liang_Kai_-_Li_Bai_Strolling.jpg",
   "painting": "paintings/li-bai.jpg",
   "size": [
@@ -4214,7 +4214,7 @@
   "date": "2009-04-22",
   "file": "File:Tabrina micénica.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Tabrina_mic%C3%A9nica.jpg",
   "painting": "paintings/linear-b.jpg",
   "size": [
@@ -4246,7 +4246,7 @@
   "date": "1855date QS:P571,+1855-00-00T00:00:00Z/9",
   "file": "File:Death of King Gustav II Adolf of Sweden at the Battle of Lützen (Carl Wahlbom) - Nationalmuseum - 18031.tif",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Death_of_King_Gustav_II_Adolf_of_Sweden_at_the_Battle_of_L%C3%BCtzen_(Carl_Wahlbom)_-_Nationalmuseum_-_18031.tif",
   "painting": "paintings/lutzen.jpg",
   "size": [
@@ -4262,7 +4262,7 @@
   "date": "1793date QS:P571,+1793-00-00T00:00:00Z/9",
   "file": "File:The Approach of the Emperor of China to His Tent in Tartary to Receive the British Ambassador (brightened).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Approach_of_the_Emperor_of_China_to_His_Tent_in_Tartary_to_Receive_the_British_Ambassador_(brightened).jpg",
   "painting": "paintings/macartney.jpg",
   "size": [
@@ -4278,7 +4278,7 @@
   "date": "between 1634 and 1636date QS:P571,+1634-00-00T00:00:00Z/8,P1319,+1634-00-00T00:00:00Z/9,P1326,+1636-00-00T00:00:00Z/9",
   "file": "File:Peter Paul Rubens and workshop 002.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_and_workshop_002.jpg",
   "painting": "paintings/maccabees.jpg",
   "size": [
@@ -4294,7 +4294,7 @@
   "date": "1659date QS:P571,+1659-00-00T00:00:00Z/9",
   "file": "File:Sack of Magdeburg 1631.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sack_of_Magdeburg_1631.jpg",
   "painting": "paintings/magdeburg.jpg",
   "size": [
@@ -4310,7 +4310,7 @@
   "date": "1423date QS:P571,+1423-00-00T00:00:00Z/9",
   "file": "File:Adorazione dei Magi by Gentile da Fabriano - Predella.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Adorazione_dei_Magi_by_Gentile_da_Fabriano_-_Predella.jpg",
   "painting": "paintings/magi.jpg",
   "size": [
@@ -4342,7 +4342,7 @@
   "date": "2007-06-18",
   "file": "File:U 344, Orkesta.JPG",
   "license": "CC BY 2.5",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:U_344,_Orkesta.JPG",
   "painting": "paintings/maldon.jpg",
   "size": [
@@ -4358,7 +4358,7 @@
   "date": "2008",
   "file": "File:ManichaeanElectaeKocho10thCentury.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:ManichaeanElectaeKocho10thCentury.jpg",
   "painting": "paintings/mani.jpg",
   "size": [
@@ -4406,7 +4406,7 @@
   "date": "between circa 1410 and circa 1412date QS:P,+1410-00-00T00:00:00Z/8,P1319,+1410-00-00T00:00:00Z/9,P1326,+1412-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Le livre des merveilles de Marco Polo-pepper.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Le_livre_des_merveilles_de_Marco_Polo-pepper.jpg",
   "painting": "paintings/marco-polo.jpg",
   "size": [
@@ -4422,7 +4422,7 @@
   "date": "2015-09-12 12:30:05",
   "file": "File:Marcus Aurelius Capitoline Hill September 2015-1.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Capitoline_Hill_September_2015-1.jpg",
   "painting": "paintings/marcus-aurelius.jpg",
   "size": [
@@ -4438,7 +4438,7 @@
   "date": "circa 1700 BCdate QS:P571,-1700-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Investiture of Zimri-Lim Louvre AO19826 n01.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Investiture_of_Zimri-Lim_Louvre_AO19826_n01.jpg",
   "painting": "paintings/mari.jpg",
   "size": [
@@ -4454,7 +4454,7 @@
   "date": "18th centurydate QS:P,+1750-00-00T00:00:00Z/7",
   "file": "File:Meytens - Empress Maria Theresa - Hofburg, Maria-Theresien-Zimmer.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Meytens_-_Empress_Maria_Theresa_-_Hofburg,_Maria-Theresien-Zimmer.png",
   "painting": "paintings/maria-theresa.jpg",
   "size": [
@@ -4470,7 +4470,7 @@
   "date": "circa 1546date QS:P,+1546-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:AnthonyRoll-2 Mary Rose.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:AnthonyRoll-2_Mary_Rose.jpg",
   "painting": "paintings/mary-rose.jpg",
   "size": [
@@ -4486,7 +4486,7 @@
   "date": "circa 1610-1640",
   "file": "File:Mary Queen of Scots in captivity.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Mary_Queen_of_Scots_in_captivity.jpg",
   "painting": "paintings/mary-scots.jpg",
   "size": [
@@ -4502,7 +4502,7 @@
   "date": "1800",
   "file": "File:Plimpton 322.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Plimpton_322.jpg",
   "painting": "paintings/maths.jpg",
   "size": [
@@ -4518,7 +4518,7 @@
   "date": "",
   "file": "File:Banière funéraire, peinture sur soie, Chine.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Bani%C3%A8re_fun%C3%A9raire,_peinture_sur_soie,_Chine.jpg",
   "painting": "paintings/mawangdui.jpg",
   "size": [
@@ -4534,7 +4534,7 @@
   "date": "1918-05-07",
   "file": "File:May Fourth Movement students (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:May_Fourth_Movement_students_(cropped).jpg",
   "painting": "paintings/may-fourth.jpg",
   "size": [
@@ -4566,7 +4566,7 @@
   "date": "2025-02-02 18:29:28",
   "file": "File:Luxor Museum Statue Thutmosis III. 07.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Luxor_Museum_Statue_Thutmosis_III._07.jpg",
   "painting": "paintings/megiddo.jpg",
   "size": [
@@ -4582,7 +4582,7 @@
   "date": "2019-11-09",
   "file": "File:Ägyptisches Museum Kairo 2019-11-09 Mentuhotep II 02.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:%C3%84gyptisches_Museum_Kairo_2019-11-09_Mentuhotep_II_02.jpg",
   "painting": "paintings/mentuhotep.jpg",
   "size": [
@@ -4614,7 +4614,7 @@
   "date": "Ming dynasty",
   "file": "File:A Seated Portrait of Ming Emperor Taizu.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:A_Seated_Portrait_of_Ming_Emperor_Taizu.jpg",
   "painting": "paintings/ming.jpg",
   "size": [
@@ -4646,7 +4646,7 @@
   "date": "Unknown date",
   "file": "File:Simon Leicester (Earl).jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Simon_Leicester_(Earl).jpg",
   "painting": "paintings/montfort.jpg",
   "size": [
@@ -4662,7 +4662,7 @@
   "date": "1904date QS:P571,+1904-00-00T00:00:00Z/9",
   "file": "File:1904 Lawrence Alma-Tadema - The Finding of Moses.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:1904_Lawrence_Alma-Tadema_-_The_Finding_of_Moses.jpg",
   "painting": "paintings/moses-birth.jpg",
   "size": [
@@ -4678,7 +4678,7 @@
   "date": "1782-1783",
   "file": "File:Mozart (unfinished) by Lange 1782.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Mozart_(unfinished)_by_Lange_1782.jpg",
   "painting": "paintings/mozart.jpg",
   "size": [
@@ -4694,7 +4694,7 @@
   "date": "1375date QS:P571,+1375-00-00T00:00:00Z/9",
   "file": "File:Catalan Atlas BNF Sheet 6 Mansa Musa (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg",
   "painting": "paintings/musa.jpg",
   "size": [
@@ -4726,7 +4726,7 @@
   "date": "2015-05-20 14:09:17",
   "file": "File:Agamemnon mask NAMA Athens Greece.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Agamemnon_mask_NAMA_Athens_Greece.jpg",
   "painting": "paintings/mycenae.jpg",
   "size": [
@@ -4742,7 +4742,7 @@
   "date": "between 1780 and 1800date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1780-00-00T00:00:00Z/9,P1326,+1800-00-00T00:00:00Z/9",
   "file": "File:Painting, portrait of Nader Shah seated on a carpet, oil on canvas, probably Tehran, 1780s or 1790s.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Painting,_portrait_of_Nader_Shah_seated_on_a_carpet,_oil_on_canvas,_probably_Tehran,_1780s_or_1790s.jpg",
   "painting": "paintings/nader.jpg",
   "size": [
@@ -4758,7 +4758,7 @@
   "date": "1937-08",
   "file": "File:Japanese Special Naval Landing Forces in Battle of Shanghai 1937.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Special_Naval_Landing_Forces_in_Battle_of_Shanghai_1937.jpg",
   "painting": "paintings/nanjing.jpg",
   "size": [
@@ -4774,7 +4774,7 @@
   "date": "1808date QS:P571,+1808-00-00T00:00:00Z/9",
   "file": "File:Battle of the Pyramids (by Louis-François Lejeune).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_the_Pyramids_(by_Louis-Fran%C3%A7ois_Lejeune).jpg",
   "painting": "paintings/napoleon-egypt.jpg",
   "size": [
@@ -4854,7 +4854,7 @@
   "date": "2009-11-08 14:47",
   "file": "File:Nofretete Neues Museum.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg",
   "painting": "paintings/nefertiti.jpg",
   "size": [
@@ -4870,7 +4870,7 @@
   "date": "1866",
   "file": "File:108.Nehemiah Views the Ruins of Jerusalem's Walls.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:108.Nehemiah_Views_the_Ruins_of_Jerusalem%27s_Walls.jpg",
   "painting": "paintings/nehemiah.jpg",
   "size": [
@@ -4886,7 +4886,7 @@
   "date": "1689",
   "file": "File:Portrait of Sir Isaac Newton, 1689.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg",
   "painting": "paintings/newton.jpg",
   "size": [
@@ -4902,7 +4902,7 @@
   "date": "3 October 1952date QS:P571,+1952-10-03T00:00:00Z/11",
   "file": "File:Aneurin Bevan and his wife Jenny Lee in Corwen (1466782).jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Aneurin_Bevan_and_his_wife_Jenny_Lee_in_Corwen_(1466782).jpg",
   "painting": "paintings/nhs.jpg",
   "size": [
@@ -4934,7 +4934,7 @@
   "date": "before 1906date QS:P571,+1906-00-00T00:00:00Z/7,P1326,+1906-00-00T00:00:00Z/9",
   "file": "File:Nightingale receiving the Wounded at Scutari by Jerry Barrett.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Nightingale_receiving_the_Wounded_at_Scutari_by_Jerry_Barrett.jpg",
   "painting": "paintings/nightingale.jpg",
   "size": [
@@ -4950,7 +4950,7 @@
   "date": "2024-01-29 08:31:41",
   "file": "File:Nike of Samothrace, Paris, Louvre.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Nike_of_Samothrace,_Paris,_Louvre.jpg",
   "painting": "paintings/nike.jpg",
   "size": [
@@ -5014,7 +5014,7 @@
   "date": "737date QS:P571,+0737-00-00T00:00:00Z/9",
   "file": "File:Offa, King of Mercia, silver penny; (obverse).png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Offa,_King_of_Mercia,_silver_penny;_(obverse).png",
   "painting": "paintings/offa.jpg",
   "size": [
@@ -5030,7 +5030,7 @@
   "date": "between circa 530 and circa 520 BC",
   "file": "File:Panathenaic amphora BM B137.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Panathenaic_amphora_BM_B137.jpg",
   "painting": "paintings/olympics.jpg",
   "size": [
@@ -5094,7 +5094,7 @@
   "date": "between 1304 and 1306date QS:P571,+1304-00-00T00:00:00Z/8,P1319,+1304-00-00T00:00:00Z/9,P1326,+1306-00-00T00:00:00Z/9",
   "file": "File:Giotto di Bondone - No. 26 Scenes from the Life of Christ - 10. Entry into Jerusalem - WGA09206.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_No._26_Scenes_from_the_Life_of_Christ_-_10._Entry_into_Jerusalem_-_WGA09206.jpg",
   "painting": "paintings/palm-sunday.jpg",
   "size": [
@@ -5126,7 +5126,7 @@
   "date": "circa 1734date QS:P571,+1734-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Giovanni Paolo Panini - Interior of the Pantheon, Rome - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Paolo_Panini_-_Interior_of_the_Pantheon,_Rome_-_Google_Art_Project.jpg",
   "painting": "paintings/pantheon.jpg",
   "size": [
@@ -5158,7 +5158,7 @@
   "date": "1868",
   "file": "File:1868 Lawrence Alma-Tadema - Phidias Showing the Frieze of the Parthenon to his Friends.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:1868_Lawrence_Alma-Tadema_-_Phidias_Showing_the_Frieze_of_the_Parthenon_to_his_Friends.jpg",
   "painting": "paintings/parthenon.jpg",
   "size": [
@@ -5174,7 +5174,7 @@
   "date": "2010-04-12 17:48",
   "file": "File:Arm less man edit 3 (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Arm_less_man_edit_3_(cropped).jpg",
   "painting": "paintings/parthians.jpg",
   "size": [
@@ -5190,7 +5190,7 @@
   "date": "20 July 1872date QS:P571,+1872-07-20T00:00:00Z/11",
   "file": "File:1872 Lawrence Alma-Tadema - Death of the Pharaoh Firstborn son.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:1872_Lawrence_Alma-Tadema_-_Death_of_the_Pharaoh_Firstborn_son.jpg",
   "painting": "paintings/passover.jpg",
   "size": [
@@ -5206,7 +5206,7 @@
   "date": "2015-03-21 14:44:21",
   "file": "File:Saint Patrick Catholic Church (Junction City, Ohio) - stained glass, Saint Patrick - detail.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Patrick_Catholic_Church_(Junction_City,_Ohio)_-_stained_glass,_Saint_Patrick_-_detail.jpg",
   "painting": "paintings/patrick.jpg",
   "size": [
@@ -5238,7 +5238,7 @@
   "date": "circa 1480date QS:P,+1480-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Peasants'-Revolt-Death-of-Wat-Tyler-Froissart-Chroniques.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Peasants%27-Revolt-Death-of-Wat-Tyler-Froissart-Chroniques.png",
   "painting": "paintings/peasants-revolt.jpg",
   "size": [
@@ -5254,7 +5254,7 @@
   "date": "1891",
   "file": "File:Freiburg Bauernkrieg 1525.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauernkrieg_1525.jpg",
   "painting": "paintings/peasants-war.jpg",
   "size": [
@@ -5318,7 +5318,7 @@
   "date": "1600",
   "file": "File:Martirio di San Pietro September 2015-1a.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Martirio_di_San_Pietro_September_2015-1a.jpg",
   "painting": "paintings/peter-paul.jpg",
   "size": [
@@ -5350,7 +5350,7 @@
   "date": "1909",
   "file": "File:Lighthouse - Thiersch.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lighthouse_-_Thiersch.png",
   "painting": "paintings/pharos.jpg",
   "size": [
@@ -5366,7 +5366,7 @@
   "date": "2012-02-19",
   "file": "File:Sphinx of Taharqo.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sphinx_of_Taharqo.jpg",
   "painting": "paintings/piye.jpg",
   "size": [
@@ -5382,7 +5382,7 @@
   "date": "5ος αι. π,Χ.",
   "file": "File:Greek-Persian duel.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Greek-Persian_duel.jpg",
   "painting": "paintings/plataea.jpg",
   "size": [
@@ -5398,7 +5398,7 @@
   "date": "1849",
   "file": "File:Secessio plebis.JPG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Secessio_plebis.JPG",
   "painting": "paintings/plebs.jpg",
   "size": [
@@ -5430,7 +5430,7 @@
   "date": "1949-10-01",
   "file": "File:Mao Proclaiming New China.JPG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG",
   "painting": "paintings/prc.jpg",
   "size": [
@@ -5446,7 +5446,7 @@
   "date": "1830",
   "file": "File:DelarocheKingEdward.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:DelarocheKingEdward.jpg",
   "painting": "paintings/princes-tower.jpg",
   "size": [
@@ -5462,7 +5462,7 @@
   "date": "2011-10-04",
   "file": "File:Burial chamber in Unas' pyramid.jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Burial_chamber_in_Unas%27_pyramid.jpg",
   "painting": "paintings/pyramid-texts.jpg",
   "size": [
@@ -5494,7 +5494,7 @@
   "date": "2023-09-28 10:55:13",
   "file": "File:Bust of Pyrrhus of Epirus from the Villa of the Papyri (Herculaneum).jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Bust_of_Pyrrhus_of_Epirus_from_the_Villa_of_the_Papyri_(Herculaneum).jpg",
   "painting": "paintings/pyrrhus.jpg",
   "size": [
@@ -5510,7 +5510,7 @@
   "date": "1869date QS:P571,+1869-00-00T00:00:00Z/9",
   "file": "File:Bronnikov gimnpifagoreizev.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Bronnikov_gimnpifagoreizev.jpg",
   "painting": "paintings/pythagoras.jpg",
   "size": [
@@ -5574,7 +5574,7 @@
   "date": "Dynastie Qing",
   "file": "File:Empereur Shunzhi.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Empereur_Shunzhi.jpg",
   "painting": "paintings/qing.jpg",
   "size": [
@@ -5622,7 +5622,7 @@
   "date": "1844date QS:P571,+1844-00-00T00:00:00Z/9",
   "file": "File:Turner - Rain, Steam and Speed - National Gallery file.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg",
   "painting": "paintings/railway.jpg",
   "size": [
@@ -5654,7 +5654,7 @@
   "date": "1800sdate QS:P,+1800-00-00T00:00:00Z/8",
   "file": "File:Sun Wen Red Chamber Daguanyuan.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sun_Wen_Red_Chamber_Daguanyuan.jpg",
   "painting": "paintings/red-chamber.jpg",
   "size": [
@@ -5718,7 +5718,7 @@
   "date": "circa 1661-1662",
   "file": "File:Charles II by John Michael Wright modified.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Charles_II_by_John_Michael_Wright_modified.jpg",
   "painting": "paintings/restoration.jpg",
   "size": [
@@ -5766,7 +5766,7 @@
   "date": "1887",
   "file": "File:Apocalypse vasnetsov.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Apocalypse_vasnetsov.jpg",
   "painting": "paintings/revelation.jpg",
   "size": [
@@ -5798,7 +5798,7 @@
   "date": "17th centurydate QS:P571,+1650-00-00T00:00:00Z/7",
   "file": "File:Sack of Rome of 1527 by Johannes Lingelbach 17th century.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sack_of_Rome_of_1527_by_Johannes_Lingelbach_17th_century.jpg",
   "painting": "paintings/rome-1527.jpg",
   "size": [
@@ -5846,7 +5846,7 @@
   "date": "Achaemenid era, ca. 510 BC",
   "file": "File:Archers frieze Darius 1st Palace Suse Louvre AOD 488 a.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Archers_frieze_Darius_1st_Palace_Suse_Louvre_AOD_488_a.jpg",
   "painting": "paintings/royal-road.jpg",
   "size": [
@@ -5862,7 +5862,7 @@
   "date": "second half of 15th centurydate QS:P571,+1450-00-00T00:00:00Z/7",
   "file": "File:Jean Fouquet - Caesar Crossing the Rubicon - WGA08034.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean_Fouquet_-_Caesar_Crossing_the_Rubicon_-_WGA08034.jpg",
   "painting": "paintings/rubicon.jpg",
   "size": [
@@ -5878,7 +5878,7 @@
   "date": "2017-07-14 10:35:06",
   "file": "File:Tomb of Rudolf I of Habsburg (detail) - Crypt - Speyer Cathedral - Speyer - Germany 2017.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Rudolf_I_of_Habsburg_(detail)_-_Crypt_-_Speyer_Cathedral_-_Speyer_-_Germany_2017.jpg",
   "painting": "paintings/rudolf-habsburg.jpg",
   "size": [
@@ -5894,7 +5894,7 @@
   "date": "1591date QS:P571,+1591-00-00T00:00:00Z/9",
   "file": "File:Vertumnus årstidernas gud målad av Giuseppe Arcimboldo 1591 - Skoklosters slott - 91503.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg",
   "painting": "paintings/rudolf-prague.jpg",
   "size": [
@@ -5910,7 +5910,7 @@
   "date": "between 1885 and 1893date QS:P,+1850-00-00T00:00:00Z/7,P1319,+1885-00-00T00:00:00Z/9,P1326,+1893-00-00T00:00:00Z/9",
   "file": "File:Vasnetsov Bapt Vladimir fresco in Kiev.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Vasnetsov_Bapt_Vladimir_fresco_in_Kiev.jpg",
   "painting": "paintings/rus.jpg",
   "size": [
@@ -5926,7 +5926,7 @@
   "date": "",
   "file": "File:Philip Hermogenes Calderon - Ruth and Naomi - B2010.27.8 - Yale Center for British Art.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Philip_Hermogenes_Calderon_-_Ruth_and_Naomi_-_B2010.27.8_-_Yale_Center_for_British_Art.jpg",
   "painting": "paintings/ruth.jpg",
   "size": [
@@ -5942,7 +5942,7 @@
   "date": "1799date QS:P571,+1799-00-00T00:00:00Z/9",
   "file": "File:The Intervention of the Sabine Women - David (Louvre INV 3691).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Intervention_of_the_Sabine_Women_-_David_(Louvre_INV_3691).jpg",
   "painting": "paintings/sabines.jpg",
   "size": [
@@ -5974,7 +5974,7 @@
   "date": "between 1552 and 1568date QS:P,+1550-00-00T00:00:00Z/7,P1319,+1552-00-00T00:00:00Z/9,P1326,+1568-00-00T00:00:00Z/9",
   "file": "File:Portrait of Shah Ismail I. Inscribed \"Ismael Sophy Rex Pers\". Painted by Cristofano dell'Altissimo, dated 1552-1568.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Shah_Ismail_I._Inscribed_%22Ismael_Sophy_Rex_Pers%22._Painted_by_Cristofano_dell%27Altissimo,_dated_1552-1568.jpg",
   "painting": "paintings/safavids.jpg",
   "size": [
@@ -5990,7 +5990,7 @@
   "date": "before 1568date QS:P571,+1568-00-00T00:00:00Z/7,P1326,+1568-00-00T00:00:00Z/9",
   "file": "File:Cristofano dell'Altissimo Saladin, Sultan von Aegypten.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Cristofano_dell%27Altissimo_Saladin,_Sultan_von_Aegypten.jpg",
   "painting": "paintings/saladin.jpg",
   "size": [
@@ -6006,7 +6006,7 @@
   "date": "1868",
   "file": "File:Kaulbach, Wilhelm von - Die Seeschlacht bei Salamis - 1868.JPG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Kaulbach,_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG",
   "painting": "paintings/salamis.jpg",
   "size": [
@@ -6022,7 +6022,7 @@
   "date": "2013-05-13 15:20",
   "file": "File:King Jehu on the Black Obelisk of Shalmaneser III - Nate Loper (43541931591).jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:King_Jehu_on_the_Black_Obelisk_of_Shalmaneser_III_-_Nate_Loper_(43541931591).jpg",
   "painting": "paintings/samaria-falls.jpg",
   "size": [
@@ -6038,7 +6038,7 @@
   "date": "between circa 1609 and circa 1610date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1609-00-00T00:00:00Z/9,P1326,+1610-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Samson and Delilah by Rubens.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Samson_and_Delilah_by_Rubens.jpg",
   "painting": "paintings/samson.jpg",
   "size": [
@@ -6054,7 +6054,7 @@
   "date": "1776",
   "file": "File:Joshua Reynolds (1723-1792) - The Infant Samuel - N00162 - National Gallery.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_(1723-1792)_-_The_Infant_Samuel_-_N00162_-_National_Gallery.jpg",
   "painting": "paintings/samuel.jpg",
   "size": [
@@ -6070,7 +6070,7 @@
   "date": "2010-04-24 12:54:25",
   "file": "File:Bronze Animal Mask from Sanxingdui 8.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Bronze_Animal_Mask_from_Sanxingdui_8.jpg",
   "painting": "paintings/sanxingdui.jpg",
   "size": [
@@ -6086,7 +6086,7 @@
   "date": "1881date QS:P571,+1881-00-00T00:00:00Z/9",
   "file": "File:Sir Lawrence Alma-Tadema, R.A., O.M. - Sappho and Alcaeus - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sir_Lawrence_Alma-Tadema,_R.A.,_O.M._-_Sappho_and_Alcaeus_-_Google_Art_Project.jpg",
   "painting": "paintings/sappho.jpg",
   "size": [
@@ -6118,7 +6118,7 @@
   "date": "2017-12-06 13:44:36",
   "file": "File:171206yd Naqsh-e Rostam Investiture d'Ardashir Ier.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:171206yd_Naqsh-e_Rostam_Investiture_d%27Ardashir_Ier.jpg",
   "painting": "paintings/sasanians.jpg",
   "size": [
@@ -6134,7 +6134,7 @@
   "date": "between circa 1651 and circa 1658date QS:P,+1651-00-00T00:00:00Z/8,P1319,+1651-00-00T00:00:00Z/9,P1326,+1658-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Rembrandt Saul and David.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Saul_and_David.jpg",
   "painting": "paintings/saul.jpg",
   "size": [
@@ -6166,7 +6166,7 @@
   "date": "2012-11-08",
   "file": "File:Christ Pantocrator Deesis mosaic Hagia Sophia.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Christ_Pantocrator_Deesis_mosaic_Hagia_Sophia.jpg",
   "painting": "paintings/schism.jpg",
   "size": [
@@ -6182,7 +6182,7 @@
   "date": "from 1870 until 1896date QS:P571,+1850-00-00T00:00:00Z/7,P580,+1870-00-00T00:00:00Z/9,P582,+1896-00-00T00:00:00Z/9",
   "file": "File:Theban region, Medinet Habu, 19th century pictures, 1870-1896, photo 48 of 51 - Archivio fotografico Museo Egizio, Turin INV10 009.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Theban_region,_Medinet_Habu,_19th_century_pictures,_1870-1896,_photo_48_of_51_-_Archivio_fotografico_Museo_Egizio,_Turin_INV10_009.jpg",
   "painting": "paintings/sea-peoples.jpg",
   "size": [
@@ -6198,7 +6198,7 @@
   "date": "",
   "file": "File:Seleuco I Nicatore.JPG",
   "license": "CC BY-SA 2.0 it",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Seleuco_I_Nicatore.JPG",
   "painting": "paintings/seleucus.jpg",
   "size": [
@@ -6214,7 +6214,7 @@
   "date": "This manuscript was written in the 4th century, but its history between then and its appearance in the Vatican Library is unknown.",
   "file": "File:Codex Vaticanus B, 2Thess. 3,11-18, Hebr. 1,1-2,2.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Codex_Vaticanus_B,_2Thess._3,11-18,_Hebr._1,1-2,2.jpg",
   "painting": "paintings/septuagint.jpg",
   "size": [
@@ -6246,7 +6246,7 @@
   "date": "between 1522 and 1525date QS:P,+1522-00-00T00:00:00Z/8,P1319,+1522-00-00T00:00:00Z/9,P1326,+1525-00-00T00:00:00Z/9",
   "file": "File:The Court of Gayumars (Cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Court_of_Gayumars_(Cropped).jpg",
   "painting": "paintings/shahnameh.jpg",
   "size": [
@@ -6262,7 +6262,7 @@
   "date": "1611",
   "file": "File:Shakespeare.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
   "painting": "paintings/shakespeare.jpg",
   "size": [
@@ -6294,7 +6294,7 @@
   "date": "2010-03-12 15:46:08",
   "file": "File:Warring States Bronze Jian (Sword).jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Warring_States_Bronze_Jian_(Sword).jpg",
   "painting": "paintings/shang-yang.jpg",
   "size": [
@@ -6310,7 +6310,7 @@
   "date": "",
   "file": "File:Model Si Nan of Han Dynasty.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Model_Si_Nan_of_Han_Dynasty.jpg",
   "painting": "paintings/shen-kuo.jpg",
   "size": [
@@ -6326,7 +6326,7 @@
   "date": "2019-06-23 12:46:28",
   "file": "File:Shoshenq I by Rosellini.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Shoshenq_I_by_Rosellini.jpg",
   "painting": "paintings/shoshenq.jpg",
   "size": [
@@ -6358,7 +6358,7 @@
   "date": "25 May 2008",
   "file": "File:Sima Qian (painted portrait).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sima_Qian_(painted_portrait).jpg",
   "painting": "paintings/sima-qian.jpg",
   "size": [
@@ -6406,7 +6406,7 @@
   "date": "circa 1981date QS:P571,+1981-00-00T00:00:00Z/9,P1480,Q5727902–1975 B.C. Period: Middle Kingdom Dynasty: Dynasty 12 Reign: reign of Amenemhat I, early",
   "file": "File:Model Cattle stable from the tomb of Meketre MET DT234927.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Model_Cattle_stable_from_the_tomb_of_Meketre_MET_DT234927.jpg",
   "painting": "paintings/sinuhe.jpg",
   "size": [
@@ -6422,7 +6422,7 @@
   "date": "circa 1509date QS:P571,+1509-00-00T00:00:00Z/9,P1480,Q5727902.",
   "file": "File:Michelangelo - Delphic Sibyl.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Delphic_Sibyl.jpg",
   "painting": "paintings/sistine.jpg",
   "size": [
@@ -6454,7 +6454,7 @@
   "date": "1617",
   "file": "File:Workshop of Peter Paul Rubens -The Judgement of Solomon.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Workshop_of_Peter_Paul_Rubens_-The_Judgement_of_Solomon.jpg",
   "painting": "paintings/solomon-judgment.jpg",
   "size": [
@@ -6470,7 +6470,7 @@
   "date": "1828date QS:P571,+1828-00-00T00:00:00Z/9",
   "file": "File:Merry Joseph Blondel-Solon.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Merry_Joseph_Blondel-Solon.jpg",
   "painting": "paintings/solon.jpg",
   "size": [
@@ -6486,7 +6486,7 @@
   "date": "1919date QS:P571,+1919-00-00T00:00:00Z/9",
   "file": "File:Sargent, John Singer (RA) - Gassed - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sargent,_John_Singer_(RA)_-_Gassed_-_Google_Art_Project.jpg",
   "painting": "paintings/somme.jpg",
   "size": [
@@ -6502,7 +6502,7 @@
   "date": "circa 1000date QS:P571,+1000-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Song Taizu, 0.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Song_Taizu,_0.jpg",
   "painting": "paintings/song.jpg",
   "size": [
@@ -6534,7 +6534,7 @@
   "date": "1847",
   "file": "File:Edward Matthew Ward (1816-1879) - The South Sea Bubble, a Scene in 'Change Alley in 1720 - N00432 - National Gallery.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Edward_Matthew_Ward_(1816-1879)_-_The_South_Sea_Bubble,_a_Scene_in_%27Change_Alley_in_1720_-_N00432_-_National_Gallery.jpg",
   "painting": "paintings/south-sea.jpg",
   "size": [
@@ -6550,7 +6550,7 @@
   "date": "2012-06-23 09:28",
   "file": "File:Spartacus, marble sculpture of Denis Foyatier (1830), Louvre Museum (8269334205).jpg",
   "license": "CC BY-SA 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Spartacus,_marble_sculpture_of_Denis_Foyatier_(1830),_Louvre_Museum_(8269334205).jpg",
   "painting": "paintings/spartacus.jpg",
   "size": [
@@ -6566,7 +6566,7 @@
   "date": "1867–1868",
   "file": "File:Jean-Léon Gérôme - Bonaparte Before the Sphinx.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Bonaparte_Before_the_Sphinx.jpg",
   "painting": "paintings/sphinx.jpg",
   "size": [
@@ -6582,7 +6582,7 @@
   "date": "2010-11-03",
   "file": "File:Saqqara BW 5.jpg",
   "license": "CC BY 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Saqqara_BW_5.jpg",
   "painting": "paintings/step-pyramid.jpg",
   "size": [
@@ -6598,7 +6598,7 @@
   "date": "1624",
   "file": "File:Rembrandt Harmensz. van Rijn 150.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_150.jpg",
   "painting": "paintings/stephen.jpg",
   "size": [
@@ -6630,7 +6630,7 @@
   "date": "1633date QS:P571,+1633-00-00T00:00:00Z/9",
   "file": "File:Rembrandt Christ in the Storm on the Lake of Galilee.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg",
   "painting": "paintings/storm.jpg",
   "size": [
@@ -6662,7 +6662,7 @@
   "date": "2017-07-22 11:18:32",
   "file": "File:Bust of Sulla (loan from Ny Carlsberg Glyptotek) - Glyptothek - Munich - Germany 2017.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Bust_of_Sulla_(loan_from_Ny_Carlsberg_Glyptotek)_-_Glyptothek_-_Munich_-_Germany_2017.jpg",
   "painting": "paintings/sulla.jpg",
   "size": [
@@ -6678,7 +6678,7 @@
   "date": "2011-12-20 07:54:55",
   "file": "File:Hall of Rectitude and Honor.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Hall_of_Rectitude_and_Honor.jpg",
   "painting": "paintings/summer-palace.jpg",
   "size": [
@@ -6694,7 +6694,7 @@
   "date": "2008-09-30",
   "file": "File:Yinqueshan Han tomb museum 2.jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Yinqueshan_Han_tomb_museum_2.jpg",
   "painting": "paintings/sunzi.jpg",
   "size": [
@@ -6710,7 +6710,7 @@
   "date": "2016-12-28",
   "file": "File:Sutton Hoo helmet 2016.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_helmet_2016.png",
   "painting": "paintings/sutton-hoo.jpg",
   "size": [
@@ -6726,7 +6726,7 @@
   "date": "1881-01-01",
   "file": "File:Destruction of the Athenian army in Sicily.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Destruction_of_the_Athenian_army_in_Sicily.jpg",
   "painting": "paintings/syracuse.jpg",
   "size": [
@@ -6742,7 +6742,7 @@
   "date": "1850sdate QS:P,+1850-00-00T00:00:00Z/8",
   "file": "File:Taiping breaking out of Shuoheng.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Taiping_breaking_out_of_Shuoheng.jpg",
   "painting": "paintings/taiping.jpg",
   "size": [
@@ -6790,7 +6790,7 @@
   "date": "2011-10-03 10:23:38",
   "file": "File:2011 Qin Terracotta Kneeling Archer.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:2011_Qin_Terracotta_Kneeling_Archer.jpg",
   "painting": "paintings/terracotta.jpg",
   "size": [
@@ -6806,7 +6806,7 @@
   "date": "1909date QS:P571,+1909-00-00T00:00:00Z/9",
   "file": "File:Otto Albert Koch Varusschlacht 1909.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Otto_Albert_Koch_Varusschlacht_1909.jpg",
   "painting": "paintings/teutoburg.jpg",
   "size": [
@@ -6838,7 +6838,7 @@
   "date": "1838date QS:P571,+1838-00-00T00:00:00Z/9",
   "file": "File:David Roberts - The Great Temple of Amon Karnak, The Hypostyle Hall - Google Art Project.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:David_Roberts_-_The_Great_Temple_of_Amon_Karnak,_The_Hypostyle_Hall_-_Google_Art_Project.jpg",
   "painting": "paintings/thebes-sacked.jpg",
   "size": [
@@ -6854,7 +6854,7 @@
   "date": "Taken on 26 August 2011, 06:03",
   "file": "File:Mosaic of Theodoric's Palace, Basilica of Sant'Apollinare Nuovo, Ravenna, Italy (6124834801).jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Theodoric%27s_Palace,_Basilica_of_Sant%27Apollinare_Nuovo,_Ravenna,_Italy_(6124834801).jpg",
   "painting": "paintings/theodoric.jpg",
   "size": [
@@ -6918,7 +6918,7 @@
   "date": "between 1619 and 1620date QS:P571,+1650-00-00T00:00:00Z/7,P1319,+1619-00-00T00:00:00Z/9,P1326,+1620-00-00T00:00:00Z/9",
   "file": "File:Anthonis van Dyck 005.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Anthonis_van_Dyck_005.jpg",
   "painting": "paintings/thessalonica.jpg",
   "size": [
@@ -6934,7 +6934,7 @@
   "date": "2008-08",
   "file": "File:Timur reconstruction01.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Timur_reconstruction01.jpg",
   "painting": "paintings/timur.jpg",
   "size": [
@@ -6950,7 +6950,7 @@
   "date": "from 1905 until 1914date QS:P571,+1950-00-00T00:00:00Z/7,P580,+1905-00-00T00:00:00Z/9,P582,+1914-00-00T00:00:00Z/9",
   "file": "File:Theban region, Deir el-Medina, TT1, tomb of Sennedjem, 1905-1914, photo 6 of 9 - Archivio fotografico Museo Egizio, Turin C00079.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Theban_region,_Deir_el-Medina,_TT1,_tomb_of_Sennedjem,_1905-1914,_photo_6_of_9_-_Archivio_fotografico_Museo_Egizio,_Turin_C00079.jpg",
   "painting": "paintings/tomb-robbers.jpg",
   "size": [
@@ -6998,7 +6998,7 @@
   "date": "2019-06-13 11:23",
   "file": "File:Raphael, Transfiguration, 1518-20; Vatican Museums (2) (48758898761).jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael,_Transfiguration,_1518-20;_Vatican_Museums_(2)_(48758898761).jpg",
   "painting": "paintings/transfiguration.jpg",
   "size": [
@@ -7014,7 +7014,7 @@
   "date": "1588date QS:P571,+1588-00-00T00:00:00Z/9",
   "file": "File:Council of Trent by Pasquale Cati (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Council_of_Trent_by_Pasquale_Cati_(cropped).jpg",
   "painting": "paintings/trent.jpg",
   "size": [
@@ -7110,7 +7110,7 @@
   "date": "",
   "file": "File:William Tyndale.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:William_Tyndale.jpg",
   "painting": "paintings/tyndale.jpg",
   "size": [
@@ -7126,7 +7126,7 @@
   "date": "",
   "file": "File:Uffington-White-Horse-sat.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Uffington-White-Horse-sat.jpg",
   "painting": "paintings/uffington.jpg",
   "size": [
@@ -7158,7 +7158,7 @@
   "date": "1620",
   "file": "File:Paul van Somer (c. 1576-1621) - James VI ^ I (1566-1625) - RCIN 404446 - Royal Collection.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Paul_van_Somer_(c._1576-1621)_-_James_VI_%5E_I_(1566-1625)_-_RCIN_404446_-_Royal_Collection.jpg",
   "painting": "paintings/union-crowns.jpg",
   "size": [
@@ -7174,7 +7174,7 @@
   "date": "2019-03-31",
   "file": "File:Queen's Lyre Ur Royal Cemetery.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Queen%27s_Lyre_Ur_Royal_Cemetery.jpg",
   "painting": "paintings/ur-falls.jpg",
   "size": [
@@ -7190,7 +7190,7 @@
   "date": "2005-09-20",
   "file": "File:Ancient ziggurat at Ali Air Base Iraq 2005.jpg",
   "license": "CC BY 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg",
   "painting": "paintings/ur-nammu.jpg",
   "size": [
@@ -7206,7 +7206,7 @@
   "date": "circa 2600date QS:P,+2600-00-00T00:00:00Z/9,P1480,Q5727902 a. C.",
   "file": "File:Standard of Ur - War.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_War.jpg",
   "painting": "paintings/ur-tombs.jpg",
   "size": [
@@ -7254,7 +7254,7 @@
   "date": "1836",
   "file": "File:Genseric sacking rome 456.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Genseric_sacking_rome_456.jpg",
   "painting": "paintings/vandals.jpg",
   "size": [
@@ -7286,7 +7286,7 @@
   "date": "circa 849-851",
   "file": "File:Évangéliaire de Lothaire - f2v - Christ en gloire et tétramorphe.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:%C3%89vang%C3%A9liaire_de_Lothaire_-_f2v_-_Christ_en_gloire_et_t%C3%A9tramorphe.jpg",
   "painting": "paintings/verdun.jpg",
   "size": [
@@ -7334,7 +7334,7 @@
   "date": "1787date QS:P571,+1787-00-00T00:00:00Z/9",
   "file": "File:VirgilAeneidVI.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:VirgilAeneidVI.jpg",
   "painting": "paintings/virgil.jpg",
   "size": [
@@ -7350,7 +7350,7 @@
   "date": "June 1908 (15 October 2019 (original upload date))",
   "file": "File:Suffragettes Radcliffe Spong Dallas Marsh.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Suffragettes_Radcliffe_Spong_Dallas_Marsh.jpg",
   "painting": "paintings/votes-women.jpg",
   "size": [
@@ -7382,7 +7382,7 @@
   "date": "2020-04-30",
   "file": "File:Stele of the Vultures in the Louvre Museum (enhanced composite).jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Stele_of_the_Vultures_in_the_Louvre_Museum_(enhanced_composite).jpg",
   "painting": "paintings/vultures.jpg",
   "size": [
@@ -7398,7 +7398,7 @@
   "date": "2012-04-12 10:44:21",
   "file": "File:Chinese Money 9 - Xin (Wang Mang) Knife Coin.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Chinese_Money_9_-_Xin_(Wang_Mang)_Knife_Coin.jpg",
   "painting": "paintings/wang-mang.jpg",
   "size": [
@@ -7414,7 +7414,7 @@
   "date": "circa 1908date QS:P571,+1908-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Choosing the Red and White Roses.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Choosing_the_Red_and_White_Roses.jpg",
   "painting": "paintings/wars-roses.jpg",
   "size": [
@@ -7430,7 +7430,7 @@
   "date": "June 1815date QS:P571,+1815-06-00T00:00:00Z/10",
   "file": "File:Battle of Waterloo 1815.PNG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815.PNG",
   "painting": "paintings/waterloo.jpg",
   "size": [
@@ -7446,7 +7446,7 @@
   "date": "between 1788 and 1789date QS:P,+1788-00-00T00:00:00Z/8,P1319,+1788-00-00T00:00:00Z/9,P1326,+1789-00-00T00:00:00Z/9",
   "file": "File:Portrait of John Wesley (by George Romney).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Wesley_(by_George_Romney).jpg",
   "painting": "paintings/wesley.jpg",
   "size": [
@@ -7462,7 +7462,7 @@
   "date": "2011-10-27",
   "file": "File:BayeuxTapestryScene26.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:BayeuxTapestryScene26.jpg",
   "painting": "paintings/westminster-abbey.jpg",
   "size": [
@@ -7494,7 +7494,7 @@
   "date": "between circa 1862 and circa 1868date QS:P,+1862-00-00T00:00:00Z/8,P1319,+1862-00-00T00:00:00Z/9,P1326,+1868-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Alfred Morgan (1836-1924) - Part of the Ruins of Whitby Abbey - 56-1869 - Victoria and Albert Museum.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Alfred_Morgan_(1836-1924)_-_Part_of_the_Ruins_of_Whitby_Abbey_-_56-1869_-_Victoria_and_Albert_Museum.jpg",
   "painting": "paintings/whitby.jpg",
   "size": [
@@ -7526,7 +7526,7 @@
   "date": "circa 1321date QS:P,+1321-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:WhiteShipSinking.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:WhiteShipSinking.jpg",
   "painting": "paintings/white-ship.jpg",
   "size": [
@@ -7542,7 +7542,7 @@
   "date": "circa 1797date QS:P571,+1797-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Mary Wollstonecraft by John Opie (c. 1797).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg",
   "painting": "paintings/wollstonecraft.jpg",
   "size": [
@@ -7574,7 +7574,7 @@
   "date": "Qing dynasty",
   "file": "File:則天大聖皇帝像圖.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:%E5%89%87%E5%A4%A9%E5%A4%A7%E8%81%96%E7%9A%87%E5%B8%9D%E5%83%8F%E5%9C%96.jpg",
   "painting": "paintings/wu-zetian.jpg",
   "size": [
@@ -7606,7 +7606,7 @@
   "date": "Taken in May 2002",
   "file": "File:Persepolis - Royal audience low-relief.jpg",
   "license": "CC BY-SA 3.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Persepolis_-_Royal_audience_low-relief.jpg",
   "painting": "paintings/xerxes.jpg",
   "size": [
@@ -7718,7 +7718,7 @@
   "date": "between 1567 and 1578date QS:P,+1550-00-00T00:00:00Z/7,P1319,+1567-00-00T00:00:00Z/9,P1326,+1578-00-00T00:00:00Z/9",
   "file": "File:Cornelis Cort - The Battle of Zama - 1990.563 - Art Institute of Chicago.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Cornelis_Cort_-_The_Battle_of_Zama_-_1990.563_-_Art_Institute_of_Chicago.jpg",
   "painting": "paintings/zama.jpg",
   "size": [
@@ -7734,7 +7734,7 @@
   "date": "1888date QS:P571,+1888-00-00T00:00:00Z/9",
   "file": "File:Herbert Schmalz-Zenobia.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Herbert_Schmalz-Zenobia.jpg",
   "painting": "paintings/zenobia.jpg",
   "size": [
@@ -7782,7 +7782,7 @@
   "date": "2010-10-30 11:51:10",
   "file": "File:Western Zhou Bronze Gui -.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Western_Zhou_Bronze_Gui_-.jpg",
   "painting": "paintings/zhou-east.jpg",
   "size": [
@@ -7798,7 +7798,7 @@
   "date": "between 1644 and 1911date QS:P571,+1500-00-00T00:00:00Z/6,P1319,+1644-00-00T00:00:00Z/9,P1326,+1911-00-00T00:00:00Z/9",
   "file": "File:Zhu Xi (Qing dynasty portrait).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Zhu_Xi_(Qing_dynasty_portrait).jpg",
   "painting": "paintings/zhu-xi.jpg",
   "size": [

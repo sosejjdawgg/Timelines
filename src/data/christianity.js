@@ -91,7 +91,7 @@ export const CHRISTIANITY = [
     dateNote: 'Placed by biblical chronology.',
     refs: 'Genesis 25:19–34; 27',
     summary: 'Isaac’s son Esau sells his birthright to his twin brother Jacob for a bowl of stew. Jacob then tricks their blind father into giving him the firstborn’s blessing.',
-    painting: { search: 'Hendrick ter Brugghen Esau selling his birthright', artist: 'Hendrick ter Brugghen', title: 'Esau Selling His Birthright', year: 'c. 1627', mode: 'soft' },
+    painting: { file: 'File:Hendrick ter Brugghen - Esau Selling His Birthright - WGA22163.jpg', search: 'Hendrick ter Brugghen Esau selling his birthright', artist: 'Hendrick ter Brugghen', title: 'Esau Selling His Birthright', year: 'c. 1627', mode: 'soft' },
   },
   {
     id: 'jacob', year: -1800, lane: 'christianity', tier: 'major', category: 'faith',
@@ -120,7 +120,7 @@ export const CHRISTIANITY = [
     dateNote: 'Eighty years before the early date for the Exodus (Exodus 7:7); a 13th-century Exodus would move it later.',
     refs: 'Exodus 1–2',
     summary: 'Pharaoh orders the Hebrews’ newborn sons killed. A mother hides hers in a basket among the reeds, where Pharaoh’s daughter finds him and calls him Moses.',
-    painting: { search: 'Alma-Tadema Finding of Moses', artist: 'Lawrence Alma-Tadema', title: 'The Finding of Moses', year: '1904', mode: 'soft' },
+    painting: { file: 'File:1904 Lawrence Alma-Tadema - The Finding of Moses.jpg', search: 'Alma-Tadema Finding of Moses', artist: 'Lawrence Alma-Tadema', title: 'The Finding of Moses', year: '1904', mode: 'soft' },
   },
   {
     id: 'bush', year: -1480, lane: 'christianity', tier: 'major', category: 'faith',
@@ -138,7 +138,7 @@ export const CHRISTIANITY = [
     dateNote: '1446 follows 1 Kings 6:1; many who accept a historical core prefer the 13th century. No Egyptian record mentions it.',
     refs: 'Exodus 7–12',
     summary: 'Pharaoh refuses to let the Israelites go and ten plagues fall on Egypt. On the last night the Lord passes over the houses marked with lamb’s blood, remembered every year at Passover.',
-    painting: { search: 'Alma-Tadema Death of the Pharaoh Firstborn Son', artist: 'Lawrence Alma-Tadema', title: 'The Death of the Pharaoh’s Firstborn Son', year: '1872', mode: 'soft' },
+    painting: { file: 'File:1872 Lawrence Alma-Tadema - Death of the Pharaoh Firstborn son.jpg', search: 'Alma-Tadema Death of the Pharaoh Firstborn Son', artist: 'Lawrence Alma-Tadema', title: 'The Death of the Pharaoh’s Firstborn Son', year: '1872', mode: 'soft' },
   },
   {
     id: 'red-sea', year: -1446, lane: 'christianity', tier: 'major', category: 'faith',
@@ -165,7 +165,7 @@ export const CHRISTIANITY = [
     dateNote: 'Dated with the Exodus.',
     refs: 'Exodus 32',
     summary: 'While Moses is on Mount Sinai, the people melt their gold into a calf and worship it. Moses comes down, sees them dancing, and breaks the tablets.',
-    painting: { search: 'Poussin Adoration of the Golden Calf National Gallery', artist: 'Nicolas Poussin', title: 'The Adoration of the Golden Calf', year: '1633–34', mode: 'soft' },
+    painting: { file: 'File:Nicolas poussin, adorazione del vitello d\'oro, 1633-34FXD.jpg', search: 'Poussin Adoration of the Golden Calf National Gallery', artist: 'Nicolas Poussin', title: 'The Adoration of the Golden Calf', year: '1633–34', mode: 'soft' },
   },
   {
     id: 'jericho', year: -1400, lane: 'christianity', tier: 'major', category: 'war',
@@ -185,7 +185,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Song of Deborah in Judges 5 is often thought to be among the oldest poetry in the Bible.',
     refs: 'Judges 4–5',
     summary: 'Deborah, a prophet who judges Israel under a palm tree, sends Barak against Canaan’s chariots. The enemy general Sisera flees and is killed by Jael with a tent peg.',
-    painting: { search: 'Artemisia Gentileschi Jael and Sisera', artist: 'Artemisia Gentileschi', title: 'Jael and Sisera', year: '1620' },
+    painting: { file: 'File:Jael and Sisera by Artemisia Gentileschi.jpg', search: 'Artemisia Gentileschi Jael and Sisera', artist: 'Artemisia Gentileschi', title: 'Jael and Sisera', year: '1620' },
   },
   {
     id: 'gideon', year: -1160, lane: 'christianity', tier: 'minor', category: 'war',
@@ -194,7 +194,7 @@ export const CHRISTIANITY = [
     dateNote: 'Placed by the order of the Book of Judges.',
     refs: 'Judges 6–8',
     summary: 'Told his army is too big, Gideon keeps only three hundred men. By night they blow trumpets and break jars that hide torches, and the Midianite camp panics.',
-    painting: { search: ['Poussin Battle of Gideon against the Midianites', 'Gideon Midianites painting'], artist: 'Nicolas Poussin', title: 'The Battle of Gideon Against the Midianites', year: 'c. 1626', mode: 'soft' },
+    painting: { file: 'File:Poussin La Victoire de Gédéon contre les Madianite.jpg', search: ['Poussin Battle of Gideon against the Midianites', 'Gideon Midianites painting'], artist: 'Nicolas Poussin', title: 'The Battle of Gideon Against the Midianites', year: 'c. 1626', mode: 'soft' },
   },
   {
     id: 'ruth', year: -1120, lane: 'christianity', tier: 'minor', category: 'people',
@@ -203,7 +203,7 @@ export const CHRISTIANITY = [
     dateNote: 'The book is set in this period; when it was written is debated.',
     refs: 'Ruth 1–4',
     summary: '“Where you go I will go.” The Moabite widow Ruth follows her mother-in-law to Bethlehem, gleans in the fields of Boaz and marries him. King David is their great-grandson.',
-    painting: { search: ['Philip Hermogenes Calderon Ruth and Naomi', 'Ruth gleaning painting'], artist: 'Francesco Hayez', title: 'Ruth', year: '1835' },
+    painting: { file: 'File:Philip Hermogenes Calderon - Ruth and Naomi - B2010.27.8 - Yale Center for British Art.jpg', search: ['Philip Hermogenes Calderon Ruth and Naomi', 'Ruth gleaning painting'], artist: 'Francesco Hayez', title: 'Ruth', year: '1835' },
   },
   {
     id: 'samson', year: -1090, lane: 'christianity', tier: 'minor', category: 'war',
@@ -212,7 +212,7 @@ export const CHRISTIANITY = [
     dateNote: 'Set in the years when the Philistines pressed hardest on Israel.',
     refs: 'Judges 13–16',
     summary: 'Samson’s strength lies in his uncut hair. Delilah coaxes the secret from him and the Philistines blind him, but he pulls their temple down on himself and them.',
-    painting: { search: 'Rubens Samson and Delilah National Gallery', artist: 'Peter Paul Rubens', title: 'Samson and Delilah', year: 'c. 1609–10', mode: 'soft' },
+    painting: { file: 'File:Samson and Delilah by Rubens.jpg', search: 'Rubens Samson and Delilah National Gallery', artist: 'Peter Paul Rubens', title: 'Samson and Delilah', year: 'c. 1609–10', mode: 'soft' },
   },
   {
     id: 'samuel', year: -1070, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -221,7 +221,7 @@ export const CHRISTIANITY = [
     dateNote: 'Placed by biblical chronology.',
     refs: '1 Samuel 1–3',
     summary: 'A child serving in the shrine at Shiloh hears his name called in the night and learns it is God. Samuel grows up to be the prophet who anoints Israel’s first two kings.',
-    painting: { search: 'Joshua Reynolds Infant Samuel', artist: 'Joshua Reynolds', title: 'The Infant Samuel', year: '1776' },
+    painting: { file: 'File:Joshua Reynolds (1723-1792) - The Infant Samuel - N00162 - National Gallery.jpg', search: 'Joshua Reynolds Infant Samuel', artist: 'Joshua Reynolds', title: 'The Infant Samuel', year: '1776' },
   },
   {
     id: 'saul', year: -1040, lane: 'christianity', tier: 'major', category: 'power',
@@ -230,7 +230,7 @@ export const CHRISTIANITY = [
     dateNote: 'The length of his reign is missing from the Hebrew text of 1 Samuel 13:1.',
     refs: '1 Samuel 8–15; 31',
     summary: 'The tribes ask for a king like other nations. Samuel anoints Saul, who wins battles, loses God’s favour, and dies fighting the Philistines on Mount Gilboa.',
-    painting: { search: 'Rembrandt Saul and David Mauritshuis', artist: 'Rembrandt', title: 'Saul and David', year: 'c. 1651–58' },
+    painting: { file: 'File:Rembrandt Saul and David.jpg', search: 'Rembrandt Saul and David Mauritshuis', artist: 'Rembrandt', title: 'Saul and David', year: 'c. 1651–58' },
   },
   {
     id: 'david', year: -1020, lane: 'christianity', tier: 'major', category: 'power',
@@ -248,7 +248,7 @@ export const CHRISTIANITY = [
     dateNote: 'An inscription from Tel Dan, of the 9th century BC, names the “House of David”.',
     refs: '2 Samuel 11–12',
     summary: 'King David takes the wife of his soldier Uriah and sends the man to die in battle. The prophet Nathan makes him face it with a story about a stolen lamb.',
-    painting: { search: 'Rembrandt Bathsheba at her Bath Louvre', artist: 'Rembrandt', title: 'Bathsheba at Her Bath', year: '1654' },
+    painting: { file: 'File:Rembrandt - Bathsheba at Her Bath - WGA19090.jpg', search: 'Rembrandt Bathsheba at her Bath Louvre', artist: 'Rembrandt', title: 'Bathsheba at Her Bath', year: '1654' },
   },
   {
     id: 'solomon-judgment', year: -968, lane: 'christianity', tier: 'minor', category: 'power',
@@ -257,7 +257,7 @@ export const CHRISTIANITY = [
     dateNote: 'Placed at the start of his reign, before the Temple.',
     refs: '1 Kings 3:16–28',
     summary: 'Two women claim one baby. Solomon orders the child cut in half, and gives him to the woman who begs him not to.',
-    painting: { search: ['Rubens Judgement of Solomon', 'Poussin Judgment of Solomon'], artist: 'Peter Paul Rubens', title: 'The Judgement of Solomon', year: 'c. 1617', mode: 'soft' },
+    painting: { file: 'File:Workshop of Peter Paul Rubens -The Judgement of Solomon.jpg', search: ['Rubens Judgement of Solomon', 'Poussin Judgment of Solomon'], artist: 'Peter Paul Rubens', title: 'The Judgement of Solomon', year: 'c. 1617', mode: 'soft' },
   },
   {
     id: 'temple', year: -960, lane: 'christianity', tier: 'major', category: 'building',
@@ -275,7 +275,7 @@ export const CHRISTIANITY = [
     dateNote: 'Worked back from later kings whose dates are fixed by Assyrian records.',
     refs: '1 Kings 12',
     summary: 'Solomon’s son Rehoboam promises to rule more harshly than his father. Ten tribes break away as Israel, in the north; Judah keeps Jerusalem.',
-    painting: { search: ['Holbein Rehoboam', 'Jeroboam sacrificing to idols Fragonard'], artist: 'Hans Holbein the Younger', title: 'The Arrogance of Rehoboam', year: 'c. 1530' },
+    painting: { file: 'File:Hans Holbein d. J. - The Arrogance of Rehoboam - WGA11598.jpg', search: ['Holbein Rehoboam', 'Jeroboam sacrificing to idols Fragonard'], artist: 'Hans Holbein the Younger', title: 'The Arrogance of Rehoboam', year: 'c. 1530' },
   },
   {
     id: 'elijah', year: -850, lane: 'christianity', tier: 'major', category: 'faith',
@@ -293,7 +293,7 @@ export const CHRISTIANITY = [
     dateNote: '2 Kings 14:25 places Jonah in the reign of Jeroboam II. Many scholars read the book as a later story with a moral.',
     refs: 'Jonah 1–4',
     summary: 'Told to preach to Nineveh, Jonah sails the other way, is thrown overboard and swallowed by a great fish. He is given a second chance, and so is Nineveh.',
-    painting: { search: 'Pieter Lastman Jonah and the Whale', artist: 'Pieter Lastman', title: 'Jonah and the Whale', year: '1621' },
+    painting: { file: 'File:Pieter Lastman - Jonah and the Whale - Google Art Project.jpg', search: 'Pieter Lastman Jonah and the Whale', artist: 'Pieter Lastman', title: 'Jonah and the Whale', year: '1621' },
   },
   {
     id: 'isaiah', year: -740, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -302,7 +302,7 @@ export const CHRISTIANITY = [
     dateNote: '“In the year that King Uzziah died” (Isaiah 6:1).',
     refs: 'Isaiah 6',
     summary: 'In the Temple, Isaiah sees the Lord on a high throne among seraphim and answers, “Here am I. Send me!”',
-    painting: { search: ['Raphael Prophet Isaiah Sant\'Agostino', 'Michelangelo Prophet Isaiah Sistine'], artist: 'Raphael', title: 'The Prophet Isaiah', year: '1511–12' },
+    painting: { file: 'File:Raffael - The Prophet Isaiah - 1511-1512.jpg', search: ['Raphael Prophet Isaiah Sant\'Agostino', 'Michelangelo Prophet Isaiah Sistine'], artist: 'Raphael', title: 'The Prophet Isaiah', year: '1511–12' },
   },
   {
     id: 'samaria-falls', year: -722, lane: 'christianity', tier: 'major', category: 'war',
@@ -311,7 +311,7 @@ export const CHRISTIANITY = [
     dateNote: 'Sargon II’s inscriptions claim 27,290 captives; the Babylonian Chronicle credits Shalmaneser V.',
     refs: '2 Kings 17',
     summary: 'The Assyrians take Samaria after a long siege. The northern kingdom ends, its people are deported, and the legend of the ten lost tribes begins.',
-    painting: { search: 'Jehu bowing Black Obelisk Shalmaneser III', artist: 'Assyrian sculptors', title: 'Jehu before Shalmaneser III, the Black Obelisk', year: 'c. 825 BC', mode: 'soft' },
+    painting: { file: 'File:King Jehu on the Black Obelisk of Shalmaneser III - Nate Loper (43541931591).jpg', search: 'Jehu bowing Black Obelisk Shalmaneser III', artist: 'Assyrian sculptors', title: 'Jehu before Shalmaneser III, the Black Obelisk', year: 'c. 825 BC', mode: 'soft' },
   },
   {
     id: 'josiah', year: -622, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -329,7 +329,7 @@ export const CHRISTIANITY = [
     dateNote: 'Ezekiel dates his visions by the exile of King Jehoiachin in 597 BC.',
     refs: 'Ezekiel 1; 37',
     summary: 'Among the exiles in Babylonia, Ezekiel sees wheels within wheels and creatures with four faces. Later he sees a valley of dry bones stand up alive.',
-    painting: { search: ['Raphael Ezekiel\'s Vision', 'Vision of Ezekiel'], artist: 'Raphael', title: 'The Vision of Ezekiel', year: 'c. 1518', mode: 'soft' },
+    painting: { file: 'File:Raphael - Ezekiel\'s Vision.jpg', search: ['Raphael Ezekiel\'s Vision', 'Vision of Ezekiel'], artist: 'Raphael', title: 'The Vision of Ezekiel', year: 'c. 1518', mode: 'soft' },
   },
   {
     id: 'jerusalem-falls', year: -587, lane: 'christianity', tier: 'major', category: 'war',
@@ -387,7 +387,7 @@ export const CHRISTIANITY = [
     dateNote: 'Set in the reign of Xerxes I. No Persian source mentions Esther, and many scholars read the book as a historical tale.',
     refs: 'Esther 1–10',
     summary: 'A Jewish orphan becomes queen of Persia. When the minister Haman plots to kill her people she goes to the king uncalled, and saves them. It is the story of Purim.',
-    painting: { search: 'Edwin Long Queen Esther', artist: 'Edwin Long', title: 'Queen Esther', year: '1878' },
+    painting: { file: 'File:Edwin Long - Queen Esther - Google Art Project.jpg', search: 'Edwin Long Queen Esther', artist: 'Edwin Long', title: 'Queen Esther', year: '1878' },
   },
   {
     id: 'nehemiah', year: -445, lane: 'christianity', tier: 'minor', category: 'building',
@@ -396,7 +396,7 @@ export const CHRISTIANITY = [
     dateNote: 'The twentieth year of Artaxerxes I.',
     refs: 'Nehemiah 1–6',
     summary: 'The king of Persia’s cupbearer asks leave to go home and rebuild Jerusalem. The wall is finished in fifty-two days, its builders working with weapons at their side.',
-    painting: { search: ['Nehemiah rebuilding walls Jerusalem', 'Nehemiah views the ruins of Jerusalem Doré'], artist: 'Unknown engraver', title: 'Nehemiah at the Walls of Jerusalem', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:108.Nehemiah Views the Ruins of Jerusalem\'s Walls.jpg', search: ['Nehemiah rebuilding walls Jerusalem', 'Nehemiah views the ruins of Jerusalem Doré'], artist: 'Unknown engraver', title: 'Nehemiah at the Walls of Jerusalem', year: '19th century', mode: 'soft' },
   },
   {
     id: 'septuagint', year: -250, lane: 'christianity', tier: 'major', category: 'culture',
@@ -405,7 +405,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Torah came first. The Letter of Aristeas, with its seventy-two translators, is largely legend.',
     refs: 'Letter of Aristeas',
     summary: 'Jews in Alexandria translate their scriptures into Greek. This Septuagint is the Bible that most writers of the New Testament quote.',
-    painting: { search: ['Septuagint papyrus Deuteronomy Fouad 266', 'Codex Vaticanus Septuagint'], artist: 'Unknown scribe', title: 'Papyrus of Deuteronomy in Greek', year: '1st century BC', mode: 'soft' },
+    painting: { file: 'File:Codex Vaticanus B, 2Thess. 3,11-18, Hebr. 1,1-2,2.jpg', search: ['Septuagint papyrus Deuteronomy Fouad 266', 'Codex Vaticanus Septuagint'], artist: 'Unknown scribe', title: 'Codex Vaticanus, a page of the Greek Bible', year: '4th century', mode: 'soft' },
   },
   {
     id: 'maccabees', year: -164, lane: 'christianity', tier: 'major', category: 'war',
@@ -414,7 +414,7 @@ export const CHRISTIANITY = [
     dateNote: 'Told in 1 and 2 Maccabees and by Josephus. The miracle of the oil is first told in the Talmud, centuries later.',
     refs: '1 Maccabees 1–4; 2 Maccabees 10',
     summary: 'Antiochus IV bans Jewish worship and sets up a pagan altar in the Temple. Judas Maccabeus and his brothers win it back and rededicate it.',
-    painting: { search: ['Rubens Judas Maccabeus', 'Judas Maccabeus Doré'], artist: 'Peter Paul Rubens', title: 'The Triumph of Judas Maccabeus', year: '1634–36' },
+    painting: { file: 'File:Peter Paul Rubens and workshop 002.jpg', search: ['Rubens Judas Maccabeus', 'Judas Maccabeus Doré'], artist: 'Peter Paul Rubens', title: 'The Triumph of Judas Maccabeus', year: '1634–36' },
   },
   {
     id: 'herod-temple', year: -19, lane: 'christianity', tier: 'minor', category: 'building',
@@ -423,7 +423,7 @@ export const CHRISTIANITY = [
     dateNote: 'Josephus gives the eighteenth year of Herod’s reign. The Western Wall is part of his great platform.',
     refs: 'Josephus, Antiquities XV.11',
     summary: 'Herod the Great, king by Rome’s favour, doubles the Temple Mount and rebuilds the Temple in white stone and gold.',
-    painting: { search: 'Tissot Reconstruction of Jerusalem and the Temple of Herod', artist: 'James Tissot', title: 'Reconstruction of Jerusalem and the Temple of Herod', year: '1886–94', mode: 'soft' },
+    painting: { file: 'File:Brooklyn Museum - Reconstruction of Jerusalem and the Temple of Herod (Réconstitution de Jérusalem et du temple d\'Hérode) - James Tissot.jpg', search: 'Tissot Reconstruction of Jerusalem and the Temple of Herod', artist: 'James Tissot', title: 'Reconstruction of Jerusalem and the Temple of Herod', year: '1886–94', mode: 'soft' },
   },
   {
     id: 'annunciation', year: -6, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -432,7 +432,7 @@ export const CHRISTIANITY = [
     dateNote: 'Before the birth of Jesus, so before Herod’s death in 4 BC by the usual dating.',
     refs: 'Luke 1:26–38',
     summary: 'The angel Gabriel tells Mary, a young woman of Nazareth, that she will have a son and call him Jesus.',
-    painting: { search: 'Leonardo da Vinci Annunciation Uffizi', artist: 'Leonardo da Vinci', title: 'The Annunciation', year: 'c. 1472–76', mode: 'soft' },
+    painting: { file: 'File:Annunciation (Leonardo).jpg', search: 'Leonardo da Vinci Annunciation Uffizi', artist: 'Leonardo da Vinci', title: 'The Annunciation', year: 'c. 1472–76', mode: 'soft' },
   },
   {
     id: 'nativity', year: -5, lane: 'christianity', tier: 'major', category: 'faith',
@@ -450,7 +450,7 @@ export const CHRISTIANITY = [
     dateNote: 'Matthew sets it in the last years of Herod, who died in 4 BC by the usual dating.',
     refs: 'Matthew 2',
     summary: 'Wise men follow a star to Bethlehem with gold, frankincense and myrrh. Warned in a dream of Herod’s anger, the family escapes to Egypt.',
-    painting: { search: ['Gentile da Fabriano Adoration of the Magi', 'Giotto Flight into Egypt'], artist: 'Gentile da Fabriano', title: 'The Adoration of the Magi', year: '1423', mode: 'soft' },
+    painting: { file: 'File:Adorazione dei Magi by Gentile da Fabriano - Predella.jpg', search: ['Gentile da Fabriano Adoration of the Magi', 'Giotto Flight into Egypt'], artist: 'Gentile da Fabriano', title: 'The Adoration of the Magi', year: '1423', mode: 'soft' },
   },
   {
     id: 'boy-temple', year: 8, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -459,7 +459,7 @@ export const CHRISTIANITY = [
     dateNote: 'Luke says he was twelve.',
     refs: 'Luke 2:41–52',
     summary: 'After Passover in Jerusalem, Mary and Joseph lose their son for three days. They find him among the teachers, listening and asking questions.',
-    painting: { search: 'Holman Hunt Finding of the Saviour in the Temple', artist: 'William Holman Hunt', title: 'The Finding of the Saviour in the Temple', year: '1854–60', mode: 'soft' },
+    painting: { file: 'File:William Holman Hunt - The Finding of the Saviour in the Temple - Google Art Project.jpg', search: 'Holman Hunt Finding of the Saviour in the Temple', artist: 'William Holman Hunt', title: 'The Finding of the Saviour in the Temple', year: '1854–60', mode: 'soft' },
   },
   {
     id: 'baptism', year: 28, lane: 'christianity', tier: 'major', category: 'faith',
@@ -477,7 +477,7 @@ export const CHRISTIANITY = [
     dateNote: 'John calls it the first of the signs.',
     refs: 'John 2:1–11',
     summary: 'The wine runs out at a wedding feast. Jesus has six stone jars filled with water, and what is poured from them is wine.',
-    painting: { search: 'Veronese Wedding at Cana Louvre', artist: 'Paolo Veronese', title: 'The Wedding at Cana', year: '1563', mode: 'soft' },
+    painting: { file: 'File:Les Noces de Cana - Paolo Veronese - Musée du Louvre Peintures INV 142 ; MR 384.jpg', search: 'Veronese Wedding at Cana Louvre', artist: 'Paolo Veronese', title: 'The Wedding at Cana', year: '1563', mode: 'soft' },
   },
   {
     id: 'sermon', year: 29, lane: 'christianity', tier: 'major', category: 'faith',
@@ -495,7 +495,7 @@ export const CHRISTIANITY = [
     dateNote: 'In Matthew, Mark and Luke; the year is an estimate.',
     refs: 'Mark 4:35–41',
     summary: 'Waves break over the boat while Jesus sleeps. His friends wake him in terror, and he tells the wind and the sea to be still.',
-    painting: { search: 'Rembrandt Storm on the Sea of Galilee', artist: 'Rembrandt', title: 'The Storm on the Sea of Galilee', year: '1633', mode: 'soft' },
+    painting: { file: 'File:Rembrandt Christ in the Storm on the Lake of Galilee.jpg', search: 'Rembrandt Storm on the Sea of Galilee', artist: 'Rembrandt', title: 'The Storm on the Sea of Galilee', year: '1633', mode: 'soft' },
   },
   {
     id: 'feeding', year: 29.4, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -504,7 +504,7 @@ export const CHRISTIANITY = [
     dateNote: 'Apart from the resurrection, the only miracle told in all four Gospels.',
     refs: 'Mark 6:30–44; John 6:1–15',
     summary: 'A crowd of five thousand has followed Jesus into the hills with nothing to eat. A boy’s five loaves and two fish feed them all.',
-    painting: { search: ['Lanfranco Miracle of the Bread and Fish', 'Feeding of the multitude Tintoretto'], artist: 'Giovanni Lanfranco', title: 'Miracle of the Bread and Fish', year: '1620–23', mode: 'soft' },
+    painting: { file: 'File:Tintoretto - Moltiplicazione dei pani e dei pesci, Collezione S. Moss.jpg', search: ['Lanfranco Miracle of the Bread and Fish', 'Feeding of the multitude Tintoretto'], artist: 'Giovanni Lanfranco', title: 'Miracle of the Bread and Fish', year: '1620–23', mode: 'soft' },
   },
   {
     id: 'transfiguration', year: 29.6, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -513,7 +513,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Gospels do not name the mountain; tradition says Tabor.',
     refs: 'Mark 9:2–8',
     summary: 'On a mountain Jesus shines with light before Peter, James and John, with Moses and Elijah beside him.',
-    painting: { search: 'Raphael Transfiguration Vatican', artist: 'Raphael', title: 'The Transfiguration', year: '1516–20', mode: 'soft' },
+    painting: { file: 'File:Raphael, Transfiguration, 1518-20; Vatican Museums (2) (48758898761).jpg', search: 'Raphael Transfiguration Vatican', artist: 'Raphael', title: 'The Transfiguration', year: '1516–20', mode: 'soft' },
   },
   {
     id: 'lazarus', year: 29.8, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -522,7 +522,7 @@ export const CHRISTIANITY = [
     dateNote: 'Told only in John.',
     refs: 'John 11',
     summary: 'Lazarus of Bethany has been four days in the tomb when Jesus weeps, has the stone moved, and calls him out.',
-    painting: { search: ['Caravaggio Raising of Lazarus', 'Sebastiano del Piombo Raising of Lazarus'], artist: 'Caravaggio', title: 'The Raising of Lazarus', year: 'c. 1609', mode: 'soft' },
+    painting: { file: 'File:Michelangelo Caravaggio 006.jpg', search: ['Caravaggio Raising of Lazarus', 'Sebastiano del Piombo Raising of Lazarus'], artist: 'Caravaggio', title: 'The Raising of Lazarus', year: 'c. 1609', mode: 'soft' },
   },
   {
     id: 'palm-sunday', year: 29.9, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -531,7 +531,7 @@ export const CHRISTIANITY = [
     dateNote: 'A few days before the crucifixion.',
     refs: 'Mark 11:1–19',
     summary: 'Jesus rides into the city on a donkey as crowds spread cloaks and branches before him. In the Temple he overturns the money-changers’ tables.',
-    painting: { search: 'Giotto Entry into Jerusalem Scrovegni', artist: 'Giotto', title: 'The Entry into Jerusalem', year: 'c. 1305', mode: 'soft' },
+    painting: { file: 'File:Giotto di Bondone - No. 26 Scenes from the Life of Christ - 10. Entry into Jerusalem - WGA09206.jpg', search: 'Giotto Entry into Jerusalem Scrovegni', artist: 'Giotto', title: 'The Entry into Jerusalem', year: 'c. 1305', mode: 'soft' },
   },
   {
     id: 'last-supper', year: 30, lane: 'christianity', tier: 'major', category: 'faith',
@@ -549,7 +549,7 @@ export const CHRISTIANITY = [
     dateNote: 'The night before the crucifixion.',
     refs: 'Mark 14:32–50',
     summary: 'Jesus prays in an olive grove while his friends sleep. Judas arrives with armed men and picks him out with a kiss.',
-    painting: { search: 'Caravaggio Taking of Christ Dublin', artist: 'Caravaggio', title: 'The Taking of Christ', year: '1602', mode: 'soft' },
+    painting: { file: 'File:The Taking of Christ-Caravaggio (c.1602).jpg', search: 'Caravaggio Taking of Christ Dublin', artist: 'Caravaggio', title: 'The Taking of Christ', year: '1602', mode: 'soft' },
   },
   {
     id: 'crucifixion', year: 30.4, lane: 'christianity', tier: 'major', category: 'faith',
@@ -585,7 +585,7 @@ export const CHRISTIANITY = [
     dateNote: 'Shortly before the conversion of Paul, who looked on.',
     refs: 'Acts 6–7',
     summary: 'Stephen, who serves the poor of the Jerusalem church, is accused of blasphemy and stoned. He is remembered as the first Christian martyr.',
-    painting: { search: 'Rembrandt Stoning of Saint Stephen', artist: 'Rembrandt', title: 'The Stoning of Saint Stephen', year: '1625', mode: 'soft' },
+    painting: { file: 'File:Rembrandt Harmensz. van Rijn 150.jpg', search: 'Rembrandt Stoning of Saint Stephen', artist: 'Rembrandt', title: 'The Stoning of Saint Stephen', year: '1625', mode: 'soft' },
   },
   {
     id: 'paul', year: 34, lane: 'christianity', tier: 'major', category: 'faith',
@@ -603,7 +603,7 @@ export const CHRISTIANITY = [
     dateNote: 'Paul gives his own account in Galatians 2.',
     refs: 'Acts 15; Galatians 2',
     summary: 'Must a Gentile become Jewish to follow Jesus? Peter, Paul and James agree that the answer is no, and the way is open to the wider world.',
-    painting: { search: 'El Greco Saint Peter and Saint Paul', artist: 'El Greco', title: 'Saints Peter and Paul', year: 'c. 1590–1600' },
+    painting: { file: 'File:El Greco - Saint Peter and Saint Paul - Google Art Project.jpg', search: 'El Greco Saint Peter and Saint Paul', artist: 'El Greco', title: 'Saints Peter and Paul', year: 'c. 1590–1600' },
   },
   {
     id: 'athens', year: 51, lane: 'christianity', tier: 'major', category: 'faith',
@@ -621,7 +621,7 @@ export const CHRISTIANITY = [
     dateNote: 'Clement of Rome mentions their deaths about AD 96; Peter’s upside-down cross comes from the later Acts of Peter.',
     refs: '1 Clement 5; Eusebius, Church History II.25',
     summary: 'Nero blames Christians for the great fire of Rome. By early tradition Peter is crucified and Paul beheaded in the city during his reign.',
-    painting: { search: 'Caravaggio Crucifixion of Saint Peter', artist: 'Caravaggio', title: 'The Crucifixion of Saint Peter', year: '1601', mode: 'soft' },
+    painting: { file: 'File:Martirio di San Pietro September 2015-1a.jpg', search: 'Caravaggio Crucifixion of Saint Peter', artist: 'Caravaggio', title: 'The Crucifixion of Saint Peter', year: '1601', mode: 'soft' },
   },
   {
     id: 'ad70', year: 70, lane: 'christianity', tier: 'major', category: 'war',
@@ -641,7 +641,7 @@ export const CHRISTIANITY = [
     dateNote: 'Irenaeus dates it to the end of Domitian’s reign; some scholars argue for the late 60s.',
     refs: 'Revelation 1; 6; 21',
     summary: 'Exiled to an island, a prophet named John writes of four horsemen, a beast, and a new heaven and earth. His book closes the New Testament.',
-    painting: { search: 'Vasnetsov Four Horsemen of the Apocalypse', artist: 'Viktor Vasnetsov', title: 'The Four Horsemen of the Apocalypse', year: '1887', mode: 'soft' },
+    painting: { file: 'File:Apocalypse vasnetsov.jpg', search: 'Vasnetsov Four Horsemen of the Apocalypse', artist: 'Viktor Vasnetsov', title: 'The Four Horsemen of the Apocalypse', year: '1887', mode: 'soft' },
   },
   {
     id: 'diocletian-persecution', year: 303, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -650,7 +650,7 @@ export const CHRISTIANITY = [
     dateNote: 'The first edict was posted on 24 February 303. Eusebius and Lactantius were living witnesses.',
     refs: 'Eusebius, Church History VIII; Lactantius, On the Deaths of the Persecutors',
     summary: 'Diocletian orders churches pulled down, scriptures burned and Christians made to sacrifice. It is Rome’s last and widest attempt to end the faith, and it fails.',
-    painting: { search: 'Gérôme Christian Martyrs\' Last Prayer', artist: 'Jean-Léon Gérôme', title: 'The Christian Martyrs’ Last Prayer', year: '1863–83', mode: 'soft' },
+    painting: { file: 'File:Jean-Léon Gérôme - The Christian Martyrs\' Last Prayer - Walters 37113.jpg', search: 'Gérôme Christian Martyrs\' Last Prayer', artist: 'Jean-Léon Gérôme', title: 'The Christian Martyrs’ Last Prayer', year: '1863–83', mode: 'soft' },
   },
   {
     id: 'sinaiticus', year: 350, lane: 'christianity', tier: 'major', category: 'culture',
@@ -668,7 +668,7 @@ export const CHRISTIANITY = [
     dateNote: 'The Edict of Thessalonica is preserved in the Theodosian Code.',
     refs: 'Codex Theodosianus XVI.1.2',
     summary: 'Theodosius I orders the peoples of the empire to hold the faith of Nicaea. Within a lifetime of the persecutions, Christianity is the religion of the Roman state.',
-    painting: { search: 'Van Dyck St Ambrose barring Theodosius', artist: 'Anthony van Dyck', title: 'St Ambrose Barring Theodosius from Milan Cathedral', year: 'c. 1619–20', mode: 'soft' },
+    painting: { file: 'File:Anthonis van Dyck 005.jpg', search: 'Van Dyck St Ambrose barring Theodosius', artist: 'Anthony van Dyck', title: 'St Ambrose Barring Theodosius from Milan Cathedral', year: 'c. 1619–20', mode: 'soft' },
   },
   {
     id: 'augustine-hippo', year: 397, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -677,7 +677,7 @@ export const CHRISTIANITY = [
     dateNote: 'He was baptised by Ambrose at Milan at Easter 387.',
     refs: 'Augustine, Confessions VIII',
     summary: 'A bishop in North Africa writes the story of his own restless soul. Few thinkers have shaped Western Christianity more.',
-    painting: { search: 'Philippe de Champaigne Saint Augustine', artist: 'Philippe de Champaigne', title: 'Saint Augustine', year: 'c. 1645–50' },
+    painting: { file: 'File:Saint Augustine by Philippe de Champaigne.jpg', search: 'Philippe de Champaigne Saint Augustine', artist: 'Philippe de Champaigne', title: 'Saint Augustine', year: 'c. 1645–50' },
   },
   {
     id: 'vulgate', year: 400, lane: 'christianity', tier: 'major', category: 'culture',
@@ -713,7 +713,7 @@ export const CHRISTIANITY = [
     dateNote: '432 is the traditional date. Patrick’s own Confession survives but gives no years.',
     refs: 'Patrick, Confessio',
     summary: 'Kidnapped from Britain as a boy and enslaved in Ireland, Patrick escapes, becomes a bishop and goes back to preach to the Irish.',
-    painting: { search: ['Saint Patrick stained glass window', 'Saint Patrick'], artist: 'Unknown glazier', title: 'Saint Patrick', year: 'c. 1900' },
+    painting: { file: 'File:Saint Patrick Catholic Church (Junction City, Ohio) - stained glass, Saint Patrick - detail.jpg', search: ['Saint Patrick stained glass window', 'Saint Patrick'], artist: 'Unknown glazier', title: 'Saint Patrick', year: 'c. 1900' },
   },
   {
     id: 'chalcedon', year: 451, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -722,7 +722,7 @@ export const CHRISTIANITY = [
     dateNote: 'Its acts survive almost complete.',
     refs: '',
     summary: 'About five hundred bishops declare Christ to be one person in two natures, divine and human. The churches of Egypt, Syria, Armenia and Ethiopia do not accept the wording and go their own way.',
-    painting: { search: 'Surikov Fourth Ecumenical Council of Chalcedon', artist: 'Vasily Surikov', title: 'The Fourth Ecumenical Council of Chalcedon', year: '1876', mode: 'soft' },
+    painting: { file: 'File:Fourth ecumenical council of chalcedon - 1876.jpg', search: 'Surikov Fourth Ecumenical Council of Chalcedon', artist: 'Vasily Surikov', title: 'The Fourth Ecumenical Council of Chalcedon', year: '1876', mode: 'soft' },
   },
   {
     id: 'benedict', year: 529, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -740,7 +740,7 @@ export const CHRISTIANITY = [
     dateNote: 'Probably made by monks of Iona and finished at Kells after Viking raids.',
     refs: '',
     summary: 'Irish monks turn the four Gospels into one of the most beautiful books ever made, with letters full of cats, angels and knots.',
-    painting: { search: 'Book of Kells Chi Rho folio 34r', artist: 'Unknown illuminators', title: 'The Chi Rho page, Book of Kells', year: 'c. 800', mode: 'soft' },
+    painting: { file: 'File:KellsFol034rChiRhoMonogram.jpg', search: 'Book of Kells Chi Rho folio 34r', artist: 'Unknown illuminators', title: 'The Chi Rho page, Book of Kells', year: 'c. 800', mode: 'soft' },
   },
   {
     id: 'cyril-methodius', year: 863, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -758,7 +758,7 @@ export const CHRISTIANITY = [
     dateNote: 'Told in the Primary Chronicle, which mixes history and legend.',
     refs: 'Primary Chronicle, 988',
     summary: 'Grand Prince Vladimir of Kyiv takes baptism from Byzantium and has his people baptised in the Dnieper. His envoys said that in Hagia Sophia they did not know whether they were in heaven or on earth.',
-    painting: { search: ['Vasnetsov Baptism of Prince Vladimir', 'Lebedev Baptism of Kievans'], artist: 'Viktor Vasnetsov', title: 'The Baptism of Saint Prince Vladimir', year: '1890', mode: 'soft' },
+    painting: { file: 'File:Vasnetsov Bapt Vladimir fresco in Kiev.jpg', search: ['Vasnetsov Baptism of Prince Vladimir', 'Lebedev Baptism of Kievans'], artist: 'Viktor Vasnetsov', title: 'The Baptism of Saint Prince Vladimir', year: '1890', mode: 'soft' },
   },
   {
     id: 'schism', year: 1054, lane: 'christianity', tier: 'major', category: 'faith',
@@ -767,7 +767,7 @@ export const CHRISTIANITY = [
     dateNote: 'The date a papal legate laid the bull on the altar. The break deepened slowly, above all after the sack of Constantinople in 1204.',
     refs: '',
     summary: 'Cardinal Humbert lays a decree of excommunication on the altar of Hagia Sophia, and the patriarch answers in kind. The Catholic West and the Orthodox East drift apart.',
-    painting: { search: ['Michael Keroularios Madrid Skylitzes', 'Hagia Sophia mosaic Christ Deesis'], artist: 'Unknown illuminator', title: 'Michael I Cerularius, Madrid Skylitzes', year: '12th century', mode: 'soft' },
+    painting: { file: 'File:Christ Pantocrator Deesis mosaic Hagia Sophia.jpg', search: ['Michael Keroularios Madrid Skylitzes', 'Hagia Sophia mosaic Christ Deesis'], artist: 'Byzantine mosaicist', title: 'Christ Pantocrator, Deësis mosaic, Hagia Sophia', year: '13th century', mode: 'soft' },
   },
   {
     id: 'crusade', year: 1095, lane: 'christianity', tier: 'major', category: 'war',
@@ -785,7 +785,7 @@ export const CHRISTIANITY = [
     dateNote: 'Described by chroniclers on both sides.',
     refs: 'Gesta Francorum X; Ibn al-Athir',
     summary: 'After three years on the road the First Crusade storms the city and massacres Muslims and Jews. Crusader states hold the coast for almost two centuries.',
-    painting: { search: 'Emile Signol Taking of Jerusalem by the Crusaders', artist: 'Émile Signol', title: 'The Taking of Jerusalem by the Crusaders', year: '1847', mode: 'soft' },
+    painting: { file: 'File:Taking of Jerusalem by the Crusaders, 15th July 1099.jpg', search: 'Emile Signol Taking of Jerusalem by the Crusaders', artist: 'Émile Signol', title: 'The Taking of Jerusalem by the Crusaders', year: '1847', mode: 'soft' },
   },
   {
     id: 'francis', year: 1209, lane: 'christianity', tier: 'major', category: 'faith',
@@ -794,7 +794,7 @@ export const CHRISTIANITY = [
     dateNote: 'The traditional year Pope Innocent III gave his approval by word of mouth.',
     refs: 'Thomas of Celano, First Life',
     summary: 'A cloth merchant’s son gives away everything, even his clothes, and lives among lepers and the poor. His brothers, the Franciscans, spread across Europe.',
-    painting: { search: 'Giotto Saint Francis preaching to the birds', artist: 'Giotto', title: 'Saint Francis Preaching to the Birds', year: 'c. 1299', mode: 'soft' },
+    painting: { file: 'File:Nicolas Lokhoff. Copy of the picture. Saint Francis of Assisi Preaching to the Birds by Giotto di Bondone.jpg', search: 'Giotto Saint Francis preaching to the birds', artist: 'Giotto', title: 'Saint Francis Preaching to the Birds', year: 'c. 1299', mode: 'soft' },
   },
   {
     id: 'aquinas', year: 1274, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -803,7 +803,7 @@ export const CHRISTIANITY = [
     dateNote: 'He stopped writing in December 1273 and died the next March.',
     refs: 'Aquinas, Summa Theologiae',
     summary: 'A quiet Dominican sets out Christian teaching with the tools of Aristotle. After a vision he leaves the Summa unfinished, saying that all he has written seems like straw.',
-    painting: { search: 'Carlo Crivelli Saint Thomas Aquinas National Gallery', artist: 'Carlo Crivelli', title: 'Saint Thomas Aquinas', year: '1476' },
+    painting: { file: 'File:St-thomas-aquinas.jpg', search: 'Carlo Crivelli Saint Thomas Aquinas National Gallery', artist: 'Carlo Crivelli', title: 'Saint Thomas Aquinas', year: '1476' },
   },
   {
     id: 'wycliffe', year: 1382, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -821,7 +821,7 @@ export const CHRISTIANITY = [
     dateNote: 'An eyewitness, Peter of Mladoňovice, recorded the trial.',
     refs: 'Peter of Mladoňovice, Account',
     summary: 'Promised safe conduct to the Council of Constance, the Prague preacher Jan Hus is condemned and burned. His followers fight off five crusades.',
-    painting: { search: 'Brožík Jan Hus Council of Constance', artist: 'Václav Brožík', title: 'Master Jan Hus before the Council of Constance', year: '1883', mode: 'soft' },
+    painting: { file: 'File:Vaclav Brozik - Hus.jpg', search: 'Brožík Jan Hus Council of Constance', artist: 'Václav Brožík', title: 'Master Jan Hus before the Council of Constance', year: '1883', mode: 'soft' },
   },
   {
     id: 'joan', year: 1431, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -830,7 +830,7 @@ export const CHRISTIANITY = [
     dateNote: 'The records of her trial, and of the 1456 hearing that cleared her, both survive.',
     refs: '',
     summary: 'A farmer’s daughter who says saints speak to her turns the tide of the Hundred Years’ War for France. A church court under English control burns her at Rouen; the Church makes her a saint in 1920.',
-    painting: { search: 'Millais Joan of Arc 1865', artist: 'John Everett Millais', title: 'Joan of Arc', year: '1865' },
+    painting: { file: 'File:John Everett Millais - Joan of Arc.jpg', search: 'Millais Joan of Arc 1865', artist: 'John Everett Millais', title: 'Joan of Arc', year: '1865' },
   },
   {
     id: 'sistine', year: 1512, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -839,7 +839,7 @@ export const CHRISTIANITY = [
     dateNote: 'Unveiled on the eve of All Saints, 31 October 1512.',
     refs: 'Vasari, Lives of the Artists',
     summary: 'Michelangelo, who says he is no painter, covers the Pope’s chapel with the story of Genesis. He paints it standing, his head bent back.',
-    painting: { search: 'Michelangelo Delphic Sibyl Sistine', artist: 'Michelangelo', title: 'The Delphic Sibyl, Sistine Chapel', year: '1509' },
+    painting: { file: 'File:Michelangelo - Delphic Sibyl.jpg', search: 'Michelangelo Delphic Sibyl Sistine', artist: 'Michelangelo', title: 'The Delphic Sibyl, Sistine Chapel', year: '1509' },
   },
   {
     id: 'luther', year: 1517, lane: 'christianity', tier: 'major', category: 'faith',
@@ -866,7 +866,7 @@ export const CHRISTIANITY = [
     dateNote: 'Printed at Worms. He was executed near Brussels in October 1536.',
     refs: '',
     summary: 'William Tyndale translates the New Testament from Greek and has it smuggled into England in bales of cloth. He is strangled and burned for it, but much of the King James Bible is his.',
-    painting: { search: ['William Tyndale portrait Hertford College', 'William Tyndale'], artist: 'Unknown artist', title: 'William Tyndale', year: '16th century' },
+    painting: { file: 'File:William Tyndale.jpg', search: ['William Tyndale portrait Hertford College', 'William Tyndale'], artist: 'Unknown artist', title: 'William Tyndale', year: '16th century' },
   },
   {
     id: 'calvin', year: 1536, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -875,7 +875,7 @@ export const CHRISTIANITY = [
     dateNote: 'The first edition of the Institutes appeared at Basel in March 1536.',
     refs: 'Calvin, Institutes of the Christian Religion',
     summary: 'The French exile John Calvin sets out Protestant teaching in one clear book and remakes the church in Geneva. Reformed churches spread to France, Scotland, the Netherlands and America.',
-    painting: { search: ['John Calvin portrait French school 16th century', 'Titian John Calvin portrait'], artist: 'Unknown artist', title: 'John Calvin', year: 'c. 1550' },
+    painting: { file: 'File:John Calvin Titian B.jpg', search: ['John Calvin portrait French school 16th century', 'Titian John Calvin portrait'], artist: 'Unknown artist', title: 'John Calvin', year: 'c. 1550' },
   },
   {
     id: 'jesuits', year: 1540, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -884,7 +884,7 @@ export const CHRISTIANITY = [
     dateNote: 'The date of the papal bull that approved the order.',
     refs: '',
     summary: 'Ignatius of Loyola, a wounded soldier turned pilgrim, founds the Society of Jesus. Its members build schools across Europe and travel as missionaries as far as Japan.',
-    painting: { search: 'Rubens Saint Ignatius of Loyola', artist: 'Peter Paul Rubens', title: 'Saint Ignatius of Loyola', year: 'c. 1600–20' },
+    painting: { file: 'File:St Ignatius of Loyola (1491-1556) Founder of the Jesuits.jpg', search: 'Rubens Saint Ignatius of Loyola', artist: 'Peter Paul Rubens', title: 'Saint Ignatius of Loyola', year: 'c. 1600–20' },
   },
   {
     id: 'trent', year: 1545, lane: 'christianity', tier: 'major', category: 'faith',
@@ -893,7 +893,7 @@ export const CHRISTIANITY = [
     dateNote: 'It met in three periods over eighteen years.',
     refs: 'Canons and Decrees of the Council of Trent',
     summary: 'The Catholic Church answers the Protestants. It restates its teaching, ends abuses such as the sale of indulgences, and founds seminaries to train its priests.',
-    painting: { search: ['Council of Trent painting Pasquale Cati', 'Council of Trent Titian Louvre'], artist: 'Unknown artist', title: 'The Council of Trent', year: 'late 16th century', mode: 'soft' },
+    painting: { file: 'File:Council of Trent by Pasquale Cati (cropped).jpg', search: ['Council of Trent painting Pasquale Cati', 'Council of Trent Titian Louvre'], artist: 'Unknown artist', title: 'The Council of Trent', year: 'late 16th century', mode: 'soft' },
   },
   {
     id: 'kjv', year: 1611, lane: 'christianity', tier: 'major', category: 'culture',
@@ -920,7 +920,7 @@ export const CHRISTIANITY = [
     dateNote: 'The trial documents survive in the Vatican archives. The famous words “And yet it moves” are first recorded over a century later.',
     refs: '',
     summary: 'The Inquisition forces Galileo to deny that the Earth goes round the Sun, and keeps him under house arrest until he dies. The Pope acknowledges the error in 1992.',
-    painting: { search: ['Cristiano Banti Galileo facing the Roman Inquisition', 'Galileo Sustermans portrait'], artist: 'Cristiano Banti', title: 'Galileo Facing the Roman Inquisition', year: '1857', mode: 'soft' },
+    painting: { file: 'File:Galileo facing the Roman Inquisition.jpg', search: ['Cristiano Banti Galileo facing the Roman Inquisition', 'Galileo Sustermans portrait'], artist: 'Cristiano Banti', title: 'Galileo Facing the Roman Inquisition', year: '1857', mode: 'soft' },
   },
   {
     id: 'bunyan', year: 1678, lane: 'christianity', tier: 'minor', category: 'culture',
@@ -929,7 +929,7 @@ export const CHRISTIANITY = [
     dateNote: 'Begun in Bedford gaol, where he was held for preaching without a licence.',
     refs: '',
     summary: 'The tinker John Bunyan writes of Christian’s journey to the Celestial City. For two centuries many homes own two books, the Bible and this one.',
-    painting: { search: 'Thomas Sadler John Bunyan portrait', artist: 'Thomas Sadler', title: 'John Bunyan', year: '1684' },
+    painting: { file: 'File:John Bunyan by Thomas Sadler 1684.jpg', search: 'Thomas Sadler John Bunyan portrait', artist: 'Thomas Sadler', title: 'John Bunyan', year: '1684' },
   },
   {
     id: 'wesley', year: 1738, lane: 'christianity', tier: 'major', category: 'faith',
@@ -938,7 +938,7 @@ export const CHRISTIANITY = [
     dateNote: 'The date in his Journal when he felt his heart “strangely warmed”.',
     refs: 'Wesley, Journal, 24 May 1738',
     summary: 'John Wesley takes to the open air, preaching to miners and mill workers, and rides some 250,000 miles in his life. His brother Charles writes hymns still sung everywhere.',
-    painting: { search: 'George Romney John Wesley portrait', artist: 'George Romney', title: 'John Wesley', year: '1789' },
+    painting: { file: 'File:Portrait of John Wesley (by George Romney).jpg', search: 'George Romney John Wesley portrait', artist: 'George Romney', title: 'John Wesley', year: '1789' },
   },
   {
     id: 'carey', year: 1793, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -947,7 +947,7 @@ export const CHRISTIANITY = [
     dateNote: 'He reached Bengal that November and never went home.',
     refs: '',
     summary: 'A shoemaker and Baptist preacher sets out for Bengal and spends forty years translating the Bible into Indian languages. The Protestant missionary movement follows him around the world.',
-    painting: { search: ['William Carey missionary portrait Robert Home', 'William Carey missionary'], artist: 'Robert Home', title: 'William Carey and his Pundit', year: 'c. 1812' },
+    painting: { file: 'File:William Carey.jpg', search: ['William Carey missionary portrait Robert Home', 'William Carey missionary'], artist: 'Unknown engraver', title: 'William Carey', year: '1834' },
   },
   {
     id: 'azusa', year: 1906, lane: 'christianity', tier: 'minor', category: 'faith',
@@ -956,7 +956,7 @@ export const CHRISTIANITY = [
     dateNote: 'Meetings began in April 1906; the Los Angeles press reported them at once.',
     refs: '',
     summary: 'In a former stable in Los Angeles, William J. Seymour, the son of formerly enslaved parents, leads worship where Black and white pray together. Pentecostal Christianity spreads from there to hundreds of millions.',
-    painting: { search: ['William J. Seymour Azusa Street', 'Azusa Street Apostolic Faith Mission 1906'], artist: 'Photograph', title: 'William J. Seymour', year: 'c. 1910' },
+    painting: { file: 'File:William Joseph Seymour.jpg', search: ['William J. Seymour Azusa Street', 'Azusa Street Apostolic Faith Mission 1906'], artist: 'Photograph', title: 'William J. Seymour', year: 'c. 1910' },
   },
   {
     id: 'dead-sea', year: 1947, lane: 'christianity', tier: 'major', category: 'culture',

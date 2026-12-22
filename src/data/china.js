@@ -53,7 +53,7 @@ export const CHINA = [
     dateNote: 'Radiocarbon dated.',
     refs: '',
     summary: 'In a village by the Huai River people play flutes made from the wing bones of cranes. One can still be played. They also brew a drink of rice, honey and fruit.',
-    painting: { search: ['Jiahu bone flute', 'Jiahu gudi flute'], artist: 'Neolithic craftsmen', title: 'Bone flutes from Jiahu', year: 'c. 6000 BC', mode: 'soft' },
+    painting: { file: 'File:Neolithic bone flute.jpg', search: ['Jiahu bone flute', 'Jiahu gudi flute'], artist: 'Neolithic craftsmen', title: 'Bone flutes from Jiahu', year: 'c. 6000 BC', mode: 'soft' },
   },
   {
     id: 'yangshao', year: -4800, lane: 'china', tier: 'major', category: 'culture',
@@ -98,7 +98,7 @@ export const CHINA = [
     dateNote: 'Radiocarbon dated. Many Chinese scholars see it as a capital of the Xia; no writing has been found there to prove it.',
     refs: '',
     summary: 'On a plain south of the Yellow River stands a planned city with palaces, roads and workshops that cast China’s first bronze vessels.',
-    painting: { search: ['Erlitou bronze jue', 'Erlitou turquoise plaque'], artist: 'Erlitou smiths', title: 'Bronze jue from Erlitou', year: 'c. 1600 BC' },
+    painting: { file: 'File:20251026 Bronze Jue from Erlitou.jpg', search: ['Erlitou bronze jue', 'Erlitou turquoise plaque'], artist: 'Erlitou smiths', title: 'Bronze jue from Erlitou', year: 'c. 1600 BC' },
   },
   {
     id: 'shang', year: -1250, lane: 'china', tier: 'major', category: 'culture',
@@ -116,7 +116,7 @@ export const CHINA = [
     dateNote: 'Her tomb was found unrobbed at Anyang in 1976; her name is on the bronzes and on oracle bones.',
     refs: 'Oracle bones of Wu Ding',
     summary: 'A wife of King Wu Ding leads armies of thousands and conducts sacrifices. She is buried with some 468 bronzes, 755 jades and sixteen people.',
-    painting: { search: ['Fu Hao owl zun bronze', 'Fu Hao tomb'], artist: 'Shang smiths', title: 'Owl-shaped zun of Fu Hao', year: 'c. 1200 BC' },
+    painting: { file: 'File:20260408 Bronze Owl-Shaped Zun with Inscriptions of Fu Hao, Henan Museum 01.jpg', search: ['Fu Hao owl zun bronze', 'Fu Hao tomb'], artist: 'Shang smiths', title: 'Owl-shaped zun of Fu Hao', year: 'c. 1200 BC' },
   },
   {
     id: 'sanxingdui', year: -1150, lane: 'china', tier: 'minor', category: 'culture',
@@ -125,7 +125,7 @@ export const CHINA = [
     dateNote: 'Two pits were found in 1986 and six more from 2019; radiocarbon puts the burials between about 1201 and 1012 BC.',
     refs: '',
     summary: 'In Sichuan an unknown kingdom breaks and buries its treasures: bronze faces with bulging eyes, a man taller than life, a tree full of birds.',
-    painting: { search: ['Sanxingdui bronze mask', 'Sanxingdui bronze head gold'], artist: 'Sanxingdui smiths', title: 'Bronze mask, Sanxingdui', year: 'c. 1150 BC' },
+    painting: { file: 'File:Bronze Animal Mask from Sanxingdui 8.jpg', search: ['Sanxingdui bronze mask', 'Sanxingdui bronze head gold'], artist: 'Sanxingdui smiths', title: 'Bronze mask, Sanxingdui', year: 'c. 1150 BC' },
   },
   {
     id: 'zhou', year: -1046, lane: 'china', tier: 'major', category: 'power',
@@ -152,7 +152,7 @@ export const CHINA = [
     dateNote: 'The date is firm. The tale of the beacons is legend, told by Sima Qian six centuries later.',
     refs: 'Sima Qian, Shiji 4',
     summary: 'King You is said to have lit the war beacons to make his lady Bao Si laugh, until nobody came when they were real. The capital falls, and the Zhou move east and weaken.',
-    painting: { search: ['Western Zhou bronze gui vessel', 'Da Ke ding'], artist: 'Zhou smiths', title: 'Bronze vessel, Western Zhou', year: '9th century BC' },
+    painting: { file: 'File:Western Zhou Bronze Gui -.jpg', search: ['Western Zhou bronze gui vessel', 'Da Ke ding'], artist: 'Zhou smiths', title: 'Bronze vessel, Western Zhou', year: '9th century BC' },
   },
   {
     id: 'laozi', year: -510, lane: 'china', tier: 'major', category: 'culture',
@@ -179,7 +179,7 @@ export const CHINA = [
     dateNote: 'Tradition makes Sunzi a general of Wu about 500 BC. Many scholars date the book somewhat later; a copy from c. 130 BC was dug up in 1972.',
     refs: 'Sunzi, The Art of War',
     summary: '“To win without fighting is best.” Sunzi’s thirteen short chapters on deceit, spies and ground are still read by generals and businessmen.',
-    painting: { search: ['Art of War bamboo book Riverside', 'Yinqueshan Han slips'], artist: 'Unknown carver', title: 'Bamboo-slip copy of The Art of War', year: '18th century', mode: 'soft' },
+    painting: { file: 'File:Yinqueshan Han tomb museum 2.jpg', search: ['Art of War bamboo book Riverside', 'Yinqueshan Han slips'], artist: 'Photograph', title: 'Han tomb at Yinqueshan, where the bamboo slips were found', year: '2nd century BC', mode: 'soft' },
   },
   {
     id: 'shang-yang', year: -356, lane: 'china', tier: 'minor', category: 'power',
@@ -188,7 +188,7 @@ export const CHINA = [
     dateNote: 'Told by Sima Qian. He was torn apart by chariots in 338 BC, under laws of his own making.',
     refs: 'Sima Qian, Shiji 68; Book of Lord Shang',
     summary: 'The minister Shang Yang breaks up the old clans and rewards only farming and fighting. Harsh and efficient, Qin becomes a machine for conquest.',
-    painting: { search: ['Warring States bronze sword', 'Statue of Shang Yang'], artist: 'Warring States smiths', title: 'Bronze sword, Warring States', year: '4th century BC' },
+    painting: { file: 'File:Warring States Bronze Jian (Sword).jpg', search: ['Warring States bronze sword', 'Statue of Shang Yang'], artist: 'Warring States smiths', title: 'Bronze sword, Warring States', year: '4th century BC' },
   },
   {
     id: 'qu-yuan', year: -278, lane: 'china', tier: 'minor', category: 'culture',
@@ -215,7 +215,7 @@ export const CHINA = [
     dateNote: 'Told by Sima Qian; the works are still in use.',
     refs: 'Sima Qian, Shiji 29',
     summary: 'Governor Li Bing splits a river with stones in bamboo baskets instead of a dam. The plain of Chengdu has had water, and few floods, ever since.',
-    painting: { search: 'Dujiangyan irrigation system', artist: 'Photograph', title: 'Dujiangyan', year: 'founded c. 256 BC', mode: 'soft' },
+    painting: { file: 'File:Dujiang Weir.jpg', search: 'Dujiangyan irrigation system', artist: 'Photograph', title: 'The Dujiang Weir', year: 'c. 256 BC', mode: 'soft' },
   },
   {
     id: 'qin', year: -221, lane: 'china', tier: 'major', category: 'power',
@@ -233,7 +233,7 @@ export const CHINA = [
     dateNote: 'The emperor died in 210 BC. Farmers digging a well found the soldiers in 1974; his tomb is still unopened.',
     refs: 'Sima Qian, Shiji 6',
     summary: 'The First Emperor, who sent ships to find a potion for living for ever, is buried under a mountain. Some 8,000 clay soldiers, each with his own face, stand guard.',
-    painting: { search: ['Terracotta Army warrior kneeling archer', 'Terracotta army pit 1'], artist: 'Qin potters', title: 'Terracotta warriors', year: 'c. 210 BC' },
+    painting: { file: 'File:2011 Qin Terracotta Kneeling Archer.jpg', search: ['Terracotta Army warrior kneeling archer', 'Terracotta army pit 1'], artist: 'Qin potters', title: 'Terracotta warriors', year: 'c. 210 BC' },
   },
   {
     id: 'han', year: -202, lane: 'china', tier: 'major', category: 'power',
@@ -251,7 +251,7 @@ export const CHINA = [
     dateNote: 'Tomb 1 at Mawangdui, opened in 1972.',
     refs: '',
     summary: 'A noblewoman is buried so well that two thousand years later her skin is soft and there are melon seeds in her stomach. A painted silk shows her rising to heaven.',
-    painting: { search: 'Mawangdui silk banner tomb 1', artist: 'Han painter', title: 'T-shaped silk banner of Lady Dai', year: 'c. 168 BC', mode: 'soft' },
+    painting: { file: 'File:Banière funéraire, peinture sur soie, Chine.jpg', search: 'Mawangdui silk banner tomb 1', artist: 'Han painter', title: 'T-shaped silk banner of Lady Dai', year: 'c. 168 BC', mode: 'soft' },
   },
   {
     id: 'silk-road', year: -130, lane: 'china', tier: 'major', category: 'travel',
@@ -269,7 +269,7 @@ export const CHINA = [
     dateNote: 'From a letter to his friend Ren An.',
     refs: 'Sima Qian, Shiji 130; Letter to Ren An',
     summary: 'Condemned for defending a beaten general, Sima Qian chooses castration over death so that he can finish his book. It tells two thousand years of history and shapes all that come after.',
-    painting: { search: ['Sima Qian portrait', 'Sima Qian Shiji'], artist: 'Unknown artist', title: 'Sima Qian', year: 'Ming dynasty' },
+    painting: { file: 'File:Sima Qian (painted portrait).jpg', search: ['Sima Qian portrait', 'Sima Qian Shiji'], artist: 'Unknown artist', title: 'Sima Qian', year: 'Ming dynasty' },
   },
   {
     id: 'wang-mang', year: 9, lane: 'china', tier: 'minor', category: 'power',
@@ -278,7 +278,7 @@ export const CHINA = [
     dateNote: 'Told, with hostility, in the Book of Han.',
     refs: 'Hanshu 99',
     summary: 'A regent takes the throne and tries to nationalise land and stop the sale of slaves. Floods and rebels bring him down, and the Han are restored.',
-    painting: { search: ['Wang Mang knife coin', 'Xin dynasty coin'], artist: 'Xin mint', title: 'Knife coin of Wang Mang', year: 'c. AD 9' },
+    painting: { file: 'File:Chinese Money 9 - Xin (Wang Mang) Knife Coin.jpg', search: ['Wang Mang knife coin', 'Xin dynasty coin'], artist: 'Xin mint', title: 'Knife coin of Wang Mang', year: 'c. AD 9' },
   },
   {
     id: 'buddhism-china', year: 68, lane: 'china', tier: 'major', category: 'faith',
@@ -287,7 +287,7 @@ export const CHINA = [
     dateNote: 'The White Horse Temple’s founding story is legend, but a Buddhist community is recorded in AD 65.',
     refs: 'Hou Hanshu 42',
     summary: 'Emperor Ming is said to dream of a golden man and send for his teaching. Monks come along the Silk Road with scriptures on a white horse.',
-    painting: { search: ['Mogao Caves Buddha painting Dunhuang', 'Dunhuang Zhang Qian worshipping golden Buddhas'], artist: 'Unknown painter', title: 'Buddha, Mogao Caves, Dunhuang', year: '8th century', mode: 'soft' },
+    painting: { file: 'File:HanWudiBuddhas.jpg', search: ['Mogao Caves Buddha painting Dunhuang', 'Dunhuang Zhang Qian worshipping golden Buddhas'], artist: 'Unknown painter', title: 'Emperor Wu worshipping statues of the Buddha, Mogao Caves', year: '8th century', mode: 'soft' },
   },
   {
     id: 'paper', year: 105, lane: 'china', tier: 'major', category: 'invention',
@@ -368,7 +368,7 @@ export const CHINA = [
     dateNote: 'The official histories were written by men who disapproved of her.',
     refs: 'Jiu Tangshu 6; Zizhi Tongjian 204',
     summary: 'She enters the palace as a junior concubine and ends as the only woman to rule China in her own name as emperor. She widens the exams that let talent rise.',
-    painting: { search: 'Wu Zetian portrait', artist: 'Unknown illustrator', title: 'Empress Wu Zetian', year: '18th century' },
+    painting: { file: 'File:則天大聖皇帝像圖.jpg', search: 'Wu Zetian portrait', artist: 'Unknown illustrator', title: 'Empress Wu Zetian', year: '18th century' },
   },
   {
     id: 'li-bai', year: 744, lane: 'china', tier: 'minor', category: 'culture',
@@ -377,7 +377,7 @@ export const CHINA = [
     dateNote: 'Both wrote poems about their friendship.',
     refs: 'Poems of Li Bai and Du Fu',
     summary: 'China’s two greatest poets walk and drink together for a few months and never forget it. One writes of wine and moonlight, the other of war and hungry children.',
-    painting: { search: ['Liang Kai Li Bai strolling', 'Li Bai painting'], artist: 'Liang Kai', title: 'Li Bai Strolling', year: '13th century', mode: 'soft' },
+    painting: { file: 'File:Liang Kai - Li Bai Strolling.jpg', search: ['Liang Kai Li Bai strolling', 'Li Bai painting'], artist: 'Liang Kai', title: 'Li Bai Strolling', year: '13th century', mode: 'soft' },
   },
   {
     id: 'an-lushan', year: 755, lane: 'china', tier: 'major', category: 'war',
@@ -386,7 +386,7 @@ export const CHINA = [
     dateNote: 'The census fell by 36 million people, though much of that was lost records, not lives.',
     refs: 'Jiu Tangshu 200; Du Fu, “Spring View”',
     summary: 'A favourite general turns on Emperor Xuanzong. The capital falls, the emperor’s soldiers make him have his beloved Yang Guifei killed, and the Tang are never so strong again.',
-    painting: { search: 'Emperor Ming Huang\'s Journey to Shu', artist: 'Unknown painter', title: 'Emperor Minghuang’s Journey to Shu', year: '11th-century copy', mode: 'soft' },
+    painting: { file: 'File:Li Zhao Dao Tang Ming Huang to Shu.jpg', search: 'Emperor Ming Huang\'s Journey to Shu', artist: 'Unknown painter', title: 'Emperor Minghuang’s Journey to Shu', year: '11th-century copy', mode: 'soft' },
   },
   {
     id: 'diamond-sutra', year: 868, lane: 'china', tier: 'major', category: 'invention',
@@ -404,7 +404,7 @@ export const CHINA = [
     dateNote: 'Told in the official history of the Song.',
     refs: 'Songshi 1',
     summary: 'His soldiers wrap General Zhao Kuangyin in a yellow robe and make him emperor. He talks his generals into retiring over a cup of wine, and scholars run the state.',
-    painting: { search: 'Emperor Taizu of Song portrait', artist: 'Unknown painter', title: 'Emperor Taizu of Song', year: '11th century' },
+    painting: { file: 'File:Song Taizu, 0.jpg', search: 'Emperor Taizu of Song portrait', artist: 'Unknown painter', title: 'Emperor Taizu of Song', year: '11th century' },
   },
   {
     id: 'gunpowder-china', year: 1044, lane: 'china', tier: 'minor', category: 'invention',
@@ -413,7 +413,7 @@ export const CHINA = [
     dateNote: 'The earliest known written formulas; alchemists had stumbled on the mixture in the 9th century.',
     refs: 'Wujing Zongyao',
     summary: 'Looking for a potion for long life, Daoist alchemists had found one that explodes. A Song army manual now gives recipes for bombs and fire arrows.',
-    painting: { search: ['Wujing Zongyao gunpowder', 'Fire lance Dunhuang demon'], artist: 'Unknown illustrator', title: 'Wujing Zongyao', year: '1044, later edition', mode: 'soft' },
+    painting: { file: 'File:Chinese Gunpowder Formula.JPG', search: ['Wujing Zongyao gunpowder', 'Fire lance Dunhuang demon'], artist: 'Zeng Gongliang and others', title: 'A gunpowder formula in the Wujing Zongyao', year: '1044', mode: 'soft' },
   },
   {
     id: 'shen-kuo', year: 1088, lane: 'china', tier: 'minor', category: 'invention',
@@ -422,7 +422,7 @@ export const CHINA = [
     dateNote: 'The year he settled at Dream Brook, where he wrote the book.',
     refs: 'Shen Kuo, Dream Pool Essays',
     summary: 'A retired official writes down everything that interests him: the needle that points south, but not quite, printing with movable type, and fossils that show the climate has changed.',
-    painting: { search: ['Model Si Nan Han dynasty compass', 'Chinese mariner compass'], artist: 'Photograph', title: 'Model of a Han south-pointing ladle', year: 'modern', mode: 'soft' },
+    painting: { file: 'File:Model Si Nan of Han Dynasty.jpg', search: ['Model Si Nan Han dynasty compass', 'Chinese mariner compass'], artist: 'Photograph', title: 'Model of a Han south-pointing ladle', year: 'modern', mode: 'soft' },
   },
   {
     id: 'qingming', year: 1100, lane: 'china', tier: 'major', category: 'culture',
@@ -440,7 +440,7 @@ export const CHINA = [
     dateNote: 'Told in Song and Jin sources.',
     refs: 'Songshi 23',
     summary: 'Jurchen armies take Kaifeng and carry off two emperors and thousands of the court. One prince escapes and carries on the Song in the south.',
-    painting: { search: 'Emperor Huizong Auspicious Cranes', artist: 'Emperor Huizong', title: 'Auspicious Cranes', year: '1112', mode: 'soft' },
+    painting: { file: 'File:Emperor Huizong (1101-1125) Painting of Auspicious Cranes, Copy.jpg', search: 'Emperor Huizong Auspicious Cranes', artist: 'Emperor Huizong', title: 'Auspicious Cranes', year: '1112', mode: 'soft' },
   },
   {
     id: 'yue-fei', year: 1142, lane: 'china', tier: 'minor', category: 'war',
@@ -458,7 +458,7 @@ export const CHINA = [
     dateNote: 'From 1313 until 1905 the state examinations were based on them.',
     refs: 'Zhu Xi, Sishu zhangju jizhu',
     summary: 'The philosopher Zhu Xi picks four short classics and explains them afresh. Every schoolboy and official in China will learn them by heart.',
-    painting: { search: 'Zhu Xi portrait', artist: 'Unknown artist', title: 'Zhu Xi', year: 'Ming dynasty' },
+    painting: { file: 'File:Zhu Xi (Qing dynasty portrait).jpg', search: 'Zhu Xi portrait', artist: 'Unknown artist', title: 'Zhu Xi', year: 'Ming dynasty' },
   },
   {
     id: 'genghis', year: 1215, lane: 'china', tier: 'major', category: 'war',
@@ -467,7 +467,7 @@ export const CHINA = [
     dateNote: 'He had been proclaimed ruler of all the Mongols in 1206.',
     refs: 'The Secret History of the Mongols',
     summary: 'The Mongols starve out the northern capital, on the site of Beijing, and burn it. Genghis Khan’s family will rule the largest land empire ever known.',
-    painting: { search: 'Genghis Khan portrait National Palace Museum', artist: 'Unknown painter', title: 'Genghis Khan', year: '14th century' },
+    painting: { file: 'File:YuanEmperorAlbumGenghisPortrait.jpg', search: 'Genghis Khan portrait National Palace Museum', artist: 'Unknown painter', title: 'Genghis Khan', year: '14th century' },
   },
   {
     id: 'kublai', year: 1271, lane: 'china', tier: 'major', category: 'power',
@@ -485,7 +485,7 @@ export const CHINA = [
     dateNote: 'A few scholars have doubted that he went; most accept that he did.',
     refs: 'Marco Polo, Description of the World',
     summary: 'A young merchant from Venice spends about seventeen years in the Great Khan’s service. In a Genoese prison he tells his story of paper money, coal and cities beyond belief.',
-    painting: { search: ['Kublai Khan Polo golden tablet Boucicaut', 'Marco Polo Livre des merveilles'], artist: 'Unknown illuminator', title: 'Kublai Khan Gives the Polos a Tablet', year: 'c. 1410', mode: 'soft' },
+    painting: { file: 'File:Le livre des merveilles de Marco Polo-pepper.jpg', search: ['Kublai Khan Polo golden tablet Boucicaut', 'Marco Polo Livre des merveilles'], artist: 'Boucicaut Master and Mazarine Master', title: 'Harvesting pepper, Le livre des merveilles', year: 'c. 1410–12', mode: 'soft' },
   },
   {
     id: 'ming', year: 1368, lane: 'china', tier: 'major', category: 'power',
@@ -494,7 +494,7 @@ export const CHINA = [
     dateNote: 'Told in the official history of the Ming.',
     refs: 'Mingshi 2',
     summary: 'Zhu Yuanzhang, an orphan who had begged for food as a monk, drives out the Mongols and becomes the Hongwu emperor. He trusts no one, and executes tens of thousands.',
-    painting: { search: 'Hongwu Emperor portrait seated', artist: 'Unknown painter', title: 'The Hongwu Emperor', year: '14th century' },
+    painting: { file: 'File:A Seated Portrait of Ming Emperor Taizu.jpg', search: 'Hongwu Emperor portrait seated', artist: 'Unknown painter', title: 'The Hongwu Emperor', year: '14th century' },
   },
   {
     id: 'zheng-he', year: 1405, lane: 'china', tier: 'major', category: 'travel',
@@ -521,7 +521,7 @@ export const CHINA = [
     dateNote: 'Older walls were of earth. The brick and stone near Beijing is mostly 16th-century.',
     refs: 'Mingshi 91',
     summary: 'After Mongol raiders capture an emperor in 1449, the Ming begin a line of walls and towers that will run for thousands of kilometres. It cannot be seen from the Moon.',
-    painting: { search: ['Great Wall of China Jinshanling', 'Great Wall of China Herbert Ponting'], artist: 'Photograph', title: 'The Great Wall at Jinshanling', year: '16th century', mode: 'soft' },
+    painting: { file: 'File:The Great Wall of China, by Herbert Ponting.jpg', search: ['Great Wall of China Jinshanling', 'Great Wall of China Herbert Ponting'], artist: 'Herbert Ponting', title: 'The Great Wall of China', year: '1907', mode: 'soft' },
   },
   {
     id: 'ricci', year: 1601, lane: 'china', tier: 'minor', category: 'faith',
@@ -539,7 +539,7 @@ export const CHINA = [
     dateNote: 'The last Ming emperor died on 25 April and Manchu troops entered in June.',
     refs: 'Mingshi 24',
     summary: 'Rebels break into the capital and the last Ming emperor hangs himself on a hill behind the palace. A general opens the Great Wall to the Manchus, who stay for 268 years.',
-    painting: { search: ['Chongzhen Emperor death Martini', 'Shunzhi Emperor portrait'], artist: 'Unknown engraver', title: 'The Last Ming Emperor', year: '1655', mode: 'soft' },
+    painting: { file: 'File:Empereur Shunzhi.jpg', search: ['Chongzhen Emperor death Martini', 'Shunzhi Emperor portrait'], artist: 'Unknown court painter', title: 'The Shunzhi Emperor', year: '17th century', mode: 'soft' },
   },
   {
     id: 'koxinga', year: 1662, lane: 'china', tier: 'minor', category: 'war',
@@ -548,7 +548,7 @@ export const CHINA = [
     dateNote: 'The Dutch governor’s surrender is dated 1 February 1662.',
     refs: '',
     summary: 'A Ming loyalist with a Japanese mother drives the Dutch from their fort on Taiwan after nine months. He dies that summer; the Qing take the island in 1683.',
-    painting: { search: ['Koxinga portrait', 'Zheng Chenggong'], artist: 'Unknown painter', title: 'Koxinga', year: '17th century' },
+    painting: { file: 'File:鄭成功畫像.jpg', search: ['Koxinga portrait', 'Zheng Chenggong'], artist: 'Unknown painter', title: 'Koxinga', year: '17th century' },
   },
   {
     id: 'kangxi', year: 1689, lane: 'china', tier: 'major', category: 'power',
@@ -566,7 +566,7 @@ export const CHINA = [
     dateNote: 'The first printed edition. Cao Xueqin had died about 1763 with the book unfinished; who wrote the last forty chapters is argued over.',
     refs: 'Cao Xueqin, Honglou meng',
     summary: 'A great family rises and falls around a boy born with a jade in his mouth and the two cousins who love him. Many call it the finest Chinese novel.',
-    painting: { search: ['Sun Wen Dream of the Red Chamber', 'Dream of the Red Chamber Xu Baozhuan'], artist: 'Sun Wen', title: 'Dream of the Red Chamber', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:Sun Wen Red Chamber Daguanyuan.jpg', search: ['Sun Wen Dream of the Red Chamber', 'Dream of the Red Chamber Xu Baozhuan'], artist: 'Sun Wen', title: 'The Grand View Garden, Dream of the Red Chamber', year: '19th century', mode: 'soft' },
   },
   {
     id: 'macartney', year: 1793, lane: 'china', tier: 'minor', category: 'travel',
@@ -575,7 +575,7 @@ export const CHINA = [
     dateNote: 'Both sides left records.',
     refs: 'Macartney, Journal',
     summary: 'George III sends an embassy with clocks and carriages to ask for trade. The Qianlong emperor, eighty-two, replies that China has no need of Britain’s goods.',
-    painting: { search: ['William Alexander Approach of the Emperor of China Macartney', 'Qianlong Emperor Castiglione horseback'], artist: 'William Alexander', title: 'The Approach of the Emperor of China', year: '1796', mode: 'soft' },
+    painting: { file: 'File:The Approach of the Emperor of China to His Tent in Tartary to Receive the British Ambassador (brightened).jpg', search: ['William Alexander Approach of the Emperor of China Macartney', 'Qianlong Emperor Castiglione horseback'], artist: 'William Alexander', title: 'The Approach of the Emperor of China', year: '1796', mode: 'soft' },
   },
   {
     id: 'opium-war', year: 1841, lane: 'china', tier: 'major', category: 'war',
@@ -593,7 +593,7 @@ export const CHINA = [
     dateNote: 'Estimates usually start at twenty million dead, more than in the First World War by most counts.',
     refs: '',
     summary: 'Hong Xiuquan fails his exams, dreams that he is the younger brother of Jesus, and founds a Heavenly Kingdom at Nanjing. It takes thirteen years to put down.',
-    painting: { search: ['Taiping Rebellion Wu Youru Regaining Jinling', 'Battle Taiping painting'], artist: 'Wu Youru', title: 'Retaking Jinling', year: '1886', mode: 'soft' },
+    painting: { file: 'File:Taiping breaking out of Shuoheng.jpg', search: ['Taiping Rebellion Wu Youru Regaining Jinling', 'Battle Taiping painting'], artist: 'Unknown painter', title: 'Taiping forces breaking out of Shuoheng', year: '1850s', mode: 'soft' },
   },
   {
     id: 'summer-palace', year: 1860, lane: 'china', tier: 'minor', category: 'disaster',
@@ -602,7 +602,7 @@ export const CHINA = [
     dateNote: 'British and French soldiers wrote home about the looting.',
     refs: 'Victor Hugo, Letter to Captain Butler, 1861',
     summary: 'In the Second Opium War, French and British troops loot the emperor’s gardens. Then Lord Elgin has them burned, in return for the killing of envoys. Victor Hugo calls the two armies bandits.',
-    painting: { search: ['Forty Scenes of the Yuanmingyuan', 'Old Summer Palace ruins'], artist: 'Shen Yuan and Tangdai', title: 'Forty Scenes of the Yuanmingyuan', year: '1744', mode: 'soft' },
+    painting: { file: 'File:Hall of Rectitude and Honor.jpg', search: ['Forty Scenes of the Yuanmingyuan', 'Old Summer Palace ruins'], artist: 'Shen Yuan and Tangdai', title: 'Forty Scenes of the Yuanmingyuan', year: '1744', mode: 'soft' },
   },
   {
     id: 'boxers', year: 1900, lane: 'china', tier: 'major', category: 'war',
@@ -611,7 +611,7 @@ export const CHINA = [
     dateNote: 'The siege of the Beijing legations lasted from 20 June to 14 August.',
     refs: '',
     summary: 'Villagers who believe spells protect them from bullets rise against missionaries and foreign powers, and the Empress Dowager backs them. Eight nations send armies and take Beijing.',
-    painting: { search: ['Boxer rebellion soldier 1900', 'Empress Dowager Cixi portrait'], artist: 'Photograph', title: 'A Boxer soldier', year: '1900' },
+    painting: { file: 'File:German and Indian troops, Boxer Rebellion, China, 1900.jpg', search: ['Boxer rebellion soldier 1900', 'Empress Dowager Cixi portrait'], artist: 'Photograph', title: 'German and Indian troops during the Boxer Rebellion', year: '1900' },
   },
   {
     id: 'last-emperor', year: 1912, lane: 'china', tier: 'major', category: 'power',
@@ -629,7 +629,7 @@ export const CHINA = [
     dateNote: 'Around three thousand students marched.',
     refs: '',
     summary: 'Students in Beijing protest when the Versailles peace gives German-held land in China to Japan. They call for science and democracy, and for writing in the language people speak.',
-    painting: { search: 'May Fourth Movement 1919 students Beijing', artist: 'Photograph', title: 'Students marching in Beijing', year: '1919', mode: 'soft' },
+    painting: { file: 'File:May Fourth Movement students (cropped).jpg', search: 'May Fourth Movement 1919 students Beijing', artist: 'Photograph', title: 'Students of the May Fourth Movement', year: '1919', mode: 'soft' },
   },
   {
     id: 'nanjing', year: 1937, lane: 'china', tier: 'minor', category: 'war',
@@ -638,7 +638,7 @@ export const CHINA = [
     dateNote: 'The post-war Tokyo tribunal estimated over 200,000 killed. China’s official figure is 300,000; the count is disputed, the massacre is not.',
     refs: '',
     summary: 'Japan invades and takes the capital, Nanjing, where its soldiers murder prisoners and civilians and rape thousands of women. By 1945 some fourteen million or more Chinese have died in the war.',
-    painting: { search: ['Shanghai 1937 Japanese troops', 'Battle of Shanghai 1937'], artist: 'H. S. Wong', title: 'Bloody Saturday, Shanghai', year: '1937', mode: 'soft' },
+    painting: { file: 'File:Japanese Special Naval Landing Forces in Battle of Shanghai 1937.jpg', search: ['Shanghai 1937 Japanese troops', 'Battle of Shanghai 1937'], artist: 'Photograph', title: 'Japanese naval troops in the Battle of Shanghai', year: '1937', mode: 'soft' },
   },
   {
     id: 'prc', year: 1949, lane: 'china', tier: 'major', category: 'power',
@@ -647,6 +647,6 @@ export const CHINA = [
     dateNote: 'The Republic’s government withdrew to Taiwan that December.',
     refs: '',
     summary: 'After civil war, Mao Zedong stands above Tiananmen gate and proclaims the People’s Republic. Famine takes tens of millions of lives from 1959 to 1961; reform from 1978 brings hundreds of millions out of poverty.',
-    painting: { search: 'Mao proclaiming People\'s Republic of China 1949', artist: 'Photograph', title: 'Mao Proclaims the People’s Republic', year: '1949', mode: 'soft' },
+    painting: { file: 'File:Mao Proclaiming New China.JPG', search: 'Mao proclaiming People\'s Republic of China 1949', artist: 'Photograph', title: 'Mao Proclaims the People’s Republic', year: '1949', mode: 'soft' },
   },
 ];

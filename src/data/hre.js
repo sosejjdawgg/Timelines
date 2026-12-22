@@ -24,7 +24,7 @@ export const HRE = [
     dateNote: 'The treaty text is lost, but the division is described in the Annals of Saint-Bertin.',
     refs: 'Annals of Saint-Bertin, 843',
     summary: 'At Verdun three grandsons of Charlemagne cut up his empire. The western part becomes France and the eastern Germany.',
-    painting: { search: ['Lothair I Gospels of Lothair', 'Treaty of Verdun'], artist: 'Unknown illuminator', title: 'Emperor Lothair I, Lothair Gospels', year: 'c. 850' },
+    painting: { file: 'File:Évangéliaire de Lothaire - f2v - Christ en gloire et tétramorphe.jpg', search: ['Lothair I Gospels of Lothair', 'Treaty of Verdun'], artist: 'Unknown illuminator', title: 'Christ in Glory, the Lothair Gospels', year: 'c. 850' },
   },
   {
     id: 'otto', year: 962, lane: 'rome', tier: 'major', category: 'power',
@@ -51,7 +51,7 @@ export const HRE = [
     dateNote: 'The emperor’s half of the agreement survives in the Vatican archives.',
     refs: '',
     summary: 'Fifty years after the quarrel that led to Canossa, pope and emperor compromise over who chooses bishops. The Church elects them, and the emperor grants their lands.',
-    painting: { search: 'Henry IV Hugh of Cluny Matilda of Tuscany Vita Mathildis', artist: 'Unknown illuminator', title: 'Henry IV, Hugh of Cluny and Matilda', year: 'c. 1115' },
+    painting: { file: 'File:King -Holy Roman Emperor Henry IV - prays to abbot -Hugh of Cluny-, and pleads with Matilda -of Canossa-, from Vita Mathildis, c. 1115 (34295963116).jpg', search: 'Henry IV Hugh of Cluny Matilda of Tuscany Vita Mathildis', artist: 'Unknown illuminator', title: 'Henry IV, Hugh of Cluny and Matilda', year: 'c. 1115' },
   },
   {
     id: 'legnano', year: 1176, lane: 'rome', tier: 'minor', category: 'war',
@@ -60,7 +60,7 @@ export const HRE = [
     dateNote: 'Milan’s victory led to the Peace of Constance in 1183.',
     refs: '',
     summary: 'The cities of the Lombard League stand round their war wagon and defeat Frederick Barbarossa’s knights. The towns of Italy win the right to rule themselves.',
-    painting: { search: 'Amos Cassioli Battle of Legnano', artist: 'Amos Cassioli', title: 'The Battle of Legnano', year: '1860–70', mode: 'soft' },
+    painting: { file: 'File:The battle of Legnano (1870), by Amos Cassioli.jpg', search: 'Amos Cassioli Battle of Legnano', artist: 'Amos Cassioli', title: 'The Battle of Legnano', year: '1860–70', mode: 'soft' },
   },
   {
     id: 'barbarossa', year: 1190, lane: 'rome', tier: 'major', category: 'war',
@@ -87,7 +87,7 @@ export const HRE = [
     dateNote: 'Elected after more than twenty years without a ruler all accepted.',
     refs: '',
     summary: 'The princes choose a count with modest lands, Rudolf of Habsburg, thinking him harmless. He takes Austria, and his family keeps it until 1918.',
-    painting: { search: ['Rudolf I of Habsburg Speyer tomb', 'Rudolf of Habsburg painting'], artist: 'Unknown sculptor', title: 'Tomb of Rudolf I, Speyer Cathedral', year: 'c. 1290' },
+    painting: { file: 'File:Tomb of Rudolf I of Habsburg (detail) - Crypt - Speyer Cathedral - Speyer - Germany 2017.jpg', search: ['Rudolf I of Habsburg Speyer tomb', 'Rudolf of Habsburg painting'], artist: 'Unknown sculptor', title: 'Tomb of Rudolf I, Speyer Cathedral', year: 'c. 1290' },
   },
   {
     id: 'golden-bull', year: 1356, lane: 'rome', tier: 'major', category: 'power',
@@ -105,7 +105,7 @@ export const HRE = [
     dateNote: 'The self-portrait is dated 1500.',
     refs: '',
     summary: 'Albrecht Dürer of Nuremberg paints himself face-on, as Christ was usually painted. His woodcuts and engravings, printed by the hundred, make him famous across Europe.',
-    painting: { search: 'Dürer Self-portrait 1500 Alte Pinakothek', artist: 'Albrecht Dürer', title: 'Self-Portrait at Twenty-Eight', year: '1500' },
+    painting: { file: 'File:Dürer Alte Pinakothek.jpg', search: 'Dürer Self-portrait 1500 Alte Pinakothek', artist: 'Albrecht Dürer', title: 'Self-Portrait at Twenty-Eight', year: '1500' },
   },
   {
     id: 'worms', year: 1521, lane: 'rome', tier: 'major', category: 'power',
@@ -123,7 +123,7 @@ export const HRE = [
     dateNote: 'Perhaps 100,000 peasants were killed.',
     refs: 'The Twelve Articles, 1525',
     summary: 'Hundreds of thousands of peasants rise, asking in Twelve Articles for fair rents and an end to serfdom. Luther turns against them, and the princes cut them down.',
-    painting: { search: ['German Peasants\' War peasants surround knight Petrarca Meister', 'Bauernkrieg 1525'], artist: 'Unknown engraver', title: 'Rebellious Peasants Surround a Knight', year: '1539', mode: 'soft' },
+    painting: { file: 'File:Freiburg Bauernkrieg 1525.jpg', search: ['German Peasants\' War peasants surround knight Petrarca Meister', 'Bauernkrieg 1525'], artist: 'Victor Schivert', title: 'The peasants before Freiburg, 1525', year: '1891', mode: 'soft' },
   },
   {
     id: 'rome-1527', year: 1527, lane: 'rome', tier: 'minor', category: 'war',
@@ -132,7 +132,7 @@ export const HRE = [
     dateNote: 'Benvenuto Cellini tells of defending the Pope’s castle.',
     refs: 'Cellini, Autobiography I',
     summary: 'Charles V’s unpaid soldiers, many of them Lutherans, storm Rome and loot it for months. Of the Pope’s Swiss Guard on duty, 147 die covering his escape.',
-    painting: { search: ['Lingelbach Sack of Rome 1527', 'Sack of Rome 1527 painting'], artist: 'Johannes Lingelbach', title: 'The Sack of Rome in 1527', year: '17th century', mode: 'soft' },
+    painting: { file: 'File:Sack of Rome of 1527 by Johannes Lingelbach 17th century.jpg', search: ['Lingelbach Sack of Rome 1527', 'Sack of Rome 1527 painting'], artist: 'Johannes Lingelbach', title: 'The Sack of Rome in 1527', year: '17th century', mode: 'soft' },
   },
   {
     id: 'charles-v', year: 1547, lane: 'rome', tier: 'major', category: 'power',
@@ -150,7 +150,7 @@ export const HRE = [
     dateNote: 'It covered Catholics and Lutherans, but not Calvinists.',
     refs: '',
     summary: 'After thirty years of quarrels each prince may choose the faith of his own land, and subjects who disagree may move. It keeps the peace for sixty years.',
-    painting: { search: ['Augsburg Confession presentation to Charles V painting', 'Augsburg Diet 1555'], artist: 'Unknown engraver', title: 'The Augsburg Confession', year: 'c. 1630', mode: 'soft' },
+    painting: { file: 'File:A history of mediæval and modern Europe for secondary schools (1920) (14577762929).jpg', search: ['Augsburg Confession presentation to Charles V painting', 'Augsburg Diet 1555'], artist: 'After Titian', title: 'The Emperor Charles V', year: '1548', mode: 'soft' },
   },
   {
     id: 'rudolf-prague', year: 1600, lane: 'rome', tier: 'minor', category: 'invention',
@@ -159,7 +159,7 @@ export const HRE = [
     dateNote: 'Kepler joined Tycho Brahe near Prague in 1600.',
     refs: '',
     summary: 'A shy emperor fills his castle with clocks, tulips, alchemists and astronomers. There Johannes Kepler works out that the planets move in ellipses.',
-    painting: { search: 'Arcimboldo Vertumnus', artist: 'Giuseppe Arcimboldo', title: 'Vertumnus (Rudolf II)', year: 'c. 1590' },
+    painting: { file: 'File:Vertumnus årstidernas gud målad av Giuseppe Arcimboldo 1591 - Skoklosters slott - 91503.jpg', search: 'Arcimboldo Vertumnus', artist: 'Giuseppe Arcimboldo', title: 'Vertumnus (Rudolf II)', year: 'c. 1590' },
   },
   {
     id: 'defenestration', year: 1618, lane: 'rome', tier: 'major', category: 'power',
@@ -186,7 +186,7 @@ export const HRE = [
     dateNote: 'Otto von Guericke, later famous for his vacuum experiment, was an eyewitness.',
     refs: '',
     summary: 'Imperial troops storm the Protestant city. Fire takes it, and some 20,000 people die in the worst single day of the Thirty Years’ War.',
-    painting: { search: ['Sack of Magdeburg 1631 painting', 'Magdeburg 1631 Steinbrück'], artist: 'Eduard Steinbrück', title: 'The Maidens of Magdeburg', year: '1866', mode: 'soft' },
+    painting: { file: 'File:Sack of Magdeburg 1631.jpg', search: ['Sack of Magdeburg 1631 painting', 'Magdeburg 1631 Steinbrück'], artist: 'Workshop of Matthäus Merian', title: 'The Sack of Magdeburg', year: '1659', mode: 'soft' },
   },
   {
     id: 'lutzen', year: 1632, lane: 'rome', tier: 'minor', category: 'war',
@@ -195,7 +195,7 @@ export const HRE = [
     dateNote: '6 November by the old calendar the Swedes used.',
     refs: '',
     summary: 'Sweden’s warrior king has turned the war for the Protestants. In fog and smoke he rides into the enemy and is killed; his army wins without him.',
-    painting: { search: 'Carl Wahlbom Gustavus Adolphus Lützen', artist: 'Carl Wahlbom', title: 'The Death of King Gustav II Adolf at Lützen', year: '1855', mode: 'soft' },
+    painting: { file: 'File:Death of King Gustav II Adolf of Sweden at the Battle of Lützen (Carl Wahlbom) - Nationalmuseum - 18031.tif', search: 'Carl Wahlbom Gustavus Adolphus Lützen', artist: 'Carl Wahlbom', title: 'The Death of King Gustav II Adolf at Lützen', year: '1855', mode: 'soft' },
   },
   {
     id: 'westphalia', year: 1648, lane: 'rome', tier: 'major', category: 'power',
@@ -231,7 +231,7 @@ export const HRE = [
     dateNote: 'A woman could not be elected emperor; her husband was, in 1745.',
     refs: '',
     summary: 'At twenty-three Maria Theresa inherits the Habsburg lands, and Frederick of Prussia at once invades. She holds on, rules for forty years, and sends her children to school.',
-    painting: { search: 'Martin van Meytens Maria Theresa portrait', artist: 'Martin van Meytens', title: 'Maria Theresa', year: 'c. 1750–55' },
+    painting: { file: 'File:Meytens - Empress Maria Theresa - Hofburg, Maria-Theresien-Zimmer.png', search: 'Martin van Meytens Maria Theresa portrait', artist: 'Martin van Meytens', title: 'Maria Theresa', year: 'c. 1750–55' },
   },
   {
     id: 'mozart', year: 1781, lane: 'rome', tier: 'minor', category: 'culture',
@@ -240,7 +240,7 @@ export const HRE = [
     dateNote: 'He was dismissed from Salzburg in June 1781 with, by his own account, a kick.',
     refs: 'Mozart, Letters, June 1781',
     summary: 'Wolfgang Amadeus Mozart leaves the archbishop’s service to live by his music. Figaro, Don Giovanni and The Magic Flute follow; he dies at thirty-five.',
-    painting: { search: ['Joseph Lange Mozart portrait unfinished', 'Barbara Krafft Mozart portrait'], artist: 'Joseph Lange', title: 'Mozart at the Piano', year: 'c. 1789' },
+    painting: { file: 'File:Mozart (unfinished) by Lange 1782.jpg', search: ['Joseph Lange Mozart portrait unfinished', 'Barbara Krafft Mozart portrait'], artist: 'Joseph Lange', title: 'Mozart at the Piano', year: 'c. 1789' },
   },
   {
     id: 'austerlitz', year: 1805, lane: 'rome', tier: 'minor', category: 'war',
@@ -249,7 +249,7 @@ export const HRE = [
     dateNote: 'A year to the day after Napoleon’s coronation.',
     refs: '',
     summary: 'Napoleon defeats the emperors of Austria and Russia in one winter morning. German princes break away to join him, and the Holy Roman Empire has months to live.',
-    painting: { search: 'François Gérard Battle of Austerlitz', artist: 'François Gérard', title: 'The Battle of Austerlitz', year: '1810', mode: 'soft' },
+    painting: { file: 'File:La bataille d\'Austerlitz. 2 decembre 1805 (François Gérard).jpg', search: 'François Gérard Battle of Austerlitz', artist: 'François Gérard', title: 'The Battle of Austerlitz', year: '1810', mode: 'soft' },
   },
   {
     id: 'hre-end', year: 1806, lane: 'rome', tier: 'major', category: 'power',
