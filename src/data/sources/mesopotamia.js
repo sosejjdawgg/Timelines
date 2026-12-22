@@ -93,4 +93,5 @@ export const MESOPOTAMIA_SOURCES = {
   blakeIsfahan: { kind: 'scholarly', author: 'Stephen P. Blake', title: 'Half the World: The Social Architecture of Safavid Isfahan, 1590–1722', publisher: 'Costa Mesa: Mazda', year: '1999' },
   thapar: { kind: 'scholarly', author: 'Romila Thapar', title: 'Early India: From the Origins to AD 1300', publisher: 'London: Allen Lane', year: '2002' },
   marcoPolo: { kind: 'primary', author: 'Marco Polo', title: 'The Description of the World', publisher: 'trans. A. C. Moule & Paul Pelliot, London: Routledge', year: '1938' },
+  bellHafiz: { kind: 'primary', author: 'Gertrude Lowthian Bell (trans.)', title: 'Poems from the Divan of Hafiz', publisher: 'London: William Heinemann', year: '1897' },
 };

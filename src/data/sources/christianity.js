@@ -32,7 +32,7 @@ export const CHRISTIANITY_SOURCES = {
   dines: { kind: 'scholarly', author: 'Jennifer M. Dines', title: 'The Septuagint', publisher: 'London: T&T Clark', year: '2004' },
   bickerman: { kind: 'scholarly', author: 'Elias Bickerman', title: 'The God of the Maccabees', publisher: 'trans. Horst R. Moehring, Leiden: Brill', year: '1979 [1937]' },
   honigman: { kind: 'scholarly', author: 'Sylvie Honigman', title: 'Tales of High Priests and Taxes: The Books of the Maccabees and the Judean Rebellion against Antiochos IV', publisher: 'Oakland: University of California Press', year: '2014' },
-  wallCoins: { kind: 'scholarly', author: 'Israel Antiquities Authority', title: 'Building the Western Wall: Herod Began it but Didn’t Finish it', publisher: 'Jerusalem', year: '2011', url: 'https://embassies.gov.il/MFA/IsraelExperience/Pages/Building-Western-Wall.aspx' },
+  wallCoins: { kind: 'scholarly', author: 'Ronny Reich & Eli Shukron', title: 'Building the Western Wall: Herod Began It but Didn’t Finish It', publisher: 'Jerusalem: Israel Ministry of Foreign Affairs', year: '2011', url: 'https://embassies.gov.il/MFA/IsraelExperience/Pages/Building-Western-Wall.aspx' },
   landau: { kind: 'primary', author: 'Brent Landau (trans.)', title: 'Revelation of the Magi: The Lost Tale of the Wise Men’s Journey to Bethlehem', publisher: 'New York: HarperOne', year: '2010' },
   josephusLife: { kind: 'primary', author: 'Flavius Josephus', title: 'The Life', publisher: 'trans. H. St J. Thackeray, Loeb Classical Library', year: '1926' },
   meier2: { kind: 'scholarly', author: 'John P. Meier', title: 'A Marginal Jew, vol. 2: Mentor, Message, and Miracles', publisher: 'New York: Doubleday', year: '1994' },
@@ -137,4 +137,5 @@ export const CHRISTIANITY_SOURCES = {
   clugnet: { kind: 'scholarly', author: 'Léon Clugnet', title: '“St. Lazarus of Bethany”', publisher: 'The Catholic Encyclopedia, vol. 9, New York: Robert Appleton', year: '1910', url: 'https://www.newadvent.org/cathen/09097a.htm' },
   voragine: { kind: 'primary', author: 'Jacobus de Voragine', title: 'The Golden Legend: Readings on the Saints', publisher: 'trans. William Granger Ryan, Princeton University Press', year: '1993' },
   tatishchev: { kind: 'primary', author: 'V. N. Tatishchev', title: 'Istoriya Rossiiskaya, vol. 1', publisher: 'Moscow: Imperial Moscow University', year: '1768' },
+  gressmann: { kind: 'scholarly', author: 'Hugo Gressmann', title: '“Das salomonische Urteil”', publisher: 'Deutsche Rundschau 130, pp. 212–228', year: '1907' },
 };
