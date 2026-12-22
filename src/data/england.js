@@ -75,7 +75,7 @@ export const ENGLAND = [
     dateNote: 'Tree rings and radiocarbon show the houses had stood for less than a year.',
     refs: '',
     summary: 'Roundhouses on stilts above a Fenland river burn and drop into the water with everything inside: bowls of food, fine textiles, glass beads and tools. It is a Bronze Age home stopped in a single day.',
-    painting: { search: ['Bronze Age sword British Museum', 'Late Bronze Age swords'], artist: 'Bronze Age smiths', title: 'Bronze Age sword', year: 'c. 900 BC' },
+    painting: { file: 'File:Late Bronze Age, Axe Hoard (FindID 412514).jpg', search: ['Bronze Age sword British Museum', 'Late Bronze Age swords'], artist: 'Portable Antiquities Scheme', title: 'A hoard of Late Bronze Age axes', year: 'c. 1000–800 BC' },
   },
   {
     id: 'pytheas', year: -325, lane: 'england', tier: 'major', category: 'culture',
@@ -147,7 +147,7 @@ export const ENGLAND = [
     dateNote: 'Zosimus says Honorius wrote to the cities telling them to defend themselves. Some scholars think he meant a place in Italy, but Roman rule in Britain ended about then.',
     refs: 'Zosimus, New History VI.5–10',
     summary: 'With the legions gone to fight on the Continent, the Britons are told to see to their own defence. Coins stop arriving, towns empty, and nearly four centuries of Roman rule are over.',
-    painting: { search: 'Millais The Romans Leaving Britain', artist: 'John Everett Millais', title: 'The Romans Leaving Britain', year: '1865' },
+    painting: { search: ['Hoxne Hoard empress pepper pot', 'Hoxne Hoard'], artist: 'Roman silversmith', title: 'Pepper pot from the Hoxne Hoard', year: 'c. 400' },
   },
   {
     id: 'saxons', year: 449, lane: 'england', tier: 'major', category: 'war',
@@ -462,7 +462,7 @@ export const ENGLAND = [
     dateNote: 'Letters from Italian envoys in London report the voyage. The landing place is disputed.',
     refs: '',
     summary: 'With a licence from Henry VII, the Venetian John Cabot crosses the Atlantic in the little Matthew and sights land, probably Newfoundland.',
-    painting: { file: 'File:Bristol.john.cabot.500pix.jpg', search: 'Ernest Board Departure of John and Sebastian Cabot', artist: 'Ernest Board', title: 'The Departure of John and Sebastian Cabot from Bristol', year: '1906', mode: 'soft' },
+    painting: { file: 'File:JohnCabotPainting.jpg', file: 'File:Bristol.john.cabot.500pix.jpg', search: 'Ernest Board Departure of John and Sebastian Cabot', artist: 'Giustino Menescardi', title: 'Giovanni Caboto', year: '1762', mode: 'soft' },
   },
   {
     id: 'cloth-gold', year: 1520, lane: 'england', tier: 'minor', category: 'power',

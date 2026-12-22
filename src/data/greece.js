@@ -325,7 +325,7 @@ export const GREECE = [
     dateNote: 'Archimedes describes the idea in The Sand Reckoner.',
     refs: 'Archimedes, The Sand Reckoner',
     summary: 'Aristarchus of Samos says that the Earth goes round the Sun. Hardly anyone believes him, and it is eighteen centuries before Copernicus says it again.',
-    painting: { search: 'Aristarchus working sizes Sun Earth Moon Greek copy', artist: 'Unknown copyist', title: 'Aristarchus on the sizes of the Sun, Earth and Moon', year: '10th-century copy', mode: 'soft' },
+    painting: { file: 'File:Aristarchus working.jpg', search: 'Aristarchus working sizes Sun Earth Moon Greek copy', artist: 'Unknown copyist', title: 'Aristarchus on the sizes of the Sun, Earth and Moon', year: '10th-century copy', mode: 'soft' },
   },
   {
     id: 'archimedes', year: -212, lane: 'greece', tier: 'major', category: 'invention',

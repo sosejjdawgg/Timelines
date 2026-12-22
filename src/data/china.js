@@ -359,7 +359,7 @@ export const CHINA = [
     dateNote: 'He left about 629. His Record is still used by archaeologists.',
     refs: 'Xuanzang, Great Tang Records on the Western Regions',
     summary: 'A monk slips out of China without permission, crosses deserts and mountains, studies in India and comes home with 657 texts. Later he becomes the hero of Journey to the West.',
-    painting: { search: 'Xuanzang painting Tokyo National Museum', artist: 'Unknown painter', title: 'Xuanzang', year: '14th century' },
+    painting: { file: 'File:Xuanzang w.jpg', search: 'Xuanzang painting Tokyo National Museum', artist: 'Unknown painter', title: 'Xuanzang', year: '14th century' },
   },
   {
     id: 'wu-zetian', year: 690, lane: 'china', tier: 'major', category: 'power',
@@ -449,7 +449,7 @@ export const CHINA = [
     dateNote: 'The tattoo is in the official history; much else grew in later novels.',
     refs: 'Songshi 365',
     summary: 'Yue Fei, who has “serve the country with all loyalty” tattooed on his back, is winning the north back when he is called home, jailed and killed. Visitors used to spit on the statues of his enemies.',
-    painting: { search: 'Liu Songnian Four Generals of Song', artist: 'Liu Songnian', title: 'Four Generals of Song', year: '12th century', mode: 'soft' },
+    painting: { file: 'File:Yue fei.jpg', search: 'Liu Songnian Four Generals of Song', artist: 'Unknown artist', title: 'Yue Fei', year: 'Date unknown', mode: 'soft' },
   },
   {
     id: 'zhu-xi', year: 1190, lane: 'china', tier: 'minor', category: 'culture',
@@ -530,7 +530,7 @@ export const CHINA = [
     dateNote: 'From his own journals.',
     refs: 'Ricci, Della entrata della Compagnia di Giesù',
     summary: 'An Italian Jesuit dressed as a Chinese scholar brings the emperor clocks that chime. He draws the first Chinese map of the world that shows the Americas.',
-    painting: { search: ['Matteo Ricci portrait 1610 You Wenhui', 'Matteo Ricci Xu Guangqi'], artist: 'You Wenhui', title: 'Matteo Ricci', year: '1610' },
+    painting: { file: 'File:Matteo Ricci and Xu Guangqi from Athanasius Kircher (3756759) (cropped).jpg', search: ['Matteo Ricci portrait 1610 You Wenhui', 'Matteo Ricci Xu Guangqi'], artist: 'From Athanasius Kircher, China Illustrata', title: 'Matteo Ricci and Xu Guangqi', year: '1667' },
   },
   {
     id: 'qing', year: 1644, lane: 'china', tier: 'major', category: 'war',

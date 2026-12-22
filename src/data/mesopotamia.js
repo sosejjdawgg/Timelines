@@ -162,7 +162,7 @@ export const MESOPOTAMIA = [
     dateNote: 'The kudurru shown was set up by King Meli-Shipak.',
     refs: '',
     summary: 'Kassite kings record gifts of land on stones crowded with the signs of gods: sun, moon, star, serpent. Curses wait for anyone who moves them.',
-    painting: { search: 'Kudurru Meli-Shipak II Louvre', artist: 'Babylonian sculptor', title: 'Kudurru of Meli-Shipak', year: 'c. 1180 BC' },
+    painting: { file: 'File:Kudurru - Musée du Louvre Antiquités orientales SB 22.jpg', search: 'Kudurru Meli-Shipak II Louvre', artist: 'Babylonian sculptor', title: 'Kudurru of Meli-Shipak', year: 'c. 1180 BC' },
   },
   {
     id: 'ashurnasirpal', year: -879, lane: 'mesopotamia', tier: 'major', category: 'building',
