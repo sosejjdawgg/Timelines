@@ -8,16 +8,16 @@ import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 
 const VERT = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
-function target(w, h, samples = 0) {
+function target(w, h, samples = 0, depthBuffer = false) {
   return new THREE.WebGLRenderTarget(Math.max(1, w), Math.max(1, h), {
-    type: THREE.HalfFloatType, samples, depthBuffer: samples > 0,
+    type: THREE.HalfFloatType, samples, depthBuffer,
   });
 }
 
-export function createCinema(renderer) {
+export function createCinema(renderer, { samples = 4 } = {}) {
   let W = 1;
   let H = 1;
-  const main = target(1, 1, 4);
+  const main = target(1, 1, samples, true);
   const occ = target(1, 1); // what stands in front of the horizon light, quarter size
   const rays = target(1, 1);
   const blurA = target(1, 1);

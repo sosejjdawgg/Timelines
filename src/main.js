@@ -140,7 +140,14 @@ function rimY(x) {
 // ── Renderer, scene, camera ───────────────────────────────────────
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+// Lower-end phones get a lighter start: fewer pixels, the lighter cinematic finish and less
+// dust. Every device then steps its resolution down if frames keep running slow.
+const LOW_END = (navigator.deviceMemory && navigator.deviceMemory <= 4)
+  || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+  || /Android [4-9]\b/.test(navigator.userAgent);
+const MAX_PR = Math.min(window.devicePixelRatio || 1, LOW_END ? 1.5 : 2);
+let pixelRatio = MAX_PR;
+renderer.setPixelRatio(pixelRatio);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
@@ -155,7 +162,7 @@ const sky = createSky(renderer);
 sky.set(visuals);
 renderer.autoClear = false;
 const dust = (() => {
-  const n = 900;
+  const n = LOW_END ? 350 : 900;
   const arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     arr[i * 3] = (Math.random() - 0.5) * 80;
@@ -180,12 +187,13 @@ const dust = (() => {
   return pts;
 })();
 
-const cinema = createCinema(renderer);
+const cinema = createCinema(renderer, { samples: LOW_END ? 0 : 4 });
+cinema.lite = LOW_END;
 cinema.amount = visuals.cinema ? 1 : 0;
 
 // embers: a few brighter sparks rising slowly, caught by the bloom
 const embers = (() => {
-  const n = 160;
+  const n = LOW_END ? 60 : 160;
   const arr = new Float32Array(n * 3);
   const sp = [];
   for (let i = 0; i < n; i++) {
@@ -1005,7 +1013,8 @@ function spaceScenes() {
   const key = `${on.map((l) => l.id).join()}|${rig.portrait}|${kSq.toFixed(2)}`;
   if (key === spacingKey) return;
   spacingKey = key;
-  TURN = rig.portrait ? 9 : 7;
+  const nOn = on.length;
+  TURN = rig.portrait ? 9 + 0.8 * Math.max(0, nOn - 3) : 7 + 0.3 * Math.max(0, nOn - 3);
   MAX_WAIT = 3 * TURN;
   // on a phone every lane shares the screen; on a wide screen only near neighbours do
   const reach = rig.portrait ? Infinity : 12;
@@ -1233,30 +1242,46 @@ applyLanes();
     panel.hidden = !v;
     if (v) sortRows();
     btn.setAttribute('aria-expanded', String(v));
-    if (v) { document.getElementById('visuals').hidden = true; list.querySelector('input')?.focus(); }
+    if (v) { closeStudy(); (panel.querySelector('[role=tab][aria-selected=true]') || list.querySelector('input'))?.focus(); }
   };
   btn.onclick = (e) => { e.stopPropagation(); open(panel.hidden); };
+  // two tabs: Lanes and Sky
+  const tabs = [...panel.querySelectorAll('[role=tab]')];
+  const pick = (t) => {
+    for (const x of tabs) {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    }
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); }
+    };
+  });
+  pick(tabs[0]);
   document.getElementById('settingsClose').onclick = () => { open(false); btn.focus(); };
   panel.addEventListener('pointerdown', (e) => e.stopPropagation());
   window.addEventListener('pointerdown', () => { if (!panel.hidden) open(false); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
 }
-// Sky: switch the atmosphere on and off
+// Sky: switch the atmosphere on and off (the Sky tab of Settings)
 {
-  const btn = document.getElementById('skyBtn');
-  const panel = document.getElementById('visuals');
   const list = document.getElementById('visualToggles');
   const rows = [
     ['sky', 'Night sky', 'stars behind the board'],
-    ['map', 'Star map', 'constellations and grid'],
-    ['cinema', 'Cinematic light', 'bloom, light shafts, film grade'],
-    ['dust', 'Floating dust', 'motes and embers in the air'],
-    ['sound', 'Click sounds', 'when the sky turns'],
+    ['map', 'Star map', 'constellations and a grid'],
+    ['cinema', 'Cinematic light', 'bloom, light shafts, a film grade'],
+    ['dust', 'Dust and embers', 'drifting in the air'],
+    ['sound', 'Click sounds', 'as the sky turns'],
   ];
   for (const [key, name, note] of rows) {
     const lab = document.createElement('label');
-    lab.className = 'toggle';
-    lab.style.setProperty('--c', '#b8913f');
+    lab.className = 'toggle opt';
+    lab.style.setProperty('--c', '#e6c27a');
     lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${name}</span><span class="tnote">${note}</span>`;
     const input = lab.querySelector('input');
     input.checked = !!visuals[key];
@@ -1267,16 +1292,29 @@ applyLanes();
     };
     list.appendChild(lab);
   }
+}
+// Study: a small menu holding the story reader and the study pages
+function closeStudy() {
+  const m = document.getElementById('studyMenu');
+  if (!m.hidden) { m.hidden = true; document.getElementById('studyBtn').setAttribute('aria-expanded', 'false'); }
+}
+{
+  const btn = document.getElementById('studyBtn');
+  const menu = document.getElementById('studyMenu');
   const open = (v) => {
-    panel.hidden = !v;
+    menu.hidden = !v;
     btn.setAttribute('aria-expanded', String(v));
-    if (v) { document.getElementById('settings').hidden = true; list.querySelector('input')?.focus(); }
+    if (v) {
+      document.getElementById('settings').hidden = true;
+      document.getElementById('settingsBtn').setAttribute('aria-expanded', 'false');
+      menu.querySelector('.menu-item')?.focus();
+    }
   };
-  btn.onclick = (e) => { e.stopPropagation(); open(panel.hidden); };
-  document.getElementById('visualsClose').onclick = () => { open(false); btn.focus(); };
-  panel.addEventListener('pointerdown', (e) => e.stopPropagation());
-  window.addEventListener('pointerdown', () => { if (!panel.hidden) open(false); });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+  btn.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
+  menu.addEventListener('pointerdown', (e) => e.stopPropagation());
+  document.getElementById('storyBtn').addEventListener('click', () => open(false));
+  window.addEventListener('pointerdown', () => { if (!menu.hidden) open(false); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
 }
 function declutterMarks() {
   let lastRight = -Infinity;
@@ -1339,7 +1377,7 @@ const SPOT_AT = 4; // how far ahead of the now line the star stands
 const FALL = 3.2; // how far past the now line a scene takes to sink into its lane's line
 const absorb = {}; // how much each lane's line is swallowing a scene right now
 const lightPos = new THREE.Vector2(0.5, 0.6);
-const perf = { n: 0, t: 0 };
+const perf = { n: 0, t: 0, raw: 0 };
 let focusId = null; // the scene in view, for the Read panel
 let resumeId = null; // after the page is rebuilt, go back to this scene
 try { resumeId = sessionStorage.getItem('timelines.resume'); sessionStorage.removeItem('timelines.resume'); } catch { /* private mode */ }
@@ -1354,7 +1392,9 @@ let nowOff = 0; // how far nearer the camera than p the now line is
 let star = null;
 
 function frame() {
-  const dt = Math.min(0.05, clock.getDelta());
+  const raw = clock.getDelta();
+  const dt = Math.min(0.05, raw);
+  perf.raw = Math.min(0.25, raw);
   const t = clock.elapsedTime;
 
   crawl(dt);
@@ -1406,6 +1446,7 @@ function frame() {
     for (const l of rimLabels) l.s.position.x = l.x * k;
   }
   // with many lanes on, every scene gives up a little size so they don't pile up
+  const manyOn = THREE.MathUtils.smoothstep(boardUniforms.uN.value, 4, 7);
   const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.38);
   placeFloorBits();
 
@@ -1503,13 +1544,14 @@ function frame() {
     // coloured line at the foot of the screen and is swallowed by it
     const swell = 1 + 0.3 * Math.exp(-((ahead - 3) ** 2) / 60);
     const fall = THREE.MathUtils.smoothstep(passed, 0, FALL);
-    const shrink = 1 - 0.35 * fall;
+    const shrink = 1 - 0.55 * fall;
+    const farA = rig.portrait ? THREE.MathUtils.lerp(80, 48, manyOn) : THREE.MathUtils.lerp(100, 75, manyOn); // sinking scenes give way quickly to the ones arriving
     const drop = 0;
     const lv = laneVis[it.ev.lane];
     // neighbours of the star step aside and dim a little
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, FALL, FALL + 0.6))
-      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
+      * (1 - THREE.MathUtils.smoothstep(ahead, farA, farA + (rig.portrait ? 35 : 60))) * lv
       * (1 - 0.2 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
     it.glow.visible = lv > 0.01;
@@ -1519,8 +1561,10 @@ function frame() {
     // zig-zag either side of the lane centre so neighbours don't hide each other
     const lx = laneX[it.ev.lane] * k;
     let zx = lx + it.dodge;
-    zx += (camera.position.x - zx) * 0.3 * it.spot; // a crowded scene leans a little toward the middle
     if (prox > 0.01) zx += (Math.sign(zx - starX) || it.side) * prox * (rig.portrait ? 1 : 1.5);
+    // every scene stays seated in its own lane
+    const seat = laneW * k * 0.5;
+    zx = THREE.MathUtils.clamp(zx, lx - seat, lx + seat);
     // a title near the screen's edge is kept on screen, and the scene moves with it, so the
     // picture always stands centred over its own title
     if (it.capAspect) {
@@ -1549,7 +1593,10 @@ function frame() {
       const fit = Math.min(1 + it.spot * 0.12,
         (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.37 : 0.49, it.spot)) / it.figH,
         (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.52 : 0.33, it.spot)) / it.figW);
-      const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot * 0.3);
+      // with many lanes on, a scene is kept to about two lanes' width so neighbours can breathe
+      const laneCap = (laneW * k * (rig.portrait ? 2.3 : 1.6)) / it.figW;
+      const fitL = Math.min(fit, L(fit, Math.max(laneCap, 0.55 * fit), manyOn));
+      const s = (1 + it.hover * 0.07) * swell * shrink * fitL * L(crowd, 1, it.spot * 0.3);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
       const bar = barOf[it.ev.lane];
       if (fall > 0 && bar) {
@@ -1745,9 +1792,21 @@ function frame() {
   mist.visible = cinema.amount > 0.01;
 
   // if the frame rate sags with the full finish on, fall back to its lighter form
-  if (visuals.cinema && !cinema.lite && !navigator.webdriver) {
-    perf.n++; perf.t += dt;
-    if (perf.t > 4) { if (perf.t / perf.n > 1 / 38) cinema.lite = true; perf.n = 0; perf.t = 0; }
+  // if frames keep running slow, lighten the load a step at a time: first the cinematic finish,
+  // then the resolution, down to one pixel per screen pixel
+  if (!navigator.webdriver && !document.hidden) {
+    perf.n++; perf.t += perf.raw;
+    if (perf.t > 3) {
+      if (perf.t / perf.n > 1 / 40) {
+        if (visuals.cinema && !cinema.lite) cinema.lite = true;
+        else if (pixelRatio > 1) {
+          pixelRatio = Math.max(1, pixelRatio - 0.25);
+          renderer.setPixelRatio(pixelRatio);
+          resize();
+        }
+      }
+      perf.n = 0; perf.t = 0;
+    }
   }
   cinema.amount += ((visuals.cinema ? 1 : 0) - cinema.amount) * (1 - Math.pow(0.05, dt));
   const filmOn = cinema.amount > 0.01;
