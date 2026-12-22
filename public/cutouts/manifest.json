@@ -511,6 +511,22 @@
   ],
   "soft": false
  },
+ "antioch-1268": {
+  "artist": "",
+  "credit": "",
+  "cutout": "cutouts/antioch-1268.webp",
+  "date": "",
+  "file": "File:AntiochRamparts.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:AntiochRamparts.jpg",
+  "painting": "paintings/antioch-1268.jpg",
+  "size": [
+   435,
+   465
+  ],
+  "soft": true
+ },
  "antonine-plague": {
   "artist": "Jules Elie Delaunay",
   "credit": "Minneapolis Institute of Arts",
@@ -640,18 +656,18 @@
   "soft": true
  },
  "armenian": {
-  "artist": "American Board of Commissioners for Foreign Missions",
-  "credit": "Published in The Missionary Herald (1902) pg. 359",
+  "artist": "Armin T. Wegner, German soldier and medic in World War I, a prolific author, and a human rights activist.[1]",
+  "credit": "Images of Murder Captured by a Courageous German Medic.. Center for Holocaust &amp; Genocide Studies, University of Minnesota. Archived from the original on 2010-04-20. Retrieved on 22 December 2023.",
   "cutout": "cutouts/armenian.webp",
-  "date": "2013-07-17 00:01:27",
-  "file": "File:HenryRiggs.jpg",
+  "date": "2013-09-17 21:41:11",
+  "file": "File:Armenians marched by Ottoman soldiers, 1915.png",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:HenryRiggs.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Armenians_marched_by_Ottoman_soldiers,_1915.png",
   "painting": "paintings/armenian.jpg",
   "size": [
-   554,
-   760
+   552,
+   368
   ],
   "soft": true
  },
@@ -992,17 +1008,17 @@
   "soft": false
  },
  "badr": {
-  "artist": "Rashid al-Din",
-  "credit": "Jami al'Tawarikh, folio 66A, Khalili Collection",
+  "artist": "Mustafa ibn Vali (calligrapher)",
+  "credit": "Google Arts &amp; Culture — ali-with-his-sword-dhu-l-faqar-at-the-battle-of-badr/QwGwhcfNwI0AHw",
   "cutout": "cutouts/badr.webp",
-  "date": "2012-01-21",
-  "file": "File:Muhammad before the Battle of Badr - from Folio 66A of the Jami' al-Tawarikh.jpg",
+  "date": "between 1594 and 1595date QS:P,+1594-00-00T00:00:00Z/8,P1319,+1594-00-00T00:00:00Z/9,P1326,+1595-00-00T00:00:00Z/9",
+  "file": "File:Ali with his sword Dhu'l-Faqar at the Battle of Badr. Miniature from \"Siyar-i nabi\" (CBL T 419, f. 225b).jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Muhammad_before_the_Battle_of_Badr_-_from_Folio_66A_of_the_Jami%27_al-Tawarikh.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Ali_with_his_sword_Dhu%27l-Faqar_at_the_Battle_of_Badr._Miniature_from_%22Siyar-i_nabi%22_(CBL_T_419,_f._225b).jpg",
   "painting": "paintings/badr.jpg",
   "size": [
-   556,
+   585,
    760
   ],
   "soft": true
@@ -1440,18 +1456,18 @@
   "soft": true
  },
  "bukhari": {
-  "artist": "Christies.com",
-  "credit": "https://www.christies.com/lot/a-religious-treatise-by-muhammad-bin-muhammad-5604546/?from=salesummary&amp;intObjectID=5604546&amp;lid=1",
+  "artist": "Khalili Collections",
+  "credit": "Khalili Collections",
   "cutout": "cutouts/bukhari.webp",
-  "date": "between 1761 and 1762date QS:P,+1761-00-00T00:00:00Z/8,P1319,+1761-00-00T00:00:00Z/9,P1326,+1762-00-00T00:00:00Z/9",
-  "file": "File:A religious treatise by Muhammad bin Muhammad bin Muhammad al-Jazari (d. 1429); al-Husn al-Hasin signed 'Ali, Ottoman Turkey, dated 1761-2.jpg",
-  "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:A_religious_treatise_by_Muhammad_bin_Muhammad_bin_Muhammad_al-Jazari_(d._1429);_al-Husn_al-Hasin_signed_%27Ali,_Ottoman_Turkey,_dated_1761-2.jpg",
+  "date": "",
+  "file": "File:Khalili Collection Islamic Art mss 0311 fol 190b-191a.jpg",
+  "license": "CC BY-SA 3.0 igo",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_mss_0311_fol_190b-191a.jpg",
   "painting": "paintings/bukhari.jpg",
   "size": [
-   539,
-   760
+   760,
+   541
   ],
   "soft": true
  },
@@ -2351,6 +2367,22 @@
   ],
   "soft": true
  },
+ "damascus-1860": {
+  "artist": "Mayer &amp; Pierson.",
+  "credit": "http://mideastimage.com/index.aspx",
+  "cutout": "cutouts/damascus-1860.webp",
+  "date": "1860",
+  "file": "File:DamascusabdulKader.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:DamascusabdulKader.jpg",
+  "painting": "paintings/damascus-1860.jpg",
+  "size": [
+   233,
+   359
+  ],
+  "soft": false
+ },
  "damascus-mosque": {
   "artist": "James Gordon from Los Angeles, California, USA",
   "credit": "The Great Umayyed Mosque of Damascus, Syria western portico: mosaic depicting a continuous landscape",
@@ -2716,6 +2748,22 @@
   "size": [
    760,
    493
+  ],
+  "soft": true
+ },
+ "elephant": {
+  "artist": "Berthault, engraving after L. N. de Lespinasse, Vue de la Mecque",
+  "credit": "Plate 45 from Ohsson, Tableau général de l’Empire Othoman, vol. 2, 1790. Paris: Imprimerie de Monsieur",
+  "cutout": "cutouts/elephant.webp",
+  "date": "circa 1778date QS:P,+1778-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Mecca-1850.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Mecca-1850.jpg",
+  "painting": "paintings/elephant.jpg",
+  "size": [
+   566,
+   390
   ],
   "soft": true
  },
@@ -3983,6 +4031,22 @@
   ],
   "soft": false
  },
+ "ibn-battuta": {
+  "artist": "Léon Benett",
+  "credit": "Verne, Jules (1878). Les Grands voyages et les grands voyageurs. Découverte de la Terre. Paris: J. Hetzel. Page 81 available from Gallica.Immediate source: http://www.artfinder.com/work/ibn-battuta-in-egypt-hippolyte-leon-benett/",
+  "cutout": "cutouts/ibn-battuta.webp",
+  "date": "1878date QS:P571,+1878-00-00T00:00:00Z/9",
+  "file": "File:Handmade oil painting reproduction of Ibn Battuta in Egypt, a painting by Hippolyte Leon Benett..jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt,_a_painting_by_Hippolyte_Leon_Benett..jpg",
+  "painting": "paintings/ibn-battuta.jpg",
+  "size": [
+   258,
+   441
+  ],
+  "soft": false
+ },
  "ibn-fadlan": {
   "artist": "Henryk Siemiradzki",
   "credit": "lj.rossia.org",
@@ -4560,18 +4624,18 @@
   "soft": true
  },
  "karbala-1802": {
-  "artist": "Unknown authorUnknown author",
-  "credit": "Islam Blog: Ashura",
+  "artist": "Unknown artistUnknown artist",
+  "credit": "https://www.loc.gov/item/2019692092/",
   "cutout": "cutouts/karbala-1802.webp",
-  "date": "680 AD",
-  "file": "File:Battle of Karbala (Without written version).jpg",
+  "date": "between 26 September 1932 and 12 October 1932date QS:P,+1932-00-00T00:00:00Z/9,P1319,+1932-09-26T00:00:00Z/11,P1326,+1932-10-12T00:00:00Z/11",
+  "file": "File:Karbala 07402u.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Karbala_(Without_written_version).jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Karbala_07402u.jpg",
   "painting": "paintings/karbala-1802.jpg",
   "size": [
    760,
-   402
+   590
   ],
   "soft": true
  },
@@ -4588,6 +4652,22 @@
   "size": [
    557,
    760
+  ],
+  "soft": true
+ },
+ "khaybar": {
+  "artist": "Major Sykes",
+  "credit": "Glory of the Shia World",
+  "cutout": "cutouts/khaybar.webp",
+  "date": "1910",
+  "file": "File:Hazrat Ali slays Marhab.JPG",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Hazrat_Ali_slays_Marhab.JPG",
+  "painting": "paintings/khaybar.jpg",
+  "size": [
+   760,
+   497
   ],
   "soft": true
  },
@@ -5839,6 +5919,22 @@
   ],
   "soft": true
  },
+ "nizam": {
+  "artist": "unknown painter",
+  "credit": "http://www.historynet.com/holy-terror-the-rise-of-the-order-of-assassins.htm Topkapi Palace Museum, Cami Al Tebari TSMK, Inv. No. H. 1653, folio 360b",
+  "cutout": "cutouts/nizam.webp",
+  "date": "XIV cent. / XIV век",
+  "file": "File:Assassination of Nizam al-Mulk.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Assassination_of_Nizam_al-Mulk.jpg",
+  "painting": "paintings/nizam.jpg",
+  "size": [
+   486,
+   347
+  ],
+  "soft": true
+ },
  "nuwa-fuxi": {
   "artist": "anonymous",
   "credit": "Zhongguo gu dai shu hua jian ding zu (中国古代书画鑑定组). 1997. Zhongguo hui hua quan ji (中国绘画全集). Zhongguo mei shu fen lei quan ji. Beijing: Wen wu chu ban she. Volume 1.",
@@ -5936,17 +6032,17 @@
   "soft": true
  },
  "osman": {
-  "artist": "After Cristofano dell'Altissimo",
-  "credit": "Pera Museum Blog",
+  "artist": "Unknown authorUnknown author",
+  "credit": "[2]",
   "cutout": "cutouts/osman.webp",
-  "date": "16th centurydate QS:P571,+1550-00-00T00:00:00Z/7",
-  "file": "File:İmparator Süleyman’ın Kızı Cameria (Mihrimah Sultan).jpg",
+  "date": "Unknown date",
+  "file": "File:Osman Gazi2.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:%C4%B0mparator_S%C3%BCleyman%E2%80%99%C4%B1n_K%C4%B1z%C4%B1_Cameria_(Mihrimah_Sultan).jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Osman_Gazi2.jpg",
   "painting": "paintings/osman.jpg",
   "size": [
-   428,
+   458,
    760
   ],
   "soft": false
@@ -6496,18 +6592,18 @@
   "soft": true
  },
  "qarmatians": {
-  "artist": "Rashid Al-Din",
-  "credit": "Jami al-Tawarikh (\"The Compendium of Chronicles\" or \"The Universal History\") This illustration is in a folio in the Oriental Manuscript Section of the Edinburgh University Library, Special Collections and Archives",
+  "artist": "",
+  "credit": "William Muir: \"The Life of Mahomet from original sources\". London: Smith, Elder &amp; Co. 1894. p. 27.",
   "cutout": "cutouts/qarmatians.webp",
-  "date": "circa 1315date QS:P571,+1315-00-00T00:00:00Z/9,P1480,Q5727902",
-  "file": "File:Mohammed kaaba 1315.jpg",
+  "date": "Book originally published in 1894, the edition scanned is from 1912.",
+  "file": "File:Black Stone front and side.PNG",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Mohammed_kaaba_1315.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_Stone_front_and_side.PNG",
   "painting": "paintings/qarmatians.jpg",
   "size": [
    760,
-   555
+   510
   ],
   "soft": true
  },
@@ -6958,6 +7054,22 @@
    760
   ],
   "soft": false
+ },
+ "rumi": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "Topkapi Palace Museum, H 1230, fol. 121a",
+  "cutout": "cutouts/rumi.webp",
+  "date": "End of the 16th - beginning of th 17th century",
+  "file": "File:Meeting of Jalal al-Din Rumi and Molla Shams al-Din.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Meeting_of_Jalal_al-Din_Rumi_and_Molla_Shams_al-Din.jpg",
+  "painting": "paintings/rumi.jpg",
+  "size": [
+   571,
+   760
+  ],
+  "soft": true
  },
  "rus": {
   "artist": "Viktor Vasnetsov",
@@ -7488,14 +7600,14 @@
   "soft": true
  },
  "sindh": {
-  "artist": "Anwar Ahmed",
-  "credit": "https://web.archive.org/web/20161112231612/http://www.panoramio.com/photo/48407075",
+  "artist": "Mwaqas at English Wikipedia",
+  "credit": "I (Waqas) took this picture on my October 2005 visit to Bhambore.",
   "cutout": "cutouts/sindh.webp",
-  "date": "Taken on 19 February 2011",
-  "file": "File:Banbhore ruins - panoramio.jpg",
+  "date": "Taken on 30 October 2005",
+  "file": "File:Grand Mosque at Banbhore.jpg",
   "license": "CC BY-SA 3.0",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Banbhore_ruins_-_panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grand_Mosque_at_Banbhore.jpg",
   "painting": "paintings/sindh.jpg",
   "size": [
    760,
@@ -7792,18 +7904,18 @@
   "soft": true
  },
  "suleymaniye": {
-  "artist": "Jakub Hałun",
-  "credit": "Own work",
+  "artist": "Jorge Láscar from Australia",
+  "credit": "Süleymaniye Mosque",
   "cutout": "cutouts/suleymaniye.webp",
-  "date": "2026-06-06 08:05:47",
-  "file": "File:Süleymaniye Mosque, Istanbul, 20260606 0805 1307.jpg",
-  "license": "CC BY 4.0",
+  "date": "2012-08-28 14:29",
+  "file": "File:Süleymaniye Mosque (8393803091).jpg",
+  "license": "CC BY 2.0",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque,_Istanbul,_20260606_0805_1307.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque_(8393803091).jpg",
   "painting": "paintings/suleymaniye.jpg",
   "size": [
-   522,
-   760
+   760,
+   514
   ],
   "soft": true
  },
@@ -7914,10 +8026,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Edwin_Lord_Weeks_-_The_Taj_Mahal_-_Walters_37316.jpg",
   "painting": "paintings/taj.jpg",
   "size": [
-   567,
-   495
+   760,
+   521
   ],
-  "soft": false
+  "soft": true
  },
  "talas": {
   "artist": "Zereshk",
@@ -8910,6 +9022,22 @@
    682
   ],
   "soft": false
+ },
+ "yarmuk": {
+  "artist": "anonymous Catalonian illustrator",
+  "credit": "BNF Nouvelle acquisition française 886 fol. 9v (manuscriptminiatures.com, gallica.bnf.fr, nossldemo.logilab.fr)",
+  "cutout": "cutouts/yarmuk.webp",
+  "date": "between circa 1310 and circa 1325date QS:P,+1350-00-00T00:00:00Z/7,P1319,+1310-00-00T00:00:00Z/9,P1326,+1325-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Hayton BNF886 9v.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Hayton_BNF886_9v.jpg",
+  "painting": "paintings/yarmuk.jpg",
+  "size": [
+   760,
+   407
+  ],
+  "soft": true
  },
  "yellow-emperor": {
   "artist": "Unknown Chinese artist",
