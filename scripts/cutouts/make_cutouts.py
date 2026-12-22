@@ -49,16 +49,27 @@ def get(url, **kw):
     r.raise_for_status()
 
 
+def api(params):
+    """Ask Commons. When it is busy it answers 200 with an error inside, so wait and ask again."""
+    for attempt in range(7):
+        r = get(API, params=params).json()
+        if 'error' not in r:
+            return r
+        print(f'   Commons says {r["error"].get("code")}, waiting', flush=True)
+        time.sleep(4 * (attempt + 1))
+    return r
+
+
 def strip_html(s):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip()
 
 
 def imageinfo(title):
-    r = get(API, params={
+    r = api({
         'action': 'query', 'format': 'json', 'formatversion': 2, 'redirects': 1,
         'titles': title, 'prop': 'imageinfo',
         'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1280,
-    }).json()
+    })
     pages = r.get('query', {}).get('pages', [])
     if not pages or pages[0].get('missing') or 'imageinfo' not in pages[0]:
         return None
@@ -66,10 +77,10 @@ def imageinfo(title):
 
 
 def search(q):
-    r = get(API, params={
+    r = api({
         'action': 'query', 'format': 'json', 'formatversion': 2, 'list': 'search',
         'srnamespace': 6, 'srlimit': 10, 'srsearch': q,
-    }).json()
+    })
     for hit in r.get('query', {}).get('search', []):
         if re.search(r'\.(jpe?g|png|tiff?)$', hit['title'], re.I):
             yield hit['title']
