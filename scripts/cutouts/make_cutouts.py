@@ -179,7 +179,9 @@ def main():
             # one wide enough that the cropped part still has detail
             if crop and info.get('thumburl') and ow > 1280 and '/1280px-' in url:
                 want = min(ow, int(1600 / max(crop[2], crop[3] * oh / ow if ow else 1)), 12000)
-                url = url.replace('/1280px-', f'/{want}px-')
+                # Wikimedia only serves a few fixed widths; past the largest, take the original
+                size = next((w for w in (1920, 3840) if want <= w < ow), None)
+                url = url.replace('/1280px-', f'/{size}px-') if size else info['url']
             img = Image.open(io.BytesIO(get(url).content)).convert('RGB')
             src = img
             if crop:
