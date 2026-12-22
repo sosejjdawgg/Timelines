@@ -244,5 +244,10 @@ export function createCinema(renderer, { samples = 4 } = {}) {
       finalQuad.render(renderer);
     },
     copy: copyQuad,
+    setSamples(n) {
+      if (main.samples === n) return;
+      main.dispose();
+      main.samples = n;
+    },
   };
 }

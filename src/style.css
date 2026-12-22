@@ -419,3 +419,21 @@ body.idle #scene { cursor: none; }
 @media (max-width: 760px) {
   .top-btn { font-size: 19px; padding: 0 8px; }
 }
+
+.quality { display: grid; grid-template-columns: repeat(3, 1fr); margin: 8px 0 4px; border: 1px solid rgba(230, 194, 122, 0.3); }
+.quality button {
+  min-height: 42px; border: 0; background: none; cursor: pointer; color: var(--muted);
+  font: italic 500 18px/1 var(--serif); border-left: 1px solid rgba(230, 194, 122, 0.3);
+}
+.quality button:first-child { border-left: 0; }
+.quality button[aria-pressed='true'] { color: #120e0b; background: #e6c27a; font-style: normal; font-weight: 600; }
+.quality button:hover:not([aria-pressed='true']) { color: var(--ink); }
+.perf-offer {
+  position: fixed; z-index: 7; left: 50%; transform: translateX(-50%); bottom: calc(130px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; width: max-content; max-width: calc(100vw - 24px); white-space: nowrap;
+  background: #120e0b; border: 1px solid rgba(230, 194, 122, 0.4); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  font: italic 500 17px/1.2 var(--serif); color: var(--ink); animation: drop 0.25s ease-out;
+}
+.perf-offer[hidden] { display: none; }
+.perf-offer button { min-height: 38px; border: 0; background: none; cursor: pointer; color: #e6c27a; font: 600 16px/1 var(--serif); white-space: nowrap; }
+.perf-offer #perfKeep { color: var(--muted); font-size: 22px; padding: 0 8px; }
