@@ -16,6 +16,7 @@ import { EGYPT_SOURCES } from './sources/egypt.js';
 import { MESOPOTAMIA_SOURCES } from './sources/mesopotamia.js';
 import { GREECE_SOURCES } from './sources/greece.js';
 import { CHINA_SOURCES } from './sources/china.js';
+import { ISLAM_SOURCES } from './sources/islam.js';
 
 export const SOURCES = {
   ...ENGLAND_SOURCES,
@@ -25,6 +26,7 @@ export const SOURCES = {
   ...MESOPOTAMIA_SOURCES,
   ...GREECE_SOURCES,
   ...CHINA_SOURCES,
+  ...ISLAM_SOURCES,
 
   // ── Scripture & ancient religious texts ───────────────────────────
   kjv: { kind: 'primary', title: 'The Holy Bible, Authorized (King James) Version', publisher: 'London: Robert Barker', year: '1611' },

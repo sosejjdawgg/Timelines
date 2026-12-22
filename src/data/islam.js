@@ -502,7 +502,7 @@ export const ISLAM = [
     date: '14 June 1325', dating: 'historical',
     dateNote: 'He gives the day himself: 2 Rajab 725.',
     refs: 'Ibn Battuta, Rihla',
-    summary: 'At twenty-one he leaves Tangier for Mecca, alone and in tears. He is away for twenty-four years, and sees Persia, India, China, East Africa and later Mali, some 75,000 miles in all. He is judge, guest, castaway and husband many times over, and he buys and sells slave girls along the way.',
+    summary: 'At twenty-one he leaves Tangier for Mecca, alone and in tears. He is away for twenty-four years, and sees Persia, India, China, East Africa and later Mali, some 73,000 miles in all. He is judge, guest, castaway and husband many times over, and he buys and sells slave girls along the way.',
     painting: { search: ['Ibn Battuta Egypt Benett', 'Ibn Battuta Hippolyte Léon Benett'], artist: 'Léon Benett', title: 'Ibn Battuta in Egypt', year: '1878' },
   },
   {
@@ -601,7 +601,7 @@ export const ISLAM = [
     date: '29 August 1526', dating: 'historical',
     dateNote: 'Suleiman’s own campaign diary survives.',
     refs: 'Suleiman’s campaign diary; Brodarics',
-    summary: 'Suleiman, called the Magnificent, destroys the army of Hungary in two hours. King Louis drowns in a stream. Two days later the diary notes, “Rain falls in torrents. 2,000 prisoners are executed.” Villages are burned and people led away in ropes.',
+    summary: 'Suleiman, called the Magnificent, destroys the army of Hungary in two hours. King Louis drowns in a stream. Two days later the diary notes, “Massacre of 2,000 prisoners. The rain falls in torrents.” Villages are burned and people led away in ropes.',
     painting: { search: ['Battle of Mohács 1526 Süleymanname miniature', 'Battle of Mohacs painting Than Mór', 'Mohács 1526'], artist: 'Unknown illuminator', title: 'The Battle of Mohács, from the Süleymanname', year: '1558', mode: 'soft' },
   },
   {
@@ -718,7 +718,7 @@ export const ISLAM = [
     date: '1804–1808', dating: 'historical',
     dateNote: 'The war began in February 1804.',
     refs: 'Muhammad Bello, Infaq al-Maysur; Usman dan Fodio',
-    summary: 'A Fulani teacher says that the Hausa kings are Muslims only in name. His holy war makes one of the largest states in Africa, the Sokoto Caliphate. His daughter Nana Asma’u trains women teachers. By 1860 the caliphate may hold as many slaves as the American South.',
+    summary: 'A Fulani teacher says that the Hausa kings are Muslims only in name. His holy war makes one of the largest states in Africa, the Sokoto Caliphate. His daughter Nana Asma’u trains women teachers. By the end of the century a quarter or more of its people are slaves.',
     painting: { search: ['Sokoto Barth engraving 1853', 'Kano Heinrich Barth view 1850s', 'Hausa horsemen Sokoto durbar'], artist: 'After Heinrich Barth', title: 'A town of the Sokoto Caliphate', year: '1857', mode: 'soft' },
   },
   {
@@ -736,7 +736,7 @@ export const ISLAM = [
     date: '1830–1847', dating: 'historical',
     dateNote: 'Algiers was taken on 5 July 1830; Abd al-Qadir surrendered in December 1847.',
     refs: 'Pélissier’s report; Tocqueville',
-    summary: 'France takes Algiers and then the whole country. Abd al-Qadir, a scholar of 25, unites the tribes and fights for fifteen years. French columns burn crops and villages, and in 1845 smoke hundreds of people to death in the caves of Dahra. Hundreds of thousands die of war, hunger and disease.',
+    summary: 'France takes Algiers and then the whole country. Abd al-Qadir, a scholar in his twenties, unites the tribes and fights for fifteen years. French columns burn crops and villages, and in 1845 smoke hundreds of people to death in the caves of Dahra. Hundreds of thousands die of war, hunger and disease.',
     painting: { search: ['Abd el-Kader portrait painting', 'Abd el-Kader Ange Tissier', 'Horace Vernet Smala Abd el-Kader'], artist: 'Unknown artist', title: 'Abd al-Qadir', year: '19th century' },
   },
   {

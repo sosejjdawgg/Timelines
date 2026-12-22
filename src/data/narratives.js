@@ -32,6 +32,7 @@ import { EGYPT_NARRATIVES } from './narratives/egypt.js';
 import { MESOPOTAMIA_NARRATIVES } from './narratives/mesopotamia.js';
 import { GREECE_NARRATIVES } from './narratives/greece.js';
 import { CHINA_NARRATIVES } from './narratives/china.js';
+import { ISLAM_NARRATIVES } from './narratives/islam.js';
 
 export const NARRATIVES = {
   ...ENGLAND_NARRATIVES,
@@ -41,6 +42,7 @@ export const NARRATIVES = {
   ...MESOPOTAMIA_NARRATIVES,
   ...GREECE_NARRATIVES,
   ...CHINA_NARRATIVES,
+  ...ISLAM_NARRATIVES,
 
   creation: {
     claims: {
