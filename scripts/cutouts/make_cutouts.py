@@ -8,7 +8,9 @@ For every event in the timeline:
   5. record credit and licence in public/cutouts/manifest.json.
 
 Existing cut-outs are kept unless FORCE=1 or the id is listed in ONLY.
-Runs in GitHub Actions (see .github/workflows/cutouts.yml).
+Runs in GitHub Actions (see .github/workflows/cutouts.yml), split into parts that work side by side:
+SHARD=2/8 makes every eighth missing scene and writes public/cutouts/part-2.json, which
+merge_parts.py then folds into the manifest.
 """
 import io, json, os, re, subprocess, sys, time
 import requests
@@ -30,6 +32,7 @@ REDO = set()
 if os.path.exists(REDO_FILE):
     REDO = {l.split('#')[0].strip() for l in open(REDO_FILE) if l.split('#')[0].strip()}
 MODEL = os.environ.get('MODEL', 'birefnet-general')
+SHARD, SHARDS = (int(n) for n in os.environ.get('SHARD', '0/1').split('/'))
 
 http = requests.Session()
 http.headers['User-Agent'] = 'timeline-cutouts/0.1 (open-source art pipeline; python-requests)'
@@ -127,8 +130,9 @@ def main():
     os.makedirs(CUT_DIR, exist_ok=True)
     os.makedirs(PAINT_DIR, exist_ok=True)
 
-    from rembg import new_session, remove
-    session = new_session(MODEL)
+    session = None  # the model is only loaded if something needs cutting out
+    made = {}
+    missing = 0
 
     for ev in events:
         eid = ev['id']
@@ -139,6 +143,9 @@ def main():
         if ONLY and eid not in ONLY:
             todo = False
         if not todo:
+            continue
+        missing += 1
+        if missing % SHARDS != SHARD:
             continue
         print(f'— {eid}', flush=True)
         try:
@@ -178,6 +185,9 @@ def main():
             if soft:
                 cut = soft_cutout(src, eid)
             else:
+                if session is None:
+                    from rembg import new_session, remove
+                    session = new_session(MODEL)
                 cut = remove(src, session=session, post_process_mask=True)
                 cov = coverage(cut)
                 if cov < 0.06 or cov > 0.93:
@@ -191,10 +201,8 @@ def main():
                 cut = cut.crop(bbox)
             cut.thumbnail((760, 760))
             cut.save(out, quality=88, method=6)
-            if os.path.exists(old):
-                os.remove(old)
 
-            manifest[eid] = {
+            made[eid] = {
                 'file': title, 'match': how,
                 'page': info.get('descriptionurl'),
                 'artist': strip_html(meta.get('Artist', {}).get('value')),
@@ -211,6 +219,20 @@ def main():
             print(f'   failed: {e}', flush=True)
         time.sleep(1)
 
+    if SHARDS > 1:
+        with open(os.path.join(CUT_DIR, f'part-{SHARD}.json'), 'w') as f:
+            json.dump(made, f, ensure_ascii=False)
+        return
+    finish(manifest, made)
+
+
+def finish(manifest, made):
+    """Save the manifest, drop any .png a new .webp replaces, and empty the redo list."""
+    manifest.update(made)
+    for eid in made:
+        old = os.path.join(CUT_DIR, f'{eid}.png')
+        if os.path.exists(old):
+            os.remove(old)
     if REDO:
         with open(REDO_FILE, 'w') as f:
             f.write('# Event ids to remake on the next run, one per line.\n')
