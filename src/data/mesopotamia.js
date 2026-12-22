@@ -432,7 +432,7 @@ export const MESOPOTAMIA = [
     dateNote: 'Hulagu himself claimed 200,000 dead; later figures run far higher.',
     refs: 'Rashid al-Din, Jami al-tawarikh',
     summary: 'Hulagu, grandson of Genghis Khan, takes the city and has the last caliph trampled in a carpet. The Tigris is said to run black with the ink of books.',
-    painting: { search: 'Siege of Baghdad 1258 Mongols manuscript Diez', artist: 'Unknown illuminator', title: 'The Siege of Baghdad, Jami al-tawarikh', year: 'c. 1430', mode: 'soft' },
+    painting: { file: 'File:Bagdad1258.jpg', search: 'Siege of Baghdad 1258 Mongols manuscript Diez', artist: 'Unknown illuminator', title: 'The Siege of Baghdad, Jami al-tawarikh', year: 'c. 1430', mode: 'soft' },
   },
   {
     id: 'hafez', year: 1370, lane: 'mesopotamia', tier: 'minor', category: 'culture',

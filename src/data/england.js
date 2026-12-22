@@ -228,7 +228,7 @@ export const ENGLAND = [
     dateNote: 'The Anglo-Saxon Chronicle calls it a “great heathen army”.',
     refs: 'Anglo-Saxon Chronicle, 866',
     summary: 'A Viking force lands in East Anglia to conquer, not just to raid. In under ten years Northumbria, East Anglia and Mercia have fallen and only Wessex is left.',
-    painting: { search: ['Danes invading England Miscellany life of St Edmund Morgan', 'Viking ships St Edmund manuscript'], artist: 'Unknown illuminator', title: 'Danes invading England, Life of St Edmund', year: '12th century', mode: 'soft' },
+    painting: { file: 'File:Viking invasion (Pierpont Morgan Library MS M.736, folio 9v).jpg', search: ['Danes invading England Miscellany life of St Edmund Morgan', 'Viking ships St Edmund manuscript'], artist: 'Unknown illuminator', title: 'Danes invading England, Life of St Edmund', year: '12th century', mode: 'soft' },
   },
   {
     id: 'alfred', year: 878, lane: 'england', tier: 'major', category: 'war',
@@ -462,7 +462,7 @@ export const ENGLAND = [
     dateNote: 'Letters from Italian envoys in London report the voyage. The landing place is disputed.',
     refs: '',
     summary: 'With a licence from Henry VII, the Venetian John Cabot crosses the Atlantic in the little Matthew and sights land, probably Newfoundland.',
-    painting: { search: 'Ernest Board Departure of John and Sebastian Cabot', artist: 'Ernest Board', title: 'The Departure of John and Sebastian Cabot from Bristol', year: '1906', mode: 'soft' },
+    painting: { file: 'File:Bristol.john.cabot.500pix.jpg', search: 'Ernest Board Departure of John and Sebastian Cabot', artist: 'Ernest Board', title: 'The Departure of John and Sebastian Cabot from Bristol', year: '1906', mode: 'soft' },
   },
   {
     id: 'cloth-gold', year: 1520, lane: 'england', tier: 'minor', category: 'power',
@@ -759,7 +759,7 @@ export const ENGLAND = [
     dateNote: 'At least fifteen people were killed; the exact number is debated.',
     refs: '',
     summary: 'Sixty thousand people gather in St Peter’s Field, Manchester, to ask for the vote. Cavalry charge into them, and newspapers name the day after Waterloo.',
-    painting: { search: 'Peterloo Massacre Carlile print', artist: 'Richard Carlile', title: 'To Henry Hunt, Esq.', year: '1819', mode: 'soft' },
+    painting: { file: 'File:Peterloo Massacre.png', search: 'Peterloo Massacre Carlile print', artist: 'Richard Carlile', title: 'To Henry Hunt, Esq.', year: '1819', mode: 'soft' },
   },
   {
     id: 'railway', year: 1830, lane: 'england', tier: 'minor', category: 'invention',

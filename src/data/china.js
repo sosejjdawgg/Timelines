@@ -143,7 +143,7 @@ export const CHINA = [
     dateNote: 'The poems were gathered over centuries. Confucius is said to have edited them, which most scholars doubt.',
     refs: 'Shijing',
     summary: 'Farmers, soldiers, lovers and court singers speak in 305 poems, the oldest in Chinese. “Guan, guan, cry the ospreys on the island in the river.”',
-    painting: { search: 'Ma Hezhi Odes Book of Songs scroll', artist: 'Ma Hezhi', title: 'Illustrations to the Odes of Chen', year: '12th century', mode: 'soft' },
+    painting: { file: 'File:Shi Jing.jpg', search: 'Ma Hezhi Odes Book of Songs scroll', artist: 'Qianlong Emperor’s court', title: 'The Classic of Poetry, with a painting', year: '18th century', mode: 'soft' },
   },
   {
     id: 'zhou-east', year: -771, lane: 'china', tier: 'major', category: 'war',
@@ -206,7 +206,7 @@ export const CHINA = [
     dateNote: 'Sima Qian’s figure of 400,000 killed is probably too high, but mass graves have been found.',
     refs: 'Sima Qian, Shiji 73',
     summary: 'Qin starves out the army of Zhao, takes its surrender, and kills the prisoners. No state is now strong enough to stop it.',
-    painting: { search: ['Changping battle bones pit', 'Warring States soldiers inlay battle bronze hu'], artist: 'Photograph', title: 'Excavated bones at Changping', year: 'c. 260 BC', mode: 'soft' },
+    painting: { file: 'File:Bai Qi.jpg', search: ['Changping battle bones pit', 'Warring States soldiers inlay battle bronze hu'], artist: 'Unknown illustrator', title: 'Bai Qi, the Qin general at Changping', year: 'Qing dynasty', mode: 'soft' },
   },
   {
     id: 'dujiangyan', year: -256, lane: 'china', tier: 'minor', category: 'building',

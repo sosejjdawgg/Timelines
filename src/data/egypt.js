@@ -431,6 +431,6 @@ export const EGYPT = [
     dateNote: 'A step was uncovered on 4 November; Carter looked inside on the 26th.',
     refs: 'Carter, The Tomb of Tut.ankh.Amen',
     summary: 'Howard Carter’s Egyptian workers find a step in the sand. “Can you see anything?” asks Lord Carnarvon. “Yes, wonderful things.” The same year, Egypt becomes a kingdom in its own right.',
-    painting: { search: 'Howard Carter Tutankhamun coffin 1925 Harry Burton', artist: 'Harry Burton', title: 'Howard Carter and the Innermost Coffin', year: '1925', mode: 'soft' },
+    painting: { file: 'File:The Moment Carter Opens the Tomb.JPG', search: 'Howard Carter Tutankhamun coffin 1925 Harry Burton', artist: 'Harry Burton', title: 'The Moment Carter Opens the Shrine', year: '1924', mode: 'soft' },
   },
 ];

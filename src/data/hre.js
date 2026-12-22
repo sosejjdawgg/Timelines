@@ -222,7 +222,7 @@ export const HRE = [
     dateNote: 'He took up his post at St Thomas’s in May 1723.',
     refs: '',
     summary: 'Johann Sebastian Bach is hired only after others turn the job down. Week by week he writes cantatas for the town’s churches, and the St Matthew Passion.',
-    painting: { search: 'Haussmann Johann Sebastian Bach 1746', artist: 'Elias Gottlob Haussmann', title: 'Johann Sebastian Bach', year: '1746' },
+    painting: { file: 'File:Johann Sebastian Bach.jpg', search: 'Haussmann Johann Sebastian Bach 1746', artist: 'Elias Gottlob Haussmann', title: 'Johann Sebastian Bach', year: '1746' },
   },
   {
     id: 'maria-theresa', year: 1740, lane: 'rome', tier: 'minor', category: 'power',

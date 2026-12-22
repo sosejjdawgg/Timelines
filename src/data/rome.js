@@ -460,7 +460,7 @@ export const ROME = [
     dateNote: 'Michael Attaleiates was there.',
     refs: 'Attaleiates, History; Psellos, Chronographia VII',
     summary: 'The Seljuk sultan Alp Arslan captures the Byzantine emperor in battle, and lets him go. Turkish settlers move into Anatolia, and the call for help leads to the Crusades.',
-    painting: { search: 'Alp Arslan Romanus IV Manzikert Boccaccio', artist: 'Unknown illuminator', title: 'Alp Arslan Humiliating Romanos IV, Boccaccio manuscript', year: '15th century', mode: 'soft' },
+    painting: { file: 'File:BnF Fr232 fol323 Alp Arslan Romanus.jpg', search: 'Alp Arslan Romanus IV Manzikert Boccaccio', artist: 'Unknown illuminator', title: 'Alp Arslan Humiliating Romanos IV, Boccaccio manuscript', year: '15th century', mode: 'soft' },
   },
   {
     id: 'fourth-crusade', year: 1204, lane: 'rome', tier: 'major', category: 'war',
