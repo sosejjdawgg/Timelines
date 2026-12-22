@@ -123,9 +123,9 @@
   "painting": "paintings/adwa.jpg",
   "size": [
    760,
-   542
+   565
   ],
-  "soft": false
+  "soft": true
  },
  "aethelflaed": {
   "artist": "Unknown authorUnknown author",
@@ -1594,10 +1594,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:De_Neuville_-_The_Huns_at_the_Battle_of_Chalons.jpg",
   "painting": "paintings/catalaunian.jpg",
   "size": [
-   504,
+   536,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "catiline": {
   "artist": "Cesare Maccari",
@@ -2128,17 +2128,17 @@
   "soft": true
  },
  "dan-no-ura": {
-  "artist": "Print artist: Utagawa Kuniyoshi (歌川国芳)",
-  "credit": "https://www.britishmuseum.org/collection/object/A_2008-3037-18509",
+  "artist": "",
+  "credit": "",
   "cutout": "cutouts/dan-no-ura.webp",
-  "date": "1856 (10th month)",
-  "file": "File:Daimotsu no ura o-kassen (BM 2008,3037.18509).jpg",
+  "date": "",
+  "file": "File:Minori - The mortally wounded Taira Tomomori with ahuge anchor.jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Daimotsu_no_ura_o-kassen_(BM_2008,3037.18509).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Minori_-_The_mortally_wounded_Taira_Tomomori_with_ahuge_anchor.jpg",
   "painting": "paintings/dan-no-ura.jpg",
   "size": [
-   540,
+   519,
    760
   ],
   "soft": true
@@ -3211,25 +3211,25 @@
   "painting": "paintings/grunwald.jpg",
   "size": [
    760,
-   338
+   352
   ],
-  "soft": false
+  "soft": true
  },
  "guandu": {
-  "artist": "shi zhao",
-  "credit": "originally posted to Flickr as 颐和园长廊彩绘",
+  "artist": "Wang Qi",
+  "credit": "A copy of w:Sancai Tuhui",
   "cutout": "cutouts/guandu.webp",
-  "date": "2008-04-06 12:15:05",
-  "file": "File:Cao Cao and Dong Zhuo at Long Corridor.jpg",
+  "date": "circa 1607date QS:P,+1607-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Cao Cao scth.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Cao_Cao_and_Dong_Zhuo_at_Long_Corridor.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Cao_Cao_scth.jpg",
   "painting": "paintings/guandu.jpg",
   "size": [
-   760,
-   349
+   478,
+   710
   ],
-  "soft": false
+  "soft": true
  },
  "gudea": {
   "artist": "PierreSelim",
@@ -3440,20 +3440,20 @@
   "soft": true
  },
  "hattin": {
-  "artist": "Jean Colombe",
-  "credit": "Jean Colombe",
+  "artist": "Matthew Paris",
+  "credit": "Cambridge, Corpus Christi College, MS 026: Matthew Paris OSB, Chronica maiora I, fol. 140r",
   "cutout": "cutouts/hattin.webp",
-  "date": "circa 1474date QS:P,+1474-00-00T00:00:00Z/9,P1480,Q5727902",
-  "file": "File:Battle of Cresson.jpg",
+  "date": "13th centurydate QS:P,+1250-00-00T00:00:00Z/7",
+  "file": "File:Saladin Guy.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Cresson.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Saladin_Guy.jpg",
   "painting": "paintings/hattin.jpg",
   "size": [
    760,
-   612
+   337
   ],
-  "soft": false
+  "soft": true
  },
  "herod-temple": {
   "artist": "James Tissot",
@@ -3771,9 +3771,9 @@
   "painting": "paintings/isandlwana.jpg",
   "size": [
    760,
-   290
+   482
   ],
-  "soft": false
+  "soft": true
  },
  "isfahan": {
   "artist": "Sotheby's",
@@ -4128,20 +4128,20 @@
   "soft": true
  },
  "kalinga": {
-  "artist": "Vikash8377",
+  "artist": "AmlanTheTramp",
   "credit": "Own work",
   "cutout": "cutouts/kalinga.webp",
-  "date": "2016-01-18 14:58:02",
-  "file": "File:Ashoka Rock Edicts, Pillars of Ashoka, Dhauli, Bhubaneswar, Odisha, India (2016).jpg",
+  "date": "2017-01-23 09:42:14",
+  "file": "File:Dhauli Elephant Statue.jpg",
   "license": "CC BY-SA 4.0",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Ashoka_Rock_Edicts,_Pillars_of_Ashoka,_Dhauli,_Bhubaneswar,_Odisha,_India_(2016).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dhauli_Elephant_Statue.jpg",
   "painting": "paintings/kalinga.jpg",
   "size": [
    760,
-   444
+   575
   ],
-  "soft": true
+  "soft": false
  },
  "kangxi": {
   "artist": "Court painters of the Qing dynasty",
@@ -4346,10 +4346,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dmitry_Donskoy_in_the_Battle_of_Kulikovo.jpg",
   "painting": "paintings/kulikovo.jpg",
   "size": [
-   635,
-   751
+   598,
+   760
   ],
-  "soft": false
+  "soft": true
  },
  "lachish": {
   "artist": "Photograph by Mike Peel (www.mikepeel.net).",
@@ -5051,9 +5051,9 @@
   "painting": "paintings/mohacs.jpg",
   "size": [
    760,
-   435
+   599
   ],
-  "soft": false
+  "soft": true
  },
  "mohi": {
   "artist": "Johannes de Thurocz",
@@ -5067,9 +5067,9 @@
   "painting": "paintings/mohi.jpg",
   "size": [
    760,
-   498
+   497
   ],
-  "soft": false
+  "soft": true
  },
  "mongols-baghdad": {
   "artist": "Sayf al-vâhidî et al.",
@@ -5184,20 +5184,20 @@
   "soft": false
  },
  "myeongnyang": {
-  "artist": "Unknown authorUnknown author",
-  "credit": "https://newslibrary.naver.com/viewer/index.naver?articleId=1929041700239202003&amp;editNo=1&amp;printCount=1&amp;publishDate=1929-04-17&amp;officeId=00023&amp;pageNo=2&amp;printNo=2968&amp;publishType=00020",
+  "artist": "Nikola tesla",
+  "credit": "en:Image:판옥선2.jpg",
   "cutout": "cutouts/myeongnyang.webp",
-  "date": "Unknown",
-  "file": "File:Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929.jpg",
+  "date": "uploaded on 27 March 2006",
+  "file": "File:Panokseon2.jpg",
   "license": "Public domain",
   "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panokseon2.jpg",
   "painting": "paintings/myeongnyang.jpg",
   "size": [
-   438,
-   760
+   760,
+   590
   ],
-  "soft": true
+  "soft": false
  },
  "nader": {
   "artist": "Unknown authorUnknown author",
@@ -5276,6 +5276,22 @@
   "size": [
    760,
    542
+  ],
+  "soft": false
+ },
+ "naseby": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "https://www.britishbattles.com/english-civil-war/battle-of-naseby/",
+  "cutout": "cutouts/naseby.webp",
+  "date": "C.19 Century",
+  "file": "File:King Charles I and Prince Rupert before the Battle of Naseby.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Charles_I_and_Prince_Rupert_before_the_Battle_of_Naseby.jpg",
+  "painting": "paintings/naseby.jpg",
+  "size": [
+   760,
+   586
   ],
   "soft": false
  },
@@ -5915,9 +5931,9 @@
   "painting": "paintings/plassey.jpg",
   "size": [
    760,
-   592
+   656
   ],
-  "soft": false
+  "soft": true
  },
  "plataea": {
   "artist": "Άγνωστος",
@@ -6209,17 +6225,17 @@
  },
  "quebec": {
   "artist": "Benjamin West",
-  "credit": "Art UK",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
   "cutout": "cutouts/quebec.webp",
-  "date": "1779",
-  "file": "File:Benjamin West (1738-1820) - The Death of General James Wolfe (1727–1759) - 851783 - National Trust.jpg",
+  "date": "1770",
+  "file": "File:Benjamin West 005.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_West_(1738-1820)_-_The_Death_of_General_James_Wolfe_(1727%E2%80%931759)_-_851783_-_National_Trust.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_West_005.jpg",
   "painting": "paintings/quebec.jpg",
   "size": [
    760,
-   511
+   506
   ],
   "soft": false
  },
@@ -6704,20 +6720,20 @@
   "soft": true
  },
  "saratoga": {
-  "artist": "Frederick Girsch with the National Bank Note Company, for the Bureau of Engraving and Printing",
-  "credit": "Restoration by Godot13",
+  "artist": "John Trumbull",
+  "credit": "1. United States Architect of the Capitol2. aoc.gov",
   "cutout": "cutouts/saratoga.webp",
-  "date": "2014-05-28 21:56:33",
-  "file": "File:BEP-GIRSCH-Surrender of General Burgoyne (Trumbull).jpg",
+  "date": "December 1821date QS:P571,+1821-12-00T00:00:00Z/10",
+  "file": "File:Surrender of General Burgoyne.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:BEP-GIRSCH-Surrender_of_General_Burgoyne_(Trumbull).jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Surrender_of_General_Burgoyne.jpg",
   "painting": "paintings/saratoga.jpg",
   "size": [
    760,
-   394
+   504
   ],
-  "soft": false
+  "soft": true
  },
  "sargon": {
   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
@@ -6827,9 +6843,9 @@
   "painting": "paintings/sekigahara.jpg",
   "size": [
    760,
-   334
+   350
   ],
-  "soft": false
+  "soft": true
  },
  "seleucus": {
   "artist": "",
@@ -7435,9 +7451,9 @@
   "painting": "paintings/tarain.jpg",
   "size": [
    760,
-   414
+   471
   ],
-  "soft": false
+  "soft": true
  },
  "temple": {
   "artist": "James Tissot",
@@ -8414,6 +8430,22 @@
    682
   ],
   "soft": false
+ },
+ "yarmuk": {
+  "artist": "anonymous Catalonian illustrator",
+  "credit": "BNF Nouvelle acquisition française 886 fol. 9v (manuscriptminiatures.com, gallica.bnf.fr, nossldemo.logilab.fr)",
+  "cutout": "cutouts/yarmuk.webp",
+  "date": "between circa 1310 and circa 1325date QS:P,+1350-00-00T00:00:00Z/7,P1319,+1310-00-00T00:00:00Z/9,P1326,+1325-00-00T00:00:00Z/9,P1480,Q5727902",
+  "file": "File:Hayton BNF886 9v.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Hayton_BNF886_9v.jpg",
+  "painting": "paintings/yarmuk.jpg",
+  "size": [
+   760,
+   407
+  ],
+  "soft": true
  },
  "yellow-emperor": {
   "artist": "Unknown Chinese artist",
