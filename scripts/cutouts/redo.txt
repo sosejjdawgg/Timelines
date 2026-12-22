@@ -1,15 +1,1 @@
 # Event ids to remake on the next run, one per line.
-amesbury-archer
-thera
-merneptah
-necho
-twelve-tables
-grand-canal
-cyril-methodius
-aethelflaed
-frederick-ii
-ottoman-egypt
-must-farm
-yue-fei
-cabot
-ricci

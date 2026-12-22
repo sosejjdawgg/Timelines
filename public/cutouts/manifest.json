@@ -112,20 +112,20 @@
   "soft": true
  },
  "aethelflaed": {
-  "artist": "Philg88 and Dudley Miles",
-  "credit": "File:England Aethelred 910 EN.svg, amended for the article about his wife, Aethelflaed, Lady of the Mercians",
+  "artist": "Unknown authorUnknown author",
+  "credit": "Queens Aethelswitha and Aethelflaed, In The Cartulary And Customs Of Abingdon Abbey",
   "cutout": "cutouts/aethelflaed.webp",
-  "date": "2016-11-25",
-  "file": "File:Aethelflaed map.jpg",
-  "license": "CC BY-SA 3.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Aethelflaed_map.jpg",
+  "date": "1220",
+  "file": "File:Æðelflæd (British Library MS Cotton Claudius B VI, folio 14r).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%86%C3%B0elfl%C3%A6d_(British_Library_MS_Cotton_Claudius_B_VI,_folio_14r).jpg",
   "painting": "paintings/aethelflaed.jpg",
   "size": [
-   760,
-   547
+   368,
+   532
   ],
-  "soft": false
+  "soft": true
  },
  "agincourt": {
   "artist": "",
@@ -288,18 +288,18 @@
   "soft": true
  },
  "amesbury-archer": {
-  "artist": "Maptist",
+  "artist": "Richard Avery",
   "credit": "Own work",
   "cutout": "cutouts/amesbury-archer.webp",
-  "date": "2026-09-07",
-  "file": "File:Bell Beaker Culture.png",
-  "license": "CC0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Bell_Beaker_Culture.png",
+  "date": "2016-02-26 12:27:05",
+  "file": "File:The Amesbury Archer.JPG",
+  "license": "CC BY-SA 4.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Amesbury_Archer.JPG",
   "painting": "paintings/amesbury-archer.jpg",
   "size": [
    760,
-   698
+   284
   ],
   "soft": false
  },
@@ -462,6 +462,22 @@
    760
   ],
   "soft": false
+ },
+ "aristarchus": {
+  "artist": "Aristarchus of Samos",
+  "credit": "http://wps.prenhall.com/esm_chaisson_astronomytoday_5/0,9185,1383966-content,00.html Pearson Prentice Hall Companion Website for magazine Astronomy Today. Original source: Library of Congress Vatican Exhibit, manuscript Vat. gr. 204 fol. 116 recto math06 NS.02.",
+  "cutout": "cutouts/aristarchus.webp",
+  "date": "3rd century BCdate QS:P,-250-00-00T00:00:00Z/7 Copy 10th century ADdate QS:P,+950-00-00T00:00:00Z/7",
+  "file": "File:Aristarchus working.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Aristarchus_working.jpg",
+  "painting": "paintings/aristarchus.jpg",
+  "size": [
+   456,
+   338
+  ],
+  "soft": true
  },
  "aristotle": {
   "artist": "Rembrandt",
@@ -1232,17 +1248,17 @@
   "soft": false
  },
  "cabot": {
-  "artist": "User Arpingstone on en.wikipedia",
-  "credit": "Taken by Adrian Pingstone in June 2004 and released to the public domain.",
+  "artist": "Giustino Menescardi",
+  "credit": "John Cabot in traditional Venetian garb by Giustino Menescardi (1762). A mural painting in the 'Sala dello Scudo' in the Palazzo Ducale. Taken from a reproduction in \"History of Maritime maps\", Donald Wigal",
   "cutout": "cutouts/cabot.webp",
-  "date": "2004-06",
-  "file": "File:Bristol.john.cabot.500pix.jpg",
+  "date": "1762",
+  "file": "File:JohnCabotPainting.jpg",
   "license": "Public domain",
   "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Bristol.john.cabot.500pix.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:JohnCabotPainting.jpg",
   "painting": "paintings/cabot.jpg",
   "size": [
-   495,
+   572,
    760
   ],
   "soft": true
@@ -1936,17 +1952,17 @@
   "soft": true
  },
  "cyril-methodius": {
-  "artist": "Palickap",
-  "credit": "Own work",
+  "artist": "Jan Matejko, Slowianom, 1885, Velehrad, bazilika Nanebevzetí Panny Marie a sv. Cyrila a Metoděje, Římskokatolická farnost Velehrad.",
+  "credit": "https://www.ngprague.cz/exposition-detail/cm-863-svati-cyril-a-metodej-dejiny-tradice-ucta/",
   "cutout": "cutouts/cyril-methodius.webp",
-  "date": "2017-12-27 15:53:17",
-  "file": "File:Velehrad, bazilika, Jan Matejko-Cyril a Metoděj.jpg",
+  "date": "2013-06-24 11:37:57",
+  "file": "File:Jan Matejko Cyryl Metody.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Velehrad,_bazilika,_Jan_Matejko-Cyril_a_Metod%C4%9Bj.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_Matejko_Cyryl_Metody.jpg",
   "painting": "paintings/cyril-methodius.jpg",
   "size": [
-   392,
+   393,
    760
   ],
   "soft": false
@@ -2335,6 +2351,22 @@
   ],
   "soft": false
  },
+ "end-roman-britain": {
+  "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+  "credit": "Own work",
+  "cutout": "cutouts/end-roman-britain.webp",
+  "date": "2024-04-01",
+  "file": "File:At the British Museum 2024 208.jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:At_the_British_Museum_2024_208.jpg",
+  "painting": "paintings/end-roman-britain.jpg",
+  "size": [
+   436,
+   760
+  ],
+  "soft": false
+ },
  "enheduanna": {
   "artist": "Mefman00",
   "credit": "Own work",
@@ -2672,17 +2704,17 @@
   "soft": true
  },
  "frederick-ii": {
-  "artist": "Brügger Meister von 1482",
-  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN: 3936122202.",
+  "artist": "Unknown authorUnknown author",
+  "credit": "http://www.fh-augsburg.de/~harsch/Chronologia/Lspost13/FridericusII/fri_arsp.html",
   "cutout": "cutouts/frederick-ii.webp",
-  "date": "1482date QS:P571,+1482-00-00T00:00:00Z/9",
-  "file": "File:Brügger Meister von 1482 001.jpg",
+  "date": "1240sdate QS:P,+1240-00-00T00:00:00Z/8",
+  "file": "File:Frederick II and eagle.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgger_Meister_von_1482_001.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Frederick_II_and_eagle.jpg",
   "painting": "paintings/frederick-ii.jpg",
   "size": [
-   556,
+   531,
    760
   ],
   "soft": false
@@ -2864,18 +2896,18 @@
   "soft": false
  },
  "grand-canal": {
-  "artist": "Unknown authorUnknown author",
-  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+  "artist": "Xu Yang",
+  "credit": "Metropolitan Museum of Art",
   "cutout": "cutouts/grand-canal.webp",
-  "date": "late 18th or early 19th century",
-  "file": "File:清 佚名 大運河地圖 (從北京至長江) 卷-Map of the Grand Canal from Beijing to the Yangzi River MET DP142615.jpg",
-  "license": "CC0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E5%A4%A7%E9%81%8B%E6%B2%B3%E5%9C%B0%E5%9C%96_(%E5%BE%9E%E5%8C%97%E4%BA%AC%E8%87%B3%E9%95%B7%E6%B1%9F)_%E5%8D%B7-Map_of_the_Grand_Canal_from_Beijing_to_the_Yangzi_River_MET_DP142615.jpg",
+  "date": "1770",
+  "file": "File:Xu Yang - The Qianlong Emperor's Southern Inspection Tour, Scroll Six, Entering Suzhou along the Grand Canal - 1988.350a–d - Metropolitan Museum of Art.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Xu_Yang_-_The_Qianlong_Emperor%27s_Southern_Inspection_Tour,_Scroll_Six,_Entering_Suzhou_along_the_Grand_Canal_-_1988.350a%E2%80%93d_-_Metropolitan_Museum_of_Art.jpg",
   "painting": "paintings/grand-canal.jpg",
   "size": [
    760,
-   655
+   384
   ],
   "soft": true
  },
@@ -3935,6 +3967,22 @@
   ],
   "soft": false
  },
+ "kudurru": {
+  "artist": "Shonagon",
+  "credit": "Own work",
+  "cutout": "cutouts/kudurru.webp",
+  "date": "2022-02-03",
+  "file": "File:Kudurru - Musée du Louvre Antiquités orientales SB 22.jpg",
+  "license": "CC0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Kudurru_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_SB_22.jpg",
+  "painting": "paintings/kudurru.jpg",
+  "size": [
+   332,
+   760
+  ],
+  "soft": false
+ },
  "lachish": {
   "artist": "Photograph by Mike Peel (www.mikepeel.net).",
   "credit": "Own work",
@@ -4544,20 +4592,20 @@
   "soft": false
  },
  "merneptah": {
-  "artist": "Darer101",
+  "artist": "Olaf Tausch",
   "credit": "Own work",
   "cutout": "cutouts/merneptah.webp",
-  "date": "2023-06-27",
-  "file": "File:Closeup of Merneptah Stele, with \"ysrir\" reference in red.png",
-  "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_Merneptah_Stele,_with_%22ysrir%22_reference_in_red.png",
+  "date": "2019-10-16",
+  "file": "File:Kairo Museum Merenptah-Stele 01.jpg",
+  "license": "CC BY 3.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Kairo_Museum_Merenptah-Stele_01.jpg",
   "painting": "paintings/merneptah.jpg",
   "size": [
-   760,
-   561
+   387,
+   760
   ],
-  "soft": true
+  "soft": false
  },
  "ming": {
   "artist": "Unknown artistUnknown artist",
@@ -4656,18 +4704,18 @@
   "soft": false
  },
  "must-farm": {
-  "artist": "Völkerwanderer",
-  "credit": "Own work",
+  "artist": "Birmingham Museums Trust, Peter Reavill, 2010-10-27 11:58:47",
+  "credit": "https://finds.org.uk/database/ajax/download/id/301889Catalog: https://finds.org.uk/database/images/image/id/301889/recordtype/artefacts archive copy at the Wayback MachineArtefact: https://finds.org.uk/database/artefacts/record/id/412514",
   "cutout": "cutouts/must-farm.webp",
-  "date": "2012-12-08",
-  "file": "File:British Bronze Sword 1150 BC.JPG",
-  "license": "CC0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:British_Bronze_Sword_1150_BC.JPG",
+  "date": "between 950 BC and 750 BC",
+  "file": "File:Late Bronze Age, Axe Hoard (FindID 412514).jpg",
+  "license": "CC BY-SA 4.0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Late_Bronze_Age,_Axe_Hoard_(FindID_412514).jpg",
   "painting": "paintings/must-farm.jpg",
   "size": [
-   685,
-   177
+   760,
+   330
   ],
   "soft": false
  },
@@ -4784,18 +4832,18 @@
   "soft": false
  },
  "necho": {
-  "artist": "פעמי-עליון",
-  "credit": "Own work",
+  "artist": "Ab Langereis",
+  "credit": "[1] Provided under CC0, per notice under the photograph.",
   "cutout": "cutouts/necho.webp",
-  "date": "2023-06-26",
-  "file": "File:Phoenician Hippos ship logo.png",
-  "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Phoenician_Hippos_ship_logo.png",
+  "date": "2021-02-27",
+  "file": "File:Sidon, Sarcophagus relief of a boat.jpg",
+  "license": "CC0",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Sidon,_Sarcophagus_relief_of_a_boat.jpg",
   "painting": "paintings/necho.jpg",
   "size": [
-   685,
-   525
+   760,
+   622
   ],
   "soft": true
  },
@@ -5024,17 +5072,17 @@
   "soft": true
  },
  "ottoman-egypt": {
-  "artist": "Unknown artistUnknown artist",
-  "credit": "Own work Scanned by Szilas from the book: Hegyi Klára - Zimányi Vera: Az oszmán birodalom Európában; Corvina; Budapest; 1986; isbn=963 13 2180 0",
+  "artist": "",
+  "credit": "Scan from the original work Selim I from en:Wikipedia07:13, 4 Feb 2004 . . ThaGrind (12778 bytes)",
   "cutout": "cutouts/ottoman-egypt.webp",
-  "date": "c. 1674",
-  "file": "File:Sultans of the Ottoman Empire - Selim I - Suleiman I.jpeg",
+  "date": "",
+  "file": "File:Selim I.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Empire_-_Selim_I_-_Suleiman_I.jpeg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Selim_I.jpg",
   "painting": "paintings/ottoman-egypt.jpg",
   "size": [
-   448,
+   485,
    760
   ],
   "soft": true
@@ -5728,18 +5776,18 @@
   "soft": true
  },
  "ricci": {
-  "artist": "纳瓦拉的亨利",
-  "credit": "Own work",
+  "artist": "Athanasius Kircher",
+  "credit": "National Library of Poland",
   "cutout": "cutouts/ricci.webp",
-  "date": "2025-05-03",
-  "file": "File:China Art Museum Shanghai - Matteo Ricci & Xu Guangqi.jpg",
-  "license": "CC BY-SA 4.0",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:China_Art_Museum_Shanghai_-_Matteo_Ricci_%26_Xu_Guangqi.jpg",
+  "date": "1667",
+  "file": "File:Matteo Ricci and Xu Guangqi from Athanasius Kircher (3756759) (cropped).jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Matteo_Ricci_and_Xu_Guangqi_from_Athanasius_Kircher_(3756759)_(cropped).jpg",
   "painting": "paintings/ricci.jpg",
   "size": [
-   760,
-   503
+   646,
+   760
   ],
   "soft": false
  },
@@ -6816,18 +6864,18 @@
   "soft": true
  },
  "thera": {
-  "artist": "Left: J. F. Horrabin (Illustrator), Public domain, via Wikimedia Commons; Right: National Archaeological Museum of Athens, Public domain, via Wikimedia Commons",
-  "credit": "Left: File:Aegean_Civilization,_H._G._Wells'_Outline_of_History,_page_95.jpg Right:https://commons.wikimedia.org/wiki/File:Ship_procession_fresco,_part_3,_Akrotiri,_Greece.jpg",
+  "artist": "",
+  "credit": "scan from: Dirk Herdemerten: Die Wandmalereien von Thera(santorini). 2007, GRIN Verlag, ISBN 363865821X Improved Version of Image:Akrotiri minoan town.jpg, made by Uploader for the de-Bilderwerkstatt",
   "cutout": "cutouts/thera.webp",
-  "date": "left: 1923, right: circa 1550 BC",
-  "file": "File:Map of Aegean Civilization JF Horrabin; Ship Procession fresco 3, Akrotiri, Santorini 1550 B.C.jpg",
+  "date": "about 17th century B.C.",
+  "file": "File:Minoan fresco, showing a fleet and settlement Akrotiri.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Aegean_Civilization_JF_Horrabin;_Ship_Procession_fresco_3,_Akrotiri,_Santorini_1550_B.C.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Minoan_fresco,_showing_a_fleet_and_settlement_Akrotiri.jpg",
   "painting": "paintings/thera.jpg",
   "size": [
-   760,
-   433
+   636,
+   427
   ],
   "soft": true
  },
@@ -7040,17 +7088,17 @@
   "soft": false
  },
  "twelve-tables": {
-  "artist": "Justus Sustermans / Pierfrancesco Cittadini",
-  "credit": "https://blog.dorotheum.com/en/artwork-of-the-day-justus-stustermans/",
+  "artist": "Unknown authorUnknown author",
+  "credit": "staff.4j.lane.edu",
   "cutout": "cutouts/twelve-tables.webp",
-  "date": "between 1647 and 1650date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1647-00-00T00:00:00Z/9,P1326,+1650-00-00T00:00:00Z/9",
-  "file": "File:Justus Sustermans - Maria Leopoldine von Habsburg-Tirol, Holy Roman Empress.jpg",
+  "date": "2014-06-29 20:48:09",
+  "file": "File:Twelve Tables Engraving.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Maria_Leopoldine_von_Habsburg-Tirol,_Holy_Roman_Empress.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Twelve_Tables_Engraving.jpg",
   "painting": "paintings/twelve-tables.jpg",
   "size": [
-   604,
+   522,
    760
   ],
   "soft": true
@@ -7567,6 +7615,22 @@
   ],
   "soft": true
  },
+ "xuanzang": {
+  "artist": "Unknown authorUnknown author",
+  "credit": "https://colbase.nich.go.jp/collection_items/tnm/A-10600?locale=en",
+  "cutout": "cutouts/xuanzang.webp",
+  "date": "14世紀・鎌倉時代",
+  "file": "File:Xuanzang w.jpg",
+  "license": "Public domain",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Xuanzang_w.jpg",
+  "painting": "paintings/xuanzang.jpg",
+  "size": [
+   349,
+   760
+  ],
+  "soft": false
+ },
  "yangshao": {
   "artist": "Prof. Gary Lee Todd",
   "credit": "[1]",
@@ -7632,17 +7696,17 @@
   "soft": false
  },
  "yue-fei": {
-  "artist": "Liu Songnian",
-  "credit": "Modified version of en:Image:Four Generals of Song.jpg by . Modifications by Time3000",
+  "artist": "劉松年",
+  "credit": "中興四將圖",
   "cutout": "cutouts/yue-fei.webp",
-  "date": "2007-08-19",
-  "file": "File:Four Generals of Song.jpg",
+  "date": "2011-07-27",
+  "file": "File:Yue fei.jpg",
   "license": "Public domain",
-  "match": "search",
-  "page": "https://commons.wikimedia.org/wiki/File:Four_Generals_of_Song.jpg",
+  "match": "exact",
+  "page": "https://commons.wikimedia.org/wiki/File:Yue_fei.jpg",
   "painting": "paintings/yue-fei.jpg",
   "size": [
-   24,
+   308,
    760
   ],
   "soft": true
