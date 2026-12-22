@@ -1013,8 +1013,7 @@ function spaceScenes() {
   const key = `${on.map((l) => l.id).join()}|${rig.portrait}|${kSq.toFixed(2)}`;
   if (key === spacingKey) return;
   spacingKey = key;
-  const nOn = on.length;
-  TURN = rig.portrait ? 9 + 0.8 * Math.max(0, nOn - 3) : 7 + 0.3 * Math.max(0, nOn - 3);
+  TURN = rig.portrait ? 9 : 7;
   MAX_WAIT = 3 * TURN;
   // on a phone every lane shares the screen; on a wide screen only near neighbours do
   const reach = rig.portrait ? Infinity : 12;
@@ -1446,7 +1445,6 @@ function frame() {
     for (const l of rimLabels) l.s.position.x = l.x * k;
   }
   // with many lanes on, every scene gives up a little size so they don't pile up
-  const manyOn = THREE.MathUtils.smoothstep(boardUniforms.uN.value, 4, 7);
   const crowd = Math.min(1, (3 / Math.max(1, boardUniforms.uN.value)) ** 0.38);
   placeFloorBits();
 
@@ -1544,14 +1542,13 @@ function frame() {
     // coloured line at the foot of the screen and is swallowed by it
     const swell = 1 + 0.3 * Math.exp(-((ahead - 3) ** 2) / 60);
     const fall = THREE.MathUtils.smoothstep(passed, 0, FALL);
-    const shrink = 1 - 0.55 * fall;
-    const farA = rig.portrait ? THREE.MathUtils.lerp(80, 48, manyOn) : THREE.MathUtils.lerp(100, 75, manyOn); // sinking scenes give way quickly to the ones arriving
+    const shrink = 1 - 0.35 * fall;
     const drop = 0;
     const lv = laneVis[it.ev.lane];
     // neighbours of the star step aside and dim a little
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, FALL, FALL + 0.6))
-      * (1 - THREE.MathUtils.smoothstep(ahead, farA, farA + (rig.portrait ? 35 : 60))) * lv
+      * (1 - THREE.MathUtils.smoothstep(ahead, rig.portrait ? 80 : 100, rig.portrait ? 130 : 160)) * lv
       * (1 - 0.2 * prox);
     it.sprite.visible = !!it.baseScale && lv > 0.01;
     it.glow.visible = lv > 0.01;
@@ -1593,10 +1590,7 @@ function frame() {
       const fit = Math.min(1 + it.spot * 0.12,
         (viewH * L(rig.portrait ? 0.34 : 0.46, rig.portrait ? 0.37 : 0.49, it.spot)) / it.figH,
         (viewH * camera.aspect * L(rig.portrait ? 0.46 : 0.3, rig.portrait ? 0.52 : 0.33, it.spot)) / it.figW);
-      // with many lanes on, a scene is kept to about two lanes' width so neighbours can breathe
-      const laneCap = (laneW * k * (rig.portrait ? 2.3 : 1.6)) / it.figW;
-      const fitL = Math.min(fit, L(fit, Math.max(laneCap, 0.55 * fit), manyOn));
-      const s = (1 + it.hover * 0.07) * swell * shrink * fitL * L(crowd, 1, it.spot * 0.3);
+      const s = (1 + it.hover * 0.07) * swell * shrink * fit * L(crowd, 1, it.spot * 0.3);
       it.sprite.scale.set(it.baseScale.x * s, it.baseScale.y * s, 1);
       const bar = barOf[it.ev.lane];
       if (fall > 0 && bar) {
