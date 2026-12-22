@@ -512,7 +512,7 @@
   "soft": false
  },
  "antioch-1268": {
-  "artist": "",
+  "artist": "Unknown engraver",
   "credit": "",
   "cutout": "cutouts/antioch-1268.webp",
   "date": "",
@@ -656,7 +656,7 @@
   "soft": true
  },
  "armenian": {
-  "artist": "Armin T. Wegner, German soldier and medic in World War I, a prolific author, and a human rights activist.[1]",
+  "artist": "Unknown photographer",
   "credit": "Images of Murder Captured by a Courageous German Medic.. Center for Holocaust &amp; Genocide Studies, University of Minnesota. Archived from the original on 2010-04-20. Retrieved on 22 December 2023.",
   "cutout": "cutouts/armenian.webp",
   "date": "2013-09-17 21:41:11",
@@ -1018,7 +1018,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Ali_with_his_sword_Dhu%27l-Faqar_at_the_Battle_of_Badr._Miniature_from_%22Siyar-i_nabi%22_(CBL_T_419,_f._225b).jpg",
   "painting": "paintings/badr.jpg",
   "size": [
-   585,
+   628,
    760
   ],
   "soft": true
@@ -2368,7 +2368,7 @@
   "soft": true
  },
  "damascus-1860": {
-  "artist": "Mayer &amp; Pierson.",
+  "artist": "Mayer & Pierson",
   "credit": "http://mideastimage.com/index.aspx",
   "cutout": "cutouts/damascus-1860.webp",
   "date": "1860",
@@ -2752,7 +2752,7 @@
   "soft": true
  },
  "elephant": {
-  "artist": "Berthault, engraving after L. N. de Lespinasse, Vue de la Mecque",
+  "artist": "After Louis Nicolas de Lespinasse",
   "credit": "Plate 45 from Ohsson, Tableau général de l’Empire Othoman, vol. 2, 1790. Paris: Imprimerie de Monsieur",
   "cutout": "cutouts/elephant.webp",
   "date": "circa 1778date QS:P,+1778-00-00T00:00:00Z/9,P1480,Q5727902",
@@ -4118,7 +4118,7 @@
   "date": "1979-02-02",
   "file": "File:Khomeini returning.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Khomeini_returning.jpg",
   "painting": "paintings/iran-1979.jpg",
   "size": [
@@ -4656,7 +4656,7 @@
   "soft": true
  },
  "khaybar": {
-  "artist": "Major Sykes",
+  "artist": "Unknown Iranian painter",
   "credit": "Glory of the Shia World",
   "cutout": "cutouts/khaybar.webp",
   "date": "1910",
@@ -6042,10 +6042,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Osman_Gazi2.jpg",
   "painting": "paintings/osman.jpg",
   "size": [
-   458,
+   552,
    760
   ],
-  "soft": false
+  "soft": true
  },
  "otto": {
   "artist": "Michael Echter",
@@ -7904,7 +7904,7 @@
   "soft": true
  },
  "suleymaniye": {
-  "artist": "Jorge Láscar from Australia",
+  "artist": "Jorge Láscar",
   "credit": "Süleymaniye Mosque",
   "cutout": "cutouts/suleymaniye.webp",
   "date": "2012-08-28 14:29",

@@ -1,5 +1,6 @@
 // The Islamic world, from the Mecca of Muhammad's birth through the caliphates to the present.
-// Same fields as christianity.js. Paintings never show Muhammad, out of respect for Muslim readers.
+// Same fields as christianity.js. Paintings never show Muhammad, out of respect for Muslim readers;
+// `trim` cuts him out of a page before it is saved.
 //
 // Some of this history is told in the lanes it happened in and is not repeated here: al-Qadisiyyah,
 // Baghdad, Harun al-Rashid, the House of Wisdom, Ibn Sina, the Mongols at Baghdad and the Safavids
@@ -26,7 +27,7 @@ export const ISLAM = [
     dateNote: 'Muslim tradition puts Muhammad’s birth in this year. Some historians think that the march it is named after came earlier, about 552.',
     refs: 'Qur’an 105; Ibn Ishaq, Life of Muhammad',
     summary: 'A Christian king from Yemen is said to march on Mecca with an elephant, and to be turned back at its gates. Mecca lives by trade and pilgrimage, and the Ka‘ba is a shrine of many gods. In this year, Muslims say, Muhammad is born.',
-    painting: { file: 'File:Mecca-1850.jpg', search: ['Kaaba Mecca d\'Ohsson engraving 1787', 'Mecca engraving 18th century Kaaba view'], artist: 'Unknown artist', title: 'View of Mecca', year: 'c. 1850', mode: 'soft' },
+    painting: { file: 'File:Mecca-1850.jpg', search: ['Kaaba Mecca d\'Ohsson engraving 1787', 'Mecca engraving 18th century Kaaba view'], artist: 'After Louis Nicolas de Lespinasse', title: 'View of Mecca', year: 'c. 1778', mode: 'soft' },
   },
   {
     id: 'hira', year: 610, lane: 'islam', tier: 'major', category: 'faith',
@@ -53,7 +54,7 @@ export const ISLAM = [
     dateNote: 'Ibn Ishaq and the other early biographers give 17 Ramadan in the second year of the Hijra. They wrote more than a century later.',
     refs: 'Qur’an 3:123, 8; Ibn Ishaq',
     summary: 'About three hundred Muslims set out to raid a rich caravan and meet a Meccan army three times their size. They win. Seventy captives are taken and most are ransomed, but two who had mocked the Prophet are put to death.',
-    painting: { file: 'File:Ali with his sword Dhu\'l-Faqar at the Battle of Badr. Miniature from "Siyar-i nabi" (CBL T 419, f. 225b).jpg', search: 'Ali Dhu\'l-Faqar Siyar-i nabi CBL T 419', artist: 'Ottoman court workshop', title: 'Ali at the Battle of Badr, from the Siyer-i Nebi', year: '1594–95', mode: 'soft' },
+    painting: { file: 'File:Ali with his sword Dhu\'l-Faqar at the Battle of Badr. Miniature from "Siyar-i nabi" (CBL T 419, f. 225b).jpg', search: 'Ali Dhu\'l-Faqar Siyar-i nabi CBL T 419', artist: 'Ottoman court workshop', title: 'Ali at the Battle of Badr, from the Siyer-i Nebi (detail)', year: '1594–95', mode: 'soft', trim: [0.13, 0.25, 0.555, 0.51] },
   },
   {
     id: 'qurayza', year: 627, lane: 'islam', tier: 'major', category: 'war',
@@ -71,7 +72,7 @@ export const ISLAM = [
     dateNote: 'The biographers put it in the seventh year of the Hijra, after the truce with Mecca. They wrote more than a century later.',
     refs: 'Ibn Ishaq; al-Baladhuri',
     summary: 'The Muslims take the forts of the Jewish oasis of Khaybar. Its people keep their palm groves and hand over half of every harvest. Lawyers later treat the bargain as a model for taxing conquered peoples. About fifteen years later the caliph Umar drives the Jews out.',
-    painting: { file: 'File:Hazrat Ali slays Marhab.JPG', search: ['Khaybar fortress oasis Saudi Arabia', 'Khaibar oasis old town ruins'], artist: 'Unknown artist', title: 'Ali fights Marhab at Khaybar', year: '', mode: 'soft' },
+    painting: { file: 'File:Hazrat Ali slays Marhab.JPG', search: ['Khaybar fortress oasis Saudi Arabia', 'Khaibar oasis old town ruins'], artist: 'Unknown Iranian painter', title: 'Ali fights Marhab at Khaybar', year: 'before 1910', mode: 'soft' },
   },
   {
     id: 'mecca-taken', year: 630, lane: 'islam', tier: 'major', category: 'war',
@@ -467,7 +468,7 @@ export const ISLAM = [
     dateNote: 'Writers on both sides give the day. Baybars’s own letter boasting of the massacre survives.',
     refs: 'Ibn Abd al-Zahir, in Gabrieli; the Templar of Tyre',
     summary: 'The Mamluk sultan Baybars takes the great Christian city in four days and has the gates shut so that nobody can leave. Some 17,000 are killed and up to 100,000 sold, so many that a boy costs twelve dirhams. He writes to its absent prince to describe what he has missed.',
-    painting: { file: 'File:AntiochRamparts.jpg', search: ['Siege of Antioch 1268 Baybars miniature Hayton', 'Prise d\'Antioche par Baybars'], artist: 'Engraving', title: 'The ramparts of Antioch', year: '19th century', mode: 'soft' },
+    painting: { file: 'File:AntiochRamparts.jpg', search: ['Siege of Antioch 1268 Baybars miniature Hayton', 'Prise d\'Antioche par Baybars'], artist: 'Unknown engraver', title: 'The ramparts of Antioch', year: '19th century', mode: 'soft' },
   },
   {
     id: 'rumi', year: 1273, lane: 'islam', tier: 'major', category: 'culture',
@@ -494,7 +495,7 @@ export const ISLAM = [
     dateNote: '1299 is the traditional founding of the Ottoman state. Nothing written about Osman survives from his lifetime except coins and passing mentions.',
     refs: 'Aşıkpaşazade; Pachymeres',
     summary: 'Osman, chief of a small band of Turks on the edge of Byzantium, dreams that a tree grows from his body and shades the world. A line of 36 sultans comes from him, and their empire lasts six hundred years.',
-    painting: { file: 'File:Osman Gazi2.jpg', search: ['Osman I Ottoman sultan portrait', 'Osman Gazi portrait painting'], artist: 'Unknown artist', title: 'Osman I', year: '16th–19th century' },
+    painting: { file: 'File:Osman Gazi2.jpg', search: ['Osman I Ottoman sultan portrait', 'Osman Gazi portrait painting'], artist: 'Unknown artist', title: 'Osman I', year: 'early 19th century', mode: 'soft' },
   },
   {
     id: 'ibn-battuta', year: 1325, lane: 'islam', tier: 'major', category: 'travel',
@@ -629,7 +630,7 @@ export const ISLAM = [
     dateNote: 'The building accounts survive.',
     refs: 'Süleymaniye building accounts; Sinan, Tezkiretü’l-bünyan',
     summary: 'Sinan, taken from his Christian village as a boy, becomes the greatest architect of the Ottoman world. His mosque for Suleiman crowns Istanbul’s skyline, with schools, a hospital and a soup kitchen round it. Suleiman, known to his people as the Lawgiver, had his own son strangled in 1553.',
-    painting: { file: 'File:Süleymaniye Mosque (8393803091).jpg', search: 'Süleymaniye Mosque', artist: 'Photograph', title: 'The Süleymaniye Mosque, Istanbul', year: 'built 1550–1557', mode: 'soft' },
+    painting: { file: 'File:Süleymaniye Mosque (8393803091).jpg', search: 'Süleymaniye Mosque', artist: 'Jorge Láscar', title: 'The Süleymaniye Mosque, Istanbul', year: 'built 1550–1557', mode: 'soft' },
   },
   {
     id: 'chittor', year: 1568, lane: 'islam', tier: 'minor', category: 'war',
@@ -755,7 +756,7 @@ export const ISLAM = [
     dateNote: 'Consuls and survivors wrote daily reports.',
     refs: 'Mishaqa; consular reports',
     summary: 'War between Druze and Maronites in Lebanon spreads to Damascus. A mob burns the Christian quarter and kills some thousands. Abd al-Qadir, living there in exile, sends his Algerians to bring Christians out and faces the crowd at his own door. The sultan’s envoy hangs or shoots the guilty.',
-    painting: { file: 'File:DamascusabdulKader.jpg', search: ['Abdelkader sauvant les chrétiens Damas Huysmans', 'Abd el-Kader Damascus 1860 Christians painting'], artist: 'Jan-Baptist Huysmans', title: 'Abd al-Qadir saving Christians in Damascus', year: '1861' },
+    painting: { file: 'File:DamascusabdulKader.jpg', search: ['Abdelkader sauvant les chrétiens Damas Huysmans', 'Abd el-Kader Damascus 1860 Christians painting'], artist: 'Mayer & Pierson', title: 'Abd al-Qadir', year: 'c. 1860' },
   },
   {
     id: 'zanzibar', year: 1873, lane: 'islam', tier: 'major', category: 'people',
@@ -782,7 +783,7 @@ export const ISLAM = [
     dateNote: 'Telegrams, diplomats’ reports and Ottoman court records date it. The arrests in Istanbul on 24 April 1915 are now the day of remembrance.',
     refs: 'Morgenthau; the Istanbul trials of 1919–20',
     summary: 'The Ottoman government, run by the Young Turks, orders its Armenians out of their homes. The men are shot. Women and children are marched into the Syrian desert to die, and many are raped, sold or made to convert. Around a million are killed. Assyrians and Greeks are killed as well.',
-    painting: { file: 'File:Armenians marched by Ottoman soldiers, 1915.png', search: ['Armenian deportation 1915 Kharput armed Ottoman soldiers photograph', 'Armenians marched Kharpert 1915', 'Armenian refugees 1915'], artist: 'Photograph', title: 'Armenians marched out of Kharpert under guard', year: '1915', mode: 'soft' },
+    painting: { file: 'File:Armenians marched by Ottoman soldiers, 1915.png', search: ['Armenian deportation 1915 Kharput armed Ottoman soldiers photograph', 'Armenians marched Kharpert 1915', 'Armenian refugees 1915'], artist: 'Unknown photographer', title: 'Armenians marched out of Kharpert under guard', year: '1915', mode: 'soft' },
   },
   {
     id: 'caliphate-end', year: 1924, lane: 'islam', tier: 'major', category: 'power',
@@ -809,7 +810,7 @@ export const ISLAM = [
     dateNote: 'It was filmed and reported day by day. The shah left on 16 January, and Khomeini came back on 1 February.',
     refs: 'Khomeini, Islamic Government; Constitution of 1979',
     summary: 'Millions of Iranians, from communists to clerics, march against a shah with a secret police and American weapons. Ayatollah Khomeini comes home to set up rule by the clergy. The new state executes hundreds of its enemies in its first year and orders women to cover their hair.',
-    painting: { file: 'File:Imam Khomeini in Mehrabad.jpg', search: 'Khomeini Mehrabad 1979', artist: 'Photograph', title: 'Khomeini lands in Tehran', year: '1 February 1979', mode: 'soft' },
+    painting: { file: 'File:Khomeini returning.jpg', search: 'Khomeini Mehrabad 1979', artist: 'Photograph', title: 'Crowds in Tehran for Khomeini’s return', year: 'February 1979', mode: 'soft' },
   },
   {
     id: 'isis', year: 2014, lane: 'islam', tier: 'major', category: 'war',
