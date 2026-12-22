@@ -1,9 +1,9 @@
 // Checks that every event is complete and filed properly.
 // Usage: node scripts/events/check.mjs [--summary]
 import { EVENTS, LANES } from '../../src/data/timeline.js';
-import { CATEGORIES, TIERS } from '../../src/data/categories.js';
+import { CATEGORIES, DATING, TIERS } from '../../src/data/categories.js';
 
-const DATINGS = ['primeval', 'traditional', 'approximate', 'historical'];
+const DATINGS = Object.keys(DATING);
 const lanes = new Set(LANES.map((l) => l.id));
 const seen = new Set();
 const errors = [];

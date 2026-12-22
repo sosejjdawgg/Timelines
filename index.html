@@ -35,14 +35,28 @@
     <aside class="now" aria-live="polite">
       <div class="now-year" id="nowYear">4004 BC</div>
       <div class="now-eras" id="nowEras"></div>
+      <div class="now-filter" id="nowFilter" role="group" aria-label="Filter" hidden>
+        <button type="button" id="nowFilterPrev" aria-label="Previous lit scene">&#x2039;</button>
+        <span id="nowFilterName"></span>
+        <button type="button" id="nowFilterNext" aria-label="Next lit scene">&#x203A;</button>
+        <button type="button" id="nowFilterClear" aria-label="Clear the filter">&times;</button>
+      </div>
     </aside>
 
 
     <div class="lanes" id="lanes"></div>
     <nav class="topbar" aria-label="Menus">
+      <button class="top-btn" id="filterBtn" aria-expanded="false" aria-controls="filterMenu">Filter</button>
       <button class="top-btn" id="studyBtn" aria-expanded="false" aria-controls="studyMenu">Study</button>
       <button class="top-btn" id="settingsBtn" aria-expanded="false" aria-controls="settings">Settings</button>
     </nav>
+    <section class="panel filter" id="filterMenu" hidden role="dialog" aria-label="Filter">
+      <h3 class="pane-head">Theme</h3>
+      <div class="toggles" id="filterThemes" role="group" aria-label="Theme"></div>
+      <h3 class="pane-head">How sure is the date</h3>
+      <div class="toggles" id="filterDating" role="group" aria-label="How sure is the date"></div>
+      <footer class="filter-foot"><span id="filterCount" role="status"></span><button type="button" id="filterClear" hidden>Clear</button></footer>
+    </section>
     <section class="panel menu" id="studyMenu" hidden aria-label="Study">
       <button class="menu-item" id="storyBtn" type="button" aria-expanded="false" aria-controls="story"><span class="mi-name">Read the story</span><span class="mi-note">every scene in order, with its sources</span></button>
       <a class="menu-item" href="study/"><span class="mi-name">Study guides</span><span class="mi-note">essay questions, a page for every event, citations</span></a>
@@ -52,6 +66,7 @@
         <div class="story-title">The story, in order</div>
         <button class="story-close" id="storyClose" aria-label="Close">&times;</button>
         <div class="story-lanes" id="storyLanes" role="group" aria-label="Lanes"></div>
+        <p class="story-filter" id="storyFilter" hidden><span></span> <button type="button">Clear</button></p>
       </header>
       <div class="story-body" id="storyBody">
         <p class="story-intro">Every event on the board, oldest first. Under each one are the other accounts of it and the sources they come from. Where a free scan of the source exists, the link opens it at the page.</p>
