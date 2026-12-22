@@ -1828,12 +1828,13 @@ function frame() {
   mist.material.uniforms.uAmt.value = cinema.amount;
   mist.visible = cinema.amount > 0.01;
 
-  // watch the frame rate; if it stays poor, offer Low quality once
+  // watch the frame rate in 4-second spans; if every span for a minute is poor, offer Low once
   if (!navigator.webdriver && !document.hidden && quality !== 'low' && !perf.offered) {
     perf.n++; perf.t += perf.raw;
     if (perf.t > 4) {
       perf.slow = perf.t / perf.n > 1 / 28 ? perf.slow + 1 : 0;
-      if (perf.slow >= 2) { perf.offered = true; offerLow(); }
+      // only after a full minute of poor frames in a row; a brief stutter or a load resets it
+      if (perf.slow >= 15) { perf.offered = true; offerLow(); }
       perf.n = 0; perf.t = 0;
     }
   }
