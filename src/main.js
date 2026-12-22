@@ -1600,6 +1600,8 @@ function frame() {
     zx = THREE.MathUtils.clamp(zx, lx - seat, lx + seat);
     // a title near the screen's edge is kept on screen. While the title shows, the scene leans
     // with it, but never out of its own lane; scenes further off simply follow their lane.
+    // The lean is held as the scene drops (the pull to its lane's line takes over from there), so
+    // it never springs sideways when its title fades.
     it.capX = null;
     if (it.capAspect) {
       const depth = Math.max(1, depthAt(zx, 0, it.z));
@@ -1609,7 +1611,7 @@ function frame() {
       if (w < 2 * halfView) {
         const cx = THREE.MathUtils.clamp(zx, camera.position.x - halfView + w / 2, camera.position.x + halfView - w / 2);
         const seatRoom = laneW * k * 0.5;
-        const lean = THREE.MathUtils.clamp(cx - zx, lx - seatRoom - zx, lx + seatRoom - zx) * Math.min(1, (it.capWant || 0) * 1.5);
+        const lean = THREE.MathUtils.clamp(cx - zx, lx - seatRoom - zx, lx + seatRoom - zx) * Math.min(1, vis * Math.exp(-((ahead - 5) ** 2) / 140) * 1.5);
         zx += lean;
         it.capX = cx;
       }
