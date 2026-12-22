@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import {
   EVENTS, LANES, CHAPTERS, LANE_NAMES,
-  yearToDist, distToYear, eventDist, PRELUDE, MAX_DIST, formatYear, gridYears, FOLD_KEY, FOLDED,
+  yearToDist, distToYear, eventDist, layoutAxis, PRELUDE, MAX_DIST, formatYear, gridYears, FOLD_KEY, FOLDED,
 } from './data/timeline.js';
+import { isMinor } from './data/categories.js';
 import { buildEventTexture, buildPlaceholderTexture, buildCaptionTexture, textCanvas } from './art.js';
 import { createDetail } from './detail.js';
 import { createStory } from './story.js';
@@ -31,8 +32,8 @@ THREE.ShaderChunk.project_vertex = THREE.ShaderChunk.project_vertex.replace(
 const HALF = 16; // half-width of the flat floor
 const RIM = 10; // width of the curved rim on each side
 const RISE = 7; // how high the rim curls
-const START = -10;
-const END = MAX_DIST + 40;
+const START = -10; // the floor begins just before the first scene, and runs on past the last
+const PAST_END = 40;
 const laneById = Object.fromEntries(LANES.map((l) => [l.id, l]));
 
 // ── Lanes: which are on, where they sit (animated when toggled) ───
@@ -77,6 +78,18 @@ const [linkKind, linkId] = location.hash.slice(1).split('/');
 const linked = linkKind === 'event' ? EVENTS.find((e) => e.id === linkId)
   : linkKind === 'lane' ? EVENTS.find((e) => e.lane === linkId) : undefined;
 if (linked) laneOn[linked.lane] = true;
+// Each lane's minor events can be switched off, leaving only its turning points.
+const MINOR_KEY = 'timelines.minor';
+const minorOn = Object.fromEntries(LANES.map((l) => [l.id, true]));
+try {
+  const saved = JSON.parse(localStorage.getItem(MINOR_KEY) || 'null');
+  if (saved) for (const id in saved) if (id in minorOn) minorOn[id] = !!saved[id];
+} catch { /* private mode */ }
+if (linked && linkKind === 'event' && isMinor(linked)) minorOn[linked.lane] = true;
+const onBoard = (ev) => laneOn[ev.lane] && (minorOn[ev.lane] || !isMinor(ev));
+// Things that stand at a year on the board; moved whenever the years are laid out afresh.
+const placers = [];
+function atYear(place) { placers.push(place); place(); }
 window.addEventListener('hashchange', () => location.reload());
 const laneX = {}; // current x of each lane centre (before the phone squeeze)
 const laneXT = {}; // where it is heading
@@ -285,6 +298,7 @@ resize();
 const boardGroup = new THREE.Group();
 scene.add(boardGroup);
 const MAX_LANES = 8;
+const FLOOR_STEP = 4; // depth of one row of the floor
 const boardUniforms = {
   uCols: { value: Array.from({ length: MAX_LANES }, () => new THREE.Color()) },
   uN: { value: 3 },
@@ -294,31 +308,35 @@ const boardUniforms = {
   uTime: { value: 0 },
   uLin,
   uHalf: { value: HALF },
+  uShift: { value: 0 },
+  uEnds: { value: new THREE.Vector2(-START, -1000) },
   fogColor: { value: FOG },
   fogNear: { value: 60 },
   fogFar: { value: 190 },
 };
 {
-  const geo = new THREE.PlaneGeometry(2 * (HALF + RIM), END - START, 120, 300);
+  // one stretch of floor, moved along with the camera; it is long enough to pass the horizon
+  const geo = new THREE.PlaneGeometry(2 * (HALF + RIM), FLOOR_STEP * 110, 120, 110);
   geo.rotateX(-Math.PI / 2);
-  geo.translate(0, 0, -(START + END) / 2);
+  geo.translate(0, 0, -FLOOR_STEP * 47);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setY(i, rimY(pos.getX(i)));
   geo.computeVertexNormals();
   const mat = new THREE.ShaderMaterial({
     uniforms: boardUniforms,
     vertexShader: /* glsl */ `
+      uniform float uShift;
       varying vec3 vPos; varying float vDepth;
       void main() {
-        vPos = position;
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        vPos = vec3(position.xy, position.z + uShift);
+        vec4 mvPosition = modelViewMatrix * vec4(vPos, 1.0);
         vDepth = -mvPosition.z;
         ${CURVE_GLSL}
         gl_Position = projectionMatrix * mvPosition;
       }`,
     fragmentShader: /* glsl */ `
     ${LIN_DECL}
-      uniform vec3 uCols[${MAX_LANES}]; uniform float uHot[${MAX_LANES}]; uniform vec3 fogColor; uniform float uFocus, uTime, uHalf, uN, uK, fogNear, fogFar;
+      uniform vec3 uCols[${MAX_LANES}]; uniform float uHot[${MAX_LANES}]; uniform vec3 fogColor; uniform vec2 uEnds; uniform float uFocus, uTime, uHalf, uN, uK, fogNear, fogFar;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) {
         vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -326,6 +344,7 @@ const boardUniforms = {
       }
       varying vec3 vPos; varying float vDepth;
       void main() {
+        if (vPos.z > uEnds.x || vPos.z < uEnds.y) discard;
         float x = vPos.x;
         vec3 col = vec3(0.085, 0.072, 0.062);
         // faint lane wash
@@ -387,6 +406,7 @@ const boardUniforms = {
       }`,
   });
   const board = new THREE.Mesh(geo, mat);
+  board.frustumCulled = false; // it is moved in the shader
   boardGroup.add(board);
 }
 
@@ -399,7 +419,7 @@ async function buildFretLabels() {
   const SIZE = 150;
   const PAD = 24;
   const FONT = `800 ${SIZE}px "Barlow Condensed", "Arial Narrow", sans-serif`;
-  for (const { y, z, isMajor } of fretYears) {
+  for (const { y, isMajor } of fretYears) {
     const text = formatYear(y).toUpperCase();
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
@@ -420,14 +440,14 @@ async function buildFretLabels() {
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(mw, h), mat);
     m.rotation.x = -Math.PI / 2;
-    m.position.set(0, 0.04, z + h / 2 + 0.25);
+    m.position.set(0, 0.04, 0);
     scene.add(m);
     // majors are projected on both edges of the board on wide screens, like a ruler
     let m2 = null;
     if (isMajor) {
       m2 = new THREE.Mesh(m.geometry, mat.clone());
       m2.rotation.x = -Math.PI / 2;
-      m2.position.set(0, 0.04, z + h / 2 + 0.25);
+      m2.position.set(0, 0.04, 0);
       scene.add(m2);
     }
     const bar = new THREE.Mesh(
@@ -435,36 +455,31 @@ async function buildFretLabels() {
       new THREE.MeshBasicMaterial({ color: '#f2cf8a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }),
     );
     bar.rotation.x = -Math.PI / 2;
-    bar.position.set(0, 0.03, z);
+    bar.position.set(0, 0.03, 0);
     boardGroup.add(bar);
-    fretLabels.push({ m, m2, bar, z, mw, h, padW: (PAD * h) / c.height, base: isMajor ? 0.42 : 0.24 });
+    const f = { m, m2, bar, z: 0, mw, h, padW: (PAD * h) / c.height, base: isMajor ? 0.42 : 0.24 };
+    fretLabels.push(f);
+    atYear(() => {
+      f.z = bar.position.z = -yearToDist(y);
+      if (m2) m2.position.z = f.z + h / 2 + 0.25;
+    });
   }
 }
 
 // Grid lines, rim rulers and year labels
 {
-  const minor = [];
   const major = [];
-  const rim = [];
-  const majorYears = new Set();
   for (const y of gridYears()) {
-    const z = -yearToDist(y);
     const isMajor = y % 1000 === 0 || y === 0 || (y > -1000 && y < 0 && y % 500 === 0);
-    (isMajor ? major : minor).push(-HALF, 0.01, z, HALF, 0.01, z);
-    if (isMajor) majorYears.add(y);
-    // ruler ticks on both rims, longer for major
-    for (const s of [-1, 1]) {
-      const x0 = s * (HALF + RIM * 0.62);
-      const x1 = s * (HALF + RIM * (isMajor ? 1.0 : 0.86));
-      rim.push(x0, rimY(x0) + 0.02, z, x1, rimY(x1) + 0.02, z);
-    }
-    fretYears.push({ y, z, isMajor });
+    if (isMajor) major.push(y);
+    fretYears.push({ y, isMajor });
     const label = textSprite(formatYear(y), isMajor ? 2.1 : 1.4, isMajor ? 0.9 : 0.55);
-    label.position.set(-(HALF + RIM + 3.2), RISE + 0.6, z);
+    label.position.set(-(HALF + RIM + 3.2), RISE + 0.6, 0);
     scene.add(label);
     const label2 = label.clone();
     label2.position.x *= -1;
     scene.add(label2);
+    atYear(() => { label.position.z = label2.position.z = -yearToDist(y); });
     rimLabels.push({ s: label, major: isMajor, x: label.position.x }, { s: label2, major: isMajor, x: label2.position.x });
   }
   const lines = (arr, color, opacity) => {
@@ -472,17 +487,15 @@ async function buildFretLabels() {
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
     return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
   };
-  boardGroup.add(lines(major, '#f4ead8', 0.12));
+  const frets = lines(major.flatMap(() => [-HALF, 0.01, 0, HALF, 0.01, 0]), '#f4ead8', 0.12);
+  frets.frustumCulled = false;
+  boardGroup.add(frets);
+  atYear(() => {
+    const at = frets.geometry.attributes.position;
+    major.forEach((y, i) => { at.setZ(i * 2, -yearToDist(y)); at.setZ(i * 2 + 1, -yearToDist(y)); });
+    at.needsUpdate = true;
+  });
 
-  // rim edge curves
-  for (const s of [-1, 1]) {
-    const pts = [];
-    for (const f of [0.62, 1.0]) {
-      const x = s * (HALF + RIM * f);
-      pts.push(x, rimY(x) + 0.02, -START, x, rimY(x) + 0.02, -END);
-    }
-    boardGroup.add(lines(pts, '#f4ead8', 0.18));
-  }
 }
 
 function textSprite(text, height, opacity = 1) {
@@ -519,7 +532,6 @@ function addFloorText(title, sub, laneId, d, color, maxW = (2 * HALF) / 3 - 1) {
 function addBands(bands, laneId) {
   const lane = laneById[laneId];
   for (const b of bands) {
-    const z = -yearToDist(b.from);
     const c = textCanvas(b.name.toUpperCase(), {
       font: '600 92px "Cormorant Garamond", Georgia, serif', color: lane.glow, letterSpacing: 18,
       sub: b.note, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
@@ -534,17 +546,21 @@ function addBands(bands, laneId) {
       new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.5, depthWrite: false, fog: true }),
     );
     m.rotation.x = -Math.PI / 2;
-    m.position.set(0, 0.03, z - h / 2 - 0.8);
+    m.position.set(0, 0.03, 0);
     scene.add(m);
     floorBits.push({ o: m, lane: laneId, w, base: 0.5, paint: () => textCanvas(b.name.toUpperCase(), {
       font: '600 92px "Cormorant Garamond", Georgia, serif', color: laneById[laneId].glow, letterSpacing: 18,
       sub: b.note, subFont: '500 34px Inter, sans-serif', subColor: 'rgba(244,234,216,0.75)',
     }) });
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0.02, z, 0.5, 0.02, z], 3));
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0.02, 0, 0.5, 0.02, 0], 3));
     const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.color, transparent: true, opacity: 0.6 }));
     scene.add(ln);
     floorBits.push({ o: ln, lane: laneId, line: true, base: 0.6 });
+    atYear(() => {
+      ln.position.z = -yearToDist(b.from);
+      m.position.z = ln.position.z - h / 2 - 0.8;
+    });
   }
 }
 function placeFloorBits() {
@@ -595,19 +611,15 @@ const glowTex = (() => {
 
 const FIG_H = 14; // world height of a cut-out figure
 const FIG_MAX_W = 17;
-const MIN_GAP = 10;
+const LANE_GAP = 5.5; // two scenes in one lane are never nearer than this
 const items = [];
 {
-  const last = {};
   const side = {};
   for (const ev of [...EVENTS].sort((a, b) => eventDist(a) - eventDist(b))) {
-    let d = eventDist(ev);
-    if (last[ev.lane] !== undefined) d = Math.max(d, last[ev.lane] + MIN_GAP * 0.55);
-    last[ev.lane] = d;
     side[ev.lane] = -(side[ev.lane] || -1); // zig-zag so scenes don't hide each other
     const lane = laneById[ev.lane];
     const x = laneX[ev.lane];
-    const z = -d;
+    const z = -eventDist(ev);
 
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: true }));
     // scenes beyond the horizon are cut off by it, so they rise into view as you approach
@@ -646,19 +658,18 @@ const items = [];
     cap.renderOrder = 6;
     scene.add(cap);
 
-    // a thin thread to the true date when the scene had to be nudged
     // a thin thread back to the true date, shown whenever the scene has been moved to make room
-    const trueZ = -eventDist(ev);
     let thread = null;
     if (ev.dating !== 'primeval') {
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.03, z, 0, 0.03, trueZ], 3));
+      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.03, z, 0, 0.03, z], 3));
       thread = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lane.glow, transparent: true, opacity: 0.35 }));
       thread.visible = false;
+      thread.frustumCulled = false;
       scene.add(thread);
     }
 
-    items.push({ ev, sprite, halo, clip, cap, glow, thread, trueZ, side: side[ev.lane], x, z, z0: z, zT: z, phase: Math.random() * Math.PI * 2, hover: 0 });
+    items.push({ ev, sprite, halo, clip, cap, glow, thread, trueZ: z, side: side[ev.lane], x, z, z0: z, zT: z, show: onBoard(ev) ? 1 : 0, phase: Math.random() * Math.PI * 2, hover: 0 });
   }
 }
 
@@ -705,7 +716,7 @@ function paintCaption(it) {
 function repaintLane(id) {
   const lane = laneById[id];
   for (const it of items) {
-    if (it.ev.lane !== id) continue;
+    if (it.ev.lane !== id || !it.baseScale) continue;
     paintCaption(it);
     applyArt(it, it.art ? buildEventTexture(it.art.img, it.ev, lane, it.art.opts) : buildPlaceholderTexture(it.ev, lane));
   }
@@ -724,45 +735,72 @@ function repaintLane(id) {
 
 async function loadArt() {
   await document.fonts.ready;
-  for (const it of items) paintCaption(it);
-  for (const it of items) applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
   try {
     const r = await fetch(`${BASE}cutouts/manifest.json`, { cache: 'no-cache' });
     if (r.ok) manifest = await r.json();
   } catch { /* no cut-outs yet */ }
   if (linked && linkKind === 'event') detail.open(linked);
-  // nearest scenes first, a few at a time
-  const queue = items.filter((it) => manifest[it.ev.id]?.cutout);
-  const next = () => {
-    if (!queue.length) return null;
-    queue.sort((a, b) => Math.abs(-a.z - p - 20) - Math.abs(-b.z - p - 20));
-    return queue.shift();
-  };
-  const worker = async () => {
-    for (let it = next(); it; it = next()) {
-      const m = manifest[it.ev.id];
-      // a painting that couldn't be cut out cleanly is shown whole, in a frame
-      const framed = !!(m.soft && m.painting);
-      const img = new Image();
-      img.src = `${BASE}${framed ? m.painting : m.cutout}`;
-      try {
-        await img.decode();
-        it.art = { img, opts: { framed, crop: framed ? it.ev.painting?.crop : null } };
-        applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], it.art.opts));
-      } catch { /* keep the placeholder */ }
+  artReady = true;
+}
+// Only the scenes near the reader are kept painted: there are far too many to hold at once on a
+// phone. A scene is painted before it comes over the horizon and let go once it is well behind.
+const PAINT = { ahead: 240, behind: 70 };
+const LET_GO = { ahead: 420, behind: 200 };
+let artReady = false;
+let artLoading = 0;
+const within = (it, r) => { const d = -it.zT - p; return d < r.ahead && d > -r.behind; };
+function tendArt() {
+  if (!artReady) return;
+  for (const it of items) {
+    if (it.baseScale && (!within(it, LET_GO) || (it.show < 0.01 && !onBoard(it.ev)))) letGo(it);
+  }
+  const wanted = items.filter((it) => onBoard(it.ev) && within(it, PAINT))
+    .sort((a, b) => Math.abs(-a.zT - p - 20) - Math.abs(-b.zT - p - 20));
+  for (const it of wanted) {
+    if (it.baseScale) continue;
+    paintCaption(it);
+    applyArt(it, buildPlaceholderTexture(it.ev, laneById[it.ev.lane]));
+  }
+  for (const it of wanted) {
+    if (artLoading >= 4) break;
+    if (!it.art && !it.artAsked && manifest[it.ev.id]?.cutout) paintScene(it);
+  }
+}
+async function paintScene(it) {
+  const m = manifest[it.ev.id];
+  const ask = {};
+  it.artAsked = ask;
+  artLoading++;
+  // a painting that couldn't be cut out cleanly is shown whole, in a frame
+  const framed = !!(m.soft && m.painting);
+  const img = new Image();
+  img.src = `${BASE}${framed ? m.painting : m.cutout}`;
+  try {
+    await img.decode();
+    if (it.artAsked === ask) { // not let go in the meantime
+      it.art = { img, opts: { framed, crop: framed ? it.ev.painting?.crop : null } };
+      applyArt(it, buildEventTexture(img, it.ev, laneById[it.ev.lane], it.art.opts));
     }
-  };
-  await Promise.all([worker(), worker(), worker(), worker()]);
+  } catch { /* keep the placeholder */ }
+  artLoading--;
+}
+function letGo(it) {
+  for (const o of [it.sprite, it.halo, it.cap]) {
+    o.material.map?.dispose();
+    o.material.map = null;
+    o.visible = false;
+  }
+  it.art = it.artAsked = it.baseScale = it.capAspect = it.nbox = null;
+  it.hasHalo = false;
 }
 loadArt();
 
 // ── Navigation ────────────────────────────────────────────────────
 const MIN_P = 0;
-const MAX_P = MAX_DIST;
 let p = MIN_P;
 let target = MIN_P;
 let vel = 0;
-const clampP = (v) => Math.min(MAX_P, Math.max(MIN_P, v));
+const clampP = (v) => Math.min(MAX_DIST, Math.max(MIN_P, v));
 
 window.addEventListener('wheel', (e) => {
   if (detail.isOpen()) return;
@@ -796,7 +834,7 @@ function crawl(dt) {
     document.body.classList.add('idle');
   }
   if (!idle) { looping = 0; canvas.style.opacity = ''; return; }
-  if (looping > 0 || target >= MAX_P - 0.5) {
+  if (looping > 0 || target >= MAX_DIST - 0.5) {
     // fade out at the end of time, start again from the beginning
     looping += dt;
     canvas.style.opacity = String(Math.abs(1 - looping));
@@ -863,7 +901,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 function stepToEvent(dir, lane) {
-  const ds = items.filter((it) => (lane ? it.ev.lane === lane : laneOn[it.ev.lane])).map((it) => -it.z).sort((a, b) => a - b);
+  const ds = items.filter((it) => onBoard(it.ev) && (!lane || it.ev.lane === lane)).map((it) => -it.zT).sort((a, b) => a - b);
   const at = target - nowOff + SPOT_AT; // the scene now in its moment
   const next = dir > 0 ? ds.find((d) => d > at + 1.5) : [...ds].reverse().find((d) => d < at - 1.5);
   if (next !== undefined) { target = clampP(next + nowOff - SPOT_AT); vel = 0; }
@@ -920,18 +958,17 @@ const pills = LANES.map((l) => {
 const track = document.getElementById('scrubTrack');
 const fill = document.getElementById('scrubFill');
 const thumb = document.getElementById('scrubThumb');
-const toFrac = (d) => (d - MIN_P) / (MAX_P - MIN_P);
+const toFrac = (d) => (d - MIN_P) / (MAX_DIST - MIN_P);
 for (const ch of CHAPTERS) {
   const m = document.createElement('div');
   m.className = 'scrub-mark';
-  m.style.left = `${toFrac(ch.prelude ? 0 : yearToDist(ch.year)) * 100}%`;
+  atYear(() => { m.style.left = `${toFrac(ch.prelude ? 0 : yearToDist(ch.year)) * 100}%`; });
   m.innerHTML = `<span>${ch.name}</span>`;
   track.appendChild(m);
 }
 for (const it of items) {
   const dot = document.createElement('div');
   dot.className = 'scrub-dot';
-  dot.style.left = `${toFrac(-it.z) * 100}%`;
   dot.style.background = laneById[it.ev.lane].glow;
   track.appendChild(dot);
   it.dot = dot;
@@ -1012,18 +1049,58 @@ function restyleLane(id, repaint) {
 let TURN = 7; // depth a scene needs to itself (more on a phone, where every lane shares the screen)
 let MAX_WAIT = 3 * TURN; // never move a scene further than this from its date
 let spacingKey = '';
+let axisKey = ''; // the scenes the years were last laid out for
+
+// Lay the years out for the scenes now on the board, and move everything that stands at a year.
+function layBoard() {
+  layoutAxis(EVENTS.filter(onBoard), TURN);
+  const last = {};
+  for (const it of [...items].sort((a, b) => eventDist(a.ev) - eventDist(b.ev))) {
+    let d = eventDist(it.ev);
+    it.trueZ = -d;
+    if (onBoard(it.ev)) {
+      if (last[it.ev.lane] !== undefined) d = Math.max(d, last[it.ev.lane] + LANE_GAP);
+      last[it.ev.lane] = d;
+    }
+    it.z0 = -d;
+    it.dot.style.left = `${toFrac(d) * 100}%`;
+  }
+  for (const place of placers) place();
+  boardUniforms.uEnds.value.y = -(MAX_DIST + PAST_END);
+  declutterMarks();
+}
+// When the board is laid out afresh the reader stays with the scene in view, or failing that at
+// the same year. Returns what to do once the scenes have their new places.
+function holdPlace() {
+  const at = p - nowOff + SPOT_AT;
+  const it = items.find((i) => i.ev.id === focusId && onBoard(i.ev));
+  const year = it ? null : distToYear(at);
+  const off = it ? at + it.zT : 0;
+  return () => {
+    const now = it ? -it.zT + off : year === null ? at : yearToDist(year);
+    p = target = clampP(now + nowOff - SPOT_AT);
+    vel = 0;
+  };
+}
 function spaceScenes() {
   const on = laneOrder();
-  const key = `${on.map((l) => l.id).join()}|${rig.portrait}|${kSq.toFixed(2)}`;
+  const shown = `${on.map((l) => l.id + (minorOn[l.id] ? '' : '-')).join()}|${rig.portrait}`;
+  const key = `${shown}|${kSq.toFixed(2)}`;
   if (key === spacingKey) return;
   spacingKey = key;
   TURN = rig.portrait ? 9 : 7;
   MAX_WAIT = 3 * TURN;
+  const relaid = shown !== axisKey;
+  const hold = relaid && holdPlace();
+  if (relaid) {
+    axisKey = shown;
+    layBoard();
+  }
   // on a phone every lane shares the screen; on a wide screen only near neighbours do
   const reach = rig.portrait ? Infinity : 12;
   const kx = squeeze();
   const placed = [];
-  const order = items.filter((it) => laneOn[it.ev.lane]).sort((a, b) => b.z0 - a.z0 || laneXT[a.ev.lane] - laneXT[b.ev.lane]);
+  const order = items.filter((it) => onBoard(it.ev)).sort((a, b) => b.z0 - a.z0 || laneXT[a.ev.lane] - laneXT[b.ev.lane]);
   for (const it of order) {
     const x = laneXT[it.ev.lane] * kx;
     let z = it.z0;
@@ -1058,7 +1135,11 @@ function spaceScenes() {
     it.zT = z;
     it.dodgeT = best;
   }
-  for (const it of items) if (!laneOn[it.ev.lane]) { it.zT = it.z0; it.dodgeT = 0; }
+  for (const it of items) if (!onBoard(it.ev)) { it.zT = it.z0; it.dodgeT = 0; }
+  if (relaid) {
+    for (const it of items) it.z = it.sprite.position.z = it.glow.position.z = it.zT;
+    hold();
+  }
 }
 
 function applyLanes() {
@@ -1071,11 +1152,14 @@ function applyLanes() {
   const step = Math.min(6, 18 / Math.max(1, on.length - 1));
   for (const it of items) {
     const r = row[it.ev.lane];
-    it.dot.hidden = r === undefined;
+    it.dot.hidden = !onBoard(it.ev);
     if (r !== undefined) it.dot.style.top = `${4 + r * step}px`;
   }
   for (const pl of pills) pl.el.hidden = !laneOn[pl.lane.id];
-  try { localStorage.setItem(LANE_KEY, JSON.stringify(laneOn)); } catch { /* private mode */ }
+  try {
+    localStorage.setItem(LANE_KEY, JSON.stringify(laneOn));
+    localStorage.setItem(MINOR_KEY, JSON.stringify(minorOn));
+  } catch { /* private mode */ }
 }
 applyLanes();
 
@@ -1084,10 +1168,10 @@ applyLanes();
   const btn = document.getElementById('settingsBtn');
   const panel = document.getElementById('settings');
   const list = document.getElementById('laneToggles');
-  const counts = {};
-  for (const ev of EVENTS) counts[ev.lane] = (counts[ev.lane] || 0) + 1;
+  const count = (id, test) => EVENTS.filter((ev) => ev.lane === id && test(ev)).length;
   const inputs = {};
   const rows = {};
+  const recounts = [];
   const resetBtn = document.getElementById('lanesReset');
   // the list reads top to bottom as the lanes run left to right: lanes on, then lanes off
   const fullOrder = () => {
@@ -1097,6 +1181,7 @@ applyLanes();
   };
   const label = (l, i) => `Move ${l.name}, position ${i + 1} of ${LANES.length}`;
   const sortRows = () => {
+    for (const recount of recounts) recount();
     fullOrder().forEach((l, i) => { list.appendChild(rows[l.id]); rows[l.id].querySelector('.grip').setAttribute('aria-label', label(l, i)); });
     resetBtn.hidden = !customOrder;
   };
@@ -1113,7 +1198,7 @@ applyLanes();
     row.style.setProperty('--c', l.color);
     const lab = document.createElement('label');
     lab.className = 'toggle';
-    lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${l.name}</span><span class="tcount">${counts[l.id] || 0}</span>`;
+    lab.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">${l.name}</span><span class="tcount"></span>`;
     const grip = document.createElement('button');
     grip.className = 'grip';
     grip.type = 'button';
@@ -1156,12 +1241,28 @@ applyLanes();
       save({}, true);
       fill();
     };
-    row.append(lab, swatch, grip, ed);
+    // the scenes in between: a second switch, shown while the lane is on
+    const minors = count(l.id, isMinor);
+    const min = document.createElement('label');
+    min.className = 'toggle minor-row';
+    min.innerHTML = `<input type="checkbox" role="switch"><span class="sw"></span><span class="tname">Minor events</span><span class="tcount">${minors}</span>`;
+    const minIn = min.querySelector('input');
+    minIn.checked = minorOn[l.id];
+    minIn.setAttribute('aria-label', `Minor events in ${l.name}`);
+    const recount = () => {
+      lab.querySelector('.tcount').textContent = count(l.id, (ev) => minorOn[l.id] || !isMinor(ev));
+      min.hidden = !laneOn[l.id] || !minors;
+    };
+    minIn.onchange = () => { minorOn[l.id] = minIn.checked; recount(); applyLanes(); };
+    recounts.push(recount);
+    recount();
+    row.append(lab, swatch, grip, min, ed);
     const input = lab.querySelector('input');
     input.checked = laneOn[l.id];
     input.onchange = () => {
       laneOn[l.id] = input.checked;
       if (!LANES.some((m) => laneOn[m.id])) { laneOn[l.id] = true; input.checked = true; }
+      recount();
       applyLanes();
     };
     // keyboard: arrow keys move the lane up or down the list
@@ -1367,7 +1468,7 @@ let scrubbing = false;
 function scrubTo(e) {
   const r = track.getBoundingClientRect();
   const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-  target = clampP(MIN_P + f * (MAX_P - MIN_P));
+  target = clampP(MIN_P + f * (MAX_DIST - MIN_P));
   vel = 0;
   dismissHint();
 }
@@ -1386,9 +1487,10 @@ const detail = createDetail({
   lanes: laneById,
   base: BASE,
   getManifest: () => manifest,
+  isShown: onBoard,
   onShow: (ev) => {
     const it = items.find((i) => i.ev === ev);
-    if (it) { target = clampP(-it.z - SPOT_AT + nowOff); vel = 0; }
+    if (it) { target = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; }
   },
 });
 
@@ -1398,7 +1500,7 @@ createStory({
   base: BASE,
   getManifest: () => manifest,
   onOpen: (ev) => detail.open(ev),
-  getFocus: () => ({ id: focusId, lanesOn: { ...laneOn } }),
+  getFocus: () => ({ id: focusId, lanesOn: { ...laneOn }, minorOn: { ...minorOn } }),
 });
 
 // ── Loop ──────────────────────────────────────────────────────────
@@ -1418,6 +1520,7 @@ let resumeId = null; // after the page is rebuilt, go back to this scene
 try { resumeId = sessionStorage.getItem('timelines.resume'); sessionStorage.removeItem('timelines.resume'); } catch { /* private mode */ }
 if (linked) resumeId = linked.id;
 let frames = 0;
+let artDue = 0; // when to look again at which scenes need painting
 const hot = {}; // how lit each lane is, 0..1
 const barOf = {}; // each lane's coloured line on screen: { x, y } in CSS px
 // The now line sits low on the screen, just above the lane names; scenes begin their fall there.
@@ -1452,6 +1555,8 @@ function frame() {
     }
     nowOff = lo;
   }
+  spaceScenes(); // may move the reader, if the board has just been laid out afresh
+  if (t > artDue) { artDue = t + 0.2; tendArt(); }
   const pn = p - nowOff; // the now line's place on the board
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const tanH = tanV * camera.aspect;
@@ -1464,6 +1569,7 @@ function frame() {
     laneX[l.id] += (laneXT[l.id] - laneX[l.id]) * ease;
     laneVis[l.id] += ((laneOn[l.id] ? 1 : 0) - laneVis[l.id]) * ease;
   }
+  for (const it of items) it.show += ((onBoard(it.ev) ? 1 : 0) - it.show) * ease;
   {
     const halfView = Math.max(1, depthAt(0, 0, -pn - SPOT_AT - 2)) * tanH;
     const outer = Math.max(1, HALF - laneW / 2); // centre of the outermost lane
@@ -1499,6 +1605,7 @@ function frame() {
   nowLine.position.set(0, 0.035, -pn);
   boardUniforms.uFocus.value = pn;
   boardUniforms.uTime.value = t;
+  boardUniforms.uShift.value = Math.round(camera.position.z / FLOOR_STEP) * FLOOR_STEP;
   boardUniforms.fogNear.value = scene.fog.near;
   boardUniforms.fogFar.value = scene.fog.far;
 
@@ -1512,7 +1619,7 @@ function frame() {
   let best = null;
   let bestScore = 0.15;
   for (const it of items) {
-    if (!it.baseScale || laneVis[it.ev.lane] < 0.5) continue;
+    if (!it.baseScale || it.show < 0.5) continue;
     const a = -pn - it.z;
     const score = Math.exp(-((a - SPOT_AT) ** 2) / 24) * (it === star ? 1.08 : 1); // a touch of loyalty, no flicker
     if (score > bestScore) { bestScore = score; best = it; }
@@ -1544,7 +1651,6 @@ function frame() {
   const starAhead = star ? -pn - star.z : 0;
   const starSpot = star ? star.spot || 0 : 0;
 
-  spaceScenes();
   glowAmt += ((glowOn ? 1 : 0) - glowAmt) * (1 - Math.pow(0.01, dt));
   const zEase = 1 - Math.pow(0.02, dt);
   for (const it of items) {
@@ -1560,7 +1666,7 @@ function frame() {
     let next = null;
     let nextAhead = Infinity;
     for (const it of items) {
-      if (!laneOn[it.ev.lane]) continue;
+      if (!onBoard(it.ev)) continue;
       const a = -pn - it.z;
       if (a > -FALL * 0.6 && a < nextAhead) { nextAhead = a; next = it; }
     }
@@ -1570,6 +1676,13 @@ function frame() {
     laneOrder().forEach((l, i) => { boardUniforms.uHot.value[i] = hot[l.id] * laneVis[l.id]; });
   }
   for (const it of items) {
+    // too far off to be seen, or switched off: nothing to work out
+    if (it.show < 0.01 || Math.abs(-pn - it.z) > 200) {
+      it.sprite.visible = it.halo.visible = it.glow.visible = it.cap.visible = false;
+      if (it.thread) it.thread.visible = false;
+      it.cap.material.opacity = it.spot = it.nvis = it.capWant = 0;
+      continue;
+    }
     it.spot = (it.spot || 0) + ((it === star ? starNeed : 0) - (it.spot || 0)) * spotEase;
     const rel = it.z - camZ; // negative = in front of camera
     const ahead = -pn - it.z; // > 0: still to come
@@ -1580,7 +1693,7 @@ function frame() {
     const fall = THREE.MathUtils.smoothstep(passed, 0, FALL);
     const shrink = 1 - 0.35 * fall;
     const drop = 0;
-    const lv = laneVis[it.ev.lane];
+    const lv = Math.min(laneVis[it.ev.lane], it.show);
     // neighbours of the star step aside and dim a little
     const prox = star && it !== star ? Math.exp(-((ahead - starAhead) ** 2) / 70) * starSpot * (1 - it.spot) : 0;
     const vis = THREE.MathUtils.smoothstep(-rel, 3, 12) * (1 - THREE.MathUtils.smoothstep(passed, FALL, FALL + 0.6))
@@ -1742,7 +1855,7 @@ function frame() {
   let nx = null;
   let nxGap = Infinity;
   for (const it of items) {
-    if (!laneOn[it.ev.lane]) continue;
+    if (!onBoard(it.ev)) continue;
     const gap = Math.abs(-pn - it.z - SPOT_AT);
     if (gap < nxGap) { nxGap = gap; nx = it; }
   }
@@ -1871,5 +1984,7 @@ window.__timeline = {
   open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
   at(d) { target = p = clampP(d); vel = 0; },
   scene(id) { const it = items.find((i) => i.ev.id === id); if (it) { target = p = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; } },
-  depths() { return items.filter((it) => laneOn[it.ev.lane] && -it.z < 120).map((it) => [it.ev.id, +(-it.z0).toFixed(1), +(-it.zT).toFixed(1)]); },
+  length: () => MAX_DIST,
+  art: () => items.filter((it) => it.art).length,
+  depths(from = 0, to = 120) { return items.filter((it) => onBoard(it.ev) && -it.zT >= from && -it.zT < to).map((it) => [it.ev.id, +(-it.z0).toFixed(1), +(-it.zT).toFixed(1)]); },
 };

@@ -8,6 +8,7 @@ import { scanLinks } from '../../src/data/scans.js';
 import { PLAIN, LANE_PAGES, GUIDES } from '../../src/data/study.js';
 import { DATING, KINDS } from '../../src/detail.js';
 import { creditFor } from '../../src/credit.js';
+import { CATEGORIES } from '../../src/data/categories.js';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json', root)));
@@ -185,7 +186,7 @@ function eventPage(ev, site, sizes) {
 <header class="head">
 <h1>${esc(ev.title)}</h1>
 ${plain === ev.title ? '' : `<p class="plain">${esc(plain)}</p>`}
-<p class="when">${esc(ev.date)} <span>${esc(DATING[ev.dating] || '')}</span></p>
+<p class="when">${esc(ev.date)} <span>${esc(DATING[ev.dating] || '')}</span> <span>${esc(CATEGORIES[ev.category])}</span></p>
 </header>
 ${m ? `<figure class="hero${s.h > s.w ? ' tall' : ''}">
 <img src="${up}${m.painting}" srcset="${up}thumbs/${ev.id}.webp ${s.tw}w, ${up}${m.painting} ${s.w}w" sizes="(max-width: 760px) 100vw, 720px" width="${s.w}" height="${s.h}" alt="${esc(alt)}" fetchpriority="high">

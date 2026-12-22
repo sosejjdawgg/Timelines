@@ -80,6 +80,11 @@ html, body {
   display: grid; grid-template-columns: 1fr 40px 44px; align-items: center; position: relative;
   border-top: 1px solid rgba(244, 234, 216, 0.07); background: #17120e;
 }
+.minor-row { grid-column: 1 / -1; min-height: 44px; padding-left: 32px; margin-top: -4px; }
+.minor-row[hidden] { display: none; }
+.minor-row .tname { font: italic 500 17px/1.1 var(--serif); color: var(--ink); opacity: 0.85; }
+.minor-row .sw { width: 10px; height: 10px; }
+.minor-row .tcount { margin-right: 84px; }
 .lane-row.dragging { z-index: 2; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); border-top-color: transparent; }
 .toggle { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; min-height: 46px; cursor: pointer; }
 .grip {

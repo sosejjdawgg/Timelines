@@ -17,8 +17,17 @@ Scroll, drag, use the arrow keys or the bar at the bottom to move through time.
 
 ## Data
 
-- `src/data/christianity.js`, `src/data/rome.js` and `src/data/england.js`: the events. Each has a `dating` field (`primeval`, `traditional`, `approximate` or `historical`) and a `dateNote` saying why.
-- `src/data/timeline.js`: lanes, eras, and how years map to distance on the board (busy centuries get more room).
+- `src/data/<lane>.js`: the events of each lane (`hre.js` holds the later part of the Rome lane). Each has a `dating` field (`primeval`, `traditional`, `approximate` or `historical`) and a `dateNote` saying why.
+- `src/data/categories.js`: the kinds of event, and what makes one `major` or `minor`.
+- `src/data/timeline.js`: lanes, eras, and how years map to distance on the board. Busy centuries get more room, and the board stretches so that no two dates crowd each other.
+
+### Adding an event
+
+1. Copy an entry in its lane's file and change it. The order in the file doesn't matter.
+2. Give it a `category` (`power`, `war`, `faith`, `culture`, `invention`, `building`, `people`, `travel` or `disaster`) and a `tier`: `major` for a turning point, `minor` for a scene in between. Minor events can be switched off lane by lane in Settings.
+3. Name a public-domain painting under `painting`, as an exact Commons `file` or a `search`.
+4. Run `npm run check`. It catches missing fields and repeated ids, and counts each lane's events by category.
+5. Push. The painting is fetched and cut out automatically (see below), and the event gets its own study page.
 
 ## Study pages and search
 

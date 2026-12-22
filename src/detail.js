@@ -4,6 +4,7 @@ import { NARRATIVES } from './data/narratives.js';
 import { SOURCES } from './data/sources.js';
 import { sourceLine } from './cite.js';
 import { creditFor } from './credit.js';
+import { CATEGORIES } from './data/categories.js';
 
 export const DATING = {
   primeval: 'Undated story',
@@ -26,7 +27,7 @@ function sourceText(s) {
   return [s.author, s.title, s.publisher, s.year].filter(Boolean).join(', ');
 }
 
-export function createDetail({ events, lanes, base, getManifest, onShow }) {
+export function createDetail({ events, lanes, base, getManifest, onShow, isShown = () => true }) {
   const root = document.getElementById('detail');
   const $ = (id) => document.getElementById(id);
   const hero = root.querySelector('.detail-hero');
@@ -39,7 +40,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     const m = getManifest()[ev.id];
 
     root.style.setProperty('--glow', lane.glow);
-    $('dLane').textContent = lane.name;
+    $('dLane').textContent = `${lane.name} \u00b7 ${CATEGORIES[ev.category]}`;
     $('dLane').style.color = lane.glow;
     $('dTitle').textContent = ev.title;
     $('dDate').textContent = ev.date;
@@ -180,6 +181,14 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
     root.querySelector('.detail-card').scrollTop = 0;
   }
 
+  // before and after skip whatever is switched off on the board
+  function step(dir) {
+    for (let n = 1; n <= events.length; n++) {
+      const i = (current + dir * n + events.length * n) % events.length;
+      if (isShown(events[i])) return show(i);
+    }
+  }
+
   function close() {
     root.hidden = true;
     current = -1;
@@ -188,13 +197,13 @@ export function createDetail({ events, lanes, base, getManifest, onShow }) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
   });
-  $('dPrev').onclick = () => show(current - 1);
-  $('dNext').onclick = () => show(current + 1);
+  $('dPrev').onclick = () => step(-1);
+  $('dNext').onclick = () => step(1);
   window.addEventListener('keydown', (e) => {
     if (root.hidden) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
   });
 
   return {
