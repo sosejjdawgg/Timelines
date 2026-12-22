@@ -325,7 +325,7 @@ function tradeIndex(site) {
       mainEntity: { '@type': 'ItemList', itemListElement: ROUTES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, url: `${site}trade/${r.id}/` })) },
     }],
     body: (up) => `<header class="head"><h1>${title}</h1><p class="lead">${esc(intro)}</p>
-<p>On the 3D timeline these are lines from one lane to another, at the date each thing arrived. A ring marks where it started and a solid disc where it landed.</p></header>
+<p>On the 3D timeline these are golden trails from one lane to another, at the date each thing arrived, with a pin at each end. Tap a pin to read about it.</p></header>
 ${ages.map(([name, from, to]) => `<section><h2>${name}</h2>${routeList(ROUTES.filter((r) => r.year >= from && r.year < to), up)}</section>`).join('\n')}`,
   });
 }

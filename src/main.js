@@ -904,12 +904,12 @@ canvas.addEventListener('pointerup', (e) => {
   if (wokeByTap) { wokeByTap = false; drag = null; return; }
   if (drag && drag.moved < 8) {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    // the trade route is drawn over the pictures, so it is under the finger before they are
-    if (onNamedRoute(e.clientX, e.clientY, e.pointerType === 'mouse' ? 8 : 18)) crossing.open(crossed);
-    else {
-      const hit = pick();
-      if (hit) detail.open(hit.ev);
-    }
+    // trade routes lie behind the scenes, so a scene under the finger is the one meant
+    const mouse = e.pointerType === 'mouse';
+    const hit = pick();
+    if (hit) detail.open(hit.ev);
+    else if (onRoutePin(e.clientX, e.clientY, mouse ? 16 : 26)
+      || (crossed && routes.onTrail(e.clientX, e.clientY, floorToScreen, mouse ? 8 : 18))) crossing.open(crossed);
   }
   drag = null;
 });
@@ -1639,7 +1639,7 @@ const detail = createDetail({
   },
 });
 
-// The page of a trade route, opened from its line or its two marks, or from the line under the year.
+// The page of a trade route, opened from its pins or its trail, or from the line under the year.
 const crossing = createCrossing({
   events: EVENTS,
   lanes: laneById,
@@ -1653,29 +1653,33 @@ const crossing = createCrossing({
 });
 const nowRoute = document.getElementById('nowRoute');
 let crossed = null; // the route named under the year
-const endsEl = document.getElementById('routeEnds');
-const endTags = [...endsEl.children];
-const endW = [0, 0];
-let endsFor = ''; // what the two are written for
-// Taps on the tags are taken by the board under them, so that a swipe can start on one.
-const onEndTag = (x, y) => !endsEl.hidden && endTags.some((b) => {
-  const r = b.getBoundingClientRect();
-  return x > r.left - 8 && x < r.right + 8 && y > r.top - 8 && y < r.bottom + 8;
+// The places it joins are written on the board under its two pins, and like them lie behind the scenes.
+const endNames = [0, 1].map(() => {
+  const canvas = document.createElement('canvas');
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, fog: false, opacity: 0 }));
+  m.renderOrder = -1;
+  m.frustumCulled = false;
+  m.visible = false;
+  scene.add(m);
+  return { m, tex, canvas, w: 0, h: 0, x: 0, y: 0 }; // size, and middle on screen, in CSS px
 });
-const onNamedRoute = (x, y, slop) => !!crossed && (onEndTag(x, y) || routes.hit(x, y, floorToScreen, slop));
+let endsFor = ''; // what the two are written for
+const onRoutePin = (x, y, slop) => !!crossed && (routes.onPin(x, y, floorToScreen, slop)
+  || endNames.some((n) => n.m.visible && Math.abs(x - n.x) < n.w / 2 + 4 && Math.abs(y - n.y) < n.h / 2 + 6));
 nowRoute.onclick = () => { if (crossed) crossing.open(crossed); };
 function nameRoute(route) {
   if (route === crossed) return;
   crossed = route;
   nowRoute.hidden = !route;
-  endsEl.hidden = !route;
   if (!route) return;
   nowRoute.style.setProperty('--k', ROUTE_KINDS[route.kind].color);
   const what = document.createElement('b');
   what.textContent = route.short;
   nowRoute.replaceChildren(what, `${wayOf(route)}, ${route.date}`);
 }
-// The places it joins are named at its two marks: in the lane's colour, or pointing off the edge if it has no lane on the board.
+/** Written in the lane's colour; a place with no lane on the board points off its edge. */
 function writeEnds() {
   const ends = [crossed.from, crossed.to];
   const on = ends.map((end) => !!end.lane && laneOn[end.lane]);
@@ -1683,26 +1687,54 @@ function writeEnds() {
   const key = `${crossed.id} ${on} ${a[0] < b[0]}`;
   if (key === endsFor) return;
   endsFor = key;
+  const S = 3; // canvas pixels to a CSS pixel
   ends.forEach((end, i) => {
     const place = end.place.replace(/^./, (c) => c.toUpperCase());
     const left = i === 0 ? a[0] < b[0] : b[0] < a[0];
-    endTags[i].textContent = on[i] ? place : left ? `\u2039 ${place}` : `${place} \u203a`;
-    endTags[i].classList.toggle('off-board', !on[i]);
-    endTags[i].style.setProperty('--k', on[i] ? laneById[end.lane].glow : ROUTE_KINDS[crossed.kind].color);
-    endW[i] = endTags[i].offsetWidth;
+    const text = on[i] ? place : left ? `\u2039 ${place}` : `${place} \u203a`;
+    const n = endNames[i];
+    const ctx = n.canvas.getContext('2d');
+    const font = `italic 600 ${16 * S}px "Cormorant Garamond", Georgia, serif`;
+    ctx.font = font;
+    n.w = Math.ceil(ctx.measureText(text).width / S) + 12;
+    n.h = 26;
+    n.canvas.width = n.w * S;
+    n.canvas.height = n.h * S;
+    ctx.font = font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#000';
+    ctx.shadowBlur = 5 * S;
+    ctx.fillStyle = `#${new THREE.Color(on[i] ? laneById[end.lane].glow : '#e9b45f').lerp(new THREE.Color('#f4ead8'), 0.45).getHexString()}`;
+    for (let k = 0; k < 2; k++) ctx.fillText(text, (n.w * S) / 2, (n.h * S) / 2);
+    n.tex.dispose(); // its size has changed
+    n.tex.needsUpdate = true;
   });
 }
+const endAt = new THREE.Vector3();
 function nameEnds() {
-  endsEl.hidden = !crossed;
-  if (!crossed) return;
+  const show = crossed ? routes.strength(crossed) : 0;
+  for (const n of endNames) n.m.visible = show > 0.02;
+  if (!endNames[0].m.visible) return;
   writeEnds();
-  const spots = routes.ends(crossed).map(([x, y, z]) => floorToScreen(x, y, z));
-  if (!spots[0] || !spots[1]) { endsEl.hidden = true; return; }
-  const xs = spots.map((s, i) => THREE.MathUtils.clamp(s.x, endW[i] / 2 + 6, innerWidth - endW[i] / 2 - 6));
+  const spots = routes.ends(crossed);
+  const at = spots.map((s) => floorToScreen(...s));
+  if (!at[0] || !at[1]) { for (const n of endNames) n.m.visible = false; return; }
+  endNames.forEach((n, i) => {
+    n.x = THREE.MathUtils.clamp(at[i].x, n.w / 2 + 2, innerWidth - n.w / 2 - 2);
+    n.y = at[i].y + 12;
+  });
   // where the two would run into each other, the start is named a line lower
-  const clash = Math.abs(xs[0] - xs[1]) < (endW[0] + endW[1]) / 2 + 4;
-  endTags.forEach((b, i) => {
-    b.style.transform = `translate(${xs[i].toFixed(1)}px, ${(spots[i].y + (clash && i === 0 ? 30 : 0)).toFixed(1)}px) translateX(-50%)`;
+  if (Math.abs(endNames[0].x - endNames[1].x) < (endNames[0].w + endNames[1].w) / 2) endNames[0].y += 20;
+  endNames.forEach((n, i) => {
+    const depth = -endAt.set(...spots[i]).applyMatrix4(camera.matrixWorldInverse).z;
+    const perPx = (2 * depth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / innerHeight;
+    endAt.x += (n.x - at[i].x) * perPx;
+    endAt.y -= (n.y - at[i].y) * perPx;
+    n.m.position.copy(endAt.applyMatrix4(camera.matrixWorld));
+    n.m.quaternion.copy(camera.quaternion);
+    n.m.scale.set(n.w * perPx, n.h * perPx, 1);
+    n.m.material.opacity = show;
   });
 }
 
@@ -1834,8 +1866,8 @@ function frame() {
 
   // hover
   const looking = pointerActive && !drag && !reading();
-  const overRoute = looking && onNamedRoute(((pointer.x + 1) / 2) * innerWidth, ((1 - pointer.y) / 2) * innerHeight, 8);
-  hovered = looking && !overRoute ? pick() : null;
+  hovered = looking ? pick() : null;
+  const overRoute = looking && !hovered && onRoutePin(((pointer.x + 1) / 2) * innerWidth, ((1 - pointer.y) / 2) * innerHeight, 16);
   canvas.classList.toggle('hovering', overRoute || !!hovered);
 
   let best = null;
@@ -2206,10 +2238,20 @@ requestAnimationFrame(frame);
 
 // for testing: window.__timeline.go(year)
 window.__timeline = {
-  go(year) { target = p = clampP(year === null ? 0 : yearToDist(year) - SPOT_AT + nowOff); vel = 0; },
+  go(year, by = 0) { target = p = clampP(year === null ? 0 : yearToDist(year) - SPOT_AT + nowOff + by); vel = 0; },
   open(id) { const ev = EVENTS.find((e) => e.id === id); if (ev) detail.open(ev); },
   at(d) { target = p = clampP(d); vel = 0; },
   scene(id) { const it = items.find((i) => i.ev.id === id); if (it) { target = p = clampP(-it.zT - SPOT_AT + nowOff); vel = 0; } },
+  // the trade route being named, where its pins are on screen, and whether a scene is in front of each
+  trade: () => crossed && {
+    id: crossed.id,
+    pins: routes.ends(crossed).map(([x, y, z]) => {
+      const s = floorToScreen(x, y + 0.6, z);
+      pointer.set((s.x / innerWidth) * 2 - 1, 1 - (s.y / innerHeight) * 2);
+      return { x: s.x, y: s.y, behind: pick()?.ev.id || null };
+    }),
+    names: endNames.map((n) => [n.x, n.y]),
+  },
   length: () => MAX_DIST,
   art: () => items.filter((it) => it.art).length,
   depths(from = 0, to = 120) { return items.filter((it) => onBoard(it.ev) && -it.zT >= from && -it.zT < to).map((it) => [it.ev.id, +(-it.z0).toFixed(1), +(-it.zT).toFixed(1)]); },
