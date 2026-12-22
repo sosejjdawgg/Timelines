@@ -124,12 +124,25 @@
           <button class="detail-open" id="dOpen" type="button"><span>See the original painting</span></button>
         </div>
         <div class="detail-body">
+          <button class="detail-back" id="dBack" type="button" hidden></button>
           <div class="detail-lane" id="dLane"></div>
-          <h1 id="dTitle"></h1>
+          <h1 id="dTitle" tabindex="-1"></h1>
+          <p class="detail-plain" id="dPlain"></p>
           <div class="detail-date"><span id="dDate"></span><em id="dDating"></em></div>
           <p class="detail-summary" id="dSummary"></p>
-          <p class="detail-refs" id="dRefs"></p>
-          <p class="detail-note" id="dNote"></p>
+          <section class="detail-spot" id="dKnow">
+            <h2>How we know the date</h2>
+            <p class="detail-note" id="dNote"></p>
+            <p class="detail-means" id="dMeans"></p>
+          </section>
+          <section class="detail-spot" id="dSame" hidden>
+            <h2>What happened at the same time</h2>
+            <ol class="same" id="dSameList"></ol>
+          </section>
+          <section id="dRefsWrap">
+            <h2>Where to read about it</h2>
+            <p class="detail-refs" id="dRefs"></p>
+          </section>
           <section class="detail-accounts" id="dAccounts" hidden>
             <h2>Accounts &amp; counter-narratives</h2>
             <div class="accounts-filter" id="dFilter" role="group" aria-label="Filter accounts"></div>
@@ -139,7 +152,10 @@
             <h2>Sources</h2>
             <ol id="dSources"></ol>
           </section>
-          <p class="detail-study"><a id="dStudy" href="study/">Study page and citation</a></p>
+          <section>
+            <h2>Study this event</h2>
+            <ul class="detail-study" id="dGuides"></ul>
+          </section>
           <div class="detail-credit" id="dCredit"></div>
         </div>
         <button class="detail-nav prev" id="dPrev" aria-label="Previous event">&#x2039;</button>

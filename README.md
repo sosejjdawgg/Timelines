@@ -36,6 +36,7 @@ Scroll, drag, use the arrow keys or the bar at the bottom to move through time.
 
 The build also writes plain HTML pages that search engines and students can read without the 3D board (`scripts/pages/`): `/events/<id>/`, `/timeline/<lane>/`, `/study/` and `sitemap.xml`. They come from the same event data, so a new event gets its page automatically.
 
+- `src/sametime.js`: picks what happened at the same time in the other lanes, for these pages and for the event page on the board.
 - `src/data/study.js`: the study guides, the lane introductions, and the plain search name for scenes with a poetic title.
 - `#event/<id>` and `#lane/<id>` on the main page open the board at that scene or lane.
 - The site's public address is set once, in `vite.config.js`. The trailer page (`public/trailer/index.html`) has its own copy.
