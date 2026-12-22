@@ -1,8 +1,8 @@
 // Trade, connectivity and technology: things, people and ideas that crossed from one lane to
-// another. They are not scenes. Each is drawn as a line from lane to lane at `year`, when it
+// another. They are not scenes. Each is drawn as a trail from lane to lane at `year`, when it
 // arrived, and opens a page of its own (see src/routes.js, src/crossing.js).
 //
-//   kind     one of KINDS below; sets the line's colour
+//   kind     one of KINDS below; sets the colour of its name; only `slavery` changes the trail's
 //   short    what crossed, for the one line under the year: "Silk: China to Parthia, 2nd century BC"
 //   from/to  `place` is what the reader sees. `lane` is where the line meets the board; a place
 //            with no lane of its own (India, West Africa, the Americas) leaves it out, and the
