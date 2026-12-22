@@ -4704,20 +4704,20 @@
   "soft": false
  },
  "must-farm": {
-  "artist": "Birmingham Museums Trust, Peter Reavill, 2010-10-27 11:58:47",
-  "credit": "https://finds.org.uk/database/ajax/download/id/301889Catalog: https://finds.org.uk/database/images/image/id/301889/recordtype/artefacts archive copy at the Wayback MachineArtefact: https://finds.org.uk/database/artefacts/record/id/412514",
+  "artist": "The original uploader was Kev747 at English Wikipedia.",
+  "credit": "Transferred from en.wikipedia to Commons.",
   "cutout": "cutouts/must-farm.webp",
-  "date": "between 950 BC and 750 BC",
-  "file": "File:Late Bronze Age, Axe Hoard (FindID 412514).jpg",
-  "license": "CC BY-SA 4.0",
-  "match": "exact",
-  "page": "https://commons.wikimedia.org/wiki/File:Late_Bronze_Age,_Axe_Hoard_(FindID_412514).jpg",
+  "date": "25 August 2006 (original upload date)",
+  "file": "File:Flag fen roundhouse.jpg",
+  "license": "CC BY-SA 3.0",
+  "match": "search",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_fen_roundhouse.jpg",
   "painting": "paintings/must-farm.jpg",
   "size": [
    760,
-   330
+   518
   ],
-  "soft": false
+  "soft": true
  },
  "mycenae": {
   "artist": "Jebulon",
