@@ -93,3 +93,6 @@ li { margin-bottom: 8px; }
   .scenes li, .questions li { break-inside: avoid; }
   h2 { margin-top: 24pt; break-after: avoid; }
 }
+.battle { margin: 0 0 14px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
+.battle dt { color: var(--muted); }
+.battle dd { margin: 0; }

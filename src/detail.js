@@ -5,6 +5,7 @@ import { SOURCES } from './data/sources.js';
 import { sourceLine } from './cite.js';
 import { creditFor } from './credit.js';
 import { CATEGORIES } from './data/categories.js';
+import { overText } from './data/battles.js';
 
 export const DATING = {
   primeval: 'Undated story',
@@ -45,6 +46,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
     $('dTitle').textContent = ev.title;
     $('dDate').textContent = ev.date;
     $('dDating').textContent = DATING[ev.dating] || '';
+    renderBattle(ev.battle);
     renderNarratives(ev);
     $('dStudy').href = `${base}events/${ev.id}/`;
 
@@ -87,6 +89,21 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
 
     root.hidden = false;
     onShow?.(ev);
+  }
+
+  // who fought, what for, and who won
+  function renderBattle(battle) {
+    const dl = $('dBattle');
+    dl.textContent = '';
+    dl.hidden = !battle;
+    if (!battle) return;
+    for (const [k, v] of [['Sides', battle.sides.join(' against ')], ['Fought over', overText(battle.over)], ['Won by', battle.won]]) {
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = k;
+      dd.textContent = v;
+      dl.append(dt, dd);
+    }
   }
 
   // Citations are numbered per event, one number per source + location.
