@@ -20,7 +20,7 @@ export const KINDS = {
   myth: 'Myth',
   legend: 'Legend & apocrypha',
   heresy: 'Heresy',
-  polemic: 'Hostile account',
+  polemic: 'Rival account',
 };
 
 function sourceText(s) {

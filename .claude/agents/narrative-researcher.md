@@ -10,11 +10,14 @@ coverage: a short, well-sourced entry beats a long, loose one.
 
 ## Files
 
-- `src/data/christianity.js`, `src/data/england.js`: the events. Read the
+- `src/data/<lane>.js` (`christianity.js`, `england.js`, `rome.js` and so on): the
+  events. Read the
   event's `summary`, `dateNote` and `refs` before you start.
-- `src/data/narratives.js`: narratives keyed by event id. The comment at the
+- `src/data/narratives/<lane>.js`: narratives keyed by event id, one file per
+  lane. The first seventeen are in `src/data/narratives.js`, where the comment at the
   top defines the format and the `kind` values.
-- `src/data/sources.js`: the bibliography. Every citation key must exist here.
+- `src/data/sources.js` and `src/data/sources/<lane>.js`: the bibliography. Every
+  citation key must exist in one of them, once. Any lane can cite any key.
 - `src/data/scans.js`: page scans for the sources.
 - `scripts/narratives/check.mjs`: run `npm run check:narratives` after every
   change. It must pass, and it lists events still to research.
@@ -29,13 +32,15 @@ coverage: a short, well-sourced entry beats a long, loose one.
 3. **Counter-narratives.** Two to five more, chosen from:
    - `scholarship`: what historians, archaeologists, textual critics or
      scientists conclude, including where they disagree with each other.
-   - `tradition`: how another living faith tells it (Islam, Judaism, etc.).
+   - `tradition`: how another living faith tells it (Islam, Judaism, etc.), or
+     another people or community (the Wampanoag, the Copts).
      Never label another living faith's account as myth or heresy.
    - `myth`: an older or parallel myth from a neighbouring culture.
    - `legend`: apocrypha, folklore, later embellishments, forgeries.
    - `heresy`: a reading a church council or authority formally condemned.
      Name who condemned it and when.
-   - `polemic`: a hostile account written by an opponent of the tradition.
+   - `polemic`: a rival account: the other side's version, or an opponent's or
+     critic's verdict. Readers see it as "Rival account".
    Prefer stories that are genuinely told about the event over loose thematic
    links. Popular misconceptions (e.g. "Nicaea chose the Bible") are worth an
    entry when a scholar has addressed them.

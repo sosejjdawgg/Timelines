@@ -4,6 +4,7 @@ import { NARRATIVES } from '../../src/data/narratives.js';
 import { SOURCES } from '../../src/data/sources.js';
 import { SCANS } from '../../src/data/scans.js';
 import { EVENTS } from '../../src/data/timeline.js';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const KINDS = ['accepted', 'scholarship', 'tradition', 'myth', 'legend', 'heresy', 'polemic'];
 const events = EVENTS;
@@ -45,6 +46,21 @@ for (const [key, s] of Object.entries(SOURCES)) {
 }
 
 for (const key of Object.keys(SCANS)) if (!SOURCES[key]) errors.push(`scans: ${key} is not in sources.js`);
+
+// The lane files are spread into one object, so a repeated key would silently
+// replace the first. Look for repeats in the files themselves.
+for (const name of ['narratives', 'sources']) {
+  const dir = new URL('../../src/data/', import.meta.url);
+  const files = [`${name}.js`, ...readdirSync(new URL(`${name}/`, dir)).map((f) => `${name}/${f}`)];
+  const seen = new Map();
+  for (const file of files) {
+    for (const [, quoted, plain] of readFileSync(new URL(file, dir), 'utf8').matchAll(/^ {2}(?:'([^']+)'|(\w+)): \{/gm)) {
+      const key = quoted || plain;
+      if (seen.has(key)) errors.push(`${file}: "${key}" is already defined in ${seen.get(key)}`);
+      else seen.set(key, file);
+    }
+  }
+}
 
 const missing = events.filter((e) => !NARRATIVES[e.id]).map((e) => e.id);
 console.log(`${Object.keys(NARRATIVES).length}/${events.length} events have narratives, ${Object.keys(SOURCES).length} sources, ${Object.keys(SCANS).length} with scans.`);
