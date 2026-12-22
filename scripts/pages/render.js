@@ -192,7 +192,7 @@ ${plain === ev.title ? '' : `<p class="plain">${esc(plain)}</p>`}
 </header>
 ${m ? `<figure class="hero${s.h > s.w ? ' tall' : ''}">
 <img src="${up}${m.painting}" srcset="${up}thumbs/${ev.id}.webp ${s.tw}w, ${up}${m.painting} ${s.w}w" sizes="(max-width: 760px) 100vw, 720px" width="${s.w}" height="${s.h}" alt="${esc(alt)}" fetchpriority="high">
-<figcaption><cite>${esc(credit.title)}</cite>${creditLine ? `, ${esc(creditLine)}` : ''}. ${esc(m.license || 'Public domain')}, <a href="${esc(m.page)}">Wikimedia Commons</a></figcaption>
+<figcaption><cite>${esc(credit.title)}</cite>${creditLine ? `, ${esc(creditLine)}` : ''}. ${credit.photo ? `Photo: ${esc(credit.photo)}. ` : ''}${esc(m.license || 'Public domain')}, <a href="${esc(m.page)}">Wikimedia Commons</a></figcaption>
 </figure>` : ''}
 <p class="lead">${esc(ev.summary)}${marks(claims.summary)}</p>
 <p><a class="go" href="${up}#event/${ev.id}">See it on the 3D timeline</a></p>

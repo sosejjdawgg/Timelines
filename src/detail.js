@@ -71,7 +71,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
 
     const credit = $('dCredit');
     credit.textContent = '';
-    const { title, artist, year } = creditFor(ev, m);
+    const { title, artist, year, photo } = creditFor(ev, m);
     const line = document.createElement('div');
     const name = document.createElement('strong');
     name.textContent = title;
@@ -79,7 +79,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, isShown
     credit.append(line);
     if (m) {
       const src = document.createElement('div');
-      src.append(document.createTextNode(`${m.license || 'Public domain'} · `));
+      src.append(document.createTextNode(`${photo ? `Photo: ${photo} · ` : ''}${m.license || 'Public domain'} · `));
       const a = document.createElement('a');
       a.href = m.page;
       a.target = '_blank';

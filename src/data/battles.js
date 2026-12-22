@@ -109,7 +109,7 @@ export const BATTLES = [
     refs: 'The Poem and the Bulletin of Ramesses II',
     summary: 'Ramesses II marches into Syria and is surprised by the chariots of the Hittite king Muwatalli. He fights his way out and covers his temples with the victory, but Kadesh stays Hittite.',
     battle: { sides: ['Egypt', 'Hittite Empire'], over: ['land', 'politics'], won: 'Neither side clearly; Kadesh stayed Hittite' },
-    painting: { search: ['Ramesses II Kadesh relief Abu Simbel', 'Ramses II at Kadesh relief Ramesseum'], artist: 'Egyptian sculptors', title: 'Ramesses II at the Battle of Kadesh', year: '13th century BC' },
+    painting: { file: 'File:Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 74-76 HDR.jpg', artist: 'Egyptian sculptors', title: 'Ramesses II at the Battle of Kadesh', year: '13th century BC', checked: true },
   },
   {
     id: 'qarqar', year: -853, lane: 'battles', tier: 'minor', category: 'war',
@@ -118,7 +118,7 @@ export const BATTLES = [
     refs: 'The Kurkh Monolith of Shalmaneser III',
     summary: 'A league of Syrian and Levantine kings, Hadadezer of Damascus and Ahab of Israel among them, stands against Shalmaneser III by the Orontes. He claims a great victory, but his advance stops.',
     battle: { sides: ['Assyria', 'Damascus, Hamath, Israel and allies'], over: ['land', 'politics'], won: 'Undecided; the Assyrian advance was halted' },
-    painting: { search: ['Kurkh stela Shalmaneser III British Museum', 'Kurkh Monolith'], artist: 'Assyrian sculptors', title: 'The Kurkh Monolith of Shalmaneser III', year: '9th century BC' },
+    painting: { file: 'File:The Kurkh Stela of Shalmaneser III, 852 BCE, Kurkh, British Museum.jpg', artist: 'Assyrian sculptors', title: 'The Kurkh Monolith of Shalmaneser III', year: '9th century BC', checked: true },
   },
   {
     id: 'gaugamela', year: -331, lane: 'battles', tier: 'major', category: 'war',
@@ -127,7 +127,7 @@ export const BATTLES = [
     refs: 'Arrian, Anabasis 3.7–15; Diodorus 17.53–61',
     summary: 'Darius III chooses open ground for his chariots and cavalry. Alexander draws the Persian line apart, rides into the gap, and Darius flees. The Persian Empire never recovers.',
     battle: { sides: ['Macedon and Greek allies', 'Persia'], over: ['land', 'politics'], won: 'Macedon' },
-    painting: { search: ['Charles Le Brun Battle of Arbela', 'Jan Brueghel Battle of Gaugamela'], artist: 'Charles Le Brun', title: 'The Battle of Arbela', year: '1669' },
+    painting: { file: 'File:Charles Le Brun Bataille d\'Arbelles.jpg', artist: 'Charles Le Brun', title: 'The Battle of Arbela', year: '1669', checked: true },
   },
   {
     id: 'hydaspes', year: -326, lane: 'battles', tier: 'minor', category: 'war',
@@ -136,7 +136,7 @@ export const BATTLES = [
     refs: 'Arrian, Anabasis 5.8–19; Diodorus 17.87–89; Plutarch, Alexander 60–62',
     summary: 'Alexander slips across a swollen river in the Punjab at night and beats King Porus and his war elephants. Impressed by his captive, he gives Porus his kingdom back.',
     battle: { sides: ['Macedon and allies', 'The Pauravas under Porus'], over: ['land', 'politics'], won: 'Macedon' },
-    painting: { search: ['Charles Le Brun Alexander and Porus', 'Alexander Porus Hydaspes painting'], artist: 'Charles Le Brun', title: 'Alexander and Porus', year: '1673' },
+    painting: { file: 'File:Charles Le Brun - Alexander and Porus - WGA12530.jpg', artist: 'Charles Le Brun', title: 'Alexander and Porus', year: '1673', checked: true },
   },
   {
     id: 'ipsus', year: -301, lane: 'battles', tier: 'minor', category: 'war',
@@ -145,7 +145,7 @@ export const BATTLES = [
     refs: 'Plutarch, Demetrius 28–29; Diodorus 21',
     summary: 'Alexander’s old generals fight over what he left. Antigonus, past eighty, wants all of it. Seleucus blocks his cavalry with hundreds of Indian elephants, Antigonus is killed, and the empire stays in pieces.',
     battle: { sides: ['Seleucus, Lysimachus and allies', 'Antigonus and Demetrius'], over: ['land', 'politics'], won: 'Seleucus and Lysimachus' },
-    painting: { search: ['Seleucus I Nicator bronze bust Naples', 'Seleucus I Nicator bust'], artist: 'Roman copy', title: 'Seleucus I Nicator', year: 'After a Greek original' },
+    painting: { file: 'File:Seleukos I Nikator Bronze Roman 100BCE-100CE Museo Archeologico Nazionale Naples AN 5590 1.jpg', artist: 'Roman copy', title: 'Seleucus I Nicator', year: 'After a Greek original', checked: true },
   },
   {
     id: 'kalinga', year: -261, lane: 'battles', tier: 'major', category: 'war',
@@ -154,7 +154,7 @@ export const BATTLES = [
     refs: 'Ashoka, Major Rock Edict 13',
     summary: 'The emperor Ashoka conquers Kalinga on India’s east coast. Then he does something rare: he has his remorse carved on rock, with the numbers of the dead and deported, and says that conquest by righteousness is better.',
     battle: { sides: ['Maurya Empire', 'Kalinga'], over: ['land', 'politics'], won: 'Maurya Empire' },
-    painting: { search: ['Dhauli elephant rock edict Ashoka', 'Ashoka rock edict Dhauli'], artist: 'Mauryan sculptors', title: 'The rock-cut elephant above Ashoka’s edicts, Dhauli', year: '3rd century BC' },
+    painting: { search: ['Dhauli elephant', 'Dhauli rock cut elephant', 'elephant Dhauli Ashokan'], artist: 'Mauryan sculptors', title: 'The rock-cut elephant above Ashoka’s edicts, Dhauli', year: '3rd century BC' },
   },
   {
     id: 'trasimene', year: -217, lane: 'battles', tier: 'minor', category: 'war',
@@ -163,7 +163,7 @@ export const BATTLES = [
     refs: 'Polybius 3.82–85; Livy 22.4–7',
     summary: 'Hannibal hides his whole army in the hills above a lake road. As the consul Flaminius marches through the morning mist, the Carthaginians charge down and drive his legions into the water.',
     battle: { sides: ['Carthage and Gallic allies', 'Rome'], over: ['land', 'politics'], won: 'Carthage' },
-    painting: { search: ['Sylvestre Ducarius Flaminius Trasimene', 'Battle of Lake Trasimene painting'], artist: 'Joseph-Noël Sylvestre', title: 'Ducarius Beheads Flaminius at the Battle of Trasimene', year: '1882' },
+    painting: { search: ['Ducarius Flaminius Sylvestre', 'Ducar décapite Flaminius Trasimène', 'Flaminius death Trasimene painting'], artist: 'Joseph-Noël Sylvestre', title: 'Ducarius Beheads Flaminius at the Battle of Trasimene', year: '1882' },
   },
   {
     id: 'gaixia', year: -202, lane: 'battles', tier: 'major', category: 'war',
@@ -172,7 +172,7 @@ export const BATTLES = [
     refs: 'Sima Qian, Records of the Grand Historian 7–8',
     summary: 'Xiang Yu of Chu is surrounded. At night he hears the enemy singing the songs of his homeland and thinks Chu is lost. He breaks out, fights to the river and kills himself, and Liu Bang founds the Han dynasty.',
     battle: { sides: ['Han', 'Western Chu'], over: ['land', 'politics'], won: 'Han' },
-    painting: { search: ['Xiang Yu portrait', 'Xiang Yu Consort Yu painting', 'Farewell My Concubine Summer Palace Long Corridor'], artist: 'Unknown artist', title: 'Xiang Yu, King of Chu', year: 'Later portrait' },
+    painting: { file: 'File:Xiang Yu.png', artist: 'Unknown artist', title: 'Xiang Yu, King of Chu', year: 'Later portrait', checked: true },
   },
   {
     id: 'cynoscephalae', year: -197, lane: 'battles', tier: 'minor', category: 'war',
@@ -181,7 +181,7 @@ export const BATTLES = [
     refs: 'Polybius 18.19–27; Livy 33.6–10',
     summary: 'Roman and Macedonian armies blunder into each other in fog on the ridges of Thessaly. An unnamed Roman officer leads twenty maniples into the rear of the phalanx, and Philip V loses his hold on Greece.',
     battle: { sides: ['Rome and the Aetolian League', 'Macedon'], over: ['politics', 'land'], won: 'Rome and the Aetolian League' },
-    painting: { search: ['Philip V of Macedon tetradrachm', 'Philip V of Macedon coin British Museum'], artist: 'Macedonian mint', title: 'Silver coin of Philip V of Macedon', year: 'c. 200 BC' },
+    painting: { file: 'File:Tetradrachm of Philip V of Macedon.jpg', artist: 'Macedonian mint', title: 'Silver coin of Philip V of Macedon', year: 'c. 200 BC', checked: true },
   },
   {
     id: 'pydna', year: -168, lane: 'battles', tier: 'minor', category: 'war',
@@ -190,7 +190,7 @@ export const BATTLES = [
     refs: 'Livy 44.40–42; Plutarch, Aemilius Paulus 16–22',
     summary: 'On broken ground gaps open in the Macedonian phalanx and the legionaries push inside it with their swords. King Perseus is led through Rome in the triumph of Aemilius Paulus, and his kingdom is abolished.',
     battle: { sides: ['Rome and allies', 'Macedon'], over: ['politics', 'land'], won: 'Rome' },
-    painting: { search: ['Carle Vernet Triumph of Aemilius Paulus', 'Triumph of Aemilius Paulus painting'], artist: 'Carle Vernet', title: 'The Triumph of Aemilius Paulus', year: '1789' },
+    painting: { file: 'File:The Triumph of Aemilius Paulus MET DT11657.jpg', artist: 'Carle Vernet', title: 'The Triumph of Aemilius Paulus', year: '1789', checked: true },
   },
   {
     id: 'pharsalus', year: -48, lane: 'battles', tier: 'minor', category: 'war',
@@ -199,7 +199,7 @@ export const BATTLES = [
     refs: 'Caesar, Civil Wars 3.85–99; Appian, Civil Wars 2.75–82',
     summary: 'Pompey has more men and is winning the war by waiting, but his allies want a battle. Caesar hides a reserve behind his cavalry, breaks Pompey’s, and chases his rival to Egypt and his death.',
     battle: { sides: ['Julius Caesar', 'Pompey and the Senate’s army'], over: ['politics'], won: 'Julius Caesar' },
-    painting: { search: ['Battle of Pharsalus and the death of Pompey Apollonio di Giovanni', 'Battle of Pharsalus painting'], artist: 'Apollonio di Giovanni', title: 'The Battle of Pharsalus and the Death of Pompey', year: '15th century' },
+    painting: { file: 'File:Apollonio di Giovanni - The Battle of Pharsalus and the Death of Pompey - 1974.394 - Art Institute of Chicago.jpg', artist: 'Apollonio di Giovanni', title: 'The Battle of Pharsalus and the Death of Pompey', year: '15th century', checked: true },
   },
   {
     id: 'philippi', year: -42, lane: 'battles', tier: 'minor', category: 'war',
@@ -208,7 +208,7 @@ export const BATTLES = [
     refs: 'Appian, Civil Wars 4.108–131; Cassius Dio 47.42–49; Plutarch, Brutus 38–53',
     summary: 'Mark Antony and Octavian hunt down the men who murdered Caesar. In the first fight Cassius wrongly thinks all is lost and kills himself. In the second Brutus is beaten, and does the same.',
     battle: { sides: ['Mark Antony and Octavian', 'Brutus and Cassius'], over: ['politics'], won: 'Mark Antony and Octavian' },
-    painting: { search: ['Pauwels Casteels Battle of Philippi', 'Battle of Philippi 42 BC painting'], artist: 'Pauwels Casteels', title: 'The Battle of Philippi', year: '17th century' },
+    painting: { file: 'File:Pauwels Casteels - The Death of Brutus and Cassius at the Battle of Philippi.jpg', artist: 'Pauwels Casteels', title: 'The Battle of Philippi', year: '17th century', checked: true },
   },
   {
     id: 'watling-street', year: 61, lane: 'battles', tier: 'minor', category: 'war',
@@ -217,7 +217,7 @@ export const BATTLES = [
     refs: 'Tacitus, Annals 14.34–37; Cassius Dio 62.8–12',
     summary: 'With London burned, the governor Suetonius Paulinus picks a narrow place with a wood at his back. Boudica’s far larger army charges uphill, breaks, and is trapped against its own wagons.',
     battle: { sides: ['Rome', 'Iceni, Trinovantes and other Britons'], over: ['land', 'politics'], won: 'Rome' },
-    painting: { search: ['Boadicea and Her Daughters Thornycroft Westminster', 'Boudica statue Thomas Thornycroft'], artist: 'Thomas Thornycroft', title: 'Boadicea and Her Daughters', year: '1856–83' },
+    painting: { file: 'File:Boudica statue, Westminster (8433726848).jpg', artist: 'Thomas Thornycroft', title: 'Boadicea and Her Daughters', year: '1856–83', checked: true },
   },
   {
     id: 'guandu', year: 200, lane: 'battles', tier: 'minor', category: 'war',
@@ -226,7 +226,7 @@ export const BATTLES = [
     refs: 'Chen Shou, Records of the Three Kingdoms 1 and 6; Zizhi tongjian 63',
     summary: 'Yuan Shao has the bigger army and Cao Cao is running out of food. A deserter tells Cao where Yuan’s grain is stored. He burns it in a night raid, Yuan’s army falls apart, and northern China is his.',
     battle: { sides: ['Cao Cao', 'Yuan Shao'], over: ['land', 'politics'], won: 'Cao Cao' },
-    painting: { search: ['Cao Cao portrait Sancai Tuhui', 'Cao Cao Romance of the Three Kingdoms illustration'], artist: 'Unknown illustrator', title: 'Cao Cao', year: 'Ming dynasty' },
+    painting: { file: 'File:Cao Cao scth.jpg', artist: 'Wang Qi', title: 'Cao Cao, from the Sancai Tuhui', year: '1609', mode: 'soft', checked: true },
   },
   {
     id: 'catalaunian', year: 451, lane: 'battles', tier: 'minor', category: 'war',
@@ -235,7 +235,7 @@ export const BATTLES = [
     refs: 'Jordanes, Getica 36–41; Hydatius, Chronicle',
     summary: 'The Roman general Aetius and the Visigothic king Theodoric join forces to stop Attila in Gaul. Theodoric is killed in the crush, but the Huns go home.',
     battle: { sides: ['Western Rome, Visigoths and allies', 'Huns and allies'], over: ['land', 'politics'], won: 'Disputed; the Huns withdrew from Gaul' },
-    painting: { search: ['Alphonse de Neuville Huns Battle of Chalons', 'Battle of the Catalaunian Plains illustration'], artist: 'Alphonse de Neuville', title: 'The Huns at the Battle of Châlons', year: '19th century' },
+    painting: { file: 'File:De Neuville - The Huns at the Battle of Chalons.jpg', artist: 'Alphonse de Neuville', title: 'The Huns at the Battle of Châlons', year: '19th century', mode: 'soft', checked: true },
   },
   // ── Medieval ────────────────────────────────────────────────────
   {
@@ -245,7 +245,7 @@ export const BATTLES = [
     refs: 'Qur’an 3:123; 8:5–19',
     summary: 'Muhammad and some three hundred followers set out after a caravan from Mecca and meet an army instead. They win against the odds, and Muslims see the hand of God in it.',
     battle: { sides: ['Muslims of Medina', 'Quraysh of Mecca'], over: ['religion', 'politics'], won: 'Muslims of Medina' },
-    painting: { search: ['Battle of Badr Siyer-i Nebi', 'Battle of Badr miniature Jami al-tawarikh'], artist: 'Ottoman court painters', title: 'The Battle of Badr, from the Siyer-i Nebi', year: '1594–95' },
+    painting: { file: 'File:Muhammad at Badr.jpg', artist: 'Ottoman court painters', title: 'The Battle of Badr, from the Siyer-i Nebi', year: '1594–95', checked: true },
   },
   {
     id: 'yarmuk', year: 636, lane: 'battles', tier: 'major', category: 'war',
@@ -254,7 +254,7 @@ export const BATTLES = [
     refs: 'al-Tabari, History; al-Baladhuri, Conquest of the Lands',
     summary: 'The emperor Heraclius sends his largest army to win Syria back from the Arabs. Khalid ibn al-Walid pins it against the ravines of the Yarmuk and destroys it. Byzantine Syria is gone for good.',
     battle: { sides: ['Rashidun Caliphate', 'Byzantine Empire and Ghassanid allies'], over: ['land', 'religion'], won: 'Rashidun Caliphate' },
-    painting: { search: ['Battle of Yarmouk manuscript illustration', 'Battle of Yarmuk Hayton BNF'], artist: 'Unknown illuminator', title: 'The Battle of the Yarmuk', year: '14th century' },
+    painting: { file: 'File:Hayton BNF886 9v.jpg', artist: 'Catalan illuminator', title: 'The Battle of the Yarmuk, from Hayton’s Flower of the Histories of the East', year: 'c. 1310–25', mode: 'soft', checked: true },
   },
   {
     id: 'karbala', year: 680, lane: 'battles', tier: 'major', category: 'war',
@@ -263,7 +263,7 @@ export const BATTLES = [
     refs: 'al-Tabari, History, vol. 19',
     summary: 'Husayn, grandson of the Prophet, will not swear loyalty to the caliph Yazid. In the desert at Karbala he and about seventy companions are cut off from water and killed by an army of thousands.',
     battle: { sides: ['Umayyad Caliphate', 'Husayn ibn Ali and his companions'], over: ['religion', 'politics'], won: 'Umayyad Caliphate' },
-    painting: { search: ['Abbas Al-Musavi Battle of Karbala Brooklyn Museum'], artist: 'Abbas al-Musavi', title: 'The Battle of Karbala', year: 'Late 19th – early 20th century' },
+    painting: { file: 'File:Brooklyn Museum - Battle of Karbala - Abbas Al-Musavi - cropped.jpg', artist: 'Abbas al-Musavi', title: 'The Battle of Karbala', year: 'Late 19th – early 20th century', checked: true },
   },
   {
     id: 'tours', year: 732, lane: 'battles', tier: 'major', category: 'war',
@@ -272,7 +272,7 @@ export const BATTLES = [
     refs: 'The Mozarabic Chronicle of 754; Continuations of Fredegar',
     summary: 'An army from Muslim Spain rides north towards the rich abbey of Tours. The Franks under Charles Martel stand “like a wall of ice”, its commander is killed, and by morning the tents are empty.',
     battle: { sides: ['Franks and Aquitanians', 'Umayyad Caliphate'], over: ['land', 'religion'], won: 'Franks and Aquitanians' },
-    painting: { search: ['Charles de Steuben Bataille de Poitiers', 'Steuben Battle of Poitiers October 732'], artist: 'Charles de Steuben', title: 'The Battle of Poitiers, October 732', year: '1837' },
+    painting: { file: 'File:Steuben - Bataille de Poitiers.png', artist: 'Charles de Steuben', title: 'The Battle of Poitiers, October 732', year: '1837', checked: true },
   },
   {
     id: 'talas', year: 751, lane: 'battles', tier: 'minor', category: 'war',
@@ -281,7 +281,7 @@ export const BATTLES = [
     refs: 'Zizhi tongjian 216; Ibn al-Athir, al-Kamil',
     summary: 'The armies of Tang China and the Abbasid caliphs fight for the Silk Road cities. The Karluk Turks turn on the Chinese general Gao Xianzhi, and his army is destroyed.',
     battle: { sides: ['Abbasid Caliphate and Karluks', 'Tang China and allies'], over: ['land', 'politics'], won: 'Abbasid Caliphate' },
-    painting: { search: ['Tang dynasty sancai horse and rider', 'Tang dynasty cavalry figurine'], artist: 'Tang potters', title: 'Tang dynasty horse and rider', year: '8th century' },
+    painting: { file: 'File:Tang Sancai Horse and Rider 02.jpg', artist: 'Tang potters', title: 'Tang dynasty horse and rider', year: '8th century', checked: true },
   },
   {
     id: 'lechfeld', year: 955, lane: 'battles', tier: 'minor', category: 'war',
@@ -290,7 +290,7 @@ export const BATTLES = [
     refs: 'Widukind of Corvey, Deeds of the Saxons 3.44–49',
     summary: 'Hungarian horse archers besiege Augsburg. Otto I of Germany arrives, beats them and hunts them down as they retreat. The raids on western Europe end, and seven years later he is emperor.',
     battle: { sides: ['Kingdom of Germany and Bohemian allies', 'Hungarians'], over: ['land', 'politics'], won: 'Kingdom of Germany' },
-    painting: { search: ['Battle of Lechfeld 955 Meisterlin', 'Schlacht auf dem Lechfeld 1457 Hektor Mülich'], artist: 'Hektor Mülich', title: 'The Battle of the Lechfeld, from Meisterlin’s chronicle', year: '1457' },
+    painting: { file: 'File:Lechfeld 955 Hektor Mülich 1457.jpg', artist: 'Hektor Mülich', title: 'The Battle of the Lechfeld, from Meisterlin’s chronicle', year: '1457', checked: true },
   },
   {
     id: 'dan-no-ura', year: 1185, lane: 'battles', tier: 'major', category: 'war',
@@ -299,7 +299,7 @@ export const BATTLES = [
     refs: 'The Tale of the Heike 11; Azuma Kagami',
     summary: 'As the tide turns in the narrow strait, so does the battle. The Taira see that all is lost, and the emperor Antoku’s grandmother takes the small boy in her arms and leaps into the sea. The Minamoto shoguns follow.',
     battle: { sides: ['Minamoto clan', 'Taira clan'], over: ['politics'], won: 'Minamoto clan' },
-    painting: { search: ['Battle of Dan-no-ura Kuniyoshi', 'Dan-no-ura screen Antoku', 'Battle of Dannoura ukiyo-e'], artist: 'Unknown artist', title: 'The Battle of Dan-no-ura', year: 'Edo period' },
+    painting: { search: ['Dan-no-ura tataki no zu Kuniyoshi', 'Kuniyoshi Walters 95330', 'Kuniyoshi Akama no ura Genpei', 'Kuniyoshi Tomomori anchor Taira'], artist: 'Utagawa Kuniyoshi', title: 'The Battle of Dan-no-ura', year: '1840s', mode: 'soft' },
   },
   {
     id: 'hattin', year: 1187, lane: 'battles', tier: 'major', category: 'war',
@@ -308,7 +308,7 @@ export const BATTLES = [
     refs: 'Ibn al-Athir; Imad ad-Din; Baha ad-Din',
     summary: 'King Guy leads the army of Jerusalem across dry hills in high summer. Saladin surrounds it, cuts it off from water and sets the grass alight. The relic of the True Cross is taken, and Jerusalem falls that autumn.',
     battle: { sides: ['Ayyubid Sultanate', 'Kingdom of Jerusalem and allies'], over: ['religion', 'land'], won: 'Ayyubid Sultanate' },
-    painting: { search: ['Matthew Paris Saladin True Cross Hattin', 'Battle of Hattin manuscript'], artist: 'Matthew Paris', title: 'Saladin Seizes the True Cross, Chronica Majora', year: '13th century' },
+    painting: { file: 'File:Saladin Guy.jpg', artist: 'Matthew Paris', title: 'Saladin Seizes the True Cross, from the Chronica Majora', year: 'c. 1250', mode: 'soft', checked: true },
   },
   {
     id: 'tarain', year: 1192, lane: 'battles', tier: 'minor', category: 'war',
@@ -317,7 +317,7 @@ export const BATTLES = [
     refs: 'Hasan Nizami, Taj al-Maasir; Minhaj-i Siraj, Tabaqat-i Nasiri',
     summary: 'A year after losing on the same field, Muhammad of Ghor comes back and beats the Rajput king Prithviraj. The way to Delhi is open, and within fifteen years it has a sultan.',
     battle: { sides: ['Ghurid Empire', 'Prithviraj Chauhan and Rajput allies'], over: ['land', 'politics'], won: 'Ghurid Empire' },
-    painting: { search: ['last stand of Rajputs against Muhammadans', 'Prithviraj Chauhan statue Ajmer'], artist: 'Unknown illustrator', title: 'The Last Stand of the Rajputs', year: 'Early 20th century' },
+    painting: { file: 'File:The last stand of Rajputs against Muhammadans.jpg', artist: 'Allan Stewart', title: 'The Last Stand of the Rajputs', year: '1920s', mode: 'soft', checked: true },
   },
   {
     id: 'las-navas', year: 1212, lane: 'battles', tier: 'minor', category: 'war',
@@ -326,7 +326,7 @@ export const BATTLES = [
     refs: 'Letter of Alfonso VIII to Pope Innocent III',
     summary: 'The kings of Castile, Aragon and Navarre put aside their quarrels and cross the mountains by a hidden pass. They break the army of the Almohad caliph, and most of Muslim Spain falls within forty years.',
     battle: { sides: ['Castile, Aragon, Navarre and crusaders', 'Almohad Caliphate'], over: ['religion', 'land'], won: 'Castile, Aragon and Navarre' },
-    painting: { search: ['Van Halen Batalla de las Navas de Tolosa', 'Batalla de las Navas de Tolosa Prado'], artist: 'Francisco de Paula Van Halen', title: 'The Battle of Las Navas de Tolosa', year: '1864' },
+    painting: { file: 'File:Batalla de las Navas de Tolosa, por Francisco van Halen.jpg', artist: 'Francisco de Paula Van Halen', title: 'The Battle of Las Navas de Tolosa', year: '1864', checked: true },
   },
   {
     id: 'mohi', year: 1241, lane: 'battles', tier: 'minor', category: 'war',
@@ -335,7 +335,7 @@ export const BATTLES = [
     refs: 'Master Roger, Epistle; Yuan Shi',
     summary: 'Batu and Subutai cross the Sajó river by night and surround King Béla’s camp. They leave a gap, and cut down the Hungarians as they flee through it. A year later the Mongols go home.',
     battle: { sides: ['Mongol Empire', 'Kingdom of Hungary and allies'], over: ['land', 'politics'], won: 'Mongol Empire' },
-    painting: { search: ['Battle of Mohi 1241 manuscript', 'Mongol invasion of Hungary Johannes de Thurocz Chronica Hungarorum'], artist: 'Unknown illustrator', title: 'The Mongols in Hungary', year: '15th century' },
+    painting: { file: 'File:Thuróczy krónika - A tatárjárás.jpg', artist: 'Unknown illustrator', title: 'The Mongols in Hungary, from Thuróczy’s chronicle', year: '1488', mode: 'soft', checked: true },
   },
   {
     id: 'kulikovo', year: 1380, lane: 'battles', tier: 'minor', category: 'war',
@@ -344,7 +344,7 @@ export const BATTLES = [
     refs: 'Zadonshchina; The Tale of the Rout of Mamai',
     summary: 'Prince Dmitry of Moscow crosses the Don and defeats Mamai, the strongman of the Golden Horde. The Horde burns Moscow two years later, but Russians remember the day they learned it could be beaten.',
     battle: { sides: ['Moscow and Russian allies', 'Golden Horde under Mamai'], over: ['land', 'politics'], won: 'Moscow and Russian allies' },
-    painting: { search: ['Adolphe Yvon Battle of Kulikovo', 'Yvon Kulikovo'], artist: 'Adolphe Yvon', title: 'The Battle of Kulikovo', year: '1859' },
+    painting: { file: 'File:Dmitry Donskoy in the Battle of Kulikovo.jpg', artist: 'Adolphe Yvon', title: 'The Battle of Kulikovo', year: '1849', mode: 'soft', checked: true },
   },
   {
     id: 'kosovo', year: 1389, lane: 'battles', tier: 'minor', category: 'war',
@@ -353,7 +353,7 @@ export const BATTLES = [
     refs: 'Florentine letter to King Tvrtko, 1389',
     summary: 'Prince Lazar of Serbia and Sultan Murad I meet on the Field of Blackbirds, and neither leaves it alive. Both armies are ruined, but the Ottomans have another, and Serbia makes the day its national legend.',
     battle: { sides: ['Ottoman Empire', 'Serbian princes and Bosnia'], over: ['land', 'religion', 'politics'], won: 'Neither side clearly' },
-    painting: { search: ['Adam Stefanović Battle of Kosovo', 'Boj na Kosovu Stefanović'], artist: 'Adam Stefanović', title: 'The Battle of Kosovo', year: '1870' },
+    painting: { file: 'File:Battle of Kosovo, Adam Stefanović, 1870.jpg', artist: 'Adam Stefanović', title: 'The Battle of Kosovo', year: '1870', checked: true },
   },
   {
     id: 'ankara', year: 1402, lane: 'battles', tier: 'minor', category: 'war',
@@ -362,7 +362,7 @@ export const BATTLES = [
     refs: 'Ahmad ibn Arabshah, Tamerlane',
     summary: 'Timur marches into Anatolia, and many of Sultan Bayezid’s men change sides. The sultan is captured and dies a prisoner. His sons fight each other for eleven years, and Constantinople gets half a century more.',
     battle: { sides: ['Timurid Empire', 'Ottoman Empire'], over: ['land', 'politics'], won: 'Timurid Empire' },
-    painting: { search: ['Stanisław Chlebowski Bayezid Timur', 'Sultan Bayezid prisoned by Timur'], artist: 'Stanisław Chlebowski', title: 'Sultan Bayezid Imprisoned by Timur', year: '1878' },
+    painting: { file: 'File:Chlebowski-Bajazyt w niewoli.jpg', artist: 'Stanisław Chlebowski', title: 'Sultan Bayezid Imprisoned by Timur', year: '1878', checked: true },
   },
   {
     id: 'grunwald', year: 1410, lane: 'battles', tier: 'major', category: 'war',
@@ -371,7 +371,7 @@ export const BATTLES = [
     refs: 'Cronica conflictus; Jan Długosz, Annals',
     summary: 'Poland and Lithuania, newly joined, face the Teutonic Knights. By evening the Grand Master and most of his commanders are dead, and the Order never gets its power back.',
     battle: { sides: ['Poland, Lithuania and allies', 'Teutonic Order'], over: ['land', 'politics', 'religion'], won: 'Poland and Lithuania' },
-    painting: { search: ['Jan Matejko Battle of Grunwald', 'Matejko Bitwa pod Grunwaldem'], artist: 'Jan Matejko', title: 'The Battle of Grunwald', year: '1878' },
+    painting: { file: 'File:Jan Matejko, Bitwa pod Grunwaldem.jpg', artist: 'Jan Matejko', title: 'The Battle of Grunwald', year: '1878', mode: 'soft', checked: true },
   },
   {
     id: 'orleans', year: 1429, lane: 'battles', tier: 'major', category: 'war',
@@ -380,7 +380,7 @@ export const BATTLES = [
     refs: 'Chronique de la Pucelle; records of Joan’s trials',
     summary: 'The English have ringed the last great city holding out on the Loire. A peasant girl of about seventeen, sent by her voices, rides in with a relief force. Wounded by an arrow, she returns to the assault, and the siege is over.',
     battle: { sides: ['France', 'England and Burgundian allies'], over: ['land', 'politics'], won: 'France' },
-    painting: { search: ['Lenepveu Jeanne d’Arc siège d’Orléans', 'Joan of Arc siege of Orleans Lenepveu Panthéon'], artist: 'Jules-Eugène Lenepveu', title: 'Joan of Arc at the Siege of Orléans', year: '1886–90' },
+    painting: { file: 'File:Lenepveu, Jeanne d\'Arc au siège d\'Orléans.jpg', artist: 'Jules-Eugène Lenepveu', title: 'Joan of Arc at the Siege of Orléans', year: '1886–90', checked: true },
   },
   {
     id: 'towton', year: 1461, lane: 'battles', tier: 'minor', category: 'war',
@@ -389,7 +389,7 @@ export const BATTLES = [
     refs: 'Newsletter of 4 April 1461; Gregory’s Chronicle',
     summary: 'In a snowstorm on Palm Sunday, Yorkists shoot with the wind behind them, and Lancastrian arrows fall short. The fight goes on for hours, the beaten drown in the stream, and Edward IV has his crown.',
     battle: { sides: ['House of York', 'House of Lancaster'], over: ['politics'], won: 'House of York' },
-    painting: { search: ['Richard Caton Woodville Battle of Towton', 'Battle of Towton painting'], artist: 'Richard Caton Woodville', title: 'The Battle of Towton', year: '1922' },
+    painting: { file: 'File:The Battle of Towton by Richard Caton Woodville (cropped).jpg', artist: 'Richard Caton Woodville', title: 'The Battle of Towton', year: '1922', checked: true },
   },
   // ── Early modern ────────────────────────────────────────────────
   {
@@ -399,7 +399,7 @@ export const BATTLES = [
     refs: 'Cortés, Letters from Mexico; Florentine Codex 12',
     summary: 'Cortés, a few hundred Spaniards and tens of thousands of Tlaxcalans and other enemies of the Mexica besiege the island city. Smallpox is already inside. After some eighty days Cuauhtémoc is taken and the Aztec capital is rubble.',
     battle: { sides: ['Spain, Tlaxcala and allies', 'The Mexica (Aztecs)'], over: ['land', 'religion', 'politics'], won: 'Spain, Tlaxcala and allies' },
-    painting: { search: ['Conquest of Tenochtitlan 17th century painting', 'Toma de Tenochtitlan por Cortés Kislak'], artist: 'Unknown artist', title: 'The Conquest of Tenochtitlan', year: '17th century' },
+    painting: { file: 'File:The Conquest of Tenochtitlan.jpg', artist: 'Unknown artist', title: 'The Conquest of Tenochtitlan', year: '17th century', checked: true },
   },
   {
     id: 'panipat', year: 1526, lane: 'battles', tier: 'major', category: 'war',
@@ -408,7 +408,7 @@ export const BATTLES = [
     refs: 'Babur, Baburnama',
     summary: 'Babur of Kabul, descended from Timur and Genghis Khan, is badly outnumbered. He ropes carts together, puts guns behind them and sends horsemen round the flanks. Sultan Ibrahim Lodi dies on the field and the Mughal Empire is born.',
     battle: { sides: ['Babur of Kabul', 'Delhi Sultanate'], over: ['land', 'politics'], won: 'Babur' },
-    painting: { search: ['Battle of Panipat Baburnama', 'First Battle of Panipat 1526 Baburnama National Museum'], artist: 'Mughal court painters', title: 'The Battle of Panipat, from the Baburnama', year: 'c. 1590s' },
+    painting: { file: 'File:Battle of Panipat (20 April 1526). Baburnama of 1598.jpg', artist: 'Mughal court painters', title: 'The Battle of Panipat, from the Baburnama', year: 'c. 1590s', checked: true },
   },
   {
     id: 'mohacs', year: 1526, lane: 'battles', tier: 'minor', category: 'war',
@@ -417,7 +417,7 @@ export const BATTLES = [
     refs: 'István Brodarics, account of the battle, 1527',
     summary: 'Hungary’s knights charge Suleiman’s guns and are destroyed in a couple of hours. King Louis II, twenty years old, drowns under his horse in a stream as he flees. Hungary is torn in three.',
     battle: { sides: ['Ottoman Empire', 'Kingdom of Hungary'], over: ['land', 'religion', 'politics'], won: 'Ottoman Empire' },
-    painting: { search: ['Bertalan Székely discovery of the body of King Louis II', 'Székely II. Lajos holttestének megtalálása'], artist: 'Bertalan Székely', title: 'The Discovery of the Body of King Louis II', year: '1860' },
+    painting: { file: 'File:Budapest, Hungarian National Gallery, Bertalan Székely, the discovery of the corpse of King Louis II.jpg', artist: 'Bertalan Székely', title: 'The Discovery of the Body of King Louis II', year: '1860', mode: 'soft', checked: true },
   },
   {
     id: 'cajamarca', year: 1532, lane: 'battles', tier: 'major', category: 'war',
@@ -426,7 +426,7 @@ export const BATTLES = [
     refs: 'Titu Cusi Yupanqui, account of the conquest, 1570',
     summary: 'The Inca Atahualpa comes to meet Pizarro with thousands of attendants, almost all unarmed. The Spaniards, hidden round the square, charge with horses and guns. They take his gold as ransom, and then kill him.',
     battle: { sides: ['Spain', 'Inca Empire'], over: ['land', 'religion', 'politics'], won: 'Spain' },
-    painting: { search: ['Juan Lepiani captura de Atahualpa', 'Lepiani Capture of Atahualpa'], artist: 'Juan Lepiani', title: 'The Capture of Atahualpa', year: '1920–27' },
+    painting: { file: 'File:La Captura de Atahualpa - Juan Lepiani 1920s.png', artist: 'Juan Lepiani', title: 'The Capture of Atahualpa', year: '1920–27', checked: true },
   },
   {
     id: 'lepanto', year: 1571, lane: 'battles', tier: 'major', category: 'war',
@@ -435,7 +435,7 @@ export const BATTLES = [
     refs: 'Reports of the Holy League’s commanders',
     summary: 'Off western Greece more than four hundred warships meet in the last great battle of galleys. Spain, Venice and the Pope destroy the Ottoman fleet. Among the wounded is a young soldier named Cervantes.',
     battle: { sides: ['Holy League of Spain, Venice and the Pope', 'Ottoman Empire'], over: ['religion', 'land', 'politics'], won: 'Holy League' },
-    painting: { search: ['Battle of Lepanto National Maritime Museum painting', 'Paolo Veronese Battle of Lepanto'], artist: 'Unknown artist', title: 'The Battle of Lepanto', year: 'Late 16th century' },
+    painting: { file: 'File:H. Letter (active late 16th C) - The Battle of Lepanto, 7 October 1571 - BHC0261 - National Maritime Museum.jpg', artist: 'Unknown artist', title: 'The Battle of Lepanto', year: 'Late 16th century', checked: true },
   },
   {
     id: 'three-kings', year: 1578, lane: 'battles', tier: 'minor', category: 'war',
@@ -444,7 +444,7 @@ export const BATTLES = [
     refs: 'Miguel Leitão de Andrade, Miscellanea, 1629',
     summary: 'Young King Sebastian of Portugal lands in Morocco to put a deposed sultan back on the throne. He, his ally and the reigning sultan all die in one day. With no heir, Portugal is ruled by Spain within two years.',
     battle: { sides: ['Morocco under Abd al-Malik', 'Portugal and the deposed Muhammad'], over: ['religion', 'politics', 'land'], won: 'Morocco' },
-    painting: { search: ['Battle of Alcácer Quibir 1629 Miguel Leitão de Andrade', 'Sebastian of Portugal portrait Cristóvão de Morais'], artist: 'Miguel Leitão de Andrade', title: 'The Battle of Alcácer Quibir', year: '1629' },
+    painting: { file: 'File:Lagos46 kopie.jpg', artist: 'Miguel Leitão de Andrade', title: 'The Battle of Alcácer Quibir', year: '1629', checked: true },
   },
   {
     id: 'myeongnyang', year: 1597, lane: 'battles', tier: 'minor', category: 'war',
@@ -453,7 +453,7 @@ export const BATTLES = [
     refs: 'Yi Sun-sin, Nanjung ilgi',
     summary: 'Korea’s navy has been wiped out and Admiral Yi Sun-sin is left with thirteen ships. He meets a Japanese fleet many times larger where the tide races through a narrow strait, and turns it back.',
     battle: { sides: ['Joseon Korea', 'Japan under Toyotomi Hideyoshi'], over: ['land', 'politics'], won: 'Joseon Korea' },
-    painting: { search: ['Yi Sun-sin portrait', 'Yi Sun-sin turtle ship 1795 Chungmugong Jeonseo', 'Admiral Yi Sun-sin statue Gwanghwamun'], artist: 'Korean artist', title: 'Admiral Yi Sun-sin', year: 'Later image' },
+    painting: { search: ['Panokseon', 'Panokseon Joseon warship', 'Joseon warship drawing'], artist: 'Joseon court artists', title: 'A panokseon, the kind of warship Yi commanded', year: '18th–19th century' },
   },
   {
     id: 'sekigahara', year: 1600, lane: 'battles', tier: 'major', category: 'war',
@@ -462,7 +462,7 @@ export const BATTLES = [
     refs: 'Letters of Tokugawa Ieyasu; Edo-period war tales',
     summary: 'Two coalitions of warlords meet in a misty valley to decide who will rule Japan. Kobayakawa Hideaki turns on his own side, Tokugawa Ieyasu wins, and his family keeps the peace for more than 250 years.',
     battle: { sides: ['Eastern army of Tokugawa Ieyasu', 'Western army of Ishida Mitsunari'], over: ['politics', 'land'], won: 'Tokugawa Ieyasu' },
-    painting: { search: ['Sekigahara Kassen Byobu', 'Battle of Sekigahara folding screen'], artist: 'Unknown artist', title: 'The Battle of Sekigahara, folding screen', year: 'Edo period' },
+    painting: { file: 'File:Sekigahara Kassen Byōbu-zu (Gifu History Museum).jpg', artist: 'Unknown artist', title: 'The Battle of Sekigahara, folding screen', year: 'Edo period', mode: 'soft', checked: true },
   },
   {
     id: 'naseby', year: 1645, lane: 'battles', tier: 'minor', category: 'war',
@@ -471,7 +471,7 @@ export const BATTLES = [
     refs: 'Letters of Cromwell and Fairfax to Parliament, June 1645',
     summary: 'Parliament’s New Model Army destroys the main army of Charles I. His captured letters, which show him seeking help from Irish and foreign Catholics, are printed for everyone to read.',
     battle: { sides: ['Parliament', 'King Charles I'], over: ['politics', 'religion'], won: 'Parliament' },
-    painting: { search: ['Battle of Naseby painting unknown artist National Army Museum', 'Battle of Naseby Parrocel'], artist: 'Unknown artist', title: 'The Battle of Naseby', year: '17th century' },
+    painting: { file: 'File:King Charles I and Prince Rupert before the Battle of Naseby.jpg', artist: 'Unknown artist', title: 'Charles I and Prince Rupert before the Battle of Naseby', year: '19th century', checked: true },
   },
   {
     id: 'poltava', year: 1709, lane: 'battles', tier: 'major', category: 'war',
@@ -480,7 +480,7 @@ export const BATTLES = [
     refs: 'Peter I’s campaign journal; Voltaire, History of Charles XII',
     summary: 'Charles XII of Sweden, wounded and carried on a litter, attacks Peter the Great’s fortified camp in Ukraine. His army is broken and gives itself up three days later. Russia takes Sweden’s place as the great power of the north.',
     battle: { sides: ['Russia and Cossack allies', 'Sweden and Mazepa’s Cossacks'], over: ['land', 'politics'], won: 'Russia' },
-    painting: { search: ['Battle of Poltava Louis Caravaque', 'Pierre-Denis Martin Battle of Poltava'], artist: 'Pierre-Denis Martin', title: 'The Battle of Poltava', year: '1726' },
+    painting: { file: 'File:Battle of Poltava 1709.PNG', artist: 'Louis Caravaque', title: 'The Battle of Poltava', year: '1717–18', checked: true },
   },
   {
     id: 'plassey', year: 1757, lane: 'battles', tier: 'major', category: 'war',
@@ -489,7 +489,7 @@ export const BATTLES = [
     refs: 'Robert Orme, History of the Military Transactions of the British Nation in Indostan',
     summary: 'Robert Clive faces the Nawab of Bengal with about three thousand men, and with a secret deal in his pocket. The Nawab’s general Mir Jafar stands aside, and a trading company finds itself ruling the richest province of India.',
     battle: { sides: ['British East India Company', 'Nawab of Bengal and French allies'], over: ['politics', 'land'], won: 'British East India Company' },
-    painting: { search: ['Francis Hayman Clive Mir Jafar Plassey'], artist: 'Francis Hayman', title: 'Robert Clive and Mir Jafar after the Battle of Plassey', year: 'c. 1760' },
+    painting: { file: 'File:Lord Clive meeting with Mir Jafar after the Battle of Plassey.jpg', artist: 'Francis Hayman', title: 'Robert Clive and Mir Jafar after the Battle of Plassey', year: 'c. 1760', mode: 'soft', checked: true },
   },
   {
     id: 'quebec', year: 1759, lane: 'battles', tier: 'minor', category: 'war',
@@ -498,7 +498,7 @@ export const BATTLES = [
     refs: 'British and French dispatches, 1759',
     summary: 'British soldiers climb a cliff path by night and are drawn up outside Quebec at dawn. Montcalm attacks at once, and it is over in minutes. Both generals are mortally wounded, and France will lose Canada.',
     battle: { sides: ['Great Britain', 'France, Canadian militia and First Nations allies'], over: ['land', 'politics'], won: 'Great Britain' },
-    painting: { search: ['Benjamin West The Death of General Wolfe'], artist: 'Benjamin West', title: 'The Death of General Wolfe', year: '1770' },
+    painting: { file: 'File:Benjamin West 005.jpg', artist: 'Benjamin West', title: 'The Death of General Wolfe', year: '1770', checked: true },
   },
   {
     id: 'saratoga', year: 1777, lane: 'battles', tier: 'major', category: 'war',
@@ -507,7 +507,7 @@ export const BATTLES = [
     refs: 'The Articles of Convention, 17 October 1777',
     summary: 'General Burgoyne marches south from Canada to cut the rebel colonies in two. Short of food and twice stopped at Saratoga, he surrenders his whole army. France decides that the Americans can win, and joins them.',
     battle: { sides: ['United States', 'Great Britain and German troops'], over: ['politics', 'land'], won: 'United States' },
-    painting: { search: ['John Trumbull Surrender of General Burgoyne'], artist: 'John Trumbull', title: 'The Surrender of General Burgoyne', year: '1821' },
+    painting: { file: 'File:Surrender of General Burgoyne.jpg', artist: 'John Trumbull', title: 'The Surrender of General Burgoyne', year: '1821', mode: 'soft', checked: true },
   },
   // ── Modern ──────────────────────────────────────────────────────
   {
@@ -517,7 +517,7 @@ export const BATTLES = [
     refs: 'French and Russian army reports, 1812',
     summary: 'Napoleon meets the Russian army on the road to Moscow. Some seventy thousand men are killed or wounded in a single day. Kutuzov retreats, the French enter an empty city, and winter is coming.',
     battle: { sides: ['France and allies', 'Russia'], over: ['politics', 'land'], won: 'Disputed; the Russians withdrew' },
-    painting: { search: ['Louis-François Lejeune Battle of Moscow Borodino', 'Lejeune Bataille de la Moskowa'], artist: 'Louis-François Lejeune', title: 'The Battle of Moscow, 7 September 1812', year: '1822' },
+    painting: { file: 'File:Battle of Borodino.jpg', artist: 'Louis-François Lejeune', title: 'The Battle of Moscow, 7 September 1812', year: '1822', checked: true },
   },
   {
     id: 'ayacucho', year: 1824, lane: 'battles', tier: 'major', category: 'war',
@@ -526,7 +526,7 @@ export const BATTLES = [
     refs: 'The Capitulation of Ayacucho, 1824',
     summary: 'High in the Andes, Antonio José de Sucre’s army of Peruvians and Colombians defeats the last great royalist army and captures the viceroy. Three centuries of Spanish rule on the mainland are all but over.',
     battle: { sides: ['Peru and Gran Colombia', 'Spain'], over: ['politics', 'land'], won: 'Peru and Gran Colombia' },
-    painting: { search: ['Martín Tovar y Tovar Batalla de Ayacucho', 'Batalla de Ayacucho painting'], artist: 'Martín Tovar y Tovar', title: 'The Battle of Ayacucho', year: 'Late 19th century' },
+    painting: { file: 'File:Batalla de Ayacucho by Martín Tovar y Tovar (1827 - 1902).jpg', artist: 'Martín Tovar y Tovar', title: 'The Battle of Ayacucho', year: 'Late 19th century', checked: true },
   },
   {
     id: 'gettysburg', year: 1863, lane: 'battles', tier: 'major', category: 'war',
@@ -535,7 +535,7 @@ export const BATTLES = [
     refs: 'The War of the Rebellion: Official Records',
     summary: 'Robert E. Lee takes the war into Pennsylvania. On the third day some twelve thousand of his men walk across open fields into the Union guns. He retreats, and that November Lincoln comes to speak over the graves.',
     battle: { sides: ['United States (Union)', 'Confederate States'], over: ['politics', 'land'], won: 'United States (Union)' },
-    painting: { search: ['Thure de Thulstrup Battle of Gettysburg'], artist: 'Thure de Thulstrup', title: 'The Battle of Gettysburg', year: '1887' },
+    painting: { file: 'File:Thure de Thulstrup - L. Prang and Co. - Battle of Gettysburg - Restoration by Adam Cuerden.jpg', artist: 'Thure de Thulstrup', title: 'The Battle of Gettysburg', year: '1887', checked: true },
   },
   {
     id: 'isandlwana', year: 1879, lane: 'battles', tier: 'minor', category: 'war',
@@ -544,7 +544,7 @@ export const BATTLES = [
     refs: 'Zulu and British survivors’ accounts; Court of Inquiry, 1879',
     summary: 'Eleven days after Britain invades Zululand, a Zulu army appears where nobody expected it. It closes round the camp below Isandlwana hill, and over 1,300 British and colonial troops die. Britain sends a bigger army.',
     battle: { sides: ['Zulu Kingdom', 'Britain and Natal'], over: ['land', 'politics'], won: 'Zulu Kingdom' },
-    painting: { search: ['Charles Edwin Fripp Battle of Isandlwana'], artist: 'Charles Edwin Fripp', title: 'The Battle of Isandlwana', year: '1885' },
+    painting: { file: 'File:Charles Edwin Fripp (1854-1906) - The Battle of Isandlwana, 22 January 1879 - NAM. 1960-11-182 - National Army Museum.jpg', artist: 'Charles Edwin Fripp', title: 'The Battle of Isandlwana', year: '1885', mode: 'soft', checked: true },
   },
   {
     id: 'adwa', year: 1896, lane: 'battles', tier: 'major', category: 'war',
@@ -553,6 +553,6 @@ export const BATTLES = [
     refs: 'The Treaty of Wuchale, 1889; Augustus Wylde, Modern Abyssinia, 1901',
     summary: 'Italy says a treaty makes Ethiopia its protectorate; the Amharic text says no such thing. Emperor Menelik and Empress Taytu bring an army from every province and crush the invaders. Italy has to recognise Ethiopia’s independence.',
     battle: { sides: ['Ethiopia', 'Italy'], over: ['land', 'politics'], won: 'Ethiopia' },
-    painting: { search: ['Battle of Adwa Ethiopian painting', 'Battle of Adwa painting Saint George', 'Battle of Adwa tapestry'], artist: 'Ethiopian painter', title: 'The Battle of Adwa', year: '20th century' },
+    painting: { file: 'File:Ethiopian painting, Battle of Adwa, 1896.jpg', artist: 'Ethiopian painter', title: 'The Battle of Adwa', year: '20th century', mode: 'soft', checked: true },
   },
 ];

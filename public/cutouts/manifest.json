@@ -118,7 +118,7 @@
   "date": "circa 1940date QS:P571,+1940-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Ethiopian painting, Battle of Adwa, 1896.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_painting,_Battle_of_Adwa,_1896.jpg",
   "painting": "paintings/adwa.jpg",
   "size": [
@@ -358,7 +358,7 @@
   "date": "1878date QS:P571,+1878-00-00T00:00:00Z/9",
   "file": "File:Chlebowski-Bajazyt w niewoli.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Chlebowski-Bajazyt_w_niewoli.jpg",
   "painting": "paintings/ankara.jpg",
   "size": [
@@ -790,7 +790,7 @@
   "date": "",
   "file": "File:Batalla de Ayacucho by Martín Tovar y Tovar (1827 - 1902).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Batalla_de_Ayacucho_by_Mart%C3%ADn_Tovar_y_Tovar_(1827_-_1902).jpg",
   "painting": "paintings/ayacucho.jpg",
   "size": [
@@ -870,7 +870,7 @@
   "date": "13 July 2007 (original upload date)",
   "file": "File:Muhammad at Badr.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Muhammad_at_Badr.jpg",
   "painting": "paintings/badr.jpg",
   "size": [
@@ -1174,7 +1174,7 @@
   "date": "1822date QS:P571,+1822-00-00T00:00:00Z/9",
   "file": "File:Battle of Borodino.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Borodino.jpg",
   "painting": "paintings/borodino.jpg",
   "size": [
@@ -1398,7 +1398,7 @@
   "date": "circa 1920-1927",
   "file": "File:La Captura de Atahualpa - Juan Lepiani 1920s.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:La_Captura_de_Atahualpa_-_Juan_Lepiani_1920s.png",
   "painting": "paintings/cajamarca.jpg",
   "size": [
@@ -1590,7 +1590,7 @@
   "date": "1869",
   "file": "File:De Neuville - The Huns at the Battle of Chalons.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:De_Neuville_-_The_Huns_at_the_Battle_of_Chalons.jpg",
   "painting": "paintings/catalaunian.jpg",
   "size": [
@@ -2070,7 +2070,7 @@
   "date": "2018-07-31",
   "file": "File:Tetradrachm of Philip V of Macedon.jpg",
   "license": "CC BY-SA 2.5",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Tetradrachm_of_Philip_V_of_Macedon.jpg",
   "painting": "paintings/cynoscephalae.jpg",
   "size": [
@@ -2886,7 +2886,7 @@
   "date": "Qing Dynasty (1644-1912)",
   "file": "File:Xiang Yu.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Xiang_Yu.png",
   "painting": "paintings/gaixia.jpg",
   "size": [
@@ -2918,7 +2918,7 @@
   "date": "2013-11-09",
   "file": "File:Charles Le Brun Bataille d'Arbelles.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Charles_Le_Brun_Bataille_d%27Arbelles.jpg",
   "painting": "paintings/gaugamela.jpg",
   "size": [
@@ -2982,7 +2982,7 @@
   "date": "1887date QS:P571,+1887-00-00T00:00:00Z/9",
   "file": "File:Thure de Thulstrup - L. Prang and Co. - Battle of Gettysburg - Restoration by Adam Cuerden.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of_Gettysburg_-_Restoration_by_Adam_Cuerden.jpg",
   "painting": "paintings/gettysburg.jpg",
   "size": [
@@ -3206,7 +3206,7 @@
   "date": "1878date QS:P571,+1878-00-00T00:00:00Z/9",
   "file": "File:Jan Matejko, Bitwa pod Grunwaldem.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Jan_Matejko,_Bitwa_pod_Grunwaldem.jpg",
   "painting": "paintings/grunwald.jpg",
   "size": [
@@ -3622,7 +3622,7 @@
   "date": "1665date QS:P571,+1665-00-00T00:00:00Z/9",
   "file": "File:Charles Le Brun - Alexander and Porus - WGA12530.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Charles_Le_Brun_-_Alexander_and_Porus_-_WGA12530.jpg",
   "painting": "paintings/hydaspes.jpg",
   "size": [
@@ -3686,7 +3686,7 @@
   "date": "0100",
   "file": "File:Seleukos I Nikator Bronze Roman 100BCE-100CE Museo Archeologico Nazionale Naples AN 5590 1.jpg",
   "license": "CC BY 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Seleukos_I_Nikator_Bronze_Roman_100BCE-100CE_Museo_Archeologico_Nazionale_Naples_AN_5590_1.jpg",
   "painting": "paintings/ipsus.jpg",
   "size": [
@@ -3766,7 +3766,7 @@
   "date": "1885",
   "file": "File:Charles Edwin Fripp (1854-1906) - The Battle of Isandlwana, 22 January 1879 - NAM. 1960-11-182 - National Army Museum.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Charles_Edwin_Fripp_(1854-1906)_-_The_Battle_of_Isandlwana,_22_January_1879_-_NAM._1960-11-182_-_National_Army_Museum.jpg",
   "painting": "paintings/isandlwana.jpg",
   "size": [
@@ -4102,7 +4102,7 @@
   "date": "2022-04-02 07:39:25",
   "file": "File:Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 74-76 HDR.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Rams%C3%A9s_II,_Abu_Simbel,_Egipto,_2022-04-02,_DD_74-76_HDR.jpg",
   "painting": "paintings/kadesh.jpg",
   "size": [
@@ -4166,7 +4166,7 @@
   "date": "between 1868 and 1933date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1868-00-00T00:00:00Z/9,P1326,+1933-00-00T00:00:00Z/9Iran,Isfahan",
   "file": "File:Brooklyn Museum - Battle of Karbala - Abbas Al-Musavi - cropped.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Battle_of_Karbala_-_Abbas_Al-Musavi_-_cropped.jpg",
   "painting": "paintings/karbala.jpg",
   "size": [
@@ -4278,7 +4278,7 @@
   "date": "1870date QS:P571,+1870-00-00T00:00:00Z/9",
   "file": "File:Battle of Kosovo, Adam Stefanović, 1870.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Kosovo,_Adam_Stefanovi%C4%87,_1870.jpg",
   "painting": "paintings/kosovo.jpg",
   "size": [
@@ -4342,7 +4342,7 @@
   "date": "1849 (Salon [1])",
   "file": "File:Dmitry Donskoy in the Battle of Kulikovo.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Dmitry_Donskoy_in_the_Battle_of_Kulikovo.jpg",
   "painting": "paintings/kulikovo.jpg",
   "size": [
@@ -4406,7 +4406,7 @@
   "date": "1864date QS:P571,+1864-00-00T00:00:00Z/9",
   "file": "File:Batalla de las Navas de Tolosa, por Francisco van Halen.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Batalla_de_las_Navas_de_Tolosa,_por_Francisco_van_Halen.jpg",
   "painting": "paintings/las-navas.jpg",
   "size": [
@@ -4502,7 +4502,7 @@
   "date": "1457",
   "file": "File:Lechfeld 955 Hektor Mülich 1457.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lechfeld_955_Hektor_M%C3%BClich_1457.jpg",
   "painting": "paintings/lechfeld.jpg",
   "size": [
@@ -4534,7 +4534,7 @@
   "date": "16th centurydate QS:P,+1550-00-00T00:00:00Z/7",
   "file": "File:H. Letter (active late 16th C) - The Battle of Lepanto, 7 October 1571 - BHC0261 - National Maritime Museum.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:H._Letter_(active_late_16th_C)_-_The_Battle_of_Lepanto,_7_October_1571_-_BHC0261_-_National_Maritime_Museum.jpg",
   "painting": "paintings/lepanto.jpg",
   "size": [
@@ -5046,7 +5046,7 @@
   "date": "2024-10-26 12:51:43",
   "file": "File:Budapest, Hungarian National Gallery, Bertalan Székely, the discovery of the corpse of King Louis II.jpg",
   "license": "CC BY 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Budapest,_Hungarian_National_Gallery,_Bertalan_Sz%C3%A9kely,_the_discovery_of_the_corpse_of_King_Louis_II.jpg",
   "painting": "paintings/mohacs.jpg",
   "size": [
@@ -5062,7 +5062,7 @@
   "date": "1488date QS:P571,+1488-00-00T00:00:00Z/9",
   "file": "File:Thuróczy krónika - A tatárjárás.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Thur%C3%B3czy_kr%C3%B3nika_-_A_tat%C3%A1rj%C3%A1r%C3%A1s.jpg",
   "painting": "paintings/mohi.jpg",
   "size": [
@@ -5526,7 +5526,7 @@
   "date": "circa 1886-1890",
   "file": "File:Lenepveu, Jeanne d'Arc au siège d'Orléans.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lenepveu,_Jeanne_d%27Arc_au_si%C3%A8ge_d%27Orl%C3%A9ans.jpg",
   "painting": "paintings/orleans.jpg",
   "size": [
@@ -5606,7 +5606,7 @@
   "date": "1598",
   "file": "File:Battle of Panipat (20 April 1526). Baburnama of 1598.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Panipat_(20_April_1526)._Baburnama_of_1598.jpg",
   "painting": "paintings/panipat.jpg",
   "size": [
@@ -5862,7 +5862,7 @@
   "date": "between 1455 and 1460date QS:P,+1450-00-00T00:00:00Z/7,P1319,+1455-00-00T00:00:00Z/9,P1326,+1460-00-00T00:00:00Z/9",
   "file": "File:Apollonio di Giovanni - The Battle of Pharsalus and the Death of Pompey - 1974.394 - Art Institute of Chicago.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Apollonio_di_Giovanni_-_The_Battle_of_Pharsalus_and_the_Death_of_Pompey_-_1974.394_-_Art_Institute_of_Chicago.jpg",
   "painting": "paintings/pharsalus.jpg",
   "size": [
@@ -5878,7 +5878,7 @@
   "date": "between 1649 and 1677date QS:P571,+1650-00-00T00:00:00Z/7,P1319,+1649-00-00T00:00:00Z/9,P1326,+1677-00-00T00:00:00Z/9",
   "file": "File:Pauwels Casteels - The Death of Brutus and Cassius at the Battle of Philippi.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Pauwels_Casteels_-_The_Death_of_Brutus_and_Cassius_at_the_Battle_of_Philippi.jpg",
   "painting": "paintings/philippi.jpg",
   "size": [
@@ -5910,7 +5910,7 @@
   "date": "circa 1760date QS:P571,+1760-00-00T00:00:00Z/9,P1480,Q5727902",
   "file": "File:Lord Clive meeting with Mir Jafar after the Battle of Plassey.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg",
   "painting": "paintings/plassey.jpg",
   "size": [
@@ -5958,7 +5958,7 @@
   "date": "between 1717 and 1718date QS:P,+1717-00-00T00:00:00Z/8,P1319,+1717-00-00T00:00:00Z/9,P1326,+1718-00-00T00:00:00Z/9",
   "file": "File:Battle of Poltava 1709.PNG",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Poltava_1709.PNG",
   "painting": "paintings/poltava.jpg",
   "size": [
@@ -6022,7 +6022,7 @@
   "date": "1789date QS:P571,+1789-00-00T00:00:00Z/9",
   "file": "File:The Triumph of Aemilius Paulus MET DT11657.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Triumph_of_Aemilius_Paulus_MET_DT11657.jpg",
   "painting": "paintings/pydna.jpg",
   "size": [
@@ -6134,7 +6134,7 @@
   "date": "2026-07-12",
   "file": "File:The Kurkh Stela of Shalmaneser III, 852 BCE, Kurkh, British Museum.jpg",
   "license": "CC BY-SA 4.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Kurkh_Stela_of_Shalmaneser_III,_852_BCE,_Kurkh,_British_Museum.jpg",
   "painting": "paintings/qarqar.jpg",
   "size": [
@@ -6822,7 +6822,7 @@
   "date": "The late Edo Era (19th centurydate QS:P,+1850-00-00T00:00:00Z/7)",
   "file": "File:Sekigahara Kassen Byōbu-zu (Gifu History Museum).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Sekigahara_Kassen_By%C5%8Dbu-zu_(Gifu_History_Museum).jpg",
   "painting": "paintings/sekigahara.jpg",
   "size": [
@@ -7398,7 +7398,7 @@
   "date": "2008-08-23 15:52:56",
   "file": "File:Tang Sancai Horse and Rider 02.jpg",
   "license": "CC0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Tang_Sancai_Horse_and_Rider_02.jpg",
   "painting": "paintings/talas.jpg",
   "size": [
@@ -7430,7 +7430,7 @@
   "date": "1920s",
   "file": "File:The last stand of Rajputs against Muhammadans.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_last_stand_of_Rajputs_against_Muhammadans.jpg",
   "painting": "paintings/tarain.jpg",
   "size": [
@@ -7462,7 +7462,7 @@
   "date": "second half of 17th centurydate QS:P571,+1650-00-00T00:00:00Z/7",
   "file": "File:The Conquest of Tenochtitlan.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Conquest_of_Tenochtitlan.jpg",
   "painting": "paintings/tenochtitlan.jpg",
   "size": [
@@ -7622,7 +7622,7 @@
   "date": "2006-09-24",
   "file": "File:Lagos46 kopie.jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Lagos46_kopie.jpg",
   "painting": "paintings/three-kings.jpg",
   "size": [
@@ -7670,7 +7670,7 @@
   "date": "1837date QS:P571,+1837-00-00T00:00:00Z/9",
   "file": "File:Steuben - Bataille de Poitiers.png",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Steuben_-_Bataille_de_Poitiers.png",
   "painting": "paintings/tours.jpg",
   "size": [
@@ -7686,7 +7686,7 @@
   "date": "1922-07-27",
   "file": "File:The Battle of Towton by Richard Caton Woodville (cropped).jpg",
   "license": "Public domain",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:The_Battle_of_Towton_by_Richard_Caton_Woodville_(cropped).jpg",
   "painting": "paintings/towton.jpg",
   "size": [
@@ -8198,7 +8198,7 @@
   "date": "2013-01-31 02:34",
   "file": "File:Boudica statue, Westminster (8433726848).jpg",
   "license": "CC BY 2.0",
-  "match": "search",
+  "match": "exact",
   "page": "https://commons.wikimedia.org/wiki/File:Boudica_statue,_Westminster_(8433726848).jpg",
   "painting": "paintings/watling-street.jpg",
   "size": [
