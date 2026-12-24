@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { CONTACT } from '../../src/data/site.js';
 import { renderPages, EVENTS, LANES, LANE_PAGES, manifest } from './render.js';
 
 const THUMB = 640; // wide enough for a phone's hero image
@@ -27,6 +28,7 @@ export function studyPages({ site }) {
     transformIndexHtml(html) {
       return html
         .replaceAll('%SITE%', site)
+        .replaceAll('%CONTACT%', CONTACT)
         .replace('%LANE_LINKS%', LANES.map((l) => `<a href="timeline/${l.id}/">${LANE_PAGES[l.id].title}</a>`).join(''));
     },
     async generateBundle() {
@@ -38,7 +40,7 @@ export function studyPages({ site }) {
       server.middlewares.use(async (req, res, next) => {
         const path = req.url.split('?')[0].slice(1);
         const key = path.endsWith('/') ? `${path}index.html` : path;
-        if (!/^(study|events|timeline|trade|thumbs)\/|^(pages\.css|sitemap\.xml)$/.test(key)) return next();
+        if (!/^(study|events|timeline|trade|videos|thumbs)\/|^(pages\.css|sitemap\.xml)$/.test(key)) return next();
         try {
           files ||= buildFiles(site);
           const body = (await files)[key];
