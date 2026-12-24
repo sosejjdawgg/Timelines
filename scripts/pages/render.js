@@ -11,6 +11,7 @@ import { creditFor } from '../../src/credit.js';
 import { CATEGORIES, DATING, DATING_MEANS } from '../../src/data/categories.js';
 import { sameTime, undated } from '../../src/sametime.js';
 import { ROUTES, KINDS as ROUTE_KINDS, wayOf } from '../../src/data/routes.js';
+import { CONTACT, VIDEOS } from '../../src/data/site.js';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('public/cutouts/manifest.json', root)));
@@ -36,6 +37,9 @@ function licenceUrl(name) {
   const cc = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(name || '');
   return LICENCES[name] || (cc ? `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/` : undefined);
 }
+
+// the navigation bar's pages; the brand beside them leads to the 3D board
+const NAV = [['Study', 'study/'], ['Trade routes', 'trade/'], ['Videos', 'videos/']];
 
 function page({ site, path, title, heading, description, image, imageAlt, type = 'article', crumbs, body, data = [] }) {
   const up = '../'.repeat(path.split('/').length - 1);
@@ -73,13 +77,14 @@ function page({ site, path, title, heading, description, image, imageAlt, type =
 <body>
 <header class="top">
 <a class="brand" href="${up}">Timelines</a>
-<nav aria-label="Site"><a href="${up}study/">Study<span class="wide"> guides</span></a><a href="${up}trade/">Trade routes</a><a href="${up}">3D timeline</a></nav>
+<nav aria-label="Site">${NAV.map(([name, to]) => `<a href="${up}${to}"${path.startsWith(to) ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<a href="#contact">Contact</a><a href="${up}#settings">Settings</a></nav>
 </header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([n, p]) => `<a href="${up}${p}">${esc(n)}</a>`).join('<span aria-hidden="true"> / </span>')}</nav>
 ${body(up)}
 </main>
 <footer class="foot">
+<p class="contact" id="contact">Contact me: <a href="mailto:${CONTACT}?subject=Timelines">${CONTACT}</a></p>
 <nav aria-label="Civilisations">${LANES.map((l) => `<a href="${up}timeline/${l.id}/">${esc(l.name)}</a>`).join('')}</nav>
 <p>Paintings are public domain or Creative Commons, from Wikimedia Commons. Each page credits its own.</p>
 </footer>
@@ -351,11 +356,31 @@ function studyIndex(site) {
   });
 }
 
+function videosPage(site) {
+  const title = 'Videos';
+  const description = 'Watch the Timelines trailer: a free 3D history timeline of eight civilisations, from the Bible, Rome and China to the Islamic world.';
+  return page({
+    site, path: 'videos/', title: 'Videos: watch the Timelines trailer | Timelines', heading: title, description, type: 'website',
+    image: 'og.jpg', imageAlt: 'The Timelines 3D board with painted scenes', crumbs: [],
+    data: VIDEOS.map((v) => ({
+      '@type': 'VideoObject', name: v.title, description: v.summary, duration: v.duration, uploadDate: v.published,
+      thumbnailUrl: site + v.poster, contentUrl: site + v.src,
+    })),
+    body: (up) => `<h1 class="sr-only">${title}</h1>
+${VIDEOS.map((v) => `<article class="video" id="${v.id}">
+<video src="${up}${v.src}" poster="${up}${v.poster}" width="${v.width}" height="${v.height}" controls playsinline preload="metadata" aria-label="${esc(v.title)}"></video>
+<div><h2>${esc(v.title)}</h2><p class="aside">${esc(v.note)}</p><p>${esc(v.summary)}</p>
+<p class="acts"><a class="go" href="${up}">Open the timeline</a> <a href="${up}${v.src}" download="${esc(v.file)}">Download the video</a></p></div>
+</article>`).join('\n')}`,
+  });
+}
+
 /** Every page as { 'path/index.html': html }, plus the sitemap. */
 export function renderPages(site, sizes) {
   const out = {};
-  const urls = [{ path: '' }, { path: 'study/' }, { path: 'trailer/' }];
+  const urls = [{ path: '' }, { path: 'study/' }, { path: 'videos/' }, { path: 'trailer/' }];
   out['study/index.html'] = studyIndex(site);
+  out['videos/index.html'] = videosPage(site);
   for (const g of GUIDES) { out[`study/${g.id}/index.html`] = guidePage(g, site, sizes); urls.push({ path: `study/${g.id}/` }); }
   for (const l of LANES) { out[`timeline/${l.id}/index.html`] = lanePage(l, site, sizes); urls.push({ path: `timeline/${l.id}/` }); }
   out['trade/index.html'] = tradeIndex(site);

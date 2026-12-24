@@ -46,9 +46,12 @@
 
 
     <div class="lanes" id="lanes"></div>
-    <nav class="topbar" aria-label="Menus">
+    <nav class="topbar" aria-label="Main">
+      <span class="topbar-brand" aria-hidden="true">Timelines</span>
       <button class="top-btn" id="filterBtn" aria-expanded="false" aria-controls="filterMenu">Filter</button>
       <button class="top-btn" id="studyBtn" aria-expanded="false" aria-controls="studyMenu">Study</button>
+      <a class="top-btn" href="videos/">Videos</a>
+      <button class="top-btn" id="contactBtn" aria-expanded="false" aria-controls="contactMenu">Contact<span class="wide">&nbsp;me</span></button>
       <button class="top-btn" id="settingsBtn" aria-expanded="false" aria-controls="settings">Settings</button>
     </nav>
     <section class="panel filter" id="filterMenu" hidden role="dialog" aria-label="Filter">
@@ -62,6 +65,10 @@
       <button class="menu-item" id="storyBtn" type="button" aria-expanded="false" aria-controls="story"><span class="mi-name">Read the story</span><span class="mi-note">every scene in order, with its sources</span></button>
       <a class="menu-item" href="study/"><span class="mi-name">Study guides</span><span class="mi-note">essay questions, a page for every event, citations</span></a>
       <a class="menu-item" href="trade/"><span class="mi-name">Trade routes</span><span class="mi-note">what crossed between civilisations, and when</span></a>
+    </section>
+    <section class="panel menu" id="contactMenu" hidden role="dialog" aria-label="Contact me">
+      <a class="menu-item" href="mailto:%CONTACT%?subject=Timelines"><span class="mi-name">Send me an email</span><span class="mi-note">a correction, an idea for a lane, or anything else</span></a>
+      <button class="menu-item" id="contactCopy" type="button"><span class="mi-name">Copy the address</span><span class="mi-note" id="contactNote" role="status">%CONTACT%</span></button>
     </section>
     <section class="story" id="story" hidden role="dialog" aria-label="The story in order">
       <header class="story-bar">

@@ -845,7 +845,7 @@ for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstar
   window.addEventListener(type, wake, { capture: true, passive: true });
 }
 function crawl(dt) {
-  const busy = reading() || !document.getElementById('settings').hidden || drag || scrubbing;
+  const busy = reading() || menuOpen() || drag || scrubbing;
   if (!idle && !busy && performance.now() - lastInput > IDLE_MS) {
     idle = true;
     document.body.classList.add('idle');
@@ -1273,7 +1273,8 @@ function applyFilter() {
 applyLanes();
 
 // Only one of the top bar's menus is open at a time.
-const MENUS = { filterBtn: 'filterMenu', studyBtn: 'studyMenu', settingsBtn: 'settings' };
+const MENUS = { filterBtn: 'filterMenu', studyBtn: 'studyMenu', contactBtn: 'contactMenu', settingsBtn: 'settings' };
+const menuOpen = () => Object.values(MENUS).some((id) => !document.getElementById(id).hidden);
 function closeOtherMenus(keep) {
   for (const [btn, menu] of Object.entries(MENUS)) {
     if (btn === keep) continue;
@@ -1578,23 +1579,39 @@ function offerLow() {
   document.getElementById('perfKeep').onclick = hideOffer;
 }
 function hideOffer() { document.getElementById('perfOffer').hidden = true; }
-// Study: a small menu holding the story reader and the study pages
-{
-  const btn = document.getElementById('studyBtn');
-  const menu = document.getElementById('studyMenu');
+// Study, a small menu holding the story reader and the study pages; and Contact
+for (const id of ['studyBtn', 'contactBtn']) {
+  const btn = document.getElementById(id);
+  const menu = document.getElementById(MENUS[id]);
   const open = (v) => {
     menu.hidden = !v;
     btn.setAttribute('aria-expanded', String(v));
     if (v) {
-      closeOtherMenus('studyBtn');
+      closeOtherMenus(id);
       menu.querySelector('.menu-item')?.focus();
     }
   };
   btn.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
   menu.addEventListener('pointerdown', (e) => e.stopPropagation());
-  document.getElementById('storyBtn').addEventListener('click', () => open(false));
-  window.addEventListener('pointerdown', () => { if (!menu.hidden) open(false); });
+  if (id === 'studyBtn') document.getElementById('storyBtn').addEventListener('click', () => open(false));
+  window.addEventListener('pointerdown', (e) => { if (!menu.hidden && !btn.contains(e.target)) open(false); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+}
+{
+  const note = document.getElementById('contactNote');
+  const address = note.textContent;
+  let back;
+  document.getElementById('contactCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(address); note.textContent = 'Copied'; } catch { note.textContent = `Couldn’t copy. It is ${address}`; }
+    clearTimeout(back);
+    back = setTimeout(() => { note.textContent = address; }, 2500);
+  };
+}
+// The study pages' Settings link comes here with #settings: open the panel, then tidy the address
+// so that a reload doesn't open it again.
+if (linkKind === 'settings') {
+  document.getElementById('settingsBtn').click();
+  history.replaceState(null, '', location.pathname + location.search);
 }
 function declutterMarks() {
   let lastRight = -Infinity;
