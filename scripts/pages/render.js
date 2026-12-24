@@ -358,9 +358,9 @@ function studyIndex(site) {
 
 function videosPage(site) {
   const title = 'Videos';
-  const description = 'Watch the Timelines trailer: a free 3D history timeline of eight civilisations, from the Bible, Rome and China to the Islamic world.';
+  const description = 'Watch the trailer. Pull yourself through eight civilisations in 3D, step inside the paintings, and see what the rest of the world was doing at the same moment.';
   return page({
-    site, path: 'videos/', title: 'Videos: watch the Timelines trailer | Timelines', heading: title, description, type: 'website',
+    site, path: 'videos/', title: 'See history happen side by side: the Timelines trailer', heading: title, description, type: 'website',
     image: 'og.jpg', imageAlt: 'The Timelines 3D board with painted scenes', crumbs: [],
     data: VIDEOS.map((v) => ({
       '@type': 'VideoObject', name: v.title, description: v.summary, duration: v.duration, uploadDate: v.published,

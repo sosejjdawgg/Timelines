@@ -5,8 +5,8 @@ export const CONTACT = 'jamscoot22@gmail.com'; // public: shown on every page
 export const VIDEOS = [
   {
     id: 'trailer',
-    title: 'Travel through history in 3D',
-    summary: 'Eight civilisations side by side, from the birth of Jesus to Tang China and the first caliphs: how the timeline moves, and what opens when you tap a scene.',
+    title: 'See history happen side by side',
+    summary: 'Pull yourself through the ages, step inside the paintings, and discover what the rest of the world was doing at the same moment.',
     note: '68 seconds, with music and on-screen captions',
     src: 'trailer/timelines-trailer.mp4?v=3',
     poster: 'trailer/poster.jpg?v=3',
