@@ -1,0 +1,41 @@
+name: Painting depth
+
+# For the experimental version at /next/. Makes a depth picture for any painting that has none.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['public/paintings/**', 'scripts/depth/**', '.github/workflows/depth.yml']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated event ids to redo (blank = only missing ones)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: depth-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install onnxruntime huggingface_hub pillow numpy
+      - run: python scripts/depth/make_depth.py
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/depth
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Add painting depth"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

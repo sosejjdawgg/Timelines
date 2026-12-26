@@ -53,3 +53,14 @@ The build also writes plain HTML pages that search engines and students can read
 - To download a painting again and redo its cut-out, add its id to `scripts/cutouts/redo.txt` and push.
 - Cut-outs are touched up automatically (`scripts/cutouts/touchup.py`): stray fragments are dropped, pin-holes filled and edges smoothed.
 - A painting entry can set `crop: [x, y, w, h]` (fractions) to focus on one part, or `mode: 'soft'` for a feathered edge instead of a cut-out (good for landscapes and crowds).
+
+## Timelines Next (experiment)
+
+`/next/` is a separate, experimental version: the same events set on a globe, with paintings the reader can step inside. It is built from `next/index.html` and `src/next/`, reads the same event data, and changes nothing in the main app. It is not linked from the main site and asks search engines to leave it out.
+
+- `src/next/places.js`: where each event happened, and how sure that is. A new event is left off the globe until it has a line here.
+- `src/next/threads.js`: chains of scenes, with how one led to the next, how sure that is, and sources.
+- `src/next/crossings.js`: where each trade route starts and ends.
+- `npm run check:next` names anything missing. It is not part of the build, so the experiment can't hold up the main site.
+- `public/depth/`: how near each part of a painting is, made by `scripts/depth/make_depth.py`. For new paintings, run the **Painting depth** workflow. A painting without one is shown flat.
+- `scripts/next/make_map.py` drew the map in `public/next/`.

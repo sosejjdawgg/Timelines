@@ -8,6 +8,7 @@
     "prebuild": "npm run check",
     "build": "vite build",
     "preview": "vite preview",
+    "check:next": "node scripts/next/check.mjs",
     "check:narratives": "node scripts/narratives/check.mjs --coverage"
   },
   "repository": {
