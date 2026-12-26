@@ -1642,6 +1642,9 @@ function eraAt(bands, year) {
   return b ? b.name : '';
 }
 
+let readingFor = 0; // seconds an event page has been open
+window.addEventListener('resize', () => { readingFor = 0; });
+
 // ── Detail view ───────────────────────────────────────────────────
 const detail = createDetail({
   events: items.map((i) => i.ev),
@@ -1649,6 +1652,7 @@ const detail = createDetail({
   base: BASE,
   getManifest: () => manifest,
   isShown: isLit,
+  getRatio: () => Math.min(window.devicePixelRatio || 1, Q().pr),
   onRoute: (route, ev) => crossing.open(route, ev),
   onShow: (ev) => {
     const it = items.find((i) => i.ev === ev);
@@ -2232,7 +2236,9 @@ function frame() {
   sky.update(dt, camera, skyDragging);
   const horizonUv = THREE.MathUtils.clamp((horizonNdc + 1) / 2, 0.2, 0.95);
   lightPos.set(0.5 + (star ? 0 : 0), horizonUv + 0.01);
-  cinema.render({
+  // while an event is being read the board, once settled, holds its last frame and leaves the painting the work
+  readingFor = detail.isOpen() ? readingFor + dt : 0;
+  if (readingFor < 2) cinema.render({
     draw: () => {
       renderer.clear();
       sky.render();

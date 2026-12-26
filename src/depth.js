@@ -1,4 +1,4 @@
-// Stepping inside a painting. A depth picture (public/depth) says how near each part is, so the
+// A painting with depth, for the event page (src/painting.js) and for /next/. A depth picture (public/depth) says how near each part is, so the
 // figures can stand clear of what is behind them as the reader moves, and a lamp can be held to them.
 import * as THREE from 'three';
 
@@ -13,7 +13,10 @@ const TINT = { // the light each kind of account is told in
   polemic: [1.16, 0.78, 0.62, 0.7],
 };
 
-export function createInside({ base, manifest, calm }) {
+/** frame: 'page' fills the screen and melts into the words beside it; 'hero' fills the picture box of
+ *  an event page, and is see-through where the painting doesn't reach. */
+export function createDepth({ base, getManifest, calm, frame = 'page' }) {
+  const hero = frame === 'hero';
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const loader = new THREE.TextureLoader();
@@ -25,7 +28,7 @@ export function createInside({ base, manifest, calm }) {
     uCentre: { value: new THREE.Vector2(0.5, 0.5) }, uHalf: { value: new THREE.Vector2(0.5, 0.5) },
     uEye: { value: new THREE.Vector2() }, uOpen: { value: 0 }, uTime: { value: 0 }, uDolly: { value: 0 },
     uLamp: { value: new THREE.Vector2(0.5, 0.6) }, uTint: { value: new THREE.Vector4(1, 1, 1, 0) },
-    uTexel: { value: new THREE.Vector2(1 / 512, 1 / 512) }, uWide: { value: 0 }, uDeep: { value: 0.15 }, uAspect: { value: 1 },
+    uTexel: { value: new THREE.Vector2(1 / 512, 1 / 512) }, uWide: { value: 0 } /* 0 words below, 1 words beside, 2 no words */, uDeep: { value: 0.15 }, uAspect: { value: 1 },
   };
   const SHARED = /* glsl */ `
 uniform vec4 uRect;
@@ -47,6 +50,11 @@ varying vec2 vS;
 ${SHARED}
 float near(vec2 p) { return texture2D(uDepth, clamp(p, 0.004, 0.996)).r; }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
 void main() {
   vec2 p = onPicture(vS);
   // walk from the front of the scene to the back until something is met
@@ -75,21 +83,26 @@ void main() {
   vec3 light = vec3(0.50, 0.52, 0.58) + vec3(1.0, 0.86, 0.66) * glow * 0.86;
   vec3 plain = col;
   col *= light;
+  vec3 over75 = max(col - 0.75, 0.0); // pale skies and paper keep their tone under the lamp
+  col = min(col, 0.75) + 0.25 * (1.0 - exp(-over75 * 3.2));
   float grey = dot(col, vec3(0.3, 0.59, 0.11));
   col = mix(col, mix(col, vec3(grey), 0.45) * uTint.rgb, uTint.a);
 
   // the scene comes out of the dark nearest first
-  float dawn = smoothstep(0.0, 0.34, uOpen * 1.45 - (1.0 - z) * 0.75 - 0.12 * hash(floor(q * 240.0)));
+  float dawn = smoothstep(0.0, 0.34, uOpen * 1.45 - (1.0 - z) * 0.75 - 0.16 * noise(q * 9.0));
   col *= dawn;
   col += vec3(1.0, 0.70, 0.32) * dawn * (1.0 - dawn) * 0.55 * plain;
 
   // melt into the page where the words are
-  float fade = uWide > 0.5 ? 1.0 - smoothstep(uRect.z - 0.34, uRect.z - 0.02, vS.x) : smoothstep(uRect.y, uRect.y + 0.42, vS.y);
+  float fade = uWide > 1.5 ? 1.0 : uWide > 0.5 ? 1.0 - smoothstep(uRect.z - 0.34, uRect.z - 0.02, vS.x) : smoothstep(uRect.y, uRect.y + 0.42, vS.y);
   col *= fade;
   col *= 1.0 - 0.35 * pow(length(vS * vec2(0.62, 0.55)), 3.0);
   col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.028;
   vec3 page = vec3(0.027, 0.039, 0.072);
-  gl_FragColor = vec4(max(col, 0.0) + page * (1.0 - fade * dawn), smoothstep(0.0, 0.25, uOpen));
+  if (uWide > 1.5) {
+    vec2 side = smoothstep(vec2(0.0), vec2(0.03), min(vS - uRect.xy, uRect.zw - vS) + step(1.0, abs(uRect.xy)) * 0.03);
+    gl_FragColor = vec4(max(col, 0.0), dawn * side.x * side.y);
+  } else gl_FragColor = vec4(max(col, 0.0) + page * (1.0 - fade * dawn), smoothstep(0.0, 0.25, uOpen));
 }`,
   }));
   scene.add(quad);
@@ -115,12 +128,12 @@ void main() {
   s = mod(s + 1.0, 2.0) - 1.0;
   vec2 q = slide(onPicture(s - uEye * z * 0.5), z);
   float hidden = smoothstep(0.0, 0.08, texture2D(uDepth, clamp(q, 0.0, 1.0)).r - z);
-  float edge = uWide > 0.5 ? smoothstep(uRect.z - 0.1, uRect.z - 0.5, s.x) : smoothstep(uRect.y + 0.1, uRect.y + 0.5, s.y);
+  float edge = uWide > 1.5 ? 0.7 : uWide > 0.5 ? smoothstep(uRect.z - 0.1, uRect.z - 0.5, s.x) : smoothstep(uRect.y + 0.1, uRect.y + 0.5, s.y);
   vA = (1.0 - hidden) * edge * uOpen * (0.25 + 0.5 * z) * (0.6 + 0.4 * sin(uTime * 0.9 + position.x * 40.0));
   gl_Position = vec4(s, 0.0, 1.0);
   gl_PointSize = uPx * (1.5 + z * z * 5.0);
 }`,
-      fragmentShader: 'varying float vA; void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(1.0, 0.84, 0.58) * pow(max(1.0 - r, 0.0), 1.6) * vA, 1.0); }',
+      fragmentShader: 'varying float vA; void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(1.0, 0.84, 0.58, pow(max(1.0 - r, 0.0), 1.6) * vA); }',
     }));
     dust.frustumCulled = false;
     dust.renderOrder = 2;
@@ -141,14 +154,19 @@ void main() {
   function fit() {
     const { w, h, wide } = shape;
     // the picture fills the top of a phone, or the left of a wide screen
-    if (wide) U.uRect.value.set(-1, -1, 0.36, 1);
+    if (hero) {
+      // fill the box, unless that would hide more than half of a long scroll or a tall tapestry
+      const x = Math.min(1, (aspect / (w / h)) * 2);
+      const y = Math.min(1, (w / h / aspect) * 2);
+      U.uRect.value.set(-x, -y, x, y);
+    } else if (wide) U.uRect.value.set(-1, -1, 0.36, 1);
     else U.uRect.value.set(-1, -0.22, 1, 1);
     const r = U.uRect.value;
     const box = ((r.z - r.x) * w) / ((r.w - r.y) * h);
     const zoom = 0.94; // a little spare at the edges to lean into
     if (aspect > box) U.uHalf.value.set((0.5 * zoom * box) / aspect, 0.5 * zoom);
     else U.uHalf.value.set(0.5 * zoom, (0.5 * zoom * aspect) / box);
-    U.uWide.value = wide ? 1 : 0;
+    U.uWide.value = hero ? 2 : wide ? 1 : 0;
     U.uAspect.value = aspect;
     room.set(0.5 - U.uHalf.value.x, 0.5 - U.uHalf.value.y);
   }
@@ -161,8 +179,9 @@ void main() {
   return {
     scene, camera,
     resize(w, h) { shape = { w, h, wide: w > h && w > 760 }; fit(); },
+    /** done(ok): once the painting is here, and its depth too if it has any. ok is false without both. */
     open(ev, done) {
-      const m = manifest[ev.id];
+      const m = getManifest()[ev.id];
       const n = ++shown;
       free('uMap');
       free('uDepth');
@@ -173,21 +192,25 @@ void main() {
       U.uTint.value.set(1, 1, 1, 0);
       tint.set(1, 1, 1, 0);
       if (!m) return done?.(false);
+      let waiting = 2;
+      let ok = true;
+      const settle = (good) => { ok &&= good; if (!--waiting && n === shown) done?.(ok); };
       loader.load(base + m.painting, (t) => {
         if (n !== shown) return t.dispose();
         t.minFilter = THREE.LinearMipmapLinearFilter;
         U.uMap.value = t;
         aspect = t.image.width / t.image.height;
         fit();
-        done?.(true);
-      }, undefined, () => { if (n === shown) done?.(false); });
+        settle(true);
+      }, undefined, () => settle(false));
       loader.load(`${base}depth/${ev.id}.webp`, (t) => {
         if (n !== shown) return t.dispose();
         t.generateMipmaps = false;
         t.minFilter = THREE.LinearFilter;
         U.uDepth.value = t;
         U.uTexel.value.set(1 / t.image.width, 1 / t.image.height);
-      }, undefined, () => {}); // no depth yet: the painting is simply flat
+        settle(true);
+      }, undefined, () => settle(false)); // no depth yet: the painting is simply flat
     },
     close() { shown++; },
     free() { free('uMap'); free('uDepth'); },
@@ -218,4 +241,17 @@ void main() {
       U.uTime.value = time % 1000;
     },
   };
+}
+
+/** Calls lean(x, y), about -1..1, as the phone is tilted from however it is being held. */
+export function onTilt(lean, wanted = () => true) {
+  let rest = null;
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.gamma === null || !wanted()) { rest = null; return; }
+    rest ||= { g: e.gamma, b: e.beta };
+    rest.g += (e.gamma - rest.g) * 0.004;
+    rest.b += (e.beta - rest.b) * 0.004;
+    // the reading flips over when the phone is held upright
+    if (Math.abs(e.gamma - rest.g) < 60) lean((e.gamma - rest.g) / 16, (rest.b - e.beta) / 18);
+  });
 }
