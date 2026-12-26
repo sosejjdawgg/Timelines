@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0f1c" />
+    <meta name="robots" content="noindex" />
+    <title>Timelines Next: an experiment</title>
+    <meta name="description" content="An experimental version of Timelines: pull time across a turning globe and step inside the paintings." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/next/style.css" />
+  </head>
+  <body>
+    <h1 class="sr-only">Timelines Next, an experimental version of Timelines</h1>
+    <canvas id="stage"></canvas>
+    <noscript><p class="noscript">This version needs JavaScript. You can read every event in the <a href="../study/">study guides</a>.</p></noscript>
+
+    <header class="head" id="head">
+      <div class="year" id="year"></div>
+      <div class="where" id="where"></div>
+    </header>
+    <nav class="tools" id="tools" aria-label="Main">
+      <button type="button" id="threadsBtn" aria-haspopup="dialog">Threads</button>
+      <button type="button" id="lanesBtn" aria-haspopup="dialog">Lanes</button>
+      <button type="button" id="soundBtn" aria-pressed="false">Sound</button>
+      <button type="button" id="aboutBtn" aria-haspopup="dialog">About</button>
+    </nav>
+
+    <div class="caption" id="caption">
+      <div class="link" id="link" hidden><span class="link-sure" id="linkSure"></span><span id="linkText"></span></div>
+      <button type="button" class="enter" id="enter">
+        <span class="enter-title" id="title"></span>
+        <span class="enter-date" id="date"></span>
+        <span class="enter-go">Step inside</span>
+      </button>
+    </div>
+    <div class="threadbar" id="threadbar" hidden>
+      <button type="button" id="tPrev" aria-label="Previous scene">&#x2039;</button>
+      <span id="tName"></span>
+      <button type="button" id="tNext" aria-label="Next scene">&#x203A;</button>
+      <button type="button" id="tEnd">Leave thread</button>
+    </div>
+    <canvas class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Time"></canvas>
+    <p class="hint" id="hint">Pull down to travel through time. Swipe sideways to turn the Earth.</p>
+
+    <section class="inside" id="inside" hidden role="dialog" aria-modal="true" aria-labelledby="iTitle">
+      <button type="button" class="inside-back" id="iBack">&#x2039; The Earth</button>
+      <div class="inside-view" id="iView"></div>
+      <div class="inside-text" id="iText">
+        <div class="i-meta" id="iMeta"></div>
+        <h2 id="iTitle" tabindex="-1"></h2>
+        <div class="voices" id="iVoices" role="group" aria-label="Who is telling it"></div>
+        <div id="iBody" aria-live="polite">
+          <h3 id="iHead" hidden></h3>
+          <p id="iSummary"></p>
+          <p class="i-cites" id="iCites"></p>
+        </div>
+        <p class="i-sure" id="iSure"></p>
+        <div class="ground" id="iGround" hidden>
+          <h3 id="iGroundHead"></h3>
+          <ol id="iGroundList"></ol>
+        </div>
+        <p class="i-credit" id="iCredit"></p>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-back" data-close></div>
+      <div class="sheet-card">
+        <header><h2 id="sheetTitle" tabindex="-1"></h2><button type="button" data-close aria-label="Close">&times;</button></header>
+        <div id="sheetBody"></div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/next/main.js"></script>
+  </body>
+</html>

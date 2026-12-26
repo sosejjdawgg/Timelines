@@ -6,4 +6,9 @@ import { studyPages } from './scripts/pages/plugin.js';
 const SITE = 'https://sosejjdawgg.github.io/Timelines/';
 
 // Relative base so the build works on GitHub Pages under /Timelines/.
-export default defineConfig({ base: './', plugins: [studyPages({ site: SITE })] });
+export default defineConfig({
+  base: './',
+  plugins: [studyPages({ site: SITE })],
+  // the main app, and the experimental version at /next/ (src/next/)
+  build: { target: 'es2022', rollupOptions: { input: ['index.html', 'next/index.html'] } },
+});
