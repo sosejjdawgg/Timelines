@@ -4,6 +4,7 @@ import { NARRATIVES } from './data/narratives.js';
 import { citations } from './cite.js';
 import { creditFor } from './credit.js';
 import { createViewer } from './viewer.js';
+import { createPainting } from './painting.js';
 import { CATEGORIES, DATING, DATING_MEANS } from './data/categories.js';
 import { PLAIN, GUIDES } from './data/study.js';
 import { sameTime } from './sametime.js';
@@ -19,11 +20,16 @@ export const KINDS = {
   polemic: 'Rival account',
 };
 
-export function createDetail({ events, lanes, base, getManifest, onShow, onRoute, isShown = () => true }) {
+export function createDetail({ events, lanes, base, getManifest, onShow, onRoute, isShown = () => true, getRatio = () => 1 }) {
   const root = document.getElementById('detail');
   const $ = (id) => document.getElementById(id);
   const hero = root.querySelector('.detail-hero');
   const viewer = createViewer();
+  const picture = createPainting({
+    hero, canvas: $('dDeep'), handle: $('dOpen'), base, getManifest, getRatio,
+    calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  });
+  picture.pauseWhile(() => viewer.isOpen());
   let current = -1;
   let cameFrom = null; // what led here: an event (by its "same time" list), or a trade route as { title, reopen }
 
@@ -60,8 +66,10 @@ export function createDetail({ events, lanes, base, getManifest, onShow, onRoute
       hero.classList.toggle('whole', whole);
       hero.classList.remove('no-cutout');
       hero.hidden = false;
+      picture.show(ev);
     } else {
       hero.hidden = true;
+      picture.close();
     }
     painting.alt = `${ev.painting.title}${ev.painting.artist ? `, ${ev.painting.artist}` : ''}`;
     cutout.alt = '';
@@ -83,6 +91,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, onRoute
       a.rel = 'noopener';
       a.textContent = 'Wikimedia Commons';
       src.append(a);
+      src.append(el('span', 'deep-note', ' · depth and light added by computer'));
       credit.append(src);
     }
 
@@ -243,7 +252,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, onRoute
   $('dOpen').onclick = (e) => {
     const meant = pressed || e.detail === 0; // 0: from the keyboard or a screen reader
     pressed = false;
-    if (!meant) return;
+    if (!meant || (e.detail && picture.dragged())) return;
     const ev = events[current];
     const m = getManifest()[ev.id];
     if (m) viewer.open({ src: `${base}${m.painting}`, page: m.page, ...creditFor(ev, m) });
@@ -251,6 +260,7 @@ export function createDetail({ events, lanes, base, getManifest, onShow, onRoute
 
   function close() {
     root.hidden = true;
+    picture.close();
     current = -1;
   }
 

@@ -12,7 +12,7 @@ import { THREADS, LINK_SURE, EXTRA_SOURCES } from './threads.js';
 import { CROSSINGS } from './crossings.js';
 import { onGlobe, createGlobe, createLights, createPaths } from './globe.js';
 import { createScenes } from './scenes.js';
-import { createInside } from './inside.js';
+import { createDepth, onTilt } from '../depth.js';
 import { createSound } from './sound.js';
 
 const base = `${import.meta.env.BASE_URL}${import.meta.env.DEV ? '' : '../'}`;
@@ -58,7 +58,7 @@ const lights = createLights(PLACES);
 const paths = createPaths();
 const scenes = createScenes({ base, manifest, colourOf: (e) => lane[e.lane].glow, where: WHERE });
 world.add(globe.group, lights.points, paths.group, scenes.group);
-const inside = createInside({ base, manifest, calm });
+const inside = createDepth({ base, getManifest: () => manifest, calm });
 const sound = createSound(LANES.map((l) => l.id));
 
 let W = 1;
@@ -594,18 +594,7 @@ $('enter').onclick = () => enter(list[clamp(Math.round(t), 0, list.length - 1)])
 // tilting the phone leans into the painting, from however it was being held
 function askTilt() {
   if (tilting || calm || typeof DeviceOrientationEvent === 'undefined') return;
-  const begin = () => {
-    tilting = true;
-    let rest = null;
-    window.addEventListener('deviceorientation', (e) => {
-      if (e.gamma === null || !within) { rest = null; return; }
-      rest ||= { g: e.gamma, b: e.beta };
-      rest.g = lerp(rest.g, e.gamma, 0.004);
-      rest.b = lerp(rest.b, e.beta, 0.004);
-      const turned = Math.abs(e.gamma - rest.g) > 60; // it flips over when held upright
-      if (!turned) inside.lean((e.gamma - rest.g) / 16, (rest.b - e.beta) / 18);
-    });
-  };
+  const begin = () => { tilting = true; onTilt((x, y) => inside.lean(x, y), () => !!within); };
   if (DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then((r) => { if (r === 'granted') begin(); }).catch(() => {});
   else begin();
 }

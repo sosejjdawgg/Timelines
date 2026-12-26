@@ -54,6 +54,12 @@ The build also writes plain HTML pages that search engines and students can read
 - Cut-outs are touched up automatically (`scripts/cutouts/touchup.py`): stray fragments are dropped, pin-holes filled and edges smoothed.
 - A painting entry can set `crop: [x, y, w, h]` (fractions) to focus on one part, or `mode: 'soft'` for a feathered edge instead of a cut-out (good for landscapes and crowds).
 
+## Painting depth
+
+On an event page the painting has depth: its figures stand clear as the reader drags sideways, tilts the phone or moves the mouse (`src/painting.js`, `src/depth.js`, shared with `/next/`). Tapping it still opens the untouched original.
+
+`public/depth/<id>.webp` says how near each part of a painting is. It is a model's guess, made by `scripts/depth/make_depth.py`. For new or changed paintings, run the **Painting depth** workflow with their ids. An event without one shows its cut-out over the painting, as before.
+
 ## Timelines Next (experiment)
 
 `/next/` is a separate, experimental version: the same events set on a globe, with paintings the reader can step inside. It is built from `next/index.html` and `src/next/`, reads the same event data, and changes nothing in the main app. It is not linked from the main site and asks search engines to leave it out.
@@ -62,5 +68,4 @@ The build also writes plain HTML pages that search engines and students can read
 - `src/next/threads.js`: chains of scenes, with how one led to the next, how sure that is, and sources.
 - `src/next/crossings.js`: where each trade route starts and ends.
 - `npm run check:next` names anything missing. It is not part of the build, so the experiment can't hold up the main site.
-- `public/depth/`: how near each part of a painting is, made by `scripts/depth/make_depth.py`. For new paintings, run the **Painting depth** workflow. A painting without one is shown flat.
 - `scripts/next/make_map.py` drew the map in `public/next/`.
