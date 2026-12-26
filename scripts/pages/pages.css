@@ -95,6 +95,8 @@ li { margin-bottom: 8px; }
 
 .video { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 36px; align-items: center; margin-top: 12px; }
 .video video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
+.video.wide { grid-template-columns: 1fr; gap: 22px; }
+.video + .video { margin-top: 56px; padding-top: 44px; border-top: 1px solid rgba(232, 176, 74, 0.18); }
 .video h2 { margin: 0 0 6px; font-size: 36px; line-height: 1.08; }
 .video .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 12px; }
