@@ -358,16 +358,16 @@ function studyIndex(site) {
 
 function videosPage(site) {
   const title = 'Videos';
-  const description = 'Watch the trailer. Pull yourself through eight civilisations in 3D, step inside the paintings, and see what the rest of the world was doing at the same moment.';
+  const description = 'Watch the introduction and the trailer. Pull yourself through eight civilisations in 3D, step inside the paintings, and see what the rest of the world was doing at the same moment.';
   return page({
-    site, path: 'videos/', title: 'See history happen side by side: the Timelines trailer', heading: title, description, type: 'website',
+    site, path: 'videos/', title: 'Timelines videos: history side by side in 3D', heading: title, description, type: 'website',
     image: 'og.jpg', imageAlt: 'The Timelines 3D board with painted scenes', crumbs: [],
     data: VIDEOS.map((v) => ({
       '@type': 'VideoObject', name: v.title, description: v.summary, duration: v.duration, uploadDate: v.published,
       thumbnailUrl: site + v.poster, contentUrl: site + v.src,
     })),
     body: (up) => `<h1 class="sr-only">${title}</h1>
-${VIDEOS.map((v) => `<article class="video" id="${v.id}">
+${VIDEOS.map((v) => `<article class="video${v.width > v.height ? ' wide' : ''}" id="${v.id}">
 <video src="${up}${v.src}" poster="${up}${v.poster}" width="${v.width}" height="${v.height}" controls playsinline preload="metadata" aria-label="${esc(v.title)}"></video>
 <div><h2>${esc(v.title)}</h2><p class="aside">${esc(v.note)}</p><p>${esc(v.summary)}</p>
 <p class="acts"><a class="go" href="${up}">Open the timeline</a> <a href="${up}${v.src}" download="${esc(v.file)}">Download the video</a></p></div>
