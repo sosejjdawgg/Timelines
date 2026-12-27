@@ -13,6 +13,8 @@ import { CROSSINGS } from './crossings.js';
 import { onGlobe, createGlobe, createLights, createPaths } from './globe.js';
 import { createScenes } from './scenes.js';
 import { createDepth, onTilt } from '../depth.js';
+import { createDust } from './dust/dust.js';
+import { PLAYS } from './dust/events.js';
 import { createSound } from './sound.js';
 
 const base = `${import.meta.env.BASE_URL}${import.meta.env.DEV ? '' : '../'}`;
@@ -57,7 +59,8 @@ const globe = createGlobe({ base, onReady: () => { loaded = true; } });
 const lights = createLights(PLACES);
 const paths = createPaths();
 const scenes = createScenes({ base, manifest, colourOf: (e) => lane[e.lane].glow, where: WHERE });
-world.add(globe.group, lights.points, paths.group, scenes.group);
+const dust = createDust({ count: Math.min(innerWidth, innerHeight) < 600 ? 20000 : 28000, calm });
+world.add(globe.group, lights.points, paths.group, scenes.group, dust.group);
 const inside = createDepth({ base, getManifest: () => manifest, calm });
 const sound = createSound(LANES.map((l) => l.id));
 
@@ -195,6 +198,57 @@ function aim(dt, time) {
   globe.uniforms.uFar.value = px;
   lights.uniforms.uFar.value = px;
   return tall * (W > H ? 0.46 : 0.36);
+}
+
+// ── Battles and disasters, in dust ─────────────────────────────────
+let raised = null; // the event the dust is showing
+let wordsFor = null;
+let wordsAt = 0;
+const inkOf = document.createRange();
+const X = new THREE.Vector3();
+const Z = new THREE.Vector3();
+const basis = new THREE.Matrix4();
+function updateDust(dt, time, size, dim) {
+  const i = clamp(Math.round(t), 0, list.length - 1);
+  const ev = list[i];
+  const near = Math.abs(t - i) < 0.36 && Math.abs(vel) < 4 && arrive > 0.8;
+  const next = ev && near && PLAYS[ev.id] ? ev.id : null;
+  const half = (camera.userData.reach * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect) / size;
+  const w = Math.min(half * 0.98, 1.35);
+  if (next !== raised && !dust.turning) {
+    raised = next;
+    const [play, o] = PLAYS[next] || [];
+    dust.become(play ? () => play(o, { w }) : null, time);
+  }
+  // it stands where the reader is looking, so it blows along with them from place to place
+  const g = dust.group;
+  const up = focus;
+  X.setFromMatrixColumn(camera.matrixWorld, 0).addScaledVector(up, -X.dot(up)).normalize();
+  Z.crossVectors(X, up);
+  g.quaternion.setFromRotationMatrix(basis.makeBasis(X, up, Z));
+  g.position.copy(up);
+  g.scale.setScalar(size);
+  g.updateMatrixWorld();
+  const U = dust.uniforms;
+  U.uEye.value.copy(camera.position);
+  g.worldToLocal(U.uEye.value);
+  U.uSoft.value = Math.min(1, 0.72 / w);
+  U.uWideness.value = size;
+  U.uDot.value = (0.0085 * (w > 0.9 ? 1.3 : 1) * size * H * ratio) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+  Z.copy(camera.position).sub(up).normalize();
+  U.uOn.value = dim * smoothstep(Z.dot(up), 0.05, 0.3) * (1 - smoothstep(zoom, 1.8, 3));
+  if (wordsFor !== ev) { wordsFor = ev; wordsAt = 0; }
+  if (wordsAt++ % 20 === 1) {
+    [[$('link'), $('title'), $('date')], [$('year'), $('where')]].forEach((els, k) => {
+      const r = els.map((e) => { inkOf.selectNodeContents(e); return inkOf.getBoundingClientRect(); }).filter((b) => b.width);
+      if (!r.length) return;
+      const l = Math.min(...r.map((b) => b.left)); const e = Math.max(...r.map((b) => b.right));
+      const a = Math.min(...r.map((b) => b.top)); const z = Math.max(...r.map((b) => b.bottom)) + (k ? 0 : 60);
+      U.uWords.value[k].set((l / W) * 2 - 1, 1 - (z / H) * 2, (e / W) * 2 - 1, 1 - (a / H) * 2);
+    });
+  }
+  dust.spread(w * 1.25, 1.05);
+  dust.update(dt, time);
 }
 
 // ── Words on the globe ────────────────────────────────────────────
@@ -700,6 +754,8 @@ $('aboutBtn').onclick = () => {
     p('Tap a scene to step inside the painting. Drag or tilt to look around. The other accounts of it are each told in a light of their own.'),
     el('h3', '', 'How sure are the places?'),
     p(`Of ${ORDER.length} scenes, ${count('known')} stand where they are known to have happened. For ${count('about')} the place is traditional, debated or approximate, and the page says so. The other ${count('story')} are stories with no place on a map, and stand where they were told or set.`),
+    el('h3', '', 'The armies, ships and fires made of dots'),
+    p('These are drawn by the computer to set the mood. The arms, engines and ships are of the right age and people as far as that is known, but the numbers and places of the fighters are invented. Where people who could not fight back were killed, there are lamps instead.'),
     p('Coastlines are today’s. Paths over the ground join two places and do not trace the road that was taken. The depth in the paintings is a computer’s guess, not the artist’s.'),
     p('Coast: Natural Earth. Relief: NASA. Depth: Depth Anything V2.'),
     back);
@@ -714,7 +770,10 @@ function frame(ms) {
   if (clock.last && time - clock.last < 0.2) {
     clock.slow += time - clock.last;
     if (++clock.n === 50) {
-      if (clock.slow / 50 > 0.026 && ratio > 1) { ratio = Math.max(1, ratio * 0.82); resize(); }
+      if (clock.slow / 50 > 0.026) {
+        if (dust.group.visible) dust.thin();
+        if (ratio > 1) { ratio = Math.max(1, ratio * 0.82); resize(); }
+      }
       clock.slow = clock.n = 0;
     }
   }
@@ -748,6 +807,7 @@ function step(dt, time) {
     lights.uniforms.uPx.value = ratio;
     updatePaths(time % 1000);
     scenes.update(t, camera, size, time % 1000, Math.abs(vel));
+    updateDust(dt, calm ? 3 : time, size, dim);
     renderer.render(world, camera);
   }
   if (dive > 0.3 && diving) {
