@@ -22,15 +22,31 @@ async function buildFiles(site) {
   return Object.assign(files, renderPages(site, sizes));
 }
 
+/** The experimental version's page (/next/) is the main one, a folder down and out of the search engines. */
+function experimental(html) {
+  const swap = (from, to) => {
+    if (!html.match(from)) throw new Error(`/next/: ${from} is no longer in index.html`);
+    html = html.replace(from, to);
+  };
+  swap('<html lang="en">', '<html lang="en" data-base="../">');
+  swap(/<title>.*?<\/title>/, '<title>Timelines, experimental version</title>');
+  swap(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />');
+  swap(/ *<script type="application\/ld\+json">.*?<\/script>\n/, '');
+  swap(/ *<meta name="claude:search"[^>]*>\n/, '');
+  swap(/href="(study|trade|videos)\//g, 'href="../$1/');
+  swap('/src/main.js', '/src/next/main.js');
+  return html;
+}
+
 export function studyPages({ site }) {
   return {
     name: 'study-pages',
-    transformIndexHtml(html) {
-      return html
+    transformIndexHtml: { order: 'pre', handler(html, { path }) {
+      return (path.startsWith('/next/') ? experimental(readFileSync(file('../../index.html'), 'utf8')) : html)
         .replaceAll('%SITE%', site)
         .replaceAll('%CONTACT%', CONTACT)
-        .replace('%LANE_LINKS%', LANES.map((l) => `<a href="timeline/${l.id}/">${LANE_PAGES[l.id].title}</a>`).join(''));
-    },
+        .replace('%LANE_LINKS%', LANES.map((l) => `<a href="${path.startsWith('/next/') ? '../' : ''}timeline/${l.id}/">${LANE_PAGES[l.id].title}</a>`).join(''));
+    } },
     async generateBundle() {
       for (const [fileName, source] of Object.entries(await buildFiles(site))) this.emitFile({ type: 'asset', fileName, source });
     },
