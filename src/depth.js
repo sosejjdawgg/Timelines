@@ -1,4 +1,4 @@
-// A painting with depth, for the event page (src/painting.js) and for /next/. A depth picture (public/depth) says how near each part is, so the
+// A painting with depth, for the event page (src/painting.js). A depth picture (public/depth) says how near each part is, so the
 // figures can stand clear of what is behind them as the reader moves, and a lamp can be held to them.
 import * as THREE from 'three';
 

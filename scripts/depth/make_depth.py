@@ -1,4 +1,4 @@
-"""Work out how near each part of a painting is, for the experimental version (/next/).
+"""Work out how near each part of a painting is, for the event pages.
 
 Writes public/depth/<id>.webp: a small grey picture, white near and black far, made from
 public/paintings/<id>.jpg by Depth Anything V2 Small (Apache-2.0). It is a guess by a model

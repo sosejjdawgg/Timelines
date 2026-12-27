@@ -1,6 +1,6 @@
 name: Painting depth
 
-# For the experimental version at /next/. Makes a depth picture for any painting that has none.
+# For the event pages. Makes a depth picture for any painting that has none.
 on:
   push:
     branches: ['claude/**']

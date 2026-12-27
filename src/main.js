@@ -15,7 +15,8 @@ import { createSky } from './sky.js';
 import { createCinema } from './cinema.js';
 import { uLin, LIN_DECL, LIN_OUT } from './linear.js';
 
-const BASE = import.meta.env.BASE_URL;
+// the experimental version is this same app one folder down (src/next/main.js)
+const BASE = document.documentElement.dataset.base ?? import.meta.env.BASE_URL;
 
 // ── The horizon ───────────────────────────────────────────────────
 // Past a set distance from the camera the whole world bends downward, so the far
@@ -1796,6 +1797,14 @@ const NOW_AT = 0.84; // fraction of the screen height, from the top
 let nowOff = 0; // how far nearer the camera than p the now line is
 let star = null;
 
+// The experimental version adds something of its own to the board. In the main app this stays empty.
+let stage = null;
+const yearBox = new THREE.Vector4();
+export function setStage(make) {
+  stage = make({ curve: CURVE_GLSL, uLin });
+  scene.add(stage.group);
+}
+
 function frame() {
   const raw = clock.getDelta();
   const dt = Math.min(0.05, raw);
@@ -2233,6 +2242,11 @@ function frame() {
   cinema.amount += ((visuals.cinema && Q().film ? 1 : 0) - cinema.amount) * (1 - Math.pow(0.05, dt));
   const filmOn = cinema.amount > 0.01;
   uLin.value = filmOn ? 1 : 0;
+  if (stage) {
+    const b = nowYear.getBoundingClientRect();
+    yearBox.set((b.left / innerWidth) * 2 - 1, 1 - (b.bottom / innerHeight) * 2, (b.right / innerWidth) * 2 - 1, 1 - (b.top / innerHeight) * 2);
+    stage.update({ time: t, dt, raw, items, star, ahead: (it) => -pn - it.z, isLit, camera, tanV, tanH, depthAt, quality, height: bufH, yearBox, foot: 1 - (Math.min(...Object.values(barOf).map((b) => b.y)) / innerHeight) * 2 });
+  }
   sky.update(dt, camera, skyDragging);
   const horizonUv = THREE.MathUtils.clamp((horizonNdc + 1) / 2, 0.2, 0.95);
   lightPos.set(0.5 + (star ? 0 : 0), horizonUv + 0.01);
@@ -2248,7 +2262,10 @@ function frame() {
     drawOcc: () => {
       const vis = [dust.visible, embers.visible, mist.visible];
       dust.visible = embers.visible = mist.visible = false;
+      const staged = stage?.group.visible;
+      if (stage) stage.group.visible = false;
       renderer.render(scene, camera);
+      if (stage) stage.group.visible = staged;
       [dust.visible, embers.visible, mist.visible] = vis;
     },
     light: lightPos,

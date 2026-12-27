@@ -56,17 +56,18 @@ The build also writes plain HTML pages that search engines and students can read
 
 ## Painting depth
 
-On an event page the painting has depth: its figures stand clear as the reader drags sideways, tilts the phone or moves the mouse (`src/painting.js`, `src/depth.js`, shared with `/next/`). Tapping it still opens the untouched original.
+On an event page the painting has depth: its figures stand clear as the reader drags sideways, tilts the phone or moves the mouse (`src/painting.js`, `src/depth.js`). Tapping it still opens the untouched original.
 
 `public/depth/<id>.webp` says how near each part of a painting is. It is a model's guess, made by `scripts/depth/make_depth.py`. For new or changed paintings, run the **Painting depth** workflow with their ids. An event without one shows its cut-out over the painting, as before.
 
-## Timelines Next (experiment)
+## Experimental version
 
-`/next/` is a separate, experimental version: the same events set on a globe, with paintings the reader can step inside. It is built from `next/index.html` and `src/next/`, reads the same event data, and changes nothing in the main app. It is not linked from the main site and asks search engines to leave it out.
+`/next/` is the main app with something extra being tried out. It is the same page and the same code: `scripts/pages/plugin.js` copies `index.html` to `/next/` when the site is built, and `src/next/main.js` adds to the board through `setStage` in `src/main.js`. So a change to the main app shows up there too, and the main app never loads the experiment. It is not linked from the main site and asks search engines to leave it out.
 
-- `src/next/places.js`: where each event happened, and how sure that is. A new event is left off the globe until it has a line here.
-- `src/next/threads.js`: chains of scenes, with how one led to the next, how sure that is, and sources.
-- `src/next/crossings.js`: where each trade route starts and ends.
-- `src/next/dust/`: the armies, ships, fires and floods made of dots. `events.js` says which event gets which, and with what arms. `plays.js` has the pictures, `cast.js` the soldiers, engines, ships and houses, `shapes.js` the solids they are made of, and `dust.js` the light and the drawing. Killings of people who could not fight back get lamps, not a battle.
-- `npm run check:next` names anything missing. It is not part of the build, so the experiment can't hold up the main site.
-- `scripts/next/make_map.py` drew the map in `public/next/`.
+What it adds now: battles and disasters played out in lit dots round their scenes, in `src/next/dust/`.
+
+- `events.js` says which event gets which picture, and with what arms. Killings of people who could not fight back get lamps, not a battle.
+- `plays.js` has the pictures, `cast.js` the soldiers, engines, ships and houses, `shapes.js` the solids they are made of, and `dust.js` the light and the drawing.
+- They set a mood and are not reconstructions.
+- `npm run check:next` names any battle or disaster without a picture, and plays them all. It is not part of the build, so the experiment can't hold up the main site.
+
