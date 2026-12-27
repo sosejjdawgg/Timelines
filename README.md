@@ -67,5 +67,6 @@ On an event page the painting has depth: its figures stand clear as the reader d
 - `src/next/places.js`: where each event happened, and how sure that is. A new event is left off the globe until it has a line here.
 - `src/next/threads.js`: chains of scenes, with how one led to the next, how sure that is, and sources.
 - `src/next/crossings.js`: where each trade route starts and ends.
+- `src/next/dust/`: the armies, ships, fires and floods made of dots. `events.js` says which event gets which, and with what arms. `plays.js` has the pictures, `cast.js` the soldiers, engines, ships and houses, `shapes.js` the solids they are made of, and `dust.js` the light and the drawing. Killings of people who could not fight back get lamps, not a battle.
 - `npm run check:next` names anything missing. It is not part of the build, so the experiment can't hold up the main site.
 - `scripts/next/make_map.py` drew the map in `public/next/`.
